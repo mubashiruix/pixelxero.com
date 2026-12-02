@@ -95,8 +95,8 @@ export default function Reviews() {
             type="button"
             onClick={() => setActive((active - 1 + reviews.length) % reviews.length)}
             aria-label="Previous review"
-            className="absolute top-1/2 z-10 flex size-[40px] -translate-y-1/2 items-center justify-center rounded-[12px] bg-[#0b1a4a] transition duration-200 hover:scale-105 hover:bg-[#16296b]"
-            style={{ left: 'calc(50% - 254px)' }}
+            className="absolute z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] transition duration-200 hover:scale-105 hover:bg-[#16296b]"
+            style={{ left: 'calc(50% - 254px)', top: 'calc(50% - 20px)' }}
           >
             <img alt="" src={imgPrevArrow} className="size-[18px]" />
           </button>
@@ -104,8 +104,8 @@ export default function Reviews() {
             type="button"
             onClick={() => setActive((active + 1) % reviews.length)}
             aria-label="Next review"
-            className="absolute top-1/2 z-10 flex size-[40px] -translate-y-1/2 items-center justify-center rounded-[12px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6]"
-            style={{ left: 'calc(50% + 214px)' }}
+            className="absolute z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6]"
+            style={{ left: 'calc(50% + 214px)', top: 'calc(50% - 20px)' }}
           >
             <img alt="" src={imgNextArrow} className="size-[18px]" />
           </button>
