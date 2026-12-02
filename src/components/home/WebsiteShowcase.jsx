@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import imgImageUpEstimating from '../../assets/images/figma/8ca4f.png'
 import imgImagePalmer from '../../assets/images/figma/6b251.png'
 import imgImagePack from '../../assets/images/figma/d070c.png'
@@ -13,9 +14,39 @@ import imgIcon3 from '../../assets/images/figma/93118.svg'
 const CARD_STEP = 330
 const MAX_OFFSET = 2
 
+// Projects in the row. Projects without written copy show only their image and name.
+const projects = [
+  {
+    image: imgImageUpEstimating,
+    title: 'UP Estimating',
+    subtitle: 'Construction estimating',
+    location: 'USA',
+    badge: true,
+    headline: 'A homepage that turns builders into quote requests.',
+    points: ['Quote form on the first screen, with plan upload', 'Turnaround time and 50% off shown in the headline', 'Trust points right at the top'],
+    tags: ['UX/UI design', 'Copywriting', 'Development'],
+  },
+  { image: imgImagePalmer, title: 'Palmer Estimating', subtitle: 'Construction estimating' },
+  { image: imgImagePack, title: 'Pack and Packaging', subtitle: 'Custom boxes' },
+  { image: imgImageConstruction, title: 'Construction Estimate', subtitle: 'Construction estimating' },
+  { image: imgImageOpulent, title: 'Opulent Spaces', subtitle: 'Interior design' },
+  { image: imgImageEllaMason, title: 'Ella Mason', subtitle: 'Hospitality' },
+]
+
 export default function WebsiteShowcase() {
-  const [offset, setOffset] = useState(0)
-  const go = (next) => setOffset(Math.max(0, Math.min(MAX_OFFSET, next)))
+  const [active, setActive] = useState(0)
+  const featuredRef = useRef(null)
+  const project = projects[active]
+
+  // The row keeps the selected project in view: one card before it when possible.
+  const offset = Math.min(Math.max(active - 1, 0), MAX_OFFSET)
+  const go = (next) => setActive(Math.max(0, Math.min(projects.length - 1, next)))
+
+  // Fade the featured card in whenever the selection changes.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !featuredRef.current) return
+    gsap.fromTo(featuredRef.current, { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power3.out' })
+  }, [active])
 
   return (
     <div className="bg-[#f6f8fc] relative size-full">
@@ -38,14 +69,14 @@ export default function WebsiteShowcase() {
             </div>
           </div>
           <div className="absolute content-stretch flex gap-[12px] items-start left-[1198px] top-[92.33px]">
-            <button type="button" onClick={() => go(offset - 1)} disabled={offset === 0} aria-label="Previous projects" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
+            <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous projects" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
               <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[14px]" />
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
               </div>
               <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
             </button>
-            <button type="button" onClick={() => go(offset + 1)} disabled={offset === MAX_OFFSET} aria-label="Next projects" className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100">
+            <button type="button" onClick={() => go(active + 1)} disabled={active === projects.length - 1} aria-label="Next projects" className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100">
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
               </div>
@@ -69,11 +100,11 @@ export default function WebsiteShowcase() {
                   </div>
                 </div>
                 <div className="h-[454px] relative shrink-0 w-full">
-                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImageUpEstimating} />
+                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={project.image} />
                 </div>
               </div>
             </div>
-            <div className="absolute bottom-0 left-[820px] top-0 w-[492px]">
+            <div ref={featuredRef} className="absolute bottom-0 left-[820px] top-0 w-[492px]">
               <div className="absolute content-stretch flex gap-[14px] h-[52px] items-center left-[44px] right-[44px] top-[44px]">
                 <div className="content-stretch flex flex-col items-center justify-center relative rounded-[14px] shrink-0 size-[52px]">
                   <div aria-hidden className="absolute bg-[#eef3ff] inset-0 pointer-events-none rounded-[14px]" />
@@ -84,21 +115,23 @@ export default function WebsiteShowcase() {
                 </div>
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-[197.479px]">
                   <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <p className="font-bold leading-[normal] relative shrink-0 text-[#0b1430] text-[18px] whitespace-nowrap">UP Estimating</p>
+                    <p className="font-bold leading-[normal] relative shrink-0 text-[#0b1430] text-[18px] whitespace-nowrap">{project.title}</p>
                   </div>
-                  <p className="leading-[normal] relative shrink-0 text-[#5a6378] text-[14.5px] whitespace-nowrap">Construction estimating · USA</p>
+                  <p className="leading-[normal] relative shrink-0 text-[#5a6378] text-[14.5px] whitespace-nowrap">{project.location ? `${project.subtitle} · ${project.location}` : project.subtitle}</p>
                 </div>
               </div>
               <div className="absolute h-[117px] left-[44px] right-[44px] top-[96px]">
                 <p className="absolute font-semibold leading-[34.5px] left-0 text-[#0b1430] text-[30px] top-[26px] tracking-[-0.6px] w-[404px]">
-                  A homepage that turns builders into quote requests.
+                  {project.headline}
                 </p>
               </div>
+              {project.points && (
               <div className="absolute content-stretch flex flex-col items-start left-[44px] right-[44px] top-[213px]">
                 <p className="font-semibold leading-[normal] relative shrink-0 text-[#5a6378] text-[12.5px] tracking-[1px] uppercase whitespace-nowrap">What we did</p>
               </div>
+              )}
               <div className="absolute content-stretch flex flex-col gap-[11px] h-[103px] items-start left-[44px] pt-[12px] top-[228px] w-[404px]">
-                {['Quote form on the first screen, with plan upload', 'Turnaround time and 50% off shown in the headline', 'Trust points right at the top'].map((item) => (
+                {project.points?.map((item) => (
                   <div key={item} className="content-stretch flex gap-[10px] items-start relative shrink-0 w-full">
                     <div className="content-stretch flex items-start pt-[4px] relative shrink-0">
                       <div className="relative shrink-0 size-[14px]">
@@ -111,7 +144,7 @@ export default function WebsiteShowcase() {
               </div>
               <div className="absolute content-stretch flex flex-col h-[169px] items-start justify-end left-[44px] top-[331px] w-[404px]">
                 <div className="content-stretch flex gap-[8px] h-[32px] items-start relative shrink-0 w-full">
-                  {['UX/UI design', 'Copywriting', 'Development'].map((tag) => (
+                  {project.tags?.map((tag) => (
                     <div key={tag} className="content-stretch flex h-[32px] items-center px-[12px] relative rounded-[9px] shrink-0">
                       <div aria-hidden className="absolute bg-[#f4f7ff] inset-0 pointer-events-none rounded-[9px]" />
                       <p className="font-medium leading-[normal] relative shrink-0 text-[#0b1430] text-[13.5px] whitespace-nowrap">{tag}</p>
@@ -126,12 +159,18 @@ export default function WebsiteShowcase() {
         </div>
 
         <div className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out" style={{ transform: `translateX(${-offset * CARD_STEP}px)` }}>
-          <ShowcaseCard className="left-[64px]" image={imgImageUpEstimating} title="UP Estimating" subtitle="Construction estimating" badge />
-          <ShowcaseCard className="left-[394px]" image={imgImagePalmer} title="Palmer Estimating" subtitle="Construction estimating" />
-          <ShowcaseCard className="left-[724px]" image={imgImagePack} title="Pack and Packaging" subtitle="Custom boxes" />
-          <ShowcaseCard className="left-[1054px]" image={imgImageConstruction} title="Construction Estimate" subtitle="Construction estimating" />
-          <ShowcaseCard className="left-[1384px]" image={imgImageOpulent} title="Opulent Spaces" subtitle="Interior design" />
-          <ShowcaseCard className="left-[1714px]" image={imgImageEllaMason} title="Ella Mason" subtitle="Hospitality" />
+          {projects.map((item, index) => (
+            <ShowcaseCard
+              key={item.title}
+              left={64 + index * CARD_STEP}
+              image={item.image}
+              title={item.title}
+              subtitle={item.subtitle}
+              badge={item.badge}
+              active={index === active}
+              onSelect={() => setActive(index)}
+            />
+          ))}
         </div>
       </div>
 
@@ -145,9 +184,14 @@ export default function WebsiteShowcase() {
   )
 }
 
-function ShowcaseCard({ className, image, title, subtitle, badge = false }) {
+function ShowcaseCard({ left, image, title, subtitle, badge = false, active = false, onSelect }) {
   return (
-    <div data-reveal className={`pointer-events-auto absolute h-[190px] overflow-clip rounded-[18px] top-[864.33px] w-[314px] transition duration-300 ease-out hover:-translate-y-1.5 ${className}`}>
+    <div
+      data-reveal
+      onClick={onSelect}
+      style={{ left }}
+      className={`pointer-events-auto absolute h-[190px] cursor-pointer overflow-clip rounded-[18px] top-[864.33px] w-[314px] transition duration-300 ease-out hover:-translate-y-1.5 ${active ? 'shadow-[0_0_0_3px_#2457ff]' : ''}`}
+    >
       <div aria-hidden className="absolute bg-[#0b1430] inset-0 pointer-events-none rounded-[18px]" />
       <div className="absolute bg-[#0b1430] content-stretch flex flex-col h-[190px] items-start left-0 overflow-clip top-0 w-[314px]">
         <div className="h-[190px] relative rounded-[9px] shrink-0 w-full">
