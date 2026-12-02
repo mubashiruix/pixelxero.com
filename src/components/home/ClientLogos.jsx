@@ -3,55 +3,69 @@ import imgImagePalmerEstimating from '../../assets/images/figma/e5446.png'
 import imgImageCustomFiltersDirect from '../../assets/images/figma/15b37.png'
 import imgImagePackAndPackaging from '../../assets/images/figma/51312.png'
 import imgImageEllaMason from '../../assets/images/figma/29f25.png'
-import imgImage from '../../assets/images/figma/cd0d8.png'
+import imgImageArviaIcon from '../../assets/images/figma/cd0d8.png'
 import imgImageOpulentSpaces from '../../assets/images/figma/38cd2.png'
+
+// Each logo sits in a fixed-width slot, so the row loops by exactly half the track.
+const logos = [
+  <LogoImage key="up" src={imgImageUpEstimating} width={132} height={30} />,
+  <LogoImage key="palmer" src={imgImagePalmerEstimating} width={102} height={30} />,
+  <LogoImage key="custom" src={imgImageCustomFiltersDirect} width={127} height={30} />,
+  <LogoImage key="pack" src={imgImagePackAndPackaging} width={77} height={36} />,
+  <LogoImage key="ella" src={imgImageEllaMason} width={144} height={22} />,
+  <ArviaLogo key="arvia" />,
+  <LogoImage key="opulent" src={imgImageOpulentSpaces} width={153} height={16} />,
+]
 
 export default function ClientLogos() {
   return (
-    <div className="content-stretch drop-shadow-[0px_5px_6.5px_rgba(11,26,74,0.07)] flex items-center relative rounded-[24px] size-full">
-      <div aria-hidden className="absolute bg-gradient-to-b from-[#fbfcff] inset-0 pointer-events-none rounded-[24px] to-[#f3f6fd]" />
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.854_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[30px] relative shrink-0 w-[132px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImageUpEstimating} />
+    <div className="relative size-full overflow-hidden rounded-[24px] drop-shadow-[0px_5px_6.5px_rgba(11,26,74,0.07)]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] bg-gradient-to-b from-[#fbfcff] to-[#f3f6fd]" />
+
+      <div className="marquee-track absolute inset-y-0 left-0 flex w-max items-center">
+        {logos.map((logo, index) => (
+          <LogoSlot key={index}>{logo}</LogoSlot>
+        ))}
+        {/* Second copy so the loop has no gap; hidden from screen readers. */}
+        <div aria-hidden className="flex items-center">
+          {logos.map((logo, index) => (
+            <LogoSlot key={index}>{logo}</LogoSlot>
+          ))}
         </div>
       </div>
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.865_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[30px] relative shrink-0 w-[102px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImagePalmerEstimating} />
-        </div>
+
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_2px_0px_0px_white]" />
+    </div>
+  )
+}
+
+function LogoSlot({ children }) {
+  return (
+    <div className="flex h-[56px] w-[188px] shrink-0 items-center justify-center border-r border-[rgba(11,20,48,0.09)]">
+      {children}
+    </div>
+  )
+}
+
+function LogoImage({ src, width, height }) {
+  return (
+    <img
+      alt=""
+      src={src}
+      style={{ width, height }}
+      className="max-w-none shrink-0 object-contain"
+    />
+  )
+}
+
+function ArviaLogo() {
+  return (
+    <div className="flex shrink-0 items-center gap-[8px]">
+      <img alt="" src={imgImageArviaIcon} style={{ width: 36, height: 34 }} className="shrink-0 object-contain" />
+      <div className="text-[13px] leading-[14.3px] font-semibold tracking-[1.82px] whitespace-nowrap text-[#4a5066]">
+        <p>ARVIA</p>
+        <p>TOURS</p>
       </div>
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.854_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[30px] relative shrink-0 w-[127px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImageCustomFiltersDirect} />
-        </div>
-      </div>
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.865_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[36px] relative shrink-0 w-[76.792px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImagePackAndPackaging} />
-        </div>
-      </div>
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.854_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[22px] relative shrink-0 w-[143.542px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImageEllaMason} />
-        </div>
-      </div>
-      <div className="border-[rgba(11,20,48,0.09)] border-r-[0.667px] border-solid content-stretch flex flex-[186.854_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
-          <div className="h-[34px] relative shrink-0 w-[35.698px]">
-            <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImage} />
-          </div>
-          <div className="font-semibold leading-[0] relative shrink-0 text-[#4a5066] text-[13px] tracking-[1.82px] whitespace-nowrap">
-            <p className="leading-[14.3px] mb-0">ARVIA</p>
-            <p className="leading-[14.3px]">TOURS</p>
-          </div>
-        </div>
-      </div>
-      <div className="content-stretch flex flex-[186.854_0_0] h-[56px] items-center justify-center min-w-px relative">
-        <div className="h-[16px] relative shrink-0 w-[153.219px]">
-          <img alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImageOpulentSpaces} />
-        </div>
-      </div>
-      <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_2px_0px_0px_white]" />
     </div>
   )
 }
