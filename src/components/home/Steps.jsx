@@ -42,7 +42,7 @@ export default function Steps() {
           <div className="h-[259.583px] relative shrink-0 w-full">
             <div className="absolute border-[rgba(36,87,255,0.18)] border-dashed border-t-2 h-[2px] left-[164px] top-[52px] w-[984px]" />
             {steps.map((step) => (
-              <div key={step.title} className="absolute content-stretch flex flex-col items-center px-[14px] top-0 w-[313px]" style={{ left: step.left }}>
+              <div key={step.title} data-reveal className="absolute content-stretch flex flex-col items-center px-[14px] top-0 w-[313px]" style={{ left: step.left }}>
                 <div className="content-stretch flex items-center justify-center overflow-clip relative rounded-[52px] shadow-[0px_0px_0px_10px_white,0px_0px_0px_11px_rgba(36,87,255,0.08)] shrink-0 size-[104px]">
                   <div aria-hidden className="absolute bg-[#ebeffd] inset-0 pointer-events-none rounded-[52px]" />
                   <div className="relative shrink-0 size-[44px]">
@@ -69,7 +69,7 @@ export default function Steps() {
           <div className="content-stretch flex flex-col items-start relative shrink-0">
             <p className="font-semibold leading-[normal] relative shrink-0 text-[#0b1430] text-[18px] whitespace-nowrap">Ready? The first step is free.</p>
           </div>
-          <div className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
+          <div data-btn className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
             <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">Get my free audit</p>
           </div>
         </div>

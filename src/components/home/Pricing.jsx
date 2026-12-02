@@ -45,7 +45,7 @@ export default function Pricing() {
           </div>
 
           <div className="absolute h-[546.042px] left-[64px] right-[64px] top-[284px]">
-            <div className="absolute content-stretch flex flex-col h-[494.042px] items-start left-[151px] p-[30px] rounded-[24px] top-[52px]" style={{ backgroundImage: "linear-gradient(164.99879159516303deg, rgb(18, 37, 122) 7.735%, rgb(11, 26, 74) 92.265%)" }}>
+            <div data-reveal className="absolute content-stretch flex flex-col h-[494.042px] items-start left-[151px] p-[30px] rounded-[24px] top-[52px]" style={{ backgroundImage: "linear-gradient(164.99879159516303deg, rgb(18, 37, 122) 7.735%, rgb(11, 26, 74) 92.265%)" }}>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
                 <p className="font-semibold leading-[normal] relative shrink-0 text-[21px] text-white whitespace-nowrap">Website</p>
                 <div className="bg-[#2457ff] content-stretch flex h-[26px] items-center px-[12px] relative rounded-[999px] shrink-0">
@@ -78,12 +78,12 @@ export default function Pricing() {
                   ))}
                 </div>
               </div>
-              <div className="bg-white content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0 w-[434px] transition duration-200 hover:bg-[#eaefff]">
+              <div data-btn className="bg-white content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0 w-[434px] transition duration-200 hover:bg-[#eaefff]">
                 <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-[#0b1a4a] whitespace-nowrap">Get my website</p>
               </div>
             </div>
 
-            <div className="absolute content-stretch flex flex-col h-[494.042px] items-start left-[667px] p-[30px] rounded-[24px] top-[52px]">
+            <div data-reveal className="absolute content-stretch flex flex-col h-[494.042px] items-start left-[667px] p-[30px] rounded-[24px] top-[52px]">
               <div aria-hidden className="absolute bg-[#eaefff] inset-0 pointer-events-none rounded-[24px]" />
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
                 <p className="font-semibold leading-[normal] relative shrink-0 text-[#0b1430] text-[21px] whitespace-nowrap">Growth Plan</p>
@@ -114,7 +114,7 @@ export default function Pricing() {
                   ))}
                 </div>
               </div>
-              <div className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0 w-[434px] transition duration-200 hover:bg-[#1c46d6]">
+              <div data-btn className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0 w-[434px] transition duration-200 hover:bg-[#1c46d6]">
                 <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">Start growing</p>
               </div>
               <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.1)]" />

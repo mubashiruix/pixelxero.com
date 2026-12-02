@@ -70,6 +70,7 @@ export default function FreeReview({ lead, updateLead }) {
           </div>
 
           <form
+            data-reveal
             onSubmit={handleSubmit}
             className="flex h-full w-[640px] shrink-0 flex-col gap-[12px] overflow-clip rounded-[34px] bg-white p-[40px] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.1),0px_60px_100px_-30px_rgba(0,0,0,0.8)]"
           >

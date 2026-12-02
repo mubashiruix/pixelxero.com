@@ -58,6 +58,7 @@ export default function AuditCta({ lead, updateLead }) {
           </div>
 
           <form
+            data-reveal
             onSubmit={handleSubmit}
             className="absolute top-[60px] left-[728px] flex h-[363px] w-[520px] flex-col gap-[12px] rounded-[26px] bg-white p-[30px] drop-shadow-[0px_40px_35px_rgba(6,16,46,0.7)]"
           >

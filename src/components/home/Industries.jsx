@@ -21,7 +21,7 @@ const pillShadow = 'absolute inset-0 pointer-events-none rounded-[inherit] shado
 
 function IndustryPill({ className, icon, label, labelClass, active = false }) {
   return (
-    <div className={`absolute content-stretch flex gap-[10px] h-[52px] items-center pl-[8px] pr-[20px] rounded-[999px] ${className}`}>
+    <div data-reveal className={`absolute content-stretch flex gap-[10px] h-[52px] items-center pl-[8px] pr-[20px] rounded-[999px] ${className}`}>
       <div aria-hidden className={`absolute inset-0 pointer-events-none rounded-[999px] ${active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'}`} />
       <div className={active ? 'bg-[rgba(255,255,255,0.2)] content-stretch flex items-center justify-center relative rounded-[18px] shrink-0 size-[36px]' : pillIconClass}>
         <div className="relative shrink-0 size-[20px]">
@@ -104,7 +104,7 @@ export default function Industries() {
             ))}
           </div>
           <div className="h-[54px] relative shrink-0 w-full">
-            <div className="absolute bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center left-0 px-[28px] rounded-[14px] top-0">
+            <div data-btn className="absolute bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center left-0 px-[28px] rounded-[14px] top-0">
               <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">Get a plan for roofing</p>
             </div>
           </div>

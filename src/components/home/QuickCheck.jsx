@@ -9,6 +9,7 @@ export default function QuickCheck({ lead, updateLead }) {
 
   return (
     <form
+      data-reveal
       onSubmit={goToAuditForm}
       className="relative flex size-full items-center gap-[28px] overflow-clip rounded-[28px] py-[24px] pl-[36px] pr-[24px] shadow-[0px_10px_50px_-50px_rgba(11,26,74,0.35)]"
     >

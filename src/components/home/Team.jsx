@@ -38,6 +38,7 @@ export default function Team() {
             {people.map((person, index) => (
               <div
                 key={person.name}
+                data-reveal
                 className={`absolute drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] content-stretch flex flex-col items-start pb-[16px] pt-[10px] px-[10px] rounded-[24px] top-[52px] w-[248px] transition duration-300 ease-out hover:-translate-y-1.5 hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.22)] ${index === 0 ? 'h-[342px]' : ''}`}
                 style={{ left: person.left }}
               >

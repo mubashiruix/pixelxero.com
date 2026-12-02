@@ -6,12 +6,33 @@ import imgIcon2 from '../../assets/images/figma/f1eb4.svg'
 import imgIcon3 from '../../assets/images/figma/4c5f0.svg'
 import imgIcon4 from '../../assets/images/figma/2deba.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
+import { useLayoutEffect, useRef } from 'react'
 import IndustryStrip from './IndustryStrip'
 import ParticleField from './ParticleField'
+import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 
 export default function HeroSection() {
+  const rootRef = useRef(null)
+
+  // Intro: headline, subtitle, buttons and chips rise in one after another; the industry strip slides in.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined
+
+    const ctx = gsap.context(() => {
+      gsap
+        .timeline({ defaults: { ease: 'power3.out' } })
+        .from('[data-hero="title"]', { autoAlpha: 0, y: 40, duration: 1 })
+        .from('[data-hero="sub"]', { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.6')
+        .from('[data-hero="cta"]', { autoAlpha: 0, y: 20, scale: 0.96, duration: 0.7, clearProps: 'transform' }, '-=0.5')
+        .from('[data-hero="chip"]', { autoAlpha: 0, y: 30, stagger: 0.12, duration: 0.7, clearProps: 'transform' }, '-=0.4')
+        .from('[data-hero="strip"]', { autoAlpha: 0, x: 120, duration: 1.2, ease: 'power4.out' }, '-=1')
+    }, rootRef)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <div className="relative size-full">
+    <div ref={rootRef} className="relative size-full">
       <div className="absolute bg-[#06102e] h-[970px] left-[32px] overflow-clip top-0 w-[1440px]">
         <div className="absolute h-[970px] left-0 top-0 w-[1440px]">
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
@@ -48,7 +69,7 @@ export default function HeroSection() {
             <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(255,255,255,0.14)]" />
           </div>
           <div className="absolute content-stretch flex flex-col items-start left-[328.63px] pt-[24px] top-[98px]">
-            <div className="font-semibold h-[149.75px] max-w-[980px] relative shrink-0 text-[72px] text-center tracking-[-2.52px] w-[782.75px] whitespace-nowrap">
+            <div data-hero="title" className="font-semibold h-[149.75px] max-w-[980px] relative shrink-0 text-[72px] text-center tracking-[-2.52px] w-[782.75px] whitespace-nowrap">
               <div className="-translate-x-1/2 absolute leading-[0] left-[391px] text-white top-[-1px]">
                 <p className="leading-[74.88px] mb-0">We Help Local Businesses</p>
                 <p className="leading-[74.88px]">​</p>
@@ -58,30 +79,30 @@ export default function HeroSection() {
               </p>
             </div>
           </div>
-          <div className="absolute content-stretch flex flex-col items-start left-[400px] pb-[34px] pt-[22px] top-[271.75px]">
+          <div data-hero="sub" className="absolute content-stretch flex flex-col items-start left-[400px] pb-[34px] pt-[22px] top-[271.75px]">
             <p className="font-normal leading-[29.45px] relative shrink-0 text-[19px] text-[rgba(255,255,255,0.74)] text-center w-[640px]">
               Websites and local SEO for roofers, HVAC pros, dentists and other service businesses, built to turn nearby searches into phone calls.
             </p>
           </div>
-          <div className="absolute content-stretch flex gap-[12px] items-start left-[517.5px] top-[386.75px]">
-            <div className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
+          <div data-hero="cta" className="absolute content-stretch flex gap-[12px] items-start left-[517.5px] top-[386.75px]">
+            <div data-btn className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
               <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-center text-white whitespace-nowrap">{`Free website & SEO audit`}</p>
             </div>
-            <div className="bg-white content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
+            <div data-btn className="bg-white content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
               <p className="font-semibold leading-[normal] relative shrink-0 text-[#0b1a4a] text-[16px] text-center whitespace-nowrap">
                 See our work
               </p>
             </div>
           </div>
-          <div className="absolute h-[54px] left-[517.5px] top-[387px] w-[405px]">
-            <div className="absolute bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center left-0 px-[28px] rounded-[14px] top-0">
+          <div data-hero="cta" className="absolute h-[54px] left-[517.5px] top-[387px] w-[405px]">
+            <div data-btn className="absolute bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center left-0 px-[28px] rounded-[14px] top-0">
               <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-center text-white whitespace-nowrap">{`Free website & SEO audit`}</p>
             </div>
             <p className="-translate-x-1/2 absolute font-semibold leading-[normal] left-[329px] text-[#0b1a4a] text-[16px] text-center top-[17.5px] whitespace-nowrap">
               See our work
             </p>
           </div>
-          <div className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[315px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
+          <div data-hero="chip" className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[315px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
             <div aria-hidden className="absolute backdrop-blur-[8px] bg-gradient-to-b from-[rgba(255,255,255,0.12)] inset-0 pointer-events-none rounded-[16px] to-[rgba(255,255,255,0.03)]" />
             <div className="content-stretch flex items-start pt-[2px] relative shrink-0">
               <div className="content-stretch drop-shadow-[0px_8px_8px_rgba(20,50,170,0.9)] flex items-center justify-center relative rounded-[13px] shrink-0 size-[42px]">
@@ -106,7 +127,7 @@ export default function HeroSection() {
             </div>
             <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_1px_10px_0px_rgba(255,255,255,0.3),inset_0px_-14px_22px_0px_rgba(4,12,40,0.38),inset_0px_0px_0px_0px_rgba(255,255,255,0.1)]" />
           </div>
-          <div className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[589px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
+          <div data-hero="chip" className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[589px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
             <div aria-hidden className="absolute backdrop-blur-[8px] bg-gradient-to-b from-[rgba(255,255,255,0.12)] inset-0 pointer-events-none rounded-[16px] to-[rgba(255,255,255,0.03)]" />
             <div className="content-stretch flex items-start pt-[2px] relative shrink-0">
               <div className="content-stretch drop-shadow-[0px_8px_8px_rgba(20,50,170,0.9)] flex items-center justify-center relative rounded-[13px] shrink-0 size-[42px]">
@@ -131,7 +152,7 @@ export default function HeroSection() {
             </div>
             <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_1px_10px_0px_rgba(255,255,255,0.3),inset_0px_-14px_22px_0px_rgba(4,12,40,0.38),inset_0px_0px_0px_0px_rgba(255,255,255,0.1)]" />
           </div>
-          <div className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[863px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
+          <div data-hero="chip" className="absolute bottom-0 content-stretch flex gap-[12px] items-center left-[863px] px-[14px] py-[11px] rounded-[16px] top-[468.75px] w-[262px]">
             <div aria-hidden className="absolute backdrop-blur-[8px] bg-gradient-to-b from-[rgba(255,255,255,0.12)] inset-0 pointer-events-none rounded-[16px] to-[rgba(255,255,255,0.03)]" />
             <div className="content-stretch flex items-start pt-[2px] relative shrink-0">
               <div className="content-stretch drop-shadow-[0px_8px_8px_rgba(20,50,170,0.9)] flex items-center justify-center relative rounded-[13px] shrink-0 size-[42px]">
@@ -213,7 +234,7 @@ export default function HeroSection() {
               </p>
             </div>
           </div>
-          <div className="bg-[#2457ff] content-stretch flex h-[48px] items-center justify-center px-[22px] relative rounded-[14px] shrink-0">
+          <div data-btn className="bg-[#2457ff] content-stretch flex h-[48px] items-center justify-center px-[22px] relative rounded-[14px] shrink-0">
             <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">{`Free website & SEO audit`}</p>
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(255,255,255,0.12),inset_0px_1px_0px_0px_rgba(255,255,255,0.12)]" />

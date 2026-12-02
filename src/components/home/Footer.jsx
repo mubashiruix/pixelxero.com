@@ -21,7 +21,7 @@ export default function Footer() {
                 <span className="leading-[48.4px] text-[#8fb0ff]">customers call first?</span>
               </p>
             </div>
-            <div className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
+            <div data-btn className="bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
               <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">Free website &amp; SEO audit</p>
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function Footer() {
 
 function FooterColumn({ title, links, width }) {
   return (
-    <div className="content-stretch flex flex-col h-full items-start min-w-px relative" style={{ flex: `0 0 ${width}` }}>
+    <div data-reveal className="content-stretch flex flex-col h-full items-start min-w-px relative" style={{ flex: `0 0 ${width}` }}>
       <p className="font-semibold leading-[normal] relative shrink-0 text-[14px] text-white whitespace-nowrap">{title}</p>
       {links.map((link, index) => (
         <p

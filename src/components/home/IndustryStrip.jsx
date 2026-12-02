@@ -36,7 +36,7 @@ const industries = [
 // The animation moves the track by exactly one list width (15 × 312px).
 export default function IndustryStrip() {
   return (
-    <div className="absolute top-[686px] left-0 h-[274px] w-[1440px] overflow-hidden">
+    <div data-hero="strip" className="absolute top-[686px] left-0 h-[274px] w-[1440px] overflow-hidden">
       <div className="industry-track flex h-full w-max items-center gap-[16px]">
         {[...industries, ...industries].map((industry, index) => (
           <IndustryCard key={index} {...industry} />

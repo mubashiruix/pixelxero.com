@@ -138,7 +138,7 @@ export default function WebsiteShowcase() {
 
 function ShowcaseCard({ className, image, title, subtitle, badge = false }) {
   return (
-    <div className={`absolute h-[190px] overflow-clip rounded-[18px] top-[864.33px] w-[314px] ${className}`}>
+    <div data-reveal className={`absolute h-[190px] overflow-clip rounded-[18px] top-[864.33px] w-[314px] ${className}`}>
       <div aria-hidden className="absolute bg-[#0b1430] inset-0 pointer-events-none rounded-[18px]" />
       <div className="absolute bg-[#0b1430] content-stretch flex flex-col h-[190px] items-start left-0 overflow-clip top-0 w-[314px]">
         <div className="h-[190px] relative rounded-[9px] shrink-0 w-full">

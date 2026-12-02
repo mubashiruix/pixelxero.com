@@ -87,6 +87,7 @@ function FaqItem({ question, answer, open, onToggle }) {
   return (
     <button
       type="button"
+      data-reveal
       onClick={onToggle}
       aria-expanded={open}
       className="group relative flex w-full cursor-pointer flex-col items-start rounded-[20px] bg-white px-[26px] py-[22px] text-left drop-shadow-[0px_4px_15.5px_rgba(11,26,74,0.15)] transition duration-200 hover:-translate-y-0.5 hover:drop-shadow-[0px_8px_20px_rgba(11,26,74,0.2)]"

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { gsap, prefersReducedMotion } from '../lib/motion.js'
+import { attachButtonMotion, gsap, prefersReducedMotion } from '../lib/motion.js'
 import Hero from '../components/home/Hero.jsx'
 import QuickCheck from '../components/home/QuickCheck.jsx'
 import ClientLogos from '../components/home/ClientLogos.jsx'
@@ -74,6 +74,32 @@ export default function HomePage() {
           },
         )
 
+        const headings = section.querySelectorAll('.text-\\[48px\\]')
+        if (headings.length) {
+          gsap.from(headings, {
+            autoAlpha: 0,
+            y: 30,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+            scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+          })
+        }
+
+        const items = section.querySelectorAll('[data-reveal]')
+        if (items.length) {
+          gsap.from(items, {
+            autoAlpha: 0,
+            y: 50,
+            scale: 0.96,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'back.out(1.2)',
+            clearProps: 'transform,opacity,visibility',
+            scrollTrigger: { trigger: section, start: 'top 75%', once: true },
+          })
+        }
+
         const photos = [...section.querySelectorAll('img')].filter((img) => img.width > 200)
         if (photos.length) {
           gsap.fromTo(
@@ -89,7 +115,12 @@ export default function HomePage() {
       })
     }, pageRef)
 
-    return () => ctx.revert()
+    const removeButtonMotion = attachButtonMotion(pageRef.current)
+
+    return () => {
+      removeButtonMotion()
+      ctx.revert()
+    }
   }, [])
 
   return (
