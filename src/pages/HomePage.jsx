@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Hero from '../components/home/Hero.jsx'
 import QuickCheck from '../components/home/QuickCheck.jsx'
 import ClientLogos from '../components/home/ClientLogos.jsx'
@@ -35,12 +36,26 @@ const sections = [
   { Component: Footer, left: -32, top: 10085.667, width: 1504, height: 750.292 },
 ]
 
+const emptyLead = {
+  name: '',
+  business: '',
+  website: '',
+  email: '',
+  phone: '',
+  service: 'A new website',
+  notes: '',
+}
+
 export default function HomePage() {
+  // Shared by every form on the page, so details typed in one form carry over to the next.
+  const [lead, setLead] = useState(emptyLead)
+  const updateLead = (field, value) => setLead((current) => ({ ...current, [field]: value }))
+
   return (
     <main className="relative mx-auto w-[1440px] h-[10836px] overflow-x-clip">
       {sections.map(({ Component, left, top, width, height }) => (
         <div key={Component.name} className="absolute overflow-hidden" style={{ left, top, width, height }}>
-          <Component />
+          <Component lead={lead} updateLead={updateLead} />
         </div>
       ))}
     </main>

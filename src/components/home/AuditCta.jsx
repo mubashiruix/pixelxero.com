@@ -1,90 +1,133 @@
+import { useState } from 'react'
 import imgImage from '../../assets/images/figma/418f8.png'
 import imgIcon from '../../assets/images/figma/db30b.svg'
+import FormField from '../ui/FormField.jsx'
+import { submitLead } from '../../lib/leads.js'
 
-const checks = ['A list of what to fix on your site and Google listing', 'How you compare with your top 3 competitors', 'A simple plan with one fixed price']
-
-const fields = [
-  { label: 'Your name', value: 'John Carter', w: 192, flex: 'flex-[192_0_0]' },
-  { label: 'Phone / WhatsApp', value: '(555) 123-4567', w: 192, flex: 'flex-[192_0_0]' },
+const checks = [
+  'A list of what to fix on your site and Google listing',
+  'How you compare with your top 3 competitors',
+  'A simple plan with one fixed price',
 ]
 
-export default function AuditCta() {
+export default function AuditCta({ lead, updateLead }) {
+  const [sent, setSent] = useState(false)
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    await submitLead(lead)
+    setSent(true)
+  }
+
   return (
-    <div className="content-stretch flex flex-col items-center relative size-full">
-      <div className="bg-white content-stretch flex flex-col h-[625px] items-start overflow-clip pb-[112px] pt-[30px] px-[64px] relative shrink-0 w-[1440px]">
-        <div className="h-[483px] overflow-clip relative rounded-[36px] shrink-0 w-full" style={{ backgroundImage: "linear-gradient(147.47688328795368deg, rgb(23, 52, 142) 7.735%, rgb(15, 35, 104) 54.226%, rgb(8, 18, 63) 92.265%)" }}>
-          <div className="absolute h-[483px] left-0 opacity-30 top-0 w-[1312px]">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
+    <div className="flex size-full flex-col items-center">
+      <div className="relative flex h-[625px] w-[1440px] shrink-0 flex-col overflow-clip bg-white px-[64px] pt-[30px] pb-[112px]">
+        <div
+          className="relative h-[483px] w-full shrink-0 overflow-clip rounded-[36px]"
+          style={{
+            backgroundImage:
+              'linear-gradient(147.47688328795368deg, rgb(23, 52, 142) 7.735%, rgb(15, 35, 104) 54.226%, rgb(8, 18, 63) 92.265%)',
+          }}
+        >
+          <div className="absolute top-0 left-0 h-[483px] w-[1312px] opacity-30">
+            <img alt="" className="pointer-events-none absolute inset-0 size-full max-w-none object-cover" src={imgImage} />
           </div>
-          <div className="absolute h-[483px] left-0 top-0 w-[1312px]" style={{ backgroundImage: "linear-gradient(115.5928776816175deg, rgba(23, 52, 142, 0.8) 6.1733%, rgba(17, 37, 108, 0.7) 50%, rgba(8, 18, 63, 0.6) 93.827%)" }} />
-          <div className="absolute content-stretch flex flex-col items-start left-[64px] top-[96.93px] w-[600px]">
-            <div className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full">
-              <p className="font-semibold leading-[49.68px] relative shrink-0 text-[46px] text-white tracking-[-1.15px] w-[600px]">
-                Find out what is costing you customers.
-              </p>
-            </div>
-            <div className="content-stretch flex flex-col items-start pt-[14px] relative shrink-0">
-              <p className="leading-[27.9px] relative shrink-0 text-[18px] text-[rgba(255,255,255,0.82)] w-[480px]">
-                Send us your website. We check it against your top competitors and send you a clear, simple plan.
-              </p>
-            </div>
-            <div className="content-stretch flex flex-col gap-[10px] h-[103px] items-start pt-[26px] relative shrink-0 w-[600px]">
+          <div
+            className="absolute top-0 left-0 h-[483px] w-[1312px]"
+            style={{
+              backgroundImage:
+                'linear-gradient(115.5928776816175deg, rgba(23, 52, 142, 0.8) 6.1733%, rgba(17, 37, 108, 0.7) 50%, rgba(8, 18, 63, 0.6) 93.827%)',
+            }}
+          />
+
+          <div className="absolute top-[96.93px] left-[64px] flex w-[600px] flex-col items-start">
+            <p className="w-[600px] text-[46px] leading-[49.68px] font-semibold tracking-[-1.15px] text-white">
+              Find out what is costing you customers.
+            </p>
+            <p className="w-[480px] pt-[14px] text-[18px] leading-[27.9px] text-[rgba(255,255,255,0.82)]">
+              Send us your website. We check it against your top competitors and send you a clear, simple plan.
+            </p>
+            <ul className="flex flex-col gap-[10px] pt-[26px]">
               {checks.map((item) => (
-                <div key={item} className="content-stretch flex gap-[8px] items-center relative shrink-0">
-                  <div className="relative shrink-0 size-[14px]">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
-                  </div>
-                  <p className="leading-[normal] relative shrink-0 text-[15.5px] text-[rgba(255,255,255,0.88)] whitespace-nowrap">{item}</p>
-                </div>
+                <li key={item} className="flex items-center gap-[8px] whitespace-nowrap">
+                  <img alt="" className="size-[14px]" src={imgIcon} />
+                  <span className="text-[15.5px] text-[rgba(255,255,255,0.88)]">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <div className="absolute bg-white content-stretch drop-shadow-[0px_40px_35px_rgba(6,16,46,0.7)] flex flex-col gap-[12px] h-[363px] items-start left-[728px] p-[30px] rounded-[26px] top-[60px] w-[520px]">
-            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-              <p className="font-semibold leading-[normal] relative shrink-0 text-[#0b1430] text-[22px] whitespace-nowrap">Get my free audit</p>
-            </div>
-            <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full">
-              {fields.map((field) => (
-                <div key={field.label} className={`content-stretch flex ${field.flex} flex-col items-start justify-center min-w-px px-[16px] py-[10px] relative rounded-[14px]`}>
-                  <div aria-hidden className="absolute bg-[#f4f7ff] inset-0 pointer-events-none rounded-[14px]" />
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <p className="font-semibold leading-[normal] relative shrink-0 text-[#5a6378] text-[11.5px] whitespace-nowrap">{field.label}</p>
-                  </div>
-                  <div className="content-stretch flex flex-col h-[21.667px] items-start justify-center overflow-clip pt-[3px] relative shrink-0 w-[192px]">
-                    <p className="leading-[normal] relative shrink-0 text-[15.5px] text-[rgba(11,20,48,0.38)] w-full">{field.value}</p>
-                  </div>
-                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.1)]" />
+
+          <form
+            onSubmit={handleSubmit}
+            className="absolute top-[60px] left-[728px] flex h-[363px] w-[520px] flex-col gap-[12px] rounded-[26px] bg-white p-[30px] drop-shadow-[0px_40px_35px_rgba(6,16,46,0.7)]"
+          >
+            {sent ? (
+              <ThankYou />
+            ) : (
+              <>
+                <p className="text-[22px] font-semibold text-[#0b1430]">Get my free audit</p>
+                <div className="flex gap-[12px]">
+                  <FormField
+                    className="min-w-0 flex-1"
+                    label="Your name"
+                    name="name"
+                    value={lead.name}
+                    onChange={(event) => updateLead('name', event.target.value)}
+                    placeholder="John Carter"
+                    autoComplete="name"
+                    required
+                  />
+                  <FormField
+                    className="min-w-0 flex-1"
+                    label="Phone / WhatsApp"
+                    name="phone"
+                    type="tel"
+                    value={lead.phone}
+                    onChange={(event) => updateLead('phone', event.target.value)}
+                    placeholder="(555) 123-4567"
+                    autoComplete="tel"
+                    inputMode="tel"
+                  />
                 </div>
-              ))}
-            </div>
-            <div className="content-stretch flex flex-[35_0_0] flex-col items-start justify-center min-h-px px-[16px] py-[10px] relative rounded-[14px] w-full">
-              <div aria-hidden className="absolute bg-[#f4f7ff] inset-0 pointer-events-none rounded-[14px]" />
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                <p className="font-semibold leading-[normal] relative shrink-0 text-[#5a6378] text-[11.5px] whitespace-nowrap">Your website</p>
-              </div>
-              <div className="content-stretch flex flex-col h-[21.667px] items-start justify-center overflow-clip pt-[3px] relative shrink-0 w-[428px]">
-                <p className="leading-[normal] relative shrink-0 text-[15.5px] text-[rgba(11,20,48,0.38)] w-full">yourbusiness.com</p>
-              </div>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.1)]" />
-            </div>
-            <div className="content-stretch flex flex-[35_0_0] flex-col items-start justify-center min-h-px px-[16px] py-[10px] relative rounded-[14px] w-full">
-              <div aria-hidden className="absolute bg-[#f4f7ff] inset-0 pointer-events-none rounded-[14px]" />
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                <p className="font-semibold leading-[normal] relative shrink-0 text-[#5a6378] text-[11.5px] whitespace-nowrap">Email</p>
-              </div>
-              <div className="content-stretch flex flex-col h-[21.667px] items-start justify-center overflow-clip pt-[3px] relative shrink-0 w-[428px]">
-                <p className="leading-[normal] relative shrink-0 text-[15.5px] text-[rgba(11,20,48,0.38)] w-full">you@yourbusiness.com</p>
-              </div>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.1)]" />
-            </div>
-            <div className="content-stretch flex flex-col items-start pt-[6px] relative shrink-0">
-              <div className="bg-[#2457ff] content-stretch flex h-[58px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0 w-[460px]">
-                <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-center text-white whitespace-nowrap">Send my free audit</p>
-              </div>
-            </div>
-          </div>
+                <FormField
+                  label="Your website"
+                  name="website"
+                  value={lead.website}
+                  onChange={(event) => updateLead('website', event.target.value)}
+                  placeholder="yourbusiness.com"
+                  inputMode="url"
+                  required
+                />
+                <FormField
+                  label="Email"
+                  name="email"
+                  type="email"
+                  value={lead.email}
+                  onChange={(event) => updateLead('email', event.target.value)}
+                  placeholder="you@yourbusiness.com"
+                  autoComplete="email"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="mt-[6px] flex h-[58px] w-full items-center justify-center rounded-[14px] bg-[#2457ff] text-[16px] font-semibold text-white transition duration-200 hover:bg-[#1c46d6]"
+                >
+                  Send my free audit
+                </button>
+              </>
+            )}
+          </form>
         </div>
       </div>
+    </div>
+  )
+}
+
+function ThankYou() {
+  return (
+    <div role="status" className="flex flex-1 flex-col items-center justify-center gap-[10px] text-center">
+      <p className="text-[26px] font-semibold text-[#0b1430]">Thank you!</p>
+      <p className="text-[16px] text-[#5a6378]">We got your request. We will reply within 1 business day.</p>
     </div>
   )
 }
