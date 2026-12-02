@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Design tokens from the Figma file (home page frame "final", node 10:3). */
+@theme {
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-brand: #2457ff;
+  --color-brand-light: #8fb0ff;
+  --color-accent: #25c4ff;
+  --color-ink: #0b1430;
+  --color-body: #5a6378;
+  --color-surface: #f6f8fc;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-body antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}

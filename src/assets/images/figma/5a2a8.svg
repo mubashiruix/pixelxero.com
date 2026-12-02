@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M15 0H5C2.23858 0 0 2.23858 0 5V15C0 17.7614 2.23858 20 5 20H15C17.7614 20 20 17.7614 20 15V5C20 2.23858 17.7614 0 15 0Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Vector_2" d="M7.66602 4.16699H12.3327C14.2657 4.16699 15.8327 5.734 15.8327 7.66699V12.3337C15.8327 14.2667 14.2657 15.8337 12.3327 15.8337H7.66602C5.73302 15.8337 4.16602 14.2667 4.16602 12.3337V7.66699C4.16602 5.734 5.73302 4.16699 7.66602 4.16699Z" stroke-width="1.5" stroke="white"/>
+<path id="Vector_3" d="M12.75 10C12.75 11.5188 11.5188 12.75 10 12.75C8.48122 12.75 7.25 11.5188 7.25 10C7.25 8.48122 8.48122 7.25 10 7.25C11.5188 7.25 12.75 8.48122 12.75 10Z" stroke-width="1.5" stroke="white"/>
+<path id="Vector_4" d="M13.6667 7.25033C14.1729 7.25033 14.5833 6.83992 14.5833 6.33366C14.5833 5.8274 14.1729 5.41699 13.6667 5.41699C13.1604 5.41699 12.75 5.8274 12.75 6.33366C12.75 6.83992 13.1604 7.25033 13.6667 7.25033Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="0" y1="20" x2="20" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FEDA75"/>
+<stop offset="0.35" stop-color="#FA7E1E"/>
+<stop offset="0.6" stop-color="#D62976"/>
+<stop offset="0.8" stop-color="#962FBF"/>
+<stop offset="1" stop-color="#4F5BD5"/>
+</linearGradient>
+<clipPath id="clip0_0_4">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
