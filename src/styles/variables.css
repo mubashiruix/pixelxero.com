@@ -1,0 +1,46 @@
+/* Design tokens. Values are taken from the home page screenshot;
+   confirm exact colors and sizes against the Figma file. */
+:root {
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand */
+  --color-navy-950: #071029;
+  --color-navy-900: #0b1a3d;
+  --color-navy-800: #112553;
+  --color-blue-600: #1d4ed8;
+  --color-blue-500: #2563eb;
+  --color-blue-100: #e0ebff;
+  --color-blue-50: #f2f6ff;
+
+  /* Neutrals */
+  --color-ink: #0f172a;
+  --color-text: #334155;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-surface: #f6f8fc;
+  --color-white: #ffffff;
+
+  /* Feedback */
+  --color-success: #16a34a;
+  --color-star: #f5b301;
+
+  /* Layout */
+  --container-width: 1200px;
+  --gutter: 16px;
+  --section-space: 96px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.08);
+  --shadow-float: 0 24px 60px rgb(7 16 41 / 0.25);
+
+  /* Type scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+}
