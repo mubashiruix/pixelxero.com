@@ -42,10 +42,14 @@ export default function WebsiteShowcase() {
   const offset = Math.min(Math.max(active - 1, 0), MAX_OFFSET)
   const go = (next) => setActive(Math.max(0, Math.min(projects.length - 1, next)))
 
-  // Fade the featured card in whenever the selection changes.
+  // Blur-fade the featured card in whenever the selection changes.
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !featuredRef.current) return
-    gsap.fromTo(featuredRef.current, { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power3.out' })
+    gsap.fromTo(
+      featuredRef.current,
+      { autoAlpha: 0, x: 30, filter: 'blur(8px)' },
+      { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out', clearProps: 'filter' },
+    )
   }, [active])
 
   return (
@@ -69,6 +73,9 @@ export default function WebsiteShowcase() {
             </div>
           </div>
           <div className="absolute content-stretch flex gap-[12px] items-start left-[1198px] top-[92.33px]">
+            <p className="flex h-[50px] items-center text-[13px] font-semibold tracking-[0.5px] whitespace-nowrap text-[#5a6378] tabular-nums">
+              {String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </p>
             <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous projects" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
               <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[14px]" />
               <div className="relative shrink-0 size-[18px]">
@@ -166,7 +173,7 @@ export default function WebsiteShowcase() {
               image={item.image}
               title={item.title}
               subtitle={item.subtitle}
-              badge={item.badge}
+              badge={index === active}
               active={index === active}
               onSelect={() => setActive(index)}
             />
