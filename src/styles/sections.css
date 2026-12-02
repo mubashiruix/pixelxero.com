@@ -83,7 +83,7 @@
 
 .hero__title-highlight {
   display: block;
-  color: #60a5fa;
+  color: #8faeff;
 }
 
 .hero__description {
@@ -277,7 +277,7 @@
 
 .banner__content li svg {
   flex-shrink: 0;
-  color: #60a5fa;
+  color: #8faeff;
 }
 
 /* Showcase */
@@ -430,7 +430,7 @@
 
 .audit__content li svg {
   flex-shrink: 0;
-  color: #60a5fa;
+  color: #8faeff;
 }
 
 .audit__form {

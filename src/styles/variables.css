@@ -1,23 +1,23 @@
-/* Design tokens. Values are taken from the home page screenshot;
-   confirm exact colors and sizes against the Figma file. */
+/* Design tokens taken from the Figma file (home page frame "final", node 10:3). */
 :root {
-  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Brand */
-  --color-navy-950: #071029;
-  --color-navy-900: #0b1a3d;
-  --color-navy-800: #112553;
-  --color-blue-600: #1d4ed8;
-  --color-blue-500: #2563eb;
-  --color-blue-100: #e0ebff;
+  --color-navy-950: #070e22;
+  --color-navy-900: #0b1430;
+  --color-navy-800: #14224a;
+  --color-blue-600: #1a44e0;
+  --color-blue-500: #2457ff;
+  --color-blue-100: #d5e1ff;
   --color-blue-50: #f2f6ff;
+  --color-accent: #25c4ff;
 
   /* Neutrals */
-  --color-ink: #0f172a;
-  --color-text: #334155;
-  --color-muted: #64748b;
+  --color-ink: #0b1430;
+  --color-text: #5a6378;
+  --color-muted: #5a6482;
   --color-border: #e2e8f0;
-  --color-surface: #f6f8fc;
+  --color-surface: #f2f6ff;
   --color-white: #ffffff;
 
   /* Feedback */
@@ -38,8 +38,8 @@
   /* Type scale */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.25rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
   --text-xl: 1.5rem;
   --text-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
   --text-3xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
