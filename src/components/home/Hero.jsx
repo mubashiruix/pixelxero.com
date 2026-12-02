@@ -7,6 +7,7 @@ import imgIcon3 from '../../assets/images/figma/4c5f0.svg'
 import imgIcon4 from '../../assets/images/figma/2deba.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import IndustryStrip from './IndustryStrip'
+import ParticleField from './ParticleField'
 
 export default function HeroSection() {
   return (
@@ -217,6 +218,7 @@ export default function HeroSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(255,255,255,0.12),inset_0px_1px_0px_0px_rgba(255,255,255,0.12)]" />
         </div>
+        <ParticleField />
       </div>
     </div>
   );

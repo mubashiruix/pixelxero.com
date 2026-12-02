@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { gsap, prefersReducedMotion } from '../lib/motion.js'
 import Hero from '../components/home/Hero.jsx'
 import QuickCheck from '../components/home/QuickCheck.jsx'
 import ClientLogos from '../components/home/ClientLogos.jsx'
@@ -51,10 +52,55 @@ export default function HomePage() {
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (field, value) => setLead((current) => ({ ...current, [field]: value }))
 
+  const pageRef = useRef(null)
+
+  // Scroll animations: each section rises into view, and large photos drift slowly as you scroll.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined
+
+    const ctx = gsap.context(() => {
+      const sectionEls = gsap.utils.toArray('[data-section]')
+
+      sectionEls.slice(1).forEach((section) => {
+        gsap.fromTo(
+          section,
+          { autoAlpha: 0, y: 70 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 1.1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: section, start: 'top 88%', once: true },
+          },
+        )
+
+        const photos = [...section.querySelectorAll('img')].filter((img) => img.width > 200)
+        if (photos.length) {
+          gsap.fromTo(
+            photos,
+            { scale: 1.12 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
+            },
+          )
+        }
+      })
+    }, pageRef)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <main className="relative mx-auto w-[1440px] h-[10836px] overflow-x-clip">
+    <main ref={pageRef} className="relative mx-auto w-[1440px] h-[10836px] overflow-x-clip">
       {sections.map(({ Component, left, top, width, height }) => (
-        <div key={Component.name} className="absolute overflow-hidden" style={{ left, top, width, height }}>
+        <div
+          key={Component.name}
+          data-section
+          className="absolute overflow-hidden"
+          style={{ left, top, width, height }}
+        >
           <Component lead={lead} updateLead={updateLead} />
         </div>
       ))}
