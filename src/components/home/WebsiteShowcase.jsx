@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import imgImageUpEstimating from '../../assets/images/figma/8ca4f.png'
 import imgImagePalmer from '../../assets/images/figma/6b251.png'
 import imgImagePack from '../../assets/images/figma/d070c.png'
@@ -9,7 +10,13 @@ import imgIcon1 from '../../assets/images/figma/1b7c5.svg'
 import imgIcon2 from '../../assets/images/figma/14947.svg'
 import imgIcon3 from '../../assets/images/figma/93118.svg'
 
+const CARD_STEP = 330
+const MAX_OFFSET = 2
+
 export default function WebsiteShowcase() {
+  const [offset, setOffset] = useState(0)
+  const go = (next) => setOffset(Math.max(0, Math.min(MAX_OFFSET, next)))
+
   return (
     <div className="bg-[#f6f8fc] relative size-full">
       <div className="absolute h-[1178.333px] left-0 right-0 top-[-38px]">
@@ -31,18 +38,18 @@ export default function WebsiteShowcase() {
             </div>
           </div>
           <div className="absolute content-stretch flex gap-[12px] items-start left-[1198px] top-[92.33px]">
-            <div className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center opacity-40 relative rounded-[14px] shrink-0 size-[50px]">
+            <button type="button" onClick={() => go(offset - 1)} disabled={offset === 0} aria-label="Previous projects" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
               <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[14px]" />
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
               </div>
               <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-            </div>
-            <div className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px]">
+            </button>
+            <button type="button" onClick={() => go(offset + 1)} disabled={offset === MAX_OFFSET} aria-label="Next projects" className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100">
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
               </div>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -118,12 +125,14 @@ export default function WebsiteShowcase() {
           </div>
         </div>
 
-        <ShowcaseCard className="left-[64px]" image={imgImageUpEstimating} title="UP Estimating" subtitle="Construction estimating" badge />
-        <ShowcaseCard className="left-[394px]" image={imgImagePalmer} title="Palmer Estimating" subtitle="Construction estimating" />
-        <ShowcaseCard className="left-[724px]" image={imgImagePack} title="Pack and Packaging" subtitle="Custom boxes" />
-        <ShowcaseCard className="left-[1054px]" image={imgImageConstruction} title="Construction Estimate" subtitle="Construction estimating" />
-        <ShowcaseCard className="left-[1384px]" image={imgImageOpulent} title="Opulent Spaces" subtitle="Interior design" />
-        <ShowcaseCard className="left-[1714px]" image={imgImageEllaMason} title="Ella Mason" subtitle="Hospitality" />
+        <div className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out" style={{ transform: `translateX(${-offset * CARD_STEP}px)` }}>
+          <ShowcaseCard className="left-[64px]" image={imgImageUpEstimating} title="UP Estimating" subtitle="Construction estimating" badge />
+          <ShowcaseCard className="left-[394px]" image={imgImagePalmer} title="Palmer Estimating" subtitle="Construction estimating" />
+          <ShowcaseCard className="left-[724px]" image={imgImagePack} title="Pack and Packaging" subtitle="Custom boxes" />
+          <ShowcaseCard className="left-[1054px]" image={imgImageConstruction} title="Construction Estimate" subtitle="Construction estimating" />
+          <ShowcaseCard className="left-[1384px]" image={imgImageOpulent} title="Opulent Spaces" subtitle="Interior design" />
+          <ShowcaseCard className="left-[1714px]" image={imgImageEllaMason} title="Ella Mason" subtitle="Hospitality" />
+        </div>
       </div>
 
       <div className="absolute h-[22.333px] left-[64px] top-[74px] w-[1077.333px]">
@@ -138,7 +147,7 @@ export default function WebsiteShowcase() {
 
 function ShowcaseCard({ className, image, title, subtitle, badge = false }) {
   return (
-    <div data-reveal className={`absolute h-[190px] overflow-clip rounded-[18px] top-[864.33px] w-[314px] ${className}`}>
+    <div data-reveal className={`pointer-events-auto absolute h-[190px] overflow-clip rounded-[18px] top-[864.33px] w-[314px] transition duration-300 ease-out hover:-translate-y-1.5 ${className}`}>
       <div aria-hidden className="absolute bg-[#0b1430] inset-0 pointer-events-none rounded-[18px]" />
       <div className="absolute bg-[#0b1430] content-stretch flex flex-col h-[190px] items-start left-0 overflow-clip top-0 w-[314px]">
         <div className="h-[190px] relative rounded-[9px] shrink-0 w-full">
