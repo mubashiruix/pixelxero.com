@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import imgImageWebsiteDesignedByPixelXero from '../../assets/images/figma/a6b1e.png'
 import imgImageLandingPageDesignedByPixelXero from '../../assets/images/figma/8ca4f.png'
 import imgImageWebsiteDesignedAndBuiltByPixelXero from '../../assets/images/figma/d070c.png'
@@ -20,7 +21,13 @@ import imgIcon14 from '../../assets/images/figma/78e23.svg'
 import imgIcon15 from '../../assets/images/figma/474e2.svg'
 import imgIcon16 from '../../assets/images/figma/c7f51.svg'
 
+const CARD_STEP = 444
+const MAX_OFFSET = 7
+
 export default function ServicesSection() {
+  const [offset, setOffset] = useState(0)
+  const go = (next) => setOffset(Math.max(0, Math.min(MAX_OFFSET, next)))
+
   return (
     <div className="bg-[#f6f8fc] relative size-full">
       <div className="absolute h-[947.521px] left-0 right-0 top-[0.33px]">
@@ -42,21 +49,22 @@ export default function ServicesSection() {
             </div>
           </div>
           <div className="content-stretch flex gap-[12px] items-start relative shrink-0">
-            <div className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center opacity-40 relative rounded-[14px] shrink-0 size-[50px]">
+            <button type="button" onClick={() => go(offset - 1)} disabled={offset === 0} aria-label="Previous services" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
               <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[14px]" />
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
               </div>
               <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-            </div>
-            <div className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px]">
+            </button>
+            <button type="button" onClick={() => go(offset + 1)} disabled={offset === MAX_OFFSET} aria-label="Next services" className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100">
               <div className="relative shrink-0 size-[18px]">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
               </div>
-            </div>
+            </button>
           </div>
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[64px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out" style={{ transform: `translateX(${-offset * CARD_STEP}px)` }}>
+        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[64px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="h-[260px] overflow-clip relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute bg-white content-stretch flex flex-col h-[278px] items-start left-0 overflow-clip rounded-[14px] shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.6)] top-0 w-[400px]">
@@ -98,7 +106,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] h-[492px] left-[508px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] h-[492px] left-[508px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="absolute h-[260px] left-[12px] overflow-clip right-[12px] rounded-[18px] top-[12px]" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute bg-[#eae7df] h-[260px] left-0 overflow-clip top-0 w-[400px]">
@@ -202,7 +210,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[952px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[952px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="content-stretch flex h-[260px] items-center justify-center overflow-clip px-[22px] relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="bg-white content-stretch flex flex-col items-start px-[16px] py-[14px] relative rounded-[14px] shrink-0 w-[356px]">
@@ -281,7 +289,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[1396px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] flex flex-col items-start left-[1396px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="h-[260px] overflow-clip relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute bg-white content-stretch flex flex-col h-[240px] items-start left-[24px] overflow-clip rounded-[12px] shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)] top-[28px] w-[376px]">
@@ -323,7 +331,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[1840px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[1840px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="content-stretch flex h-[260px] items-center justify-center overflow-clip px-[22px] relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="bg-white content-stretch drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)] flex flex-col items-start px-[16px] py-[14px] relative rounded-[14px] shrink-0 w-[356px]">
@@ -395,7 +403,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[2284px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[2284px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="content-stretch flex h-[260px] items-center justify-center overflow-clip px-[22px] relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="bg-white content-stretch drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)] flex flex-col items-start px-[16px] py-[14px] relative rounded-[14px] shrink-0 w-[356px]">
@@ -485,7 +493,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[2728px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[2728px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="content-stretch flex h-[260px] items-center justify-center overflow-clip px-[22px] relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="bg-white content-stretch drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)] flex flex-col items-start px-[16px] py-[14px] relative rounded-[14px] shrink-0 w-[356px]">
@@ -587,7 +595,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[3172px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[3172px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="h-[260px] overflow-clip relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute bg-white content-stretch drop-shadow-[0px_20px_20px_rgba(11,26,74,0.5)] flex flex-col items-start left-[20px] pb-[8px] pt-[14px] px-[16px] rounded-[14px] top-[25.83px] w-[360px]">
@@ -695,7 +703,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[3616px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[3616px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="h-[260px] overflow-clip relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute bg-white content-stretch flex flex-col h-[240px] items-start left-[24px] overflow-clip rounded-[12px] shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)] top-[28px] w-[376px]">
@@ -753,7 +761,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[4060px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[4060px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="h-[260px] overflow-clip relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="absolute h-[260px] left-0 top-0 w-[400px]">
@@ -799,7 +807,7 @@ export default function ServicesSection() {
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
         </div>
-        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[4504px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px]">
+        <div className="absolute content-stretch drop-shadow-[0px_24px_25px_rgba(11,26,74,0.35)] flex flex-col items-start left-[4504px] pb-[28px] pt-[12px] px-[12px] rounded-[24px] top-[246.33px] w-[424px] transition duration-300 ease-out hover:-translate-y-1.5 pointer-events-auto">
           <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[24px]" />
           <div className="content-stretch flex gap-[14px] h-[260px] items-end justify-center overflow-clip pt-[24px] px-[22px] relative rounded-[18px] shrink-0 w-full" style={{ backgroundImage:"linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)" }}>
             <div className="bg-[#0b1430] content-stretch flex flex-col h-[226px] items-start pt-[7px] px-[7px] relative rounded-tl-[24px] rounded-tr-[24px] shrink-0 w-[150px]">
@@ -916,6 +924,7 @@ export default function ServicesSection() {
             </div>
           </div>
           <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
+        </div>
         </div>
         <div className="absolute content-stretch flex h-[58px] items-start justify-center left-[64px] pt-[4px] top-[777.52px] w-[1312px]">
           <div className="border border-[rgba(0,0,0,0.18)] border-solid content-stretch flex h-[54px] items-center justify-center px-[28px] relative rounded-[14px] shrink-0">
