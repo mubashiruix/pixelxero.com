@@ -1,6 +1,26 @@
 @import "tailwindcss";
 
 /* Design tokens from the Figma file (home page frame "final", node 10:3). */
+/* Industry strip under the hero: loops one list width, pauses on hover. */
+@keyframes industry-marquee {
+  from { transform: translateX(-501px); }
+  to { transform: translateX(-5181px); }
+}
+
+.industry-track {
+  animation: industry-marquee 60s linear infinite;
+}
+
+.industry-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-track {
+    animation: none;
+  }
+}
+
 @theme {
   --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --color-brand: #2457ff;
