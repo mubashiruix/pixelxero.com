@@ -73,21 +73,29 @@ export default function HeroSection() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className={`flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
+                  className={`group relative flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
                     link.label === 'Home' ? 'bg-[rgba(255,255,255,0.1)] text-white' : 'text-[rgba(255,255,255,0.78)]'
                   }`}
                 >
                   {link.label}
                   {link.chevron && <img alt="" src={imgIcon5} className="size-[14px]" />}
+                  <span
+                    aria-hidden
+                    className="absolute right-[14px] bottom-[6px] left-[14px] h-[2px] origin-left scale-x-0 rounded-full bg-[#8fb0ff] transition duration-300 ease-out group-hover:scale-x-100"
+                  />
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="relative flex items-center gap-2">
-            <Button href="#free-audit" className="px-[18px] sm:px-[28px]">
-              <span className="sm:hidden">Free audit</span>
-              <span className="hidden sm:inline">Free website &amp; SEO audit</span>
+            <Button href="#free-audit" className="group relative overflow-hidden px-[18px] hover:text-[#2457ff] sm:px-[28px]">
+              <span
+                aria-hidden
+                className="absolute inset-0 origin-left scale-x-0 bg-white transition duration-300 ease-out group-hover:scale-x-100"
+              />
+              <span className="relative sm:hidden">Free audit</span>
+              <span className="relative hidden sm:inline">Free website &amp; SEO audit</span>
             </Button>
             <button
               type="button"

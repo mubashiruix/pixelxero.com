@@ -34,7 +34,7 @@ const faqs = [
 ]
 
 export default function Faq() {
-  const [openIndex, setOpenIndex] = useState(0)
+  const [openIndex, setOpenIndex] = useState(null)
 
   return (
     <section className="bg-[#f6f8fc] pt-28 pb-28">
@@ -97,7 +97,13 @@ function FaqItem({ question, answer, open, onToggle }) {
           <img alt="" className={`size-[16px] transition duration-300 ${open ? 'rotate-45' : ''}`} src={open ? imgPlus : imgArrow} />
         </div>
       </div>
-      {answer && <p className="pt-3 text-[16px] leading-[26.4px] text-[#5a6378]">{answer}</p>}
+      {answer && (
+        <div aria-hidden={!open} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+          <div className="overflow-hidden">
+            <p className="pt-3 text-[16px] leading-[26.4px] text-[#5a6378]">{answer}</p>
+          </div>
+        </div>
+      )}
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
     </button>
   )
