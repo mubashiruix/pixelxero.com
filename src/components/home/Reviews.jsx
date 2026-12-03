@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import imgRajPatel from '../../assets/images/figma/ca58f.png'
 import imgSarah from '../../assets/images/figma/de5e9.png'
 import imgAmanda from '../../assets/images/figma/8c8d0.png'
@@ -8,6 +8,8 @@ import imgTrustpilotLogo from '../../assets/images/figma/7612a.svg'
 import imgStarTrustpilot from '../../assets/images/figma/47366.svg'
 import imgPrevArrow from '../../assets/images/figma/73ede.svg'
 import imgNextArrow from '../../assets/images/figma/0de5d.svg'
+import Container from '../ui/Container.jsx'
+import { Pill, SectionTitle } from '../ui/Typography.jsx'
 
 const reviews = [
   { name: 'Carlos Martinez', role: 'Owner, Martinez HVAC', quote: 'Fast replies and good advice. We now show up on Google Maps when people search for us.', date: '09/15/2026' },
@@ -18,103 +20,93 @@ const reviews = [
   { name: 'Maria Gonzalez', role: 'Owner, Gonzalez Plumbing', quote: 'Clear price from the start and no pushy sales talk. Our calls went up in the first month.', date: '09/09/2026' },
 ]
 
-const starRow = (src, count, className) =>
-  Array.from({ length: count }, (_, i) => (
-    <div key={i} className={className}>
-      <img alt="" className="absolute block inset-0 max-w-none size-full" src={src} />
-    </div>
-  ))
+// How each card sits relative to the active one. `dir` is the side it moves to, scaled by the spread.
+const placements = {
+  center: { dir: 0, scale: 1, opacity: 1, zIndex: 3 },
+  right: { dir: 1, scale: 0.86, opacity: 0.7, zIndex: 2 },
+  left: { dir: -1, scale: 0.86, opacity: 0.7, zIndex: 2 },
+  hidden: { dir: 0, scale: 0.7, opacity: 0, zIndex: 0 },
+}
 
 export default function Reviews() {
   const [active, setActive] = useState(0)
+  const viewportWidth = useWindowWidth()
+  const centerWidth = Math.min(420, viewportWidth - 40)
 
   return (
-    <div className="relative size-full">
-      <div className="absolute bg-[#f4f6fb] h-[1063px] left-[32px] overflow-clip top-0 w-[1440px]">
-        <div className="absolute content-stretch flex flex-col items-center left-[64px] right-[64px] top-[71px]">
-          <div className="content-stretch flex h-[30px] items-center px-[14px] relative rounded-[999px] shrink-0">
-            <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[999px]" />
-            <div className="content-stretch flex items-start pr-[8px] relative shrink-0">
-              <div className="bg-[#2457ff] relative rounded-[3px] shrink-0 size-[6px]" />
-            </div>
-            <p className="font-semibold leading-[normal] relative shrink-0 text-[#2457ff] text-[13px] text-center whitespace-nowrap">Reviews</p>
-            <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(36,87,255,0.18)]" />
-          </div>
-          <div className="content-stretch flex flex-col h-[70px] items-center pt-[18px] relative shrink-0 w-[907px]">
-            <p className="font-semibold leading-[0] relative shrink-0 text-[#0b1430] text-[48px] text-center tracking-[-1.2px] whitespace-nowrap">
-              <span className="leading-[51.84px]">{`Local business owners `}</span>
-              <span className="leading-[51.84px] text-[#2457ff]">love working with us.</span>
-            </p>
-          </div>
-          <div className="content-stretch flex flex-col items-start pt-[14px] relative shrink-0">
-            <p className="leading-[28.8px] relative shrink-0 text-[#5a6378] text-[18px] text-center w-[560px]">
-              See what our clients say about their experience and the results they got.
-            </p>
-          </div>
-          <div className="content-stretch flex gap-[14px] h-[96.531px] items-start pt-[26px] relative shrink-0 w-[500.396px]">
-            <div className="content-stretch flex gap-[14px] h-full items-center pl-[16px] pr-[22px] py-[12px] relative rounded-[16px] shrink-0">
-              <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[16px]" />
-              <div className="relative shrink-0 size-[28px]">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGoogleLogo} />
-              </div>
-              <div className="h-[46.531px] relative shrink-0 w-[120.406px]">
-                <p className="-translate-x-1/2 absolute font-bold leading-[31.2px] left-[19.5px] text-[#0b1430] text-[26px] text-center top-0 whitespace-nowrap">5.0</p>
-                <div className="absolute content-stretch flex gap-px items-start left-[46.41px] top-0">
-                  {starRow(imgStarGoogle, 5, 'relative shrink-0 size-[14px]')}
-                </div>
-                <p className="-translate-x-1/2 absolute leading-[normal] left-[60.2px] text-[#5a6378] text-[12.5px] text-center top-[31.2px] whitespace-nowrap">on Google</p>
-              </div>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-            </div>
-            <div className="h-full relative rounded-[16px] shrink-0 w-[285.99px]">
-              <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[16px]" />
-              <div className="absolute h-[25px] left-[16px] overflow-clip top-[22.77px] w-[104px]">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgTrustpilotLogo} />
-              </div>
-              <p className="-translate-x-1/2 absolute font-bold leading-[31.2px] left-[153px] text-[#0b1430] text-[26px] text-center top-[12px] whitespace-nowrap">4.9</p>
-              <div className="absolute content-stretch flex gap-px h-[16px] items-start left-[182.99px] top-[14px]">
-                {starRow(imgStarTrustpilot, 5, 'relative shrink-0 size-[16px]')}
-              </div>
-              <p className="-translate-x-1/2 absolute leading-[normal] left-[218.99px] text-[#5a6378] text-[12.5px] text-center top-[36.2px] whitespace-nowrap">on Trustpilot</p>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-            </div>
-          </div>
-        </div>
+    <section className="relative overflow-hidden bg-[#f4f6fb] pt-[71px] pb-[60px]">
+      <Container className="flex flex-col items-center text-center">
+        <Pill>Reviews</Pill>
+        <SectionTitle className="pt-[18px]">
+          Local business owners <span className="text-[#2457ff]">love working with us.</span>
+        </SectionTitle>
+        <p className="max-w-[560px] pt-[14px] text-[18px] leading-[28.8px] text-[#5a6378]">
+          See what our clients say about their experience and the results they got.
+        </p>
 
-        <div className="absolute left-[64px] right-[64px] top-[339.53px] h-[600px]">
-          {reviews.map((review, index) => (
-            <ReviewCard
-              key={review.name}
-              review={review}
-              position={getPosition(index, active, reviews.length)}
-              onSelect={() => setActive(index)}
-            />
-          ))}
+        <div className="mt-[26px] flex flex-wrap items-stretch justify-center gap-[14px]">
+          <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
+            <img alt="" src={imgGoogleLogo} className="size-[28px]" />
+            <div className="flex flex-col items-start">
+              <div className="flex items-center gap-2">
+                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">5.0</p>
+                <Stars src={imgStarGoogle} size={14} />
+              </div>
+              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">on Google</p>
+            </div>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setActive((active - 1 + reviews.length) % reviews.length)}
-            aria-label="Previous review"
-            className="absolute z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] transition duration-200 hover:scale-105 hover:bg-[#16296b]"
-            style={{ left: 'calc(50% - 254px)', top: 'calc(50% - 20px)' }}
-          >
-            <img alt="" src={imgPrevArrow} className="size-[18px]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setActive((active + 1) % reviews.length)}
-            aria-label="Next review"
-            className="absolute z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6]"
-            style={{ left: 'calc(50% + 214px)', top: 'calc(50% - 20px)' }}
-          >
-            <img alt="" src={imgNextArrow} className="size-[18px]" />
-          </button>
+          <div className="relative flex h-[96.5px] w-[286px] items-center rounded-[16px] bg-white shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
+            <img alt="" src={imgTrustpilotLogo} className="absolute top-[23px] left-4 h-[25px] w-[104px]" />
+            <p className="absolute top-3 left-[153px] -translate-x-1/2 text-[26px] leading-[31.2px] font-bold text-[#0b1430]">4.9</p>
+            <div className="absolute top-3.5 left-[183px]">
+              <Stars src={imgStarTrustpilot} size={16} />
+            </div>
+            <p className="absolute top-[36px] left-[219px] -translate-x-1/2 text-[12.5px] whitespace-nowrap text-[#5a6378]">on Trustpilot</p>
+          </div>
         </div>
-        <div data-btn className="absolute bg-[#2457ff] content-stretch flex h-[54px] items-center justify-center left-[635px] px-[28px] rounded-[14px] top-[949.53px]">
-          <p className="font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">Get a free audit</p>
-        </div>
+      </Container>
+
+      <div className="relative mt-10 h-[580px] lg:h-[600px]">
+        {reviews.map((review, index) => (
+          <ReviewCard
+            key={review.name}
+            review={review}
+            position={getPosition(index, active, reviews.length)}
+            spread={centerWidth}
+            centerWidth={centerWidth}
+            onSelect={() => setActive(index)}
+          />
+        ))}
+
+        <button
+          type="button"
+          onClick={() => setActive((active - 1 + reviews.length) % reviews.length)}
+          aria-label="Previous review"
+          className="absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] transition duration-200 hover:scale-105 hover:bg-[#16296b] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_-_254px)]"
+        >
+          <img alt="" src={imgPrevArrow} className="size-[18px]" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setActive((active + 1) % reviews.length)}
+          aria-label="Next review"
+          className="absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_+_214px)]"
+        >
+          <img alt="" src={imgNextArrow} className="size-[18px]" />
+        </button>
       </div>
-    </div>
+
+      <div className="mt-6 flex justify-center">
+        <a
+          data-btn
+          href="#free-audit"
+          className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
+        >
+          Get a free audit
+        </a>
+      </div>
+    </section>
   )
 }
 
@@ -127,32 +119,33 @@ function getPosition(index, active, total) {
   return 'hidden'
 }
 
-const layouts = {
-  center: { x: 0, scale: 1, opacity: 1, zIndex: 3 },
-  right: { x: 420, scale: 0.86, opacity: 0.7, zIndex: 2 },
-  left: { x: -420, scale: 0.86, opacity: 0.7, zIndex: 2 },
-  hidden: { x: 0, scale: 0.7, opacity: 0, zIndex: 0 },
-}
-
-function ReviewCard({ review, position, onSelect }) {
-  const layout = layouts[position]
+function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
+  const { dir, scale, opacity, zIndex } = placements[position]
   const isCenter = position === 'center'
-  const initials = review.name.split(' ').map((word) => word[0]).join('')
+  const initials = review.name
+    .split(' ')
+    .map((word) => word[0])
+    .join('')
 
   return (
     <div
       onClick={isCenter ? undefined : onSelect}
-      className={`absolute top-1/2 left-1/2 transition duration-500 ${isCenter ? '' : 'cursor-pointer hover:-translate-y-1'} ${position === 'hidden' ? 'pointer-events-none' : ''}`}
+      className={`absolute top-1/2 left-1/2 transition duration-500 ${
+        isCenter ? '' : 'cursor-pointer hover:-translate-y-1'
+      } ${position === 'hidden' ? 'pointer-events-none' : ''}`}
       style={{
-        transform: `translate(-50%, -50%) translateX(${layout.x}px) scale(${layout.scale})`,
-        opacity: layout.opacity,
-        zIndex: layout.zIndex,
+        transform: `translate(-50%, -50%) translateX(${dir * spread}px) scale(${scale})`,
+        opacity,
+        zIndex,
         transitionTimingFunction: 'cubic-bezier(0.3, 0.9, 0.3, 1)',
         transitionDuration: '700ms',
       }}
     >
       {isCenter ? (
-        <div className="relative h-[520px] w-[420px] overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0px_40px_70px_-36px_rgba(11,26,74,0.7)]">
+        <div
+          className="relative h-[480px] overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0px_40px_70px_-36px_rgba(11,26,74,0.7)] lg:h-[520px]"
+          style={{ width: centerWidth }}
+        >
           {review.photo ? (
             <img alt="" src={review.photo} className="absolute inset-0 size-full object-cover" />
           ) : (
@@ -161,16 +154,16 @@ function ReviewCard({ review, position, onSelect }) {
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(11,26,74,0)] to-[rgba(11,26,74,0.9)]" />
-          <div className="absolute top-[20px] left-[22px]">
+          <div className="absolute top-5 left-[22px]">
             <p className="text-[19px] font-semibold whitespace-nowrap text-white">{review.name}</p>
             <p className="text-[13px] whitespace-nowrap text-white/70">{review.role}</p>
           </div>
           <div className="absolute top-[18px] right-[18px] flex size-[40px] items-center justify-center rounded-[12px] bg-white">
             <img alt="" src={imgGoogleLogo} className="size-[20px]" />
           </div>
-          <div className="absolute right-[24px] bottom-[28px] left-[24px] text-white">
+          <div className="absolute right-6 bottom-7 left-6 text-white">
             <p className="text-[18px] leading-[26px] font-medium">&ldquo;{review.quote}&rdquo;</p>
-            <div className="mt-[16px] flex items-center justify-between">
+            <div className="mt-4 flex items-center justify-between">
               <p className="text-[15px] tracking-[3px] text-[#fbbf24]">★★★★★</p>
               <p className="text-[12px] text-white/70">{review.date}</p>
             </div>
@@ -178,7 +171,7 @@ function ReviewCard({ review, position, onSelect }) {
         </div>
       ) : (
         <div className="relative h-[300px] w-[380px] rounded-[24px] bg-white p-[22px] shadow-[0px_20px_40px_-24px_rgba(11,26,74,0.35)]">
-          <div className="flex items-center gap-[12px]">
+          <div className="flex items-center gap-3">
             {review.photo ? (
               <img alt="" src={review.photo} className="size-[40px] rounded-full object-cover" />
             ) : (
@@ -200,4 +193,27 @@ function ReviewCard({ review, position, onSelect }) {
       )}
     </div>
   )
+}
+
+function Stars({ src, size }) {
+  return (
+    <div className="flex gap-px">
+      {Array.from({ length: 5 }, (_, index) => (
+        <img key={index} alt="" src={src} style={{ width: size, height: size }} />
+      ))}
+    </div>
+  )
+}
+
+// The viewport width, kept up to date, so the card spread can follow the screen size.
+function useWindowWidth() {
+  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1440 : window.innerWidth))
+
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  return width
 }

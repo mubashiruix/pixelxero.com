@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* Design tokens from the Figma file (home page frame "final", node 10:3). */
-/* Industry strip under the hero: loops one list width, pauses on hover. */
+/* Industry strip under the hero: the track holds two copies, so moving by half its width loops seamlessly. */
 @keyframes industry-marquee {
-  from { transform: translateX(-501px); }
-  to { transform: translateX(-5181px); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .industry-track {

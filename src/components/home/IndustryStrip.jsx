@@ -32,30 +32,28 @@ const industries = [
   { image: imgEcommerce, title: 'Ecommerce', tag: 'More sales' },
 ]
 
-// The list is rendered twice so the track can loop seamlessly.
-// The animation moves the track by exactly one list width (15 × 312px).
+// The list is rendered twice so the track can loop seamlessly (see `.industry-track` in index.css).
 export default function IndustryStrip() {
   return (
-    <div data-hero="strip" className="absolute top-[686px] left-0 h-[274px] w-[1440px] overflow-hidden">
-      <div className="industry-track flex h-full w-max items-center gap-[16px]">
+    <div data-hero="strip" className="relative h-[220px] overflow-hidden sm:h-[274px]">
+      <div className="industry-track flex h-full w-max items-center">
         {[...industries, ...industries].map((industry, index) => (
-          <IndustryCard key={index} {...industry} />
+          <IndustryCard key={index} aria-hidden={index >= industries.length} {...industry} />
         ))}
       </div>
     </div>
   )
 }
 
-function IndustryCard({ image, title, tag }) {
+function IndustryCard({ image, title, tag, ...rest }) {
   return (
-    <div className="group relative h-[214px] w-[296px] shrink-0 overflow-hidden rounded-[18px] shadow-[0px_30px_60px_-20px_black] transition duration-300 ease-out hover:-translate-y-1.5">
-      <img
-        alt=""
-        src={image}
-        className="size-full object-cover transition duration-700 ease-out group-hover:scale-110"
-      />
+    <div
+      {...rest}
+      className="group relative mr-[16px] h-[170px] w-[240px] shrink-0 overflow-hidden rounded-[18px] shadow-[0px_30px_60px_-20px_black] transition duration-300 ease-out hover:-translate-y-1.5 sm:h-[214px] sm:w-[296px]"
+    >
+      <img alt="" src={image} className="size-full object-cover transition duration-700 ease-out group-hover:scale-110" />
       <div className="absolute inset-0 bg-gradient-to-b from-[40%] from-[rgba(6,16,46,0)] to-[rgba(6,16,46,0.85)]" />
-      <p className="absolute bottom-[16px] left-[18px] text-[19px] font-semibold whitespace-nowrap text-white">
+      <p className="absolute bottom-[16px] left-[18px] text-[17px] font-semibold whitespace-nowrap text-white sm:text-[19px]">
         {title}
       </p>
       <span className="absolute right-[12px] bottom-[13px] flex h-[28px] items-center rounded-full bg-white/16 px-[10px] text-[12px] font-semibold whitespace-nowrap text-white ring-1 ring-white/25 backdrop-blur-sm transition duration-300 group-hover:bg-white/25">

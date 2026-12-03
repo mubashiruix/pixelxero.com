@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
+import useCarousel from '../../lib/useCarousel.js'
 import imgImageUpEstimating from '../../assets/images/figma/8ca4f.png'
 import imgImagePalmer from '../../assets/images/figma/6b251.png'
 import imgImagePack from '../../assets/images/figma/d070c.png'
@@ -10,9 +11,8 @@ import imgIcon from '../../assets/images/figma/40c76.svg'
 import imgIcon1 from '../../assets/images/figma/1b7c5.svg'
 import imgIcon2 from '../../assets/images/figma/14947.svg'
 import imgIcon3 from '../../assets/images/figma/93118.svg'
-
-const CARD_STEP = 330
-const MAX_OFFSET = 2
+import Container from '../ui/Container.jsx'
+import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 
 // Projects in the row. Projects without written copy show only their image and name.
 const projects = [
@@ -21,7 +21,6 @@ const projects = [
     title: 'UP Estimating',
     subtitle: 'Construction estimating',
     location: 'USA',
-    badge: true,
     headline: 'A homepage that turns builders into quote requests.',
     points: ['Quote form on the first screen, with plan upload', 'Turnaround time and 50% off shown in the headline', 'Trust points right at the top'],
     tags: ['UX/UI design', 'Copywriting', 'Development'],
@@ -33,16 +32,22 @@ const projects = [
   { image: imgImageEllaMason, title: 'Ella Mason', subtitle: 'Hospitality' },
 ]
 
+const panelBackground = {
+  backgroundImage:
+    'radial-gradient(ellipse at 20% 0%, rgba(37,196,255,0.25) 0%, rgba(37,196,255,0) 70%), linear-gradient(166.5deg, rgb(228, 236, 255) 8.5%, rgb(201, 216, 255) 91.5%)',
+}
+
 export default function WebsiteShowcase() {
   const [active, setActive] = useState(0)
   const featuredRef = useRef(null)
+  const { viewportRef, trackRef, step, maxOffset } = useCarousel(projects.length)
   const project = projects[active]
 
   // The row keeps the selected project in view: one card before it when possible.
-  const offset = Math.min(Math.max(active - 1, 0), MAX_OFFSET)
+  const offset = Math.min(Math.max(active - 1, 0), maxOffset)
   const go = (next) => setActive(Math.max(0, Math.min(projects.length - 1, next)))
 
-  // Blur-fade the featured card in whenever the selection changes.
+  // Blur-fade the details in whenever the selection changes.
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !featuredRef.current) return
     gsap.fromTo(
@@ -53,169 +58,150 @@ export default function WebsiteShowcase() {
   }, [active])
 
   return (
-    <div className="bg-[#f6f8fc] relative size-full">
-      <div className="absolute h-[1178.333px] left-0 right-0 top-[-38px]">
-        <div className="absolute h-[142.333px] left-[64px] right-[63.13px] top-[112px]">
-          <div className="absolute h-[142.333px] left-0 top-0 w-[1077.333px]">
-            <div className="absolute h-[22.333px] left-0 right-0 top-0">
-              <div className="absolute content-stretch flex gap-[10px] items-center left-0 top-[6.33px]">
-                <div className="bg-gradient-to-r from-[#2457ff] h-[2px] relative rounded-[2px] shrink-0 to-[#25c4ff] w-[18px]" />
-                <p className="font-semibold leading-[normal] relative shrink-0 text-[#2457ff] text-[13px] tracking-[1.04px] uppercase whitespace-nowrap">
-                  Our work
-                </p>
-              </div>
-            </div>
-            <div className="absolute h-[120px] left-0 right-0 top-[22.33px]">
-              <p className="absolute font-semibold leading-[0] left-0 text-[#0b1430] text-[48px] top-[15.67px] tracking-[-1.2px] w-[671px]">
-                <span className="leading-[51.84px]">{`Websites made to bring in work, `}</span>
-                <span className="leading-[51.84px] text-[#2457ff]">not just to look nice.</span>
-              </p>
-            </div>
+    <section id="our-work" className="relative bg-[#f6f8fc] pt-[112px] pb-[96px]">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col items-start">
+            <Eyebrow>Our work</Eyebrow>
+            <SectionTitle className="max-w-[671px] pt-4">
+              Websites made to bring in work, <span className="text-[#2457ff]">not just to look nice.</span>
+            </SectionTitle>
           </div>
-          <div className="absolute content-stretch flex gap-[12px] items-start left-[1198px] top-[92.33px]">
-            <p className="flex h-[50px] items-center text-[13px] font-semibold tracking-[0.5px] whitespace-nowrap text-[#5a6378] tabular-nums">
+          <div className="flex shrink-0 items-center gap-3">
+            <p className="text-[13px] font-semibold tabular-nums tracking-[0.5px] whitespace-nowrap text-[#5a6378]">
               {String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
             </p>
-            <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous projects" className="border-2 border-[rgba(0,0,0,0.92)] border-solid content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100">
-              <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[14px]" />
-              <div className="relative shrink-0 size-[18px]">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
-              </div>
-              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
+            <button
+              type="button"
+              onClick={() => go(active - 1)}
+              disabled={active === 0}
+              aria-label="Previous projects"
+              className="relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+            >
+              <img alt="" src={imgIcon} className="size-[18px]" />
             </button>
-            <button type="button" onClick={() => go(active + 1)} disabled={active === projects.length - 1} aria-label="Next projects" className="bg-[#2457ff] content-stretch flex items-center justify-center relative rounded-[14px] shrink-0 size-[50px] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100">
-              <div className="relative shrink-0 size-[18px]">
-                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon1} />
-              </div>
+            <button
+              type="button"
+              onClick={() => go(active + 1)}
+              disabled={active === projects.length - 1}
+              aria-label="Next projects"
+              className="flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100"
+            >
+              <img alt="" src={imgIcon1} className="size-[18px]" />
             </button>
           </div>
         </div>
 
-        <div className="absolute h-[584px] left-[64px] right-[64px] top-[254.33px]">
-          <div className="absolute h-[540px] left-0 overflow-clip right-0 rounded-[30px] shadow-[0px_40px_70px_-50px_rgba(11,26,74,0.5)] top-[44px]">
-            <div aria-hidden className="absolute bg-white inset-0 pointer-events-none rounded-[30px]" />
-            <div className="absolute h-[540px] left-0 top-0 w-[820px]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 820 540' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0 -30 -40 0 164 0)'><stop stop-color='rgba(37,196,255,0.25)' offset='0'/><stop stop-color='rgba(37,196,255,0)' offset='0.7'/></radialGradient></defs></svg>\"), linear-gradient(166.52118591437375deg, rgb(228, 236, 255) 8.4861%, rgb(201, 216, 255) 91.514%)" }}>
-              <div className="absolute bg-white content-stretch flex flex-col h-[484px] items-start left-[44px] overflow-clip rounded-[14px] top-[32px] w-[732px]">
-                <div className="bg-[#f1f3f8] content-stretch flex gap-[6px] h-[30px] items-center px-[12px] relative shrink-0 w-full">
-                  <div className="bg-[#ff5f57] relative rounded-[4.5px] shrink-0 size-[9px]" />
-                  <div className="bg-[#febc2e] relative rounded-[4.5px] shrink-0 size-[9px]" />
-                  <div className="bg-[#28c840] relative rounded-[4.5px] shrink-0 size-[9px]" />
-                  <div className="content-stretch flex items-start pl-[12px] relative shrink-0">
-                    <div className="bg-white content-stretch flex flex-col items-start px-[10px] py-[3px] relative rounded-[6px] shrink-0">
-                      <p className="leading-[normal] relative shrink-0 text-[#6b7280] text-[11px] whitespace-nowrap">upestimating.com</p>
-                    </div>
-                  </div>
+        <div className="mt-11 flex flex-col overflow-clip rounded-[30px] bg-white shadow-[0px_40px_70px_-50px_rgba(11,26,74,0.5)] ring-1 ring-[rgba(11,20,48,0.09)] lg:h-[540px] lg:flex-row">
+          <div className="relative h-[320px] shrink-0 overflow-clip sm:h-[400px] lg:h-auto lg:w-[820px]" style={panelBackground}>
+            <div className="absolute inset-x-4 top-4 bottom-4 flex flex-col overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.25)] lg:inset-auto lg:top-[32px] lg:left-[44px] lg:h-[484px] lg:w-[732px]">
+              <div className="flex h-[30px] shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-3">
+                <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
+                <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
+                <div className="size-[9px] rounded-[4.5px] bg-[#28c840]" />
+                <div className="pl-3">
+                  <p className="rounded-[6px] bg-white px-[10px] py-[3px] text-[11px] whitespace-nowrap text-[#6b7280]">
+                    {project.title.toLowerCase().replace(/\s+/g, '')}.com
+                  </p>
                 </div>
-                <div className="h-[454px] relative shrink-0 w-full">
-                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={project.image} />
-                </div>
+              </div>
+              <div className="relative min-h-0 flex-1">
+                <img alt="" src={project.image} className="absolute inset-0 size-full object-cover object-top" />
               </div>
             </div>
-            <div ref={featuredRef} className="absolute bottom-0 left-[820px] top-0 w-[492px]">
-              <div className="absolute content-stretch flex gap-[14px] h-[52px] items-center left-[44px] right-[44px] top-[44px]">
-                <div className="content-stretch flex flex-col items-center justify-center relative rounded-[14px] shrink-0 size-[52px]">
-                  <div aria-hidden className="absolute bg-[#eef3ff] inset-0 pointer-events-none rounded-[14px]" />
-                  <div className="relative shrink-0 size-[22px]">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon2} />
-                  </div>
-                  <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(36,87,255,0.12)]" />
-                </div>
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-[197.479px]">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <p className="font-bold leading-[normal] relative shrink-0 text-[#0b1430] text-[18px] whitespace-nowrap">{project.title}</p>
-                  </div>
-                  <p className="leading-[normal] relative shrink-0 text-[#5a6378] text-[14.5px] whitespace-nowrap">{project.location ? `${project.subtitle} · ${project.location}` : project.subtitle}</p>
-                </div>
+          </div>
+
+          <div ref={featuredRef} className="flex flex-1 flex-col p-6 sm:p-10 lg:w-[492px] lg:flex-none lg:p-[44px]">
+            <div className="flex items-center gap-[14px]">
+              <div className="flex size-[52px] shrink-0 items-center justify-center rounded-[14px] bg-[#eef3ff]">
+                <img alt="" src={imgIcon2} className="size-[22px]" />
               </div>
-              <div className="absolute h-[117px] left-[44px] right-[44px] top-[96px]">
-                <p className="absolute font-semibold leading-[34.5px] left-0 text-[#0b1430] text-[30px] top-[26px] tracking-[-0.6px] w-[404px]">
-                  {project.headline}
+              <div className="flex flex-col items-start">
+                <p className="text-[18px] font-bold text-[#0b1430]">{project.title}</p>
+                <p className="text-[14.5px] text-[#5a6378]">
+                  {project.location ? `${project.subtitle} · ${project.location}` : project.subtitle}
                 </p>
               </div>
-              {project.points && (
-              <div className="absolute content-stretch flex flex-col items-start left-[44px] right-[44px] top-[213px]">
-                <p className="font-semibold leading-[normal] relative shrink-0 text-[#5a6378] text-[12.5px] tracking-[1px] uppercase whitespace-nowrap">What we did</p>
-              </div>
-              )}
-              <div className="absolute content-stretch flex flex-col gap-[11px] h-[103px] items-start left-[44px] pt-[12px] top-[228px] w-[404px]">
-                {project.points?.map((item) => (
-                  <div key={item} className="content-stretch flex gap-[10px] items-start relative shrink-0 w-full">
-                    <div className="content-stretch flex items-start pt-[4px] relative shrink-0">
-                      <div className="relative shrink-0 size-[14px]">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon3} />
-                      </div>
-                    </div>
-                    <p className="leading-[22.4px] relative shrink-0 text-[#0b1430] text-[16px] whitespace-nowrap">{item}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="absolute content-stretch flex flex-col h-[169px] items-start justify-end left-[44px] top-[331px] w-[404px]">
-                <div className="content-stretch flex gap-[8px] h-[32px] items-start relative shrink-0 w-full">
-                  {project.tags?.map((tag) => (
-                    <div key={tag} className="content-stretch flex h-[32px] items-center px-[12px] relative rounded-[9px] shrink-0">
-                      <div aria-hidden className="absolute bg-[#f4f7ff] inset-0 pointer-events-none rounded-[9px]" />
-                      <p className="font-medium leading-[normal] relative shrink-0 text-[#0b1430] text-[13.5px] whitespace-nowrap">{tag}</p>
-                      <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(36,87,255,0.12)]" />
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
-            <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]" />
+
+            {project.headline && (
+              <p className="pt-[26px] text-[26px] leading-[1.15] font-semibold tracking-[-0.6px] text-[#0b1430] sm:text-[30px]">
+                {project.headline}
+              </p>
+            )}
+
+            {project.points && (
+              <>
+                <p className="pt-[22px] text-[12.5px] font-semibold tracking-[1px] uppercase text-[#5a6378]">What we did</p>
+                <ul className="flex flex-col gap-[11px] pt-3">
+                  {project.points.map((item) => (
+                    <li key={item} className="flex items-start gap-[10px] text-[16px] leading-[22.4px] text-[#0b1430]">
+                      <img alt="" src={imgIcon3} className="mt-1 size-[14px] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {project.tags && (
+              <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="flex h-[32px] items-center rounded-[9px] bg-[#f4f7ff] px-3 text-[13.5px] font-medium whitespace-nowrap text-[#0b1430]">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
 
-        <div className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out" style={{ transform: `translateX(${-offset * CARD_STEP}px)` }}>
-          {projects.map((item, index) => (
-            <ShowcaseCard
-              key={item.title}
-              left={64 + index * CARD_STEP}
-              image={item.image}
-              title={item.title}
-              subtitle={item.subtitle}
-              badge={index === active}
-              active={index === active}
-              onSelect={() => setActive(index)}
-            />
-          ))}
+        <div ref={viewportRef} className="mt-[22px] overflow-hidden py-2">
+          <div
+            ref={trackRef}
+            className="flex gap-4 transition-transform duration-500 ease-out"
+            style={{ transform: `translateX(${-offset * step}px)` }}
+          >
+            {projects.map((item, index) => (
+              <ShowcaseCard
+                key={item.title}
+                image={item.image}
+                title={item.title}
+                subtitle={item.subtitle}
+                active={index === active}
+                onSelect={() => setActive(index)}
+              />
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div className="absolute h-[22.333px] left-[64px] top-[74px] w-[1077.333px]">
-        <div className="absolute content-stretch flex gap-[10px] items-center left-0 top-[6.33px]">
-          <div className="bg-gradient-to-r from-[#2457ff] h-[2px] relative rounded-[2px] shrink-0 to-[#25c4ff] w-[18px]" />
-          <p className="font-semibold leading-[normal] relative shrink-0 text-[#2457ff] text-[13px] tracking-[1.04px] uppercase whitespace-nowrap">Our work</p>
-        </div>
-      </div>
-    </div>
+      </Container>
+    </section>
   )
 }
 
-function ShowcaseCard({ left, image, title, subtitle, badge = false, active = false, onSelect }) {
+function ShowcaseCard({ image, title, subtitle, active, onSelect }) {
   return (
-    <div
+    <button
+      type="button"
       data-reveal
       onClick={onSelect}
-      style={{ left }}
-      className={`pointer-events-auto absolute h-[190px] cursor-pointer overflow-clip rounded-[18px] top-[864.33px] w-[314px] transition duration-300 ease-out hover:-translate-y-1.5 ${active ? 'shadow-[0_0_0_3px_#2457ff]' : ''}`}
+      aria-pressed={active}
+      className={`relative h-[190px] w-[314px] max-w-[78vw] shrink-0 overflow-clip rounded-[18px] bg-[#0b1430] text-left transition duration-300 ease-out hover:-translate-y-1.5 ${
+        active ? 'shadow-[0_0_0_3px_#2457ff]' : ''
+      }`}
     >
-      <div aria-hidden className="absolute bg-[#0b1430] inset-0 pointer-events-none rounded-[18px]" />
-      <div className="absolute bg-[#0b1430] content-stretch flex flex-col h-[190px] items-start left-0 overflow-clip top-0 w-[314px]">
-        <div className="h-[190px] relative rounded-[9px] shrink-0 w-full">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[9px] size-full" src={image} />
-        </div>
-      </div>
-      <div className="absolute bg-gradient-to-t from-[rgba(11,20,48,0.85)] h-[190px] left-0 to-[rgba(11,20,48,0.3)] top-0 w-[314px]" />
-      <div className="absolute content-stretch flex flex-col items-start left-0 px-[18px] py-[14px] top-[126.67px] w-[314px]">
-        <p className="font-bold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">{title}</p>
-        <p className="leading-[normal] relative shrink-0 text-[13px] text-[rgba(255,255,255,0.72)] whitespace-nowrap">{subtitle}</p>
-      </div>
-      {badge && (
-        <div className="absolute bg-[#2457ff] content-stretch flex h-[26px] items-center left-[12px] px-[12px] rounded-[999px] top-[12px] w-[95.302px]">
-          <p className="font-semibold leading-[normal] relative shrink-0 text-[12px] text-white whitespace-nowrap">Now viewing</p>
-        </div>
+      <img alt="" src={image} className="absolute inset-0 size-full object-cover" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(11,20,48,0.85)] to-[rgba(11,20,48,0.3)]" />
+      {active && (
+        <span className="absolute top-3 left-3 flex h-[26px] items-center rounded-full bg-[#2457ff] px-3 text-[12px] font-semibold whitespace-nowrap text-white">
+          Now viewing
+        </span>
       )}
-      <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]" />
-    </div>
+      <span className="absolute inset-x-0 bottom-0 flex flex-col items-start px-[18px] py-[14px]">
+        <span className="text-[16px] font-bold whitespace-nowrap text-white">{title}</span>
+        <span className="text-[13px] whitespace-nowrap text-[rgba(255,255,255,0.72)]">{subtitle}</span>
+      </span>
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]" />
+    </button>
   )
 }

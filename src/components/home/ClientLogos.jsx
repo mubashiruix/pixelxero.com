@@ -5,6 +5,7 @@ import imgImagePackAndPackaging from '../../assets/images/figma/51312.png'
 import imgImageEllaMason from '../../assets/images/figma/29f25.png'
 import imgImageArviaIcon from '../../assets/images/figma/cd0d8.png'
 import imgImageOpulentSpaces from '../../assets/images/figma/38cd2.png'
+import Container from '../ui/Container.jsx'
 
 // Each logo sits in a fixed-width slot, so the row loops by exactly half the track.
 const logos = [
@@ -19,23 +20,25 @@ const logos = [
 
 export default function ClientLogos() {
   return (
-    <div className="relative size-full overflow-hidden rounded-[24px] drop-shadow-[0px_5px_6.5px_rgba(11,26,74,0.07)]">
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] bg-gradient-to-b from-[#fbfcff] to-[#f3f6fd]" />
+    <Container className="pb-[56px]">
+      <div className="relative h-[88px] overflow-hidden rounded-[24px] drop-shadow-[0px_5px_6.5px_rgba(11,26,74,0.07)] sm:h-[104px]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] bg-gradient-to-b from-[#fbfcff] to-[#f3f6fd]" />
 
-      <div className="marquee-track absolute inset-y-0 left-0 flex w-max items-center">
-        {logos.map((logo, index) => (
-          <LogoSlot key={index}>{logo}</LogoSlot>
-        ))}
-        {/* Second copy so the loop has no gap; hidden from screen readers. */}
-        <div aria-hidden className="flex items-center">
+        <div className="marquee-track absolute inset-y-0 left-0 flex w-max items-center">
           {logos.map((logo, index) => (
             <LogoSlot key={index}>{logo}</LogoSlot>
           ))}
+          {/* Second copy so the loop has no gap; hidden from screen readers. */}
+          <div aria-hidden className="flex items-center">
+            {logos.map((logo, index) => (
+              <LogoSlot key={index}>{logo}</LogoSlot>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_2px_0px_0px_white]" />
-    </div>
+        <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_2px_0px_0px_white]" />
+      </div>
+    </Container>
   )
 }
 
@@ -48,14 +51,7 @@ function LogoSlot({ children }) {
 }
 
 function LogoImage({ src, width, height }) {
-  return (
-    <img
-      alt=""
-      src={src}
-      style={{ width, height }}
-      className="max-w-none shrink-0 object-contain"
-    />
-  )
+  return <img alt="" src={src} style={{ width, height }} className="max-w-none shrink-0 object-contain" />
 }
 
 function ArviaLogo() {
