@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
@@ -14,21 +14,12 @@ const navLinks = [
   { label: 'Contact', href: '#free-audit' },
 ]
 
-// The site header stays at the top while scrolling, with a darker bar once the page has moved.
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${scrolled ? 'bg-[rgba(6,16,46,0.94)] shadow-[0px_12px_30px_-16px_rgba(0,0,0,0.6)] backdrop-blur-md' : ''}`}
+      className="absolute inset-x-0 top-0 z-50"
     >
       <Container>
         <nav className="relative mt-[22px] flex h-[80px] items-center justify-between rounded-[20px] pr-[10px] pl-[18px]">
