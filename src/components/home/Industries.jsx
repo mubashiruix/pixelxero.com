@@ -15,7 +15,7 @@ import imgIcon12 from '../../assets/images/figma/c6422.svg'
 import imgIcon13 from '../../assets/images/figma/70836.svg'
 import imgIcon14 from '../../assets/images/figma/2a8ab.svg'
 import imgIcon15 from '../../assets/images/figma/43566.svg'
-import Button from '../ui/Button.jsx'
+import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 
@@ -90,7 +90,7 @@ function IndustryPill({ icon, label, active = false }) {
   return (
     <div
       data-reveal
-      className={`relative flex h-[52px] items-center gap-[10px] rounded-full pr-[20px] pl-[8px] ${
+      className={`relative flex h-[52px] items-center gap-[10px] rounded-full pr-[20px] pl-[8px] ${liftClass} ${
         active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'
       }`}
     >

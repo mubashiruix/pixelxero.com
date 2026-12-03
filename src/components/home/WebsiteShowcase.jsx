@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import useCarousel from '../../lib/useCarousel.js'
 import imgImageUpEstimating from '../../assets/images/figma/8ca4f.png'
@@ -46,7 +46,17 @@ export default function WebsiteShowcase() {
 
   // The row keeps the selected project in view: one card before it when possible.
   const offset = Math.min(Math.max(active - 1, 0), maxOffset)
-  const go = (next) => setActive(Math.max(0, Math.min(projects.length - 1, next)))
+  // The row loops: after the last project it starts again from the first, and the other way round.
+  const count = projects.length
+  const go = (next) => setActive(((next % count) + count) % count)
+
+  // Moves on by itself every few seconds; paused while the pointer is over the section.
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused || prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setActive((current) => (current + 1) % count), 5000)
+    return () => clearInterval(timer)
+  }, [paused, active, count])
 
   // Blur-fade the details in whenever the selection changes.
   useLayoutEffect(() => {
@@ -59,7 +69,12 @@ export default function WebsiteShowcase() {
   }, [active])
 
   return (
-    <section id="our-work" className="relative bg-[#f6f8fc] pt-[112px] pb-[96px]">
+    <section
+      id="our-work"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      className="relative bg-[#f6f8fc] pt-[112px] pb-[96px]"
+    >
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-start">
@@ -75,18 +90,16 @@ export default function WebsiteShowcase() {
             <button
               type="button"
               onClick={() => go(active - 1)}
-              disabled={active === 0}
               aria-label="Previous projects"
-              className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
+              className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass}`}
             >
               <img alt="" src={imgIcon} className="size-[18px]" />
             </button>
             <button
               type="button"
               onClick={() => go(active + 1)}
-              disabled={active === projects.length - 1}
               aria-label="Next projects"
-              className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
+              className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6]`}
             >
               <img alt="" src={imgIcon1} className="size-[18px]" />
             </button>
