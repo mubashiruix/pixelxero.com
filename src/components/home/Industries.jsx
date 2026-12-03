@@ -15,6 +15,7 @@ import imgIcon12 from '../../assets/images/figma/c6422.svg'
 import imgIcon13 from '../../assets/images/figma/70836.svg'
 import imgIcon14 from '../../assets/images/figma/2a8ab.svg'
 import imgIcon15 from '../../assets/images/figma/43566.svg'
+import { useState } from 'react'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
@@ -39,7 +40,13 @@ const pills = [
 
 const roofingPoints = ['Free inspection button on every page', 'Pages for each town you serve', 'Photos of your finished roofs']
 
+// The most common industries are shown first; the rest appear when "View more" is pressed.
+const featuredCount = 5
+
 export default function Industries() {
+  const [showAll, setShowAll] = useState(false)
+  const visiblePills = showAll ? pills : pills.slice(0, featuredCount)
+
   return (
     <section id="industries" className="relative bg-white py-[80px] lg:py-[96px]">
       <Container>
@@ -51,10 +58,23 @@ export default function Industries() {
           <p className="pt-[14px] text-[18px] leading-[28.8px] text-[#5a6378]">Pick your industry to see how we help.</p>
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-[10px]">
-          {pills.map((pill) => (
-            <IndustryPill key={pill.label} {...pill} />
-          ))}
+        <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 shadow-[0px_18px_40px_-24px_rgba(11,26,74,0.35)] ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md lg:sticky lg:top-[96px] lg:z-30">
+          <div className="flex flex-wrap justify-center gap-x-3 gap-y-[10px]">
+            {visiblePills.map((pill, index) => {
+              const entering = showAll && index >= featuredCount
+              return (
+                <IndustryPill
+                  key={pill.label}
+                  {...pill}
+                  className={entering ? 'pill-in' : ''}
+                  style={entering ? { animationDelay: `${(index - featuredCount) * 70}ms` } : undefined}
+                />
+              )
+            })}
+          </div>
+          <Button variant="outline" onClick={() => setShowAll((value) => !value)}>
+            {showAll ? 'Show fewer industries' : 'View more industries'}
+          </Button>
         </div>
 
         <div
@@ -86,13 +106,14 @@ export default function Industries() {
   )
 }
 
-function IndustryPill({ icon, label, active = false }) {
+function IndustryPill({ icon, label, active = false, className = '', style }) {
   return (
     <div
       data-reveal
+      style={style}
       className={`relative flex h-[52px] items-center gap-[10px] rounded-full pr-[20px] pl-[8px] ${liftClass} ${
         active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'
-      }`}
+      } ${className}`}
     >
       {!active && (
         <div
