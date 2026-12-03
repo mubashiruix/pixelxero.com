@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import imgImage from '../../assets/images/figma/31ca8.png'
-import imgImagePixelXero from '../../assets/images/figma/85973.png'
+import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon from '../../assets/images/figma/fcb50.svg'
 import imgIcon1 from '../../assets/images/figma/36713.svg'
 import imgIcon2 from '../../assets/images/figma/f1eb4.svg'
@@ -66,7 +66,7 @@ export default function HeroSection() {
       <Container className="relative">
         <nav className="relative mt-[22px] flex h-[80px] items-center justify-between rounded-[20px] pr-[10px] pl-[18px]">
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(255,255,255,0.06)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.12)]" />
-          <img alt="PixelXero" src={imgImagePixelXero} className="relative size-[64px] object-cover" />
+          <img alt="PixelXero" src={imgLogo} className="relative h-[40px] w-auto brightness-0 invert" />
 
           <ul className="relative hidden items-center gap-[6px] lg:flex">
             {navLinks.map((link) => (

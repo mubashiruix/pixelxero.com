@@ -10,7 +10,7 @@ export default function QuickCheck({ lead, updateLead }) {
   }
 
   return (
-    <div className="bg-[#e6e9f0] pt-[40px]">
+    <div className="bg-[#e6e9f0] pt-[40px] pb-[30px]">
     <Container>
       <form
         data-reveal

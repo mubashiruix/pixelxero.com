@@ -45,7 +45,9 @@ export default function Reviews() {
           Local business owners <span className="text-[#2457ff]">love working with us.</span>
         </SectionTitle>
         <p className="max-w-[560px] pt-[14px] text-[18px] leading-[28.8px] text-[#5a6378]">
-          See what our clients say about their experience and the results they got.
+          See what our clients say about their experience
+          <br />
+          and the results they got.
         </p>
 
         <div className="mt-[26px] flex flex-wrap items-stretch justify-center gap-[14px]">
@@ -60,13 +62,15 @@ export default function Reviews() {
             </div>
           </div>
 
-          <div className="relative flex h-[96.5px] w-[286px] items-center rounded-[16px] bg-white shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
-            <img alt="" src={imgTrustpilotLogo} className="absolute top-[23px] left-4 h-[25px] w-[104px]" />
-            <p className="absolute top-3 left-[153px] -translate-x-1/2 text-[26px] leading-[31.2px] font-bold text-[#0b1430]">4.9</p>
-            <div className="absolute top-3.5 left-[183px]">
-              <Stars src={imgStarTrustpilot} size={16} />
+          <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
+            <img alt="" src={imgTrustpilotLogo} className="size-[28px] shrink-0 object-contain" />
+            <div className="flex flex-col items-start">
+              <div className="flex items-center gap-2">
+                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">4.9</p>
+                <Stars src={imgStarTrustpilot} size={16} />
+              </div>
+              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">on Trustpilot</p>
             </div>
-            <p className="absolute top-[36px] left-[219px] -translate-x-1/2 text-[12.5px] whitespace-nowrap text-[#5a6378]">on Trustpilot</p>
           </div>
         </div>
       </Container>
@@ -141,7 +145,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
     >
       {isCenter ? (
         <div
-          className="relative h-[480px] overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0px_40px_70px_-36px_rgba(11,26,74,0.7)] lg:h-[520px]"
+          className="relative h-[480px] overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0px_40px_70px_-36px_rgba(11,26,74,0.7)] [transform:translateZ(0)] lg:h-[520px]"
           style={{ width: centerWidth }}
         >
           {review.photo ? (

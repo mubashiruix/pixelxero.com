@@ -200,7 +200,7 @@ function ShowcaseCard({ image, title, subtitle, active, onSelect }) {
       data-reveal
       onClick={onSelect}
       aria-pressed={active}
-      className={`relative h-[190px] w-[314px] max-w-[78vw] shrink-0 overflow-clip rounded-[18px] bg-[#0b1430] text-left transition duration-300 ease-out hover:-translate-y-1.5 ${
+      className={`relative h-[190px] w-[314px] max-w-[78vw] shrink-0 overflow-clip rounded-[18px] bg-[#0b1430] text-left [transform:translateZ(0)] transition duration-300 ease-out hover:-translate-y-1.5 ${
         active ? 'shadow-[0_0_0_3px_#2457ff]' : ''
       }`}
     >

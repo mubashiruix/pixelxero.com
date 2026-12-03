@@ -49,7 +49,7 @@ function IndustryCard({ image, title, tag, ...rest }) {
   return (
     <div
       {...rest}
-      className="group relative mr-[16px] h-[170px] w-[240px] shrink-0 overflow-hidden rounded-[18px] shadow-[0px_30px_60px_-20px_black] transition duration-300 ease-out hover:-translate-y-1.5 sm:h-[214px] sm:w-[296px]"
+      className="group relative mr-[16px] h-[170px] w-[240px] shrink-0 overflow-hidden rounded-[18px] shadow-[0px_30px_60px_-20px_black] [transform:translateZ(0)] transition duration-300 ease-out hover:-translate-y-1.5 sm:h-[214px] sm:w-[296px]"
     >
       <img alt="" src={image} className="size-full object-cover transition duration-700 ease-out group-hover:scale-110" />
       <div className="absolute inset-0 bg-gradient-to-b from-[40%] from-[rgba(6,16,46,0)] to-[rgba(6,16,46,0.85)]" />
