@@ -1,4 +1,4 @@
-import imgMubashir from '../../assets/images/figma/75395-navy.webp'
+import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
 import imgRehan from '../../assets/images/figma/1e987.png'
 import imgMudassir from '../../assets/images/figma/0d21d.png'
 import imgDaniel from '../../assets/images/figma/7e55b.png'
@@ -8,7 +8,7 @@ import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
 
 const people = [
-  { photo: imgMubashir, name: 'Mubashir Hussain', role: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/mubashiruix/' },
+  { photo: imgMubashir, cutout: true, name: 'Mubashir Hussain', role: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/mubashiruix/' },
   { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', linkedin: 'https://www.linkedin.com/in/rehanchanofficial/' },
   { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', linkedin: 'https://www.linkedin.com/in/mudassarwebdeveloper/' },
   { photo: imgDaniel, name: 'Daniel Brooks', role: 'SEO & Content Lead' },
@@ -34,7 +34,7 @@ export default function Team() {
               className="group relative flex flex-col rounded-[24px] bg-white p-[10px] pb-4 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#0b1a4a] hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.35)]"
             >
               <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-              <div className="relative aspect-[228/262] overflow-hidden rounded-[16px] bg-[#dce6ff] [transform:translateZ(0)]">
+              <div className={`relative aspect-[228/262] overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${person.cutout ? 'bg-[#1b398a] group-hover:bg-[#2457ff]' : 'bg-[#dce6ff]'}`}>
                 <img alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
               </div>
               <div className="flex items-start justify-between px-[6px] pt-[14px]">
