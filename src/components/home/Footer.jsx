@@ -3,14 +3,38 @@ import imgSocial1 from '../../assets/images/figma/493d2.svg'
 import imgSocial2 from '../../assets/images/figma/5a2a8.svg'
 import imgSocial3 from '../../assets/images/figma/b9d8d.svg'
 import imgSocial4 from '../../assets/images/figma/ac2f7.svg'
-import Button from '../ui/Button.jsx'
+import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
-const services = ['Website design', 'Local SEO & AI search', 'Landing pages & CRO', 'Website care & hosting']
-const industries = ['Roofing', 'HVAC & plumbing', 'Dentists', 'Law firms', 'Remodelers', 'Construction', 'Real estate', 'Restaurants', 'View all']
-const company = ['Our team', 'Our work', 'Pricing', 'Contact']
+const services = [
+  { label: 'Website design', href: '#services' },
+  { label: 'Local SEO & AI search', href: '#services' },
+  { label: 'Landing pages & CRO', href: '#services' },
+  { label: 'Website care & hosting', href: '#services' },
+]
+const industries = [
+  { label: 'Roofing', href: '#industries' },
+  { label: 'HVAC & plumbing', href: '#industries' },
+  { label: 'Dentists', href: '#industries' },
+  { label: 'Law firms', href: '#industries' },
+  { label: 'Remodelers', href: '#industries' },
+  { label: 'Construction', href: '#industries' },
+  { label: 'Real estate', href: '#industries' },
+  { label: 'Restaurants', href: '#industries' },
+  { label: 'View all', href: '#industries' },
+]
+const company = [
+  { label: 'Our team', href: '#team' },
+  { label: 'Our work', href: '#our-work' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Contact', href: '#free-audit' },
+]
 const socials = [imgSocial1, imgSocial2, imgSocial3, imgSocial4]
 const legal = ['Privacy policy', 'Terms of service', 'Sitemap']
+
+// Shared hover for footer text links: the text brightens and slides a little to the right.
+const linkClass =
+  'inline-block text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)] transition duration-200 ease-out hover:translate-x-1 hover:text-white'
 
 export default function Footer() {
   return (
@@ -33,7 +57,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-[10px] pt-[22px]">
               {socials.map((icon, index) => (
-                <div key={index} className="flex size-[40px] items-center justify-center rounded-[12px] bg-white">
+                <div key={index} className={`flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] bg-white ${liftClass}`}>
                   <img alt="" src={icon} className="size-[20px]" />
                 </div>
               ))}
@@ -51,10 +75,12 @@ export default function Footer() {
               <br />
               Sheridan, WY 82801, USA
             </p>
-            <a href="mailto:hello@pixelxero.com" className="pt-[11px] text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)] hover:text-white">
+            <a href="mailto:hello@pixelxero.com" className={`pt-[11px] ${linkClass}`}>
               hello@pixelxero.com
             </a>
-            <p className="pt-[11px] text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)]">WhatsApp us</p>
+            <a href="https://wa.me/13075550182" className={`pt-[11px] ${linkClass}`}>
+              WhatsApp us
+            </a>
           </div>
         </div>
       </Container>
@@ -64,9 +90,9 @@ export default function Footer() {
           <p className="text-[13.5px] text-[rgba(255,255,255,0.5)]">© 2026 PixelXero. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-[26px] gap-y-2">
             {legal.map((item) => (
-              <p key={item} className="text-[13.5px] text-[rgba(255,255,255,0.5)]">
+              <span key={item} className="inline-block text-[13.5px] text-[rgba(255,255,255,0.5)] transition duration-200 ease-out hover:translate-x-1 hover:text-white">
                 {item}
-              </p>
+              </span>
             ))}
           </div>
         </Container>
@@ -80,9 +106,9 @@ function FooterColumn({ title, links }) {
     <div data-reveal className="flex flex-col items-start">
       <p className="text-[14px] font-semibold text-white">{title}</p>
       {links.map((link, index) => (
-        <p key={link} className={`text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)] ${index === 0 ? 'pt-4' : 'pt-[11px]'}`}>
-          {link}
-        </p>
+        <a key={link.label} href={link.href} className={`${index === 0 ? 'pt-4' : 'pt-[11px]'} ${linkClass}`}>
+          {link.label}
+        </a>
       ))}
     </div>
   )

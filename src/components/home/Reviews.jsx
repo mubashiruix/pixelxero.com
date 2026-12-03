@@ -144,7 +144,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
           {review.photo ? (
             <img alt="" src={review.photo} className="absolute inset-0 size-full object-cover" />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#1d3a8a] to-[#0b1a4a] text-[72px] font-bold text-white/30">
+            <div className="absolute inset-0 flex items-center justify-center text-[72px] font-bold text-white/85" style={avatarStyle(review.name)}>
               {initials}
             </div>
           )}
@@ -170,7 +170,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
             {review.photo ? (
               <img alt="" src={review.photo} className="size-[40px] rounded-full object-cover" />
             ) : (
-              <div className="flex size-[40px] items-center justify-center rounded-full bg-[#eaf0ff] text-[14px] font-semibold text-[#2457ff]">
+              <div className="flex size-[40px] items-center justify-center rounded-full text-[14px] font-semibold text-white" style={avatarStyle(review.name)}>
                 {initials}
               </div>
             )}
@@ -198,6 +198,12 @@ function Stars({ src, size }) {
       ))}
     </div>
   )
+}
+
+// A colour pair picked from the name, so each person without a photo gets their own avatar colours.
+function avatarStyle(name) {
+  const hue = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360
+  return { backgroundImage: `linear-gradient(135deg, hsl(${hue} 70% 55%), hsl(${(hue + 45) % 360} 65% 35%))` }
 }
 
 // The viewport width, kept up to date, so the card spread can follow the screen size.

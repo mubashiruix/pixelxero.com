@@ -11,11 +11,26 @@ const faqs = [
     question: 'How much does a website cost?',
     answer: 'Websites start at $599, one-time. The final price depends on how many pages and towns you need. You get a fixed price in writing before we start.',
   },
-  { question: 'How long does it take?' },
-  { question: 'Do I own my website?' },
-  { question: 'Will my website show up on Google?' },
-  { question: 'Do I have to write the content?' },
-  { question: 'Do I have to sign a long contract?' },
+  {
+    question: 'How long does it take?',
+    answer: 'Most sites go live within about four weeks. We check your site in the first two days, send a fixed price on day three, build over one to three weeks, then launch.',
+  },
+  {
+    question: 'Do I own my website?',
+    answer: 'Yes. You own the website and the domain, registered in your name. Nothing is locked to us, so you can take everything with you if you ever leave.',
+  },
+  {
+    question: 'Will my website show up on Google?',
+    answer: 'We set up your Google Business Profile and local SEO from the start, which is how local customers find you. No one can promise a top spot, but most local sites start appearing in local searches within a few months.',
+  },
+  {
+    question: 'Do I have to write the content?',
+    answer: 'No. Our team writes the copy for every page. You check it and approve each page before it goes live.',
+  },
+  {
+    question: 'Do I have to sign a long contract?',
+    answer: 'No. You pay once for the website. The Growth Plan is month to month, and you can stop it at any time.',
+  },
 ]
 
 export default function Faq() {
