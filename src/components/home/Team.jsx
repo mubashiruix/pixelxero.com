@@ -1,4 +1,4 @@
-import imgMubashir from '../../assets/images/figma/75395.png'
+import imgMubashir from '../../assets/images/figma/75395-navy.webp'
 import imgRehan from '../../assets/images/figma/1e987.png'
 import imgMudassir from '../../assets/images/figma/0d21d.png'
 import imgDaniel from '../../assets/images/figma/7e55b.png'

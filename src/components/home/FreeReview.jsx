@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import imgBackground from '../../assets/images/figma/418f8.png'
-import imgMubashir from '../../assets/images/figma/75395.png'
+import imgMubashir from '../../assets/images/figma/75395-navy.webp'
 import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
 import imgLocation from '../../assets/images/figma/0397d.svg'
