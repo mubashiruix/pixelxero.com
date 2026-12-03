@@ -34,7 +34,7 @@ export default function Team() {
               className="group relative flex flex-col rounded-[24px] bg-white p-[10px] pb-4 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#0b1a4a] hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.35)]"
             >
               <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-              <div className={`relative aspect-[228/262] overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${person.cutout ? 'bg-[#1b398a] group-hover:bg-[#ebf1ff]' : 'bg-[#dce6ff]'}`}>
+              <div className={`relative aspect-[228/262] overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${person.cutout ? 'bg-[#ebf1ff]' : 'bg-[#dce6ff]'}`}>
                 <img alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
               </div>
               <div className="flex items-start justify-between px-[6px] pt-[14px]">
