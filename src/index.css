@@ -58,3 +58,62 @@
     cursor: pointer;
   }
 }
+
+/* How it works: the connector line's dashes flow along it, a dot travels across, and each circle bobs gently. */
+@keyframes step-dashes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 20px 0;
+  }
+}
+
+@keyframes step-pulse {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 9px);
+    opacity: 0;
+  }
+}
+
+@keyframes step-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.step-line-dashes {
+  background-image: repeating-linear-gradient(90deg, rgba(36, 87, 255, 0.45) 0 10px, transparent 10px 20px);
+  animation: step-dashes 0.8s linear infinite;
+}
+
+.step-line-pulse {
+  animation: step-pulse 3.2s ease-in-out 1.8s infinite both;
+}
+
+.step-float {
+  animation: step-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-line-dashes,
+  .step-line-pulse,
+  .step-float {
+    animation: none;
+  }
+  .step-line-pulse {
+    display: none;
+  }
+}
