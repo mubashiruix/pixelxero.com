@@ -32,7 +32,7 @@ export default function Header() {
     >
       <Container>
         <nav className="relative mt-[22px] flex h-[80px] items-center justify-between rounded-[20px] pr-[10px] pl-[18px]">
-          <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(255,255,255,0.06)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.12)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(255,255,255,0.1)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18)] ring-1 ring-[rgba(255,255,255,0.14)] backdrop-blur-xl" />
           <img alt="PixelXero" src={imgLogo} className="relative h-[40px] w-auto brightness-0 invert" />
 
           <ul className="relative hidden items-center gap-[6px] lg:flex">
