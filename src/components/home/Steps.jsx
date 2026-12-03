@@ -39,6 +39,7 @@ export default function Steps() {
           0.25,
         )
         .fromTo('[data-step-day]', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.35 }, 0.7)
+        .fromTo('[data-step-text]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.35 }, 0.9)
     }, sectionRef)
 
     return () => ctx.revert()
@@ -82,6 +83,11 @@ function StepItem({ index, icon, day, title, text }) {
   return (
     <div data-reveal className="relative flex flex-col items-center px-[14px] text-center">
       <div data-step-circle className="group relative">
+        <span
+          aria-hidden
+          className="step-ring absolute inset-0 rounded-[52px] border-2 border-[#2457ff]"
+          style={{ animationDelay: `${index * 0.7}s` }}
+        />
         <div
           className="step-float relative flex size-[104px] shrink-0 items-center justify-center overflow-clip rounded-[52px] bg-white shadow-[0px_0px_0px_10px_white,0px_0px_0px_11px_rgba(36,87,255,0.08)]"
           style={{ animationDelay: `${index * 0.7}s` }}
@@ -93,8 +99,8 @@ function StepItem({ index, icon, day, title, text }) {
       <span data-step-day className="mt-[26px] flex h-[28px] items-center rounded-full bg-[#f1f5ff] px-[13px] text-[13px] font-semibold whitespace-nowrap text-[#5c86f5]">
         {day}
       </span>
-      <h3 className="pt-[14px] text-[25px] font-semibold tracking-[-0.375px] text-[#0b1430]">{title}</h3>
-      <p className="max-w-[270px] pt-2 text-[16px] leading-[24.8px] text-[#5a6378]">{text}</p>
+      <h3 data-step-text className="pt-[14px] text-[25px] font-semibold tracking-[-0.375px] text-[#0b1430]">{title}</h3>
+      <p data-step-text className="max-w-[270px] pt-2 text-[16px] leading-[24.8px] text-[#5a6378]">{text}</p>
     </div>
   )
 }
