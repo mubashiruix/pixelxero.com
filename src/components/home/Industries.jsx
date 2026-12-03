@@ -58,7 +58,7 @@ export default function Industries() {
           <p className="pt-[14px] text-[18px] leading-[28.8px] text-[#5a6378]">Pick your industry to see how we help.</p>
         </div>
 
-        <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 shadow-[0px_18px_40px_-24px_rgba(11,26,74,0.35)] ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md lg:sticky lg:top-[96px] lg:z-30">
+        <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 shadow-[0px_18px_40px_-24px_rgba(11,26,74,0.35)] ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md">
           <div className="flex flex-wrap justify-center gap-x-3 gap-y-[10px]">
             {visiblePills.map((pill, index) => {
               const entering = showAll && index >= featuredCount
