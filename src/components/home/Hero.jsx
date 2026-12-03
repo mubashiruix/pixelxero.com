@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import imgImage from '../../assets/images/figma/31ca8.png'
 import imgImagePixelXero from '../../assets/images/figma/85973.png'
 import imgIcon from '../../assets/images/figma/fcb50.svg'
@@ -34,6 +34,7 @@ const glow = 'radial-gradient(ellipse at center, rgba(36,87,255,0.55) 0%, rgba(3
 
 export default function HeroSection() {
   const rootRef = useRef(null)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Intro: headline, subtitle, buttons and chips rise in one after another; the industry strip slides in.
   useLayoutEffect(() => {
@@ -83,14 +84,47 @@ export default function HeroSection() {
             ))}
           </ul>
 
-          <a
-            data-btn
-            href="#free-audit"
-            className="relative flex h-[48px] items-center rounded-[14px] bg-[#2457ff] px-[16px] text-[15px] font-semibold whitespace-nowrap text-white sm:px-[22px] sm:text-[16px]"
-          >
-            <span className="sm:hidden">Free audit</span>
-            <span className="hidden sm:inline">Free website &amp; SEO audit</span>
-          </a>
+          <div className="relative flex items-center gap-2">
+            <a
+              data-btn
+              href="#free-audit"
+              className="flex h-[48px] items-center rounded-[14px] bg-[#2457ff] px-[16px] text-[15px] font-semibold whitespace-nowrap text-white sm:px-[22px] sm:text-[16px]"
+            >
+              <span className="sm:hidden">Free audit</span>
+              <span className="hidden sm:inline">Free website &amp; SEO audit</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="flex size-[48px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] text-white lg:hidden"
+            >
+              <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+
+          {menuOpen && (
+            <ul
+              id="mobile-menu"
+              className="absolute top-full right-0 left-0 z-20 mt-2 flex flex-col gap-1 rounded-[20px] bg-[#0b1a4a] p-3 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] lg:hidden"
+            >
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex h-[48px] items-center rounded-[12px] px-[14px] text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </nav>
 
         <div className="mt-[58px] flex flex-col items-center text-center">

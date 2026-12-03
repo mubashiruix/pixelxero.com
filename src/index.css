@@ -58,9 +58,3 @@
     cursor: pointer;
   }
 }
-
-/* Custom cursor: the native pointer is hidden on mouse devices while the ring is shown. */
-.custom-cursor,
-.custom-cursor * {
-  cursor: none !important;
-}
