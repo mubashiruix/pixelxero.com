@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header
-      className="pointer-events-none sticky top-0 z-50 -mb-[22px] pt-[22px]"
+      className="pointer-events-none sticky top-0 z-50 -mb-[102px] pt-[22px]"
     >
       <Container>
         <nav className="pointer-events-auto relative flex h-[80px] items-center justify-between rounded-[20px] pr-[10px] pl-[18px]">
