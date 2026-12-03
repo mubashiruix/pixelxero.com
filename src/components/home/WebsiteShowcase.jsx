@@ -73,7 +73,7 @@ export default function WebsiteShowcase() {
       id="our-work"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      className="relative bg-[#f6f8fc] pt-[112px] pb-[96px]"
+      className="relative bg-[#f6f8fc] py-[80px] lg:py-[96px]"
     >
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

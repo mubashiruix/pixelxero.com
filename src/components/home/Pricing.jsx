@@ -25,7 +25,7 @@ const reassurance = ['You own your website', 'No setup fees', 'Stop the monthly 
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="bg-[#f6f8fc] pt-28 pb-[72px]">
+    <section id="pricing" className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Pill>Pricing</Pill>

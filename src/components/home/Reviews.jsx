@@ -38,7 +38,7 @@ export default function Reviews() {
   const centerWidth = Math.min(420, viewportWidth - 40)
 
   return (
-    <section className="relative overflow-hidden bg-[#f4f6fb] pt-[71px] pb-[60px]">
+    <section className="relative overflow-hidden bg-[#f4f6fb] py-[80px] lg:py-[96px]">
       <Container className="flex flex-col items-center text-center">
         <Pill>Reviews</Pill>
         <SectionTitle className="pt-[18px]">

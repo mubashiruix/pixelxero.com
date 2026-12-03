@@ -17,7 +17,7 @@ const people = [
 
 export default function Team() {
   return (
-    <section id="team" className="bg-white pt-28 pb-28">
+    <section id="team" className="bg-white py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Pill>Our team</Pill>

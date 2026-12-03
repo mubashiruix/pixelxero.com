@@ -41,7 +41,7 @@ const roofingPoints = ['Free inspection button on every page', 'Pages for each t
 
 export default function Industries() {
   return (
-    <section id="industries" className="relative bg-white pt-16 pb-[86px]">
+    <section id="industries" className="relative bg-white py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>Who we help</Eyebrow>

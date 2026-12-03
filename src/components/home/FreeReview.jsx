@@ -22,7 +22,7 @@ export default function FreeReview({ lead, updateLead }) {
   }
 
   return (
-    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[72px] lg:py-[120px]">
+    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
       <img alt="" src={imgBackground} className="pointer-events-none absolute inset-0 size-full object-cover opacity-55" />
       <div
         aria-hidden

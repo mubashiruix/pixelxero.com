@@ -37,7 +37,7 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
-    <section className="bg-[#f6f8fc] pt-28 pb-28">
+    <section className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
       <Container className="grid gap-12 lg:grid-cols-[430px_810px] lg:justify-between lg:gap-[72px]">
         <div className="flex flex-col items-start">
           <Eyebrow>FAQ</Eyebrow>

@@ -507,7 +507,7 @@ export default function ServicesSection() {
   const go = (next) => setOffset(Math.max(0, Math.min(maxOffset, next)))
 
   return (
-    <section id="services" className="relative bg-[#f6f8fc] pt-[112px] pb-[72px]">
+    <section id="services" className="relative bg-[#f6f8fc] py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-start">

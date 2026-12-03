@@ -1,4 +1,4 @@
-import imgLogo from '../../assets/images/figma/1bcad.png'
+import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgSocial1 from '../../assets/images/figma/493d2.svg'
 import imgSocial2 from '../../assets/images/figma/5a2a8.svg'
 import imgSocial3 from '../../assets/images/figma/b9d8d.svg'
@@ -51,7 +51,7 @@ export default function Footer() {
 
         <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[314px_209px_209px_209px_209px]">
           <div className="col-span-2 flex flex-col items-start lg:col-span-1">
-            <img alt="PixelXero" src={imgLogo} className="size-[96px] object-cover" />
+            <img alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
             <p className="max-w-[320px] pt-4 text-[15px] leading-[24.75px] text-[rgba(255,255,255,0.62)]">
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
             </p>

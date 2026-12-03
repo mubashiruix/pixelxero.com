@@ -20,7 +20,8 @@ const logos = [
 
 export default function ClientLogos() {
   return (
-    <Container className="pb-[56px]">
+    <div className="bg-[#e6e9f0] pb-[56px]">
+    <Container>
       <div className="relative h-[88px] overflow-hidden rounded-[24px] drop-shadow-[0px_5px_6.5px_rgba(11,26,74,0.07)] sm:h-[104px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] bg-gradient-to-b from-[#fbfcff] to-[#f3f6fd]" />
 
@@ -39,6 +40,7 @@ export default function ClientLogos() {
         <div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_2px_0px_0px_white]" />
       </div>
     </Container>
+    </div>
   )
 }
 

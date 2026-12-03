@@ -89,13 +89,9 @@ export default function HeroSection() {
           </ul>
 
           <div className="relative flex items-center gap-2">
-            <Button href="#free-audit" className="group relative overflow-hidden px-[18px] hover:text-[#2457ff] sm:px-[28px]">
-              <span
-                aria-hidden
-                className="absolute inset-0 origin-left scale-x-0 bg-white transition duration-300 ease-out group-hover:scale-x-100"
-              />
-              <span className="relative sm:hidden">Free audit</span>
-              <span className="relative hidden sm:inline">Free website &amp; SEO audit</span>
+            <Button href="#free-audit" className="px-[18px] sm:px-[28px]">
+              <span className="sm:hidden">Free audit</span>
+              <span className="hidden sm:inline">Free website &amp; SEO audit</span>
             </Button>
             <button
               type="button"
