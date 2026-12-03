@@ -2,6 +2,7 @@ import imgIcon from '../../assets/images/figma/6b9f5.svg'
 import imgIcon1 from '../../assets/images/figma/d6f80.svg'
 import imgIcon2 from '../../assets/images/figma/05f68.svg'
 import imgIcon3 from '../../assets/images/figma/5c7ea.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
 
@@ -43,13 +44,7 @@ export default function Steps() {
 
         <div className="mt-16 flex flex-col items-center gap-[22px] sm:flex-row sm:justify-center">
           <p className="text-[18px] font-semibold text-[#0b1430]">Ready? The first step is free.</p>
-          <a
-            data-btn
-            href="#free-audit"
-            className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
-          >
-            Get my free audit
-          </a>
+          <Button href="#free-audit">Get my free audit</Button>
         </div>
       </Container>
     </section>

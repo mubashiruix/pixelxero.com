@@ -3,6 +3,7 @@ import imgSocial1 from '../../assets/images/figma/493d2.svg'
 import imgSocial2 from '../../assets/images/figma/5a2a8.svg'
 import imgSocial3 from '../../assets/images/figma/b9d8d.svg'
 import imgSocial4 from '../../assets/images/figma/ac2f7.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
 const services = ['Website design', 'Local SEO & AI search', 'Landing pages & CRO', 'Website care & hosting']
@@ -19,13 +20,9 @@ export default function Footer() {
           <h2 className="max-w-[620px] text-[32px] leading-[1.12] font-semibold tracking-[-0.025em] text-white sm:text-[40px] lg:text-[44px] lg:leading-[48.4px] lg:tracking-[-1.1px]">
             Ready to be the business <span className="text-[#8fb0ff]">customers call first?</span>
           </h2>
-          <a
-            data-btn
-            href="#free-audit"
-            className="flex h-[54px] shrink-0 items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
-          >
+          <Button href="#free-audit" className="shrink-0">
             Free website &amp; SEO audit
-          </a>
+          </Button>
         </div>
 
         <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[314px_209px_209px_209px_209px]">

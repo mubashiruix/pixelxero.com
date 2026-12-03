@@ -7,9 +7,9 @@ import imgIcon2 from '../../assets/images/figma/f1eb4.svg'
 import imgIcon3 from '../../assets/images/figma/4c5f0.svg'
 import imgIcon4 from '../../assets/images/figma/2deba.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
+import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import IndustryStrip from './IndustryStrip.jsx'
-import ParticleField from './ParticleField.jsx'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 
 const navLinks = [
@@ -85,21 +85,17 @@ export default function HeroSection() {
           </ul>
 
           <div className="relative flex items-center gap-2">
-            <a
-              data-btn
-              href="#free-audit"
-              className="flex h-[48px] items-center rounded-[14px] bg-[#2457ff] px-[16px] text-[15px] font-semibold whitespace-nowrap text-white sm:px-[22px] sm:text-[16px]"
-            >
+            <Button href="#free-audit" className="px-[18px] sm:px-[28px]">
               <span className="sm:hidden">Free audit</span>
               <span className="hidden sm:inline">Free website &amp; SEO audit</span>
-            </a>
+            </Button>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="flex size-[48px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] text-white lg:hidden"
+              className={`flex size-[48px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] text-white lg:hidden ${liftClass}`}
             >
               <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -165,20 +161,10 @@ export default function HeroSection() {
           </p>
 
           <div data-hero="cta" className="mt-[34px] flex flex-col items-center gap-3 sm:flex-row">
-            <a
-              data-btn
-              href="#free-audit"
-              className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
-            >
-              Free website &amp; SEO audit
-            </a>
-            <a
-              data-btn
-              href="#our-work"
-              className="flex h-[54px] items-center justify-center rounded-[14px] bg-white px-[28px] text-[16px] font-semibold whitespace-nowrap text-[#0b1a4a]"
-            >
+            <Button href="#free-audit">Free website &amp; SEO audit</Button>
+            <Button href="#our-work" variant="light">
               See our work
-            </a>
+            </Button>
           </div>
 
           <div className="mt-[27px] grid w-full max-w-[810px] gap-3 sm:grid-cols-3">
@@ -192,8 +178,6 @@ export default function HeroSection() {
       <div className="relative mt-[52px]">
         <IndustryStrip />
       </div>
-
-      <ParticleField />
     </section>
   )
 }

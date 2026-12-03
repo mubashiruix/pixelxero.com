@@ -8,6 +8,7 @@ import imgTrustpilotLogo from '../../assets/images/figma/7612a.svg'
 import imgStarTrustpilot from '../../assets/images/figma/47366.svg'
 import imgPrevArrow from '../../assets/images/figma/73ede.svg'
 import imgNextArrow from '../../assets/images/figma/0de5d.svg'
+import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
 
@@ -83,7 +84,7 @@ export default function Reviews() {
           type="button"
           onClick={() => setActive((active - 1 + reviews.length) % reviews.length)}
           aria-label="Previous review"
-          className="absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] transition duration-200 hover:scale-105 hover:bg-[#16296b] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_-_254px)]"
+          className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_-_254px)]`}
         >
           <img alt="" src={imgPrevArrow} className="size-[18px]" />
         </button>
@@ -91,20 +92,14 @@ export default function Reviews() {
           type="button"
           onClick={() => setActive((active + 1) % reviews.length)}
           aria-label="Next review"
-          className="absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_+_214px)]"
+          className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_+_214px)]`}
         >
           <img alt="" src={imgNextArrow} className="size-[18px]" />
         </button>
       </div>
 
       <div className="mt-6 flex justify-center">
-        <a
-          data-btn
-          href="#free-audit"
-          className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
-        >
-          Get a free audit
-        </a>
+        <Button href="#free-audit">Get a free audit</Button>
       </div>
     </section>
   )

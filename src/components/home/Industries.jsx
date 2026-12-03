@@ -15,6 +15,7 @@ import imgIcon12 from '../../assets/images/figma/c6422.svg'
 import imgIcon13 from '../../assets/images/figma/70836.svg'
 import imgIcon14 from '../../assets/images/figma/2a8ab.svg'
 import imgIcon15 from '../../assets/images/figma/43566.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 
@@ -77,13 +78,7 @@ export default function Industries() {
                 </li>
               ))}
             </ul>
-            <a
-              data-btn
-              href="#free-audit"
-              className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white"
-            >
-              Get a plan for roofing
-            </a>
+            <Button href="#free-audit">Get a plan for roofing</Button>
           </div>
         </div>
       </Container>

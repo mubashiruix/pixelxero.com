@@ -20,6 +20,7 @@ import imgIcon13 from '../../assets/images/figma/0f2c7.svg'
 import imgIcon14 from '../../assets/images/figma/78e23.svg'
 import imgIcon15 from '../../assets/images/figma/474e2.svg'
 import imgIcon16 from '../../assets/images/figma/c7f51.svg'
+import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import ScaleToFit from '../ui/ScaleToFit.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
@@ -521,7 +522,7 @@ export default function ServicesSection() {
               onClick={() => go(current - 1)}
               disabled={current === 0}
               aria-label="Previous services"
-              className="relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+              className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
             >
               <img alt="" src={imgIcon} className="size-[18px]" />
             </button>
@@ -530,7 +531,7 @@ export default function ServicesSection() {
               onClick={() => go(current + 1)}
               disabled={current >= maxOffset}
               aria-label="Next services"
-              className="flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100"
+              className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
             >
               <img alt="" src={imgIcon1} className="size-[18px]" />
             </button>
@@ -550,13 +551,7 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-7 flex justify-center">
-          <button
-            type="button"
-            data-btn
-            className="flex h-[54px] items-center justify-center rounded-[14px] border border-solid border-[rgba(0,0,0,0.18)] bg-white px-[28px] text-[16px] font-semibold whitespace-nowrap text-[#2457ff]"
-          >
-            See all services
-          </button>
+          <Button variant="outline">See all services</Button>
         </div>
       </Container>
     </section>

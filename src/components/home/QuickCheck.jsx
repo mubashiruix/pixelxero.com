@@ -1,4 +1,5 @@
 import FormField from '../ui/FormField.jsx'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
 export default function QuickCheck({ lead, updateLead }) {
@@ -55,12 +56,9 @@ export default function QuickCheck({ lead, updateLead }) {
             autoComplete="tel"
             inputMode="tel"
           />
-          <button
-            type="submit"
-            className="flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white transition duration-200 hover:bg-[#1c46d6] md:col-span-3 lg:col-auto lg:shrink-0"
-          >
+          <Button type="submit" className="md:col-span-3 lg:col-auto lg:shrink-0">
             Get my free audit
-          </button>
+          </Button>
         </div>
       </form>
     </Container>

@@ -11,6 +11,7 @@ import imgIcon from '../../assets/images/figma/40c76.svg'
 import imgIcon1 from '../../assets/images/figma/1b7c5.svg'
 import imgIcon2 from '../../assets/images/figma/14947.svg'
 import imgIcon3 from '../../assets/images/figma/93118.svg'
+import { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 
@@ -76,7 +77,7 @@ export default function WebsiteShowcase() {
               onClick={() => go(active - 1)}
               disabled={active === 0}
               aria-label="Previous projects"
-              className="relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white transition duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+              className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
             >
               <img alt="" src={imgIcon} className="size-[18px]" />
             </button>
@@ -85,7 +86,7 @@ export default function WebsiteShowcase() {
               onClick={() => go(active + 1)}
               disabled={active === projects.length - 1}
               aria-label="Next projects"
-              className="flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] transition duration-200 hover:scale-105 hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:scale-100"
+              className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
             >
               <img alt="" src={imgIcon1} className="size-[18px]" />
             </button>

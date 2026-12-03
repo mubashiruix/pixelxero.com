@@ -1,6 +1,7 @@
 import imgCheckWhite from '../../assets/images/figma/7f7e7.svg'
 import imgCheckBlue from '../../assets/images/figma/9b29c.svg'
 import imgCheckSmall from '../../assets/images/figma/2a50d.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
 
@@ -62,13 +63,9 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <a
-              data-btn
-              href="#free-audit"
-              className="mt-7 flex h-[54px] items-center justify-center rounded-[14px] bg-white px-[28px] text-[16px] font-semibold whitespace-nowrap text-[#0b1a4a] transition duration-200 hover:bg-[#eaefff]"
-            >
+            <Button href="#free-audit" variant="light" className="mt-7 w-full">
               Get my website
-            </a>
+            </Button>
           </div>
 
           <div data-reveal className="relative flex flex-col rounded-[24px] bg-[#eaefff] p-[30px] lg:w-[494px] lg:shrink-0">
@@ -91,13 +88,9 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <a
-              data-btn
-              href="#free-audit"
-              className="mt-7 flex h-[54px] items-center justify-center rounded-[14px] bg-[#2457ff] px-[28px] text-[16px] font-semibold whitespace-nowrap text-white transition duration-200 hover:bg-[#1c46d6]"
-            >
+            <Button href="#free-audit" className="mt-7 w-full">
               Start growing
-            </a>
+            </Button>
           </div>
         </div>
 

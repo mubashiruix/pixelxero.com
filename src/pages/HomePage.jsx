@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { attachButtonMotion, gsap, prefersReducedMotion } from '../lib/motion.js'
+import { gsap, prefersReducedMotion } from '../lib/motion.js'
 import Hero from '../components/home/Hero.jsx'
 import QuickCheck from '../components/home/QuickCheck.jsx'
 import ClientLogos from '../components/home/ClientLogos.jsx'
@@ -111,12 +111,7 @@ export default function HomePage() {
       })
     }, pageRef)
 
-    const removeButtonMotion = attachButtonMotion(pageRef.current)
-
-    return () => {
-      removeButtonMotion()
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [])
 
   return (

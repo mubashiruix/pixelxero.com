@@ -5,6 +5,7 @@ import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
 import imgLocation from '../../assets/images/figma/0397d.svg'
 import imgCheck from '../../assets/images/figma/93118.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import FormField from '../ui/FormField.jsx'
 import { submitLead } from '../../lib/leads.js'
@@ -161,12 +162,9 @@ export default function FreeReview({ lead, updateLead }) {
                 placeholder="Tell us about your services and the towns you cover"
               />
 
-              <button
-                type="submit"
-                className="mt-1.5 flex h-[58px] w-full items-center justify-center rounded-[14px] bg-[#2457ff] text-[16px] font-semibold text-white transition duration-200 hover:bg-[#1c46d6]"
-              >
+              <Button type="submit" className="mt-1.5 w-full">
                 Send my free audit request
-              </button>
+              </Button>
               <div className="flex flex-wrap items-center justify-center gap-x-[6px] gap-y-1 pt-1 text-[13.5px] text-[#5a6378]">
                 <img alt="" src={imgCheck} className="size-[14px]" />
                 <span>Reply in 1 business day</span>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import imgImage from '../../assets/images/figma/418f8.png'
 import imgIcon from '../../assets/images/figma/db30b.svg'
+import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import FormField from '../ui/FormField.jsx'
 import { submitLead } from '../../lib/leads.js'
@@ -110,12 +111,9 @@ export default function AuditCta({ lead, updateLead }) {
                     autoComplete="email"
                     required
                   />
-                  <button
-                    type="submit"
-                    className="mt-1.5 flex h-[58px] w-full items-center justify-center rounded-[14px] bg-[#2457ff] text-[16px] font-semibold text-white transition duration-200 hover:bg-[#1c46d6]"
-                  >
+                  <Button type="submit" className="mt-1.5 w-full">
                     Send my free audit
-                  </button>
+                  </Button>
                 </>
               )}
             </form>
