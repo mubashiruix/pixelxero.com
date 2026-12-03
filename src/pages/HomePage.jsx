@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/motion.js'
+import Header from '../components/home/Header.jsx'
 import Hero from '../components/home/Hero.jsx'
 import QuickCheck from '../components/home/QuickCheck.jsx'
 import ClientLogos from '../components/home/ClientLogos.jsx'
@@ -116,6 +117,7 @@ export default function HomePage() {
 
   return (
     <main ref={pageRef} className="relative w-full overflow-x-clip">
+      <Header />
       {sections.map((Section) => (
         <div key={Section.name} data-section>
           <Section lead={lead} updateLead={updateLead} />

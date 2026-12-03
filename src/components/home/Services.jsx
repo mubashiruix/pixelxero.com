@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import imgImageWebsiteDesignedByPixelXero from '../../assets/images/figma/a6b1e.png'
 import imgImageLandingPageDesignedByPixelXero from '../../assets/images/figma/8ca4f.png'
 import imgImageWebsiteDesignedAndBuiltByPixelXero from '../../assets/images/figma/d070c.png'
@@ -25,6 +25,7 @@ import Container from '../ui/Container.jsx'
 import ScaleToFit from '../ui/ScaleToFit.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 import useCarousel from '../../lib/useCarousel.js'
+import { prefersReducedMotion } from '../../lib/motion.js'
 
 const mockBg = {
   backgroundImage: 'linear-gradient(166.68965393846648deg, rgb(238, 243, 255) 8.4861%, rgb(226, 235, 255) 91.514%)',
@@ -500,14 +501,39 @@ const services = [
   },
 ]
 
+// The most popular services are shown first; the rest appear when "See all services" is pressed.
+const featuredTitles = ['Website design', 'Local SEO', 'Landing page design', 'Conversion rate optimization']
+const featured = services.filter((service) => featuredTitles.includes(service.title))
+
 export default function ServicesSection() {
-  const { viewportRef, trackRef, step, maxOffset } = useCarousel(services.length)
+  const [showAll, setShowAll] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const list = showAll ? services : featured
+  const { viewportRef, trackRef, step, maxOffset } = useCarousel(list.length)
   const [offset, setOffset] = useState(0)
   const current = Math.min(offset, maxOffset)
   const go = (next) => setOffset(Math.max(0, Math.min(maxOffset, next)))
 
+  // Moves to the next card every 10 seconds and starts again after the last one.
+  // Paused while the pointer is over the section or when every service is shown.
+  useEffect(() => {
+    if (showAll || paused || maxOffset === 0 || prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setOffset((value) => (Math.min(value, maxOffset) >= maxOffset ? 0 : value + 1)), 10000)
+    return () => clearInterval(timer)
+  }, [showAll, paused, maxOffset, offset])
+
+  const toggleAll = () => {
+    setShowAll((value) => !value)
+    setOffset(0)
+  }
+
   return (
-    <section id="services" className="relative bg-[#f6f8fc] py-[80px] lg:py-[96px]">
+    <section
+      id="services"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      className="relative bg-[#f6f8fc] py-[56px] lg:py-[64px]"
+    >
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-start">
@@ -516,51 +542,63 @@ export default function ServicesSection() {
               Everything you need to <span className="text-[#2457ff]">get found and get calls.</span>
             </SectionTitle>
           </div>
-          <div className="flex shrink-0 gap-3">
-            <button
-              type="button"
-              onClick={() => go(current - 1)}
-              disabled={current === 0}
-              aria-label="Previous services"
-              className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
-            >
-              <img alt="" src={imgIcon} className="size-[18px]" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(current + 1)}
-              disabled={current >= maxOffset}
-              aria-label="Next services"
-              className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
-            >
-              <img alt="" src={imgIcon1} className="size-[18px]" />
-            </button>
-          </div>
+          {!showAll && (
+            <div className="flex shrink-0 gap-3">
+              <button
+                type="button"
+                onClick={() => go(current - 1)}
+                disabled={current === 0}
+                aria-label="Previous services"
+                className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
+              >
+                <img alt="" src={imgIcon} className="size-[18px]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(current + 1)}
+                disabled={current >= maxOffset}
+                aria-label="Next services"
+                className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
+              >
+                <img alt="" src={imgIcon1} className="size-[18px]" />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div ref={viewportRef} className="mt-[44px] overflow-hidden px-[2px] pt-2 pb-7">
-          <div
-            ref={trackRef}
-            className="flex gap-[20px] transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(${-current * step}px)` }}
-          >
+        {showAll ? (
+          <div className="mt-[44px] grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <ServiceCard key={service.title} {...service} />
+              <ServiceCard key={service.title} fluid {...service} />
             ))}
           </div>
-        </div>
+        ) : (
+          <div ref={viewportRef} className="mt-[44px] overflow-hidden px-[2px] pt-2 pb-7">
+            <div
+              ref={trackRef}
+              className="flex gap-[20px] transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(${-current * step}px)` }}
+            >
+              {list.map((service) => (
+                <ServiceCard key={service.title} {...service} />
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-7 flex justify-center">
-          <Button variant="outline">See all services</Button>
+          <Button variant="outline" onClick={toggleAll}>
+            {showAll ? 'Show fewer services' : 'See all services'}
+          </Button>
         </div>
       </Container>
     </section>
   )
 }
 
-function ServiceCard({ icon, title, text, art }) {
+function ServiceCard({ icon, title, text, art, fluid = false }) {
   return (
-    <div className="relative flex w-[424px] max-w-[85vw] shrink-0 flex-col rounded-[24px] bg-white px-[12px] pt-[12px] pb-[28px] drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] transition duration-300 ease-out hover:-translate-y-1.5">
+    <div className={`relative flex ${fluid ? 'w-full' : 'w-[424px] max-w-[85vw]'} shrink-0 flex-col rounded-[24px] bg-white px-[12px] pt-[12px] pb-[28px] drop-shadow-[0px_6px_10px_rgba(11,26,74,0.2)] transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_24px_40px_-18px_rgba(36,87,255,0.4)] hover:ring-1 hover:ring-[rgba(36,87,255,0.35)]`}>
       <ScaleToFit width={400} height={260} className="rounded-[18px]">
         {art}
       </ScaleToFit>
