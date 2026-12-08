@@ -33,8 +33,8 @@ export default function FreeReview({ lead, updateLead }) {
         }}
       />
 
-      <Container className="relative grid gap-12 lg:grid-cols-[600px_640px] lg:items-start lg:justify-between lg:gap-[72px]">
-        <div className="flex flex-col items-start">
+      <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:items-start lg:justify-between lg:gap-[72px]">
+        <div className="flex min-w-0 flex-col items-start">
           <div className="flex items-center gap-[10px]">
             <span aria-hidden className="h-[2px] w-[18px] shrink-0 rounded-[2px] bg-gradient-to-r from-[#8fb0ff] to-[#25c4ff]" />
             <p className="text-[13px] font-semibold tracking-[1.04px] whitespace-nowrap text-[#8fb0ff] uppercase">
@@ -44,7 +44,7 @@ export default function FreeReview({ lead, updateLead }) {
           <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] text-white sm:text-[44px] lg:text-[54px] lg:leading-[58.32px] lg:tracking-[-1.35px]">
             Let us look at your website. <span className="text-[#8fb0ff]">It is free.</span>
           </h2>
-          <p className="pt-[18px] text-[17px] leading-[28.8px] text-[rgba(255,255,255,0.75)] lg:w-[520px] lg:text-[18px]">
+          <p className="pt-[18px] text-[17px] leading-[28.8px] text-[rgba(255,255,255,0.75)] lg:max-w-[520px] lg:text-[18px]">
             Tell us about your business. We check your website, your Google listing and your competitors. Then we show
             you what to fix.
           </p>
