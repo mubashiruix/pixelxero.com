@@ -17,7 +17,7 @@ const people = [
   { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', linkedin: 'https://www.linkedin.com/in/rehanchanofficial/' },
   { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', linkedin: 'https://www.linkedin.com/in/mudassarwebdeveloper/' },
   { photo: imgDaniel, name: 'Daniel Brooks', role: 'SEO & Content Lead' },
-  { photo: imgJessica, name: 'Jessica Miller', role: 'Client Success Manager' },
+  { photo: imgJessica, name: 'Jessica Miller', role: 'Client Success Manager' },
 ]
 
 // Card layout per position. Phones: one person at a time, photo above text (see the carousel below).

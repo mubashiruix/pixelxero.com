@@ -178,7 +178,7 @@ const services = [
   },
   {
     icon: imgIcon8,
-    title: 'Conversion rate optimization',
+    title: 'Conversion rate optimization',
     text: 'We fix what stops visitors from calling, so more of them become customers.',
     art: (
       <div className="flex h-[260px] w-full shrink-0 items-center justify-center overflow-clip rounded-[18px] px-[22px]" style={mockBg}>
@@ -493,7 +493,7 @@ const services = [
 ]
 
 // The most popular services are shown first; the rest appear when "See all services" is pressed.
-const featuredTitles = ['Website design', 'Local SEO', 'Landing page design', 'Conversion rate optimization']
+const featuredTitles = ['Website design', 'Local SEO', 'Landing page design', 'Conversion rate optimization']
 const featured = services.filter((service) => featuredTitles.includes(service.title))
 
 // These cards show a full picture, so the picture fills the box. The other cards are UI widgets and keep their shape.

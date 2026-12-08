@@ -44,7 +44,7 @@ export default function AuditCta({ lead, updateLead }) {
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)] lg:items-start lg:justify-between">
             <div className="flex flex-col items-start lg:pt-[37px]">
               <h2 className="text-[36px] leading-[1.08] font-semibold tracking-[-0.025em] text-white sm:text-[46px] sm:leading-[49.68px] sm:tracking-[-1.15px]">
-                Find out what is costing you customers.
+                Find out what is costing you&nbsp;customers.
               </h2>
               <p className="pt-[14px] text-[18px] leading-[27.9px] text-[rgba(255,255,255,0.82)] lg:max-w-[480px]">
                 Send us your website. We check it against your top competitors and send you a clear, simple plan.
