@@ -1,4 +1,18 @@
 import imgImageRoofing from '../../assets/images/figma/ffe23.webp'
+import imgHvacHeating from '../../assets/images/figma/65103.webp'
+import imgPlumbing from '../../assets/images/figma/b8e0f.webp'
+import imgDentists from '../../assets/images/figma/87462.webp'
+import imgMedSpas from '../../assets/images/figma/b4e79.webp'
+import imgLawFirms from '../../assets/images/figma/9b6f1.webp'
+import imgRemodelers from '../../assets/images/figma/1c807.webp'
+import imgSeniorHomeCare from '../../assets/images/figma/094a1.webp'
+import imgConstruction from '../../assets/images/figma/1e9bb.webp'
+import imgTruckDispatch from '../../assets/images/figma/84cee.webp'
+import imgRealEstate from '../../assets/images/figma/8ccea.webp'
+import imgHealthCare from '../../assets/images/figma/a2f1b.webp'
+import imgFitness from '../../assets/images/figma/b110a.webp'
+import imgFoodRestaurants from '../../assets/images/figma/76217.webp'
+import imgEcommerce from '../../assets/images/figma/5e0e2.webp'
 import imgIcon from '../../assets/images/figma/033ae.svg'
 import imgIcon1 from '../../assets/images/figma/f73be.svg'
 import imgIcon2 from '../../assets/images/figma/c6117.svg'
@@ -21,7 +35,7 @@ import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
 
 const pills = [
-  { icon: imgIcon, label: 'Roofing', active: true },
+  { icon: imgIcon, label: 'Roofing' },
   { icon: imgIcon1, label: 'HVAC & heating' },
   { icon: imgIcon2, label: 'Plumbing' },
   { icon: imgIcon3, label: 'Dentists' },
@@ -38,13 +52,107 @@ const pills = [
   { icon: imgIcon14, label: 'Ecommerce' },
 ]
 
-const roofingPoints = ['Free inspection button on every page', 'Pages for each town you serve', 'Photos of your finished roofs']
+// Content for each industry shown in the panel below the pills.
+const industryDetails = {
+  Roofing: {
+    image: imgImageRoofing,
+    title: 'More roof jobs, from your own town.',
+    points: ['Free inspection button on every page', 'Pages for each town you serve', 'Photos of your finished roofs'],
+    cta: 'Get a plan for roofing',
+  },
+  'HVAC & heating': {
+    image: imgHvacHeating,
+    title: 'More AC and heating calls, from your own town.',
+    points: ['Book-a-service button on every page', 'Pages for each area you cover', 'Seasonal offers and an emergency call button'],
+    cta: 'Get a plan for HVAC',
+  },
+  Plumbing: {
+    image: imgPlumbing,
+    title: 'Emergency plumbing calls, from people nearby.',
+    points: ['24/7 emergency call button on every page', 'Pages for each service area', 'Reviews and before-and-after photos'],
+    cta: 'Get a plan for plumbing',
+  },
+  Dentists: {
+    image: imgDentists,
+    title: 'More new patients, from your own neighborhood.',
+    points: ['Online booking on the first screen', 'Pages for each treatment you offer', 'Patient reviews and team photos'],
+    cta: 'Get a plan for your practice',
+  },
+  'Med spas': {
+    image: imgMedSpas,
+    title: 'More bookings for your med spa, from local clients.',
+    points: ['Booking button and treatment menu up front', 'Pages for each service and offer', 'Before-and-after gallery with client consent'],
+    cta: 'Get a plan for your med spa',
+  },
+  'Law firms': {
+    image: imgLawFirms,
+    title: 'More consultations from people who need a lawyer now.',
+    points: ['Free consultation form on every page', 'Practice-area pages that rank locally', 'Clear attorney bios and case results'],
+    cta: 'Get a plan for your firm',
+  },
+  Remodelers: {
+    image: imgRemodelers,
+    title: 'More project quotes from homeowners near you.',
+    points: ['Quote request form on the first screen', 'Project galleries for each type of job', 'Local pages for every town you serve'],
+    cta: 'Get a plan for remodeling',
+  },
+  'Senior & home care': {
+    image: imgSeniorHomeCare,
+    title: 'More families finding care they can trust.',
+    points: ['Call button and care options up front', 'Pages for each care service and area', 'Caregiver profiles and client reviews'],
+    cta: 'Get a plan for home care',
+  },
+  Construction: {
+    image: imgConstruction,
+    title: 'More bids won from local builders and owners.',
+    points: ['Bid request form on every page', 'Project pages that show your work', 'Local search pages for each city'],
+    cta: 'Get a plan for construction',
+  },
+  'Truck dispatch': {
+    image: imgTruckDispatch,
+    title: 'More dispatch clients from fleets in your area.',
+    points: ['Demo request button on every page', 'Service pages for each lane and region', 'Clear pricing and onboarding steps'],
+    cta: 'Get a plan for dispatch',
+  },
+  'Real estate': {
+    image: imgRealEstate,
+    title: 'More buyer and seller leads from your own market.',
+    points: ['Home valuation form on the first screen', 'Neighborhood pages with local listings', 'Agent profiles and sold-home results'],
+    cta: 'Get a plan for real estate',
+  },
+  'Health care': {
+    image: imgHealthCare,
+    title: 'More patients booking appointments online.',
+    points: ['Online booking and insurance details up front', 'Pages for each service and location', 'Clear team bios and patient reviews'],
+    cta: 'Get a plan for your clinic',
+  },
+  Fitness: {
+    image: imgFitness,
+    title: 'More members joining from your neighborhood.',
+    points: ['Free trial button on every page', 'Class schedule and pricing pages', 'Trainer profiles and member stories'],
+    cta: 'Get a plan for your gym',
+  },
+  'Food & restaurants': {
+    image: imgFoodRestaurants,
+    title: 'More diners finding your menu and booking a table.',
+    points: ['Online menu and reservation button up front', 'Local pages for ordering and delivery', 'Photos and reviews that make people hungry'],
+    cta: 'Get a plan for your restaurant',
+  },
+  Ecommerce: {
+    image: imgEcommerce,
+    title: 'More online sales from shoppers ready to buy.',
+    points: ['Product pages that answer questions fast', 'Clear checkout and shipping information', 'Collections built to be found in search'],
+    cta: 'Get a plan for your store',
+  },
+}
 
 // The most common industries are shown first; the rest appear when "View more" is pressed.
 const featuredCount = 5
 
 export default function Industries() {
   const [showAll, setShowAll] = useState(false)
+  const [selected, setSelected] = useState('Roofing')
+  const detail = industryDetails[selected]
   const visiblePills = showAll ? pills : pills.slice(0, featuredCount)
 
   return (
@@ -66,6 +174,8 @@ export default function Industries() {
                 <IndustryPill
                   key={pill.label}
                   {...pill}
+                  active={pill.label === selected}
+                  onSelect={() => setSelected(pill.label)}
                   className={entering ? 'pill-in' : ''}
                   style={entering ? { animationDelay: `${(index - featuredCount) * 70}ms` } : undefined}
                 />
@@ -80,25 +190,27 @@ export default function Industries() {
         <div
           className="relative mt-9 flex min-h-[520px] overflow-clip rounded-[32px] shadow-[0px_40px_70px_-40px_rgba(11,26,74,0.7)]"
         >
-          <img loading="lazy" decoding="async" alt="" src={imgImageRoofing} className="absolute inset-0 size-full object-cover" />
+          <img key={selected} loading="lazy" decoding="async" alt="" src={detail.image} className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[20%] from-[rgba(6,16,46,0.05)] to-[82%] to-[rgba(6,16,46,0.9)]" />
 
           <div className="relative flex w-full flex-col items-start justify-end px-6 pt-[140px] pb-10 sm:px-11">
-            <span className="flex h-[30px] items-center rounded-full bg-[rgba(255,255,255,0.18)] px-[14px] text-[13px] font-semibold text-white">
-              Roofing
-            </span>
-            <h3 className="max-w-[560px] pt-4 text-[32px] leading-[40px] font-semibold tracking-[-1px] text-white sm:text-[40px] sm:leading-[44px]">
-              More roof jobs, from your own town.
-            </h3>
-            <ul className="flex flex-col gap-[10px] pt-[18px] pb-[26px]">
-              {roofingPoints.map((item) => (
-                <li key={item} className="flex items-center gap-[10px] text-[17px] text-white">
-                  <img loading="lazy" decoding="async" alt="" src={imgIcon15} className="size-[15px] shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Button href="#free-audit">Get a plan for roofing</Button>
+            <div key={selected} className="panel-in flex flex-col items-start">
+              <span className="flex h-[30px] items-center rounded-full bg-[rgba(255,255,255,0.18)] px-[14px] text-[13px] font-semibold text-white">
+                {selected}
+              </span>
+              <h3 className="max-w-[560px] pt-4 text-[32px] leading-[40px] font-semibold tracking-[-1px] text-white sm:text-[40px] sm:leading-[44px]">
+                {detail.title}
+              </h3>
+              <ul className="flex flex-col gap-[10px] pt-[18px] pb-[26px]">
+                {detail.points.map((item) => (
+                  <li key={item} className="flex items-center gap-[10px] text-[17px] text-white">
+                    <img alt="" src={imgIcon15} className="size-[15px] shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href="#free-audit">{detail.cta}</Button>
+            </div>
           </div>
         </div>
       </Container>
@@ -106,12 +218,15 @@ export default function Industries() {
   )
 }
 
-function IndustryPill({ icon, label, active = false, className = '', style }) {
+function IndustryPill({ icon, label, active = false, className = '', style, onSelect }) {
   return (
-    <div
+    <button
+      type="button"
       data-reveal
+      aria-pressed={active}
+      onClick={onSelect}
       style={style}
-      className={`relative flex h-[52px] items-center gap-[10px] shrink-0 rounded-full pr-[20px] pl-[8px] ${liftClass} ${
+      className={`relative flex h-[52px] items-center gap-[10px] shrink-0 cursor-pointer rounded-full pr-[20px] pl-[8px] ${liftClass} ${
         active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'
       } ${className}`}
     >
@@ -129,6 +244,6 @@ function IndustryPill({ icon, label, active = false, className = '', style }) {
         <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px]" />
       </div>
       <p className={`text-[16px] font-semibold whitespace-nowrap ${active ? 'text-white' : 'text-[#3b4460]'}`}>{label}</p>
-    </div>
+    </button>
   )
 }
