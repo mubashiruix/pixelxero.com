@@ -580,7 +580,7 @@ export default function ServicesSection() {
             ))}
           </div>
         ) : (
-          <div ref={viewportRef} className="mt-[44px] hidden overflow-hidden px-[2px] pt-2 pb-7 md:block">
+          <div ref={viewportRef} className="mt-[44px] hidden overflow-hidden px-[10px] pt-2 pb-7 md:block">
             <div
               ref={trackRef}
               className="flex gap-[20px] transition-transform duration-500 ease-out"
