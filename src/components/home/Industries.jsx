@@ -192,7 +192,7 @@ export default function Industries() {
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md">
-          <div className="grid w-full grid-cols-2 gap-[10px] md:flex md:w-auto md:flex-wrap md:justify-center md:gap-x-3 md:gap-y-[10px]">
+          <div className="grid w-full grid-cols-1 gap-[10px] md:flex md:w-auto md:flex-wrap md:justify-center md:gap-x-3 md:gap-y-[10px]">
             {visiblePills.map((pill, index) => {
               const entering = showAll && index >= featuredCount
               return (
