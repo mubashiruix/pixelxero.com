@@ -192,7 +192,7 @@ export default function Industries() {
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md">
-          <div className="-mx-5 flex w-[calc(100%+40px)] gap-x-3 md:w-auto gap-y-[10px] overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+          <div className="grid w-full grid-cols-2 gap-[10px] md:flex md:w-auto md:flex-wrap md:justify-center md:gap-x-3 md:gap-y-[10px]">
             {visiblePills.map((pill, index) => {
               const entering = showAll && index >= featuredCount
               return (
@@ -251,7 +251,7 @@ function IndustryPill({ icon, label, active = false, className = '', style, onSe
       aria-pressed={active}
       onClick={onSelect}
       style={style}
-      className={`relative flex h-[52px] items-center gap-[10px] shrink-0 cursor-pointer rounded-full pr-[20px] pl-[8px] ${liftClass} ${
+      className={`relative flex min-h-[52px] w-full min-w-0 items-center gap-[8px] cursor-pointer rounded-full py-[6px] pr-[12px] pl-[6px] md:h-[52px] md:w-auto md:shrink-0 md:gap-[10px] md:py-0 md:pr-[20px] md:pl-[8px] ${liftClass} ${
         active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'
       } ${className}`}
     >
@@ -268,7 +268,7 @@ function IndustryPill({ icon, label, active = false, className = '', style, onSe
       >
         <img loading="lazy" decoding="async" alt="" src={icon} className={`size-[20px] ${active ? 'brightness-0 invert' : ''}`} />
       </div>
-      <p className={`text-[16px] font-semibold whitespace-nowrap ${active ? 'text-white' : 'text-[#3b4460]'}`}>{label}</p>
+      <p className={`min-w-0 text-[15px] leading-[1.2] font-semibold md:text-[16px] md:whitespace-nowrap ${active ? 'text-white' : 'text-[#3b4460]'}`}>{label}</p>
     </button>
   )
 }
