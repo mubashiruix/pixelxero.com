@@ -80,7 +80,7 @@ export default function Reviews() {
         </div>
       </Container>
 
-      <div className="relative mt-10 h-[580px] lg:h-[600px]">
+      <div className="relative mt-10 h-[640px] xl:h-[600px]">
         {reviews.map((review, index) => (
           <ReviewCard
             key={review.name}
