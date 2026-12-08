@@ -142,8 +142,8 @@ export default function WebsiteShowcase() {
         </div>
 
         <div className="mt-11 flex flex-col overflow-clip rounded-[30px] bg-white shadow-[0px_40px_70px_-50px_rgba(11,26,74,0.5)] ring-1 ring-[rgba(11,20,48,0.09)] lg:h-[540px] lg:flex-row">
-          <div className="relative h-[320px] shrink-0 overflow-clip sm:h-[400px] lg:h-auto lg:w-[820px]" style={panelBackground}>
-            <div className="absolute inset-x-4 top-4 bottom-4 flex flex-col overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.25)] lg:inset-auto lg:top-[32px] lg:left-[44px] lg:h-[484px] lg:w-[732px]">
+          <div className="relative h-[320px] shrink-0 overflow-clip sm:h-[400px] lg:h-auto lg:min-w-0 lg:flex-1" style={panelBackground}>
+            <div className="absolute inset-x-4 top-4 bottom-4 flex flex-col overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.25)] lg:inset-[32px] lg:h-auto lg:w-auto">
               <div className="flex h-[30px] shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-3">
                 <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
                 <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -155,12 +155,12 @@ export default function WebsiteShowcase() {
                 </div>
               </div>
               <div className="relative min-h-0 flex-1">
-                <img loading="lazy" decoding="async" alt="" src={project.image} className="absolute inset-0 size-full object-cover object-top" />
+                <img loading="lazy" decoding="async" alt="" src={project.image} className="absolute inset-0 size-full object-contain object-top" />
               </div>
             </div>
           </div>
 
-          <div ref={featuredRef} className="flex flex-1 flex-col p-6 sm:p-10 lg:w-[492px] lg:flex-none lg:p-[44px]">
+          <div ref={featuredRef} className="flex flex-1 flex-col p-6 sm:p-10 lg:w-[380px] lg:flex-none lg:p-[32px] xl:w-[492px] xl:p-[44px]">
             <div className="flex items-center gap-[14px]">
               <div className="flex size-[52px] shrink-0 items-center justify-center rounded-[14px] bg-[#eef3ff]">
                 <img loading="lazy" decoding="async" alt="" src={imgIcon2} className="size-[22px]" />

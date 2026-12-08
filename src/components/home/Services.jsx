@@ -39,7 +39,7 @@ const services = [
     text: 'A fast website that works on phones. It shows what you do and makes it easy to call you.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-0 left-0 flex h-[278px] w-[400px] flex-col items-start overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.6)]">
+        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.6)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -50,7 +50,7 @@ const services = [
               </div>
             </div>
           </div>
-          <div className="relative h-[248px] w-full shrink-0">
+          <div className="relative h-[210px] w-full shrink-0">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedByPixelXero} />
           </div>
         </div>
@@ -131,7 +131,7 @@ const services = [
     text: 'We help you rank higher on Google for the words your customers type.',
     art: (
       <div className="flex h-[260px] w-full shrink-0 items-center justify-center overflow-clip rounded-[18px] px-[22px]" style={mockBg}>
-        <div className="flex w-[356px] flex-col items-start rounded-[14px] bg-white px-[16px] py-[14px] shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
+        <div className="flex h-[240px] w-[356px] flex-col items-start justify-center overflow-clip rounded-[14px] bg-white px-[16px] py-[14px] shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
           <div className="flex h-[34px] w-full items-center gap-[8px] rounded-[999px] px-[12px]">
             <div className="relative size-[16px] shrink-0">
               <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon5} />
@@ -158,7 +158,7 @@ const services = [
     text: 'One focused page for one offer. Built to turn a click into a call or a quote request.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[28px] left-[24px] flex h-[240px] w-[376px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
+        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -182,7 +182,7 @@ const services = [
     text: 'We fix what stops visitors from calling, so more of them become customers.',
     art: (
       <div className="flex h-[260px] w-full shrink-0 items-center justify-center overflow-clip rounded-[18px] px-[22px]" style={mockBg}>
-        <div className="flex w-[356px] flex-col items-start rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
+        <div className="flex h-[240px] w-[356px] flex-col items-start justify-center overflow-clip rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
           <div className="flex w-full items-start justify-between">
             <div className="flex w-[127px] flex-col items-start">
               <p className="text-[11.5px] whitespace-nowrap text-[#5a6482]">Visitors who call</p>
@@ -222,7 +222,7 @@ const services = [
     text: 'People now ask AI who to call. We help your business get named in those answers.',
     art: (
       <div className="flex h-[260px] w-full shrink-0 items-center justify-center overflow-clip rounded-[18px] px-[22px]" style={mockBg}>
-        <div className="flex w-[356px] flex-col items-start rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
+        <div className="flex h-[240px] w-[356px] flex-col items-start justify-center overflow-clip rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
           <div className="flex w-full items-center gap-[8px] rounded-[999px] bg-[#f2f5fb] px-[12px] py-[0] h-[34px]">
             <div className="size-[8px] rounded-[4px] bg-[#9db3e8]" />
             <p className="text-[12.5px] whitespace-nowrap text-[#3b4460]">Best roofer near me in Dallas?</p>
@@ -271,7 +271,7 @@ const services = [
     text: 'Ads, social media and email that bring you new leads every month.',
     art: (
       <div className="flex h-[260px] w-full shrink-0 items-center justify-center overflow-clip rounded-[18px] px-[22px]" style={mockBg}>
-        <div className="flex w-[356px] flex-col items-start rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
+        <div className="flex h-[240px] w-[356px] flex-col items-start justify-center overflow-clip rounded-[14px] bg-white px-[16px] py-[14px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
           <div className="flex w-full items-start gap-[6px]">
             <div className="flex flex-col items-start rounded-[999px] bg-[#e3ecff] px-[10px] py-[4px]">
               <p className="text-[11.5px] font-semibold whitespace-nowrap text-[#2457ff]">All</p>
@@ -283,13 +283,13 @@ const services = [
             ))}
           </div>
           <div className="flex h-[37px] w-[324px] items-center gap-[10px] pt-[16px] pb-[6px]">
-            <div className="flex w-[66px] flex-col items-start">
+            <div className="flex w-[66px] shrink-0 flex-col items-start">
               <p className="text-[12.5px] font-semibold whitespace-nowrap text-[#0b1430]">Google Ads</p>
             </div>
             <div className="flex w-[47px] flex-col items-start">
               <p className="text-[12.5px] whitespace-nowrap text-[#5a6482]">38 leads</p>
             </div>
-            <div className="h-[8px] w-[253px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
+            <div className="h-[8px] w-[191px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
           </div>
           <div className="flex w-full items-center gap-[10px] py-[6px]">
             <div className="flex w-[90px] flex-col items-start">
@@ -298,7 +298,7 @@ const services = [
             <div className="flex w-[52px] flex-col items-start">
               <p className="text-[12.5px] whitespace-nowrap text-[#5a6482]">21 leads</p>
             </div>
-            <div className="h-[8px] w-[149px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
+            <div className="h-[8px] w-[115px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
           </div>
           <div className="flex w-full items-center gap-[10px] py-[6px]">
             <div className="flex w-[90px] flex-col items-start">
@@ -307,7 +307,7 @@ const services = [
             <div className="flex w-[52px] flex-col items-start">
               <p className="text-[12.5px] whitespace-nowrap text-[#5a6482]">12 leads</p>
             </div>
-            <div className="h-[8px] w-[91px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
+            <div className="h-[8px] w-[69px] shrink-0 rounded-[99px] bg-gradient-to-r from-[#8faeff] to-[#4f7bff]" />
           </div>
           <div className="flex w-full flex-col items-center pt-[6px]">
             <div className="flex w-full items-center justify-between border-t-[0.667px] border-dashed border-[#dce3f1] pt-[10px]">
@@ -325,7 +325,7 @@ const services = [
     text: 'We host your site, keep it safe and updated, and fix problems fast.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[25.83px] left-[20px] flex w-[360px] flex-col items-start rounded-[14px] bg-white px-[16px] pt-[14px] pb-[8px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.5)]">
+        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[14px] bg-white px-[16px] pt-[14px] pb-[8px] drop-shadow-[0px_20px_20px_rgba(11,26,74,0.5)]">
           <div className="flex w-full items-center justify-between border-b-[0.667px] border-[#eef0f4] pb-[8px]">
             <p className="text-[14.5px] font-bold whitespace-nowrap text-[#0b1430]">Website health</p>
             <div className="flex items-center gap-[6px] rounded-[999px] bg-[#e6f4ea] px-[10px] py-[4px]">
@@ -366,17 +366,6 @@ const services = [
               <p className="text-[12px] whitespace-nowrap text-[#5f6368]">No problems found</p>
             </div>
           </div>
-          <div className="flex w-full items-center gap-[12px] py-[9px]">
-            <div className="flex size-[24px] shrink-0 items-center justify-center rounded-[12px] bg-[#e6f4ea]">
-              <div className="relative size-[12px] shrink-0">
-                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
-              </div>
-            </div>
-            <div className="flex w-[128px] shrink-0 flex-col items-start">
-              <p className="text-[13px] font-bold whitespace-nowrap text-[#0b1430]">Updates</p>
-              <p className="text-[12px] whitespace-nowrap text-[#5f6368]">Everything is up to date</p>
-            </div>
-          </div>
         </div>
       </div>
     ),
@@ -387,7 +376,7 @@ const services = [
     text: 'Custom design and clean code, built around your brand and your customers.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[28px] left-[24px] flex h-[240px] w-[376px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
+        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -421,19 +410,19 @@ const services = [
     text: 'Short videos of your work and your team. They build trust before the first call.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-0 left-0 h-[260px] w-[400px]">
+        <div className="absolute top-[10px] left-[22px] h-[240px] w-[356px] overflow-clip rounded-[14px]">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover" src={imgContainer} />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(11,20,48,0.7)] to-[rgba(11,20,48,0.3)]" />
           </div>
-          <div className="absolute top-[100px] left-[170px] flex size-[60px] items-center justify-center overflow-clip rounded-[30px] bg-[rgba(79,123,255,0.9)] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.22)]">
+          <div className="absolute top-[90px] left-[148px] flex size-[60px] items-center justify-center overflow-clip rounded-[30px] bg-[rgba(79,123,255,0.9)] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.22)]">
             <div className="flex items-start pl-[3px]">
               <div className="relative size-[22px] shrink-0">
                 <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none" src={imgIcon14} />
               </div>
             </div>
           </div>
-          <div className="absolute top-[228.83px] left-[20px] flex w-[360px] items-center gap-[10px]">
+          <div className="absolute top-[200px] left-[20px] flex w-[316px] items-center gap-[10px]">
             <div className="h-[4px] min-w-px flex-[326_0_0] rounded-[99px] bg-gradient-to-r from-[38%] from-white to-[38%] to-[rgba(255,255,255,0.35)]" />
             <p className="text-[11.5px] whitespace-nowrap text-white">0:24</p>
           </div>

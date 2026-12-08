@@ -38,7 +38,7 @@ export default function Faq() {
 
   return (
     <section className="bg-[#eef3ff] py-[80px] lg:py-[96px]">
-      <Container className="grid gap-12 lg:grid-cols-[430px_810px] lg:justify-between lg:gap-[72px]">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:justify-between lg:gap-[72px]">
         <div className="flex flex-col items-start">
           <Eyebrow>FAQ</Eyebrow>
           <SectionTitle className="max-w-[430px] pt-4">

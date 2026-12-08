@@ -49,7 +49,7 @@ export default function Footer() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[314px_209px_209px_209px_209px]">
+        <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
           <div className="col-span-2 flex flex-col items-start lg:col-span-1">
             <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
             <p className="max-w-[320px] pt-4 text-[15px] leading-[24.75px] text-[rgba(255,255,255,0.62)]">
