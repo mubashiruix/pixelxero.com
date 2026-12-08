@@ -35,7 +35,12 @@ const placements = {
 export default function Reviews() {
   const [active, setActive] = useState(0)
   const viewportWidth = useWindowWidth()
-  const centerWidth = Math.min(420, viewportWidth - 40)
+  // The centre card is narrower on tablets so the side cards have room beside it.
+  const centerWidth = viewportWidth < 768 ? Math.min(420, viewportWidth - 40) : viewportWidth < 1024 ? 340 : 420
+  // Phones keep the cards at the screen edges. From tablets up, pull the side cards in so they stay on screen.
+  // The side cards shrink as the screen narrows so they clear the centre card.
+  const sideScale = viewportWidth < 768 ? 0.86 : viewportWidth < 1024 ? 0.6 : viewportWidth < 1280 ? 0.74 : 0.86
+  const spread = viewportWidth < 768 ? centerWidth : Math.min(420, viewportWidth / 2 - sideScale * 190 - 14)
 
   return (
     <section className="relative overflow-hidden bg-[#f4f6fb] py-[80px] lg:py-[96px]">
@@ -81,8 +86,9 @@ export default function Reviews() {
             key={review.name}
             review={review}
             position={getPosition(index, active, reviews.length)}
-            spread={centerWidth}
+            spread={spread}
             centerWidth={centerWidth}
+            sideScale={sideScale}
             onSelect={() => setActive(index)}
           />
         ))}
@@ -91,7 +97,7 @@ export default function Reviews() {
           type="button"
           onClick={() => setActive((active - 1 + reviews.length) % reviews.length)}
           aria-label="Previous review"
-          className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_-_254px)]`}
+          className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_-_254px)]`}
         >
           <img loading="lazy" decoding="async" alt="" src={imgPrevArrow} className="size-[18px]" />
         </button>
@@ -99,7 +105,7 @@ export default function Reviews() {
           type="button"
           onClick={() => setActive((active + 1) % reviews.length)}
           aria-label="Next review"
-          className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_+_214px)]`}
+          className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_+_214px)]`}
         >
           <img loading="lazy" decoding="async" alt="" src={imgNextArrow} className="size-[18px]" />
         </button>
@@ -121,8 +127,9 @@ function getPosition(index, active, total) {
   return 'hidden'
 }
 
-function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
-  const { dir, scale, opacity, zIndex } = placements[position]
+function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect }) {
+  const { dir, opacity, zIndex } = placements[position]
+  const scale = position === 'left' || position === 'right' ? sideScale : placements[position].scale
   const isCenter = position === 'center'
   const initials = review.name
     .split(' ')
