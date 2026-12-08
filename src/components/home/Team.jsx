@@ -15,6 +15,25 @@ const people = [
   { photo: imgJessica, name: 'Jessica Miller', role: 'Client Success Manager' },
 ]
 
+// Card layout per position. Phones: two columns, the last card spans both and sits photo-beside-text.
+// Tablets (6 columns): three cards on top, then two wider cards side by side, photo-beside-text.
+// Desktops (5 columns): every card stacked, photo above text.
+function layoutFor(index) {
+  if (index < 3) return { span: 'flex-col md:col-span-2 xl:col-span-1', photo: '', text: 'px-[6px] pt-[14px]' }
+  if (index === 3) {
+    return {
+      span: 'flex-col md:col-span-3 md:flex-row md:items-center xl:col-span-1 xl:flex-col xl:items-stretch',
+      photo: 'md:w-[44%] xl:w-full',
+      text: 'px-[6px] pt-[14px] md:flex-1 md:px-0 md:pt-0 md:pl-[16px] xl:flex-none xl:px-[6px] xl:pt-[14px]',
+    }
+  }
+  return {
+    span: 'col-span-2 flex-row items-center md:col-span-3 md:flex-row xl:col-span-1 xl:flex-col xl:items-stretch',
+    photo: 'w-[44%] md:w-[44%] xl:w-full',
+    text: 'flex-1 pl-[16px] md:pl-[16px] md:pt-0 xl:flex-none xl:px-[6px] xl:pt-[14px]',
+  }
+}
+
 export default function Team() {
   return (
     <section id="team" className="bg-white py-[80px] lg:py-[96px]">
@@ -26,43 +45,48 @@ export default function Team() {
           </SectionTitle>
         </div>
 
-        {/* Two columns on phones (the fifth card spans both), three on tablets, five on desktop. */}
-        <div className="mt-[44px] grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-[18px]">
+        <div className="mt-[44px] grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6 xl:grid-cols-5 xl:gap-[18px]">
           {people.map((person, index) => {
-            // On phones the last card spans both columns and lays its photo beside the text.
-            const isLast = index === people.length - 1
+            const layout = layoutFor(index)
             return (
-            <div
-              key={person.name}
-              data-reveal
-              className={`group relative rounded-[24px] bg-white p-[10px] pb-5 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#0b1a4a] hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.35)] ${
-                isLast ? 'col-span-2 flex flex-row items-center md:col-span-1 md:flex-col md:items-stretch' : 'flex flex-col'
-              }`}
-            >
-              <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
-              <div className={`relative aspect-[228/262] shrink-0 overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${person.cutout ? 'bg-[#ebf1ff]' : 'bg-[#dce6ff]'} ${isLast ? 'w-[44%] md:w-full' : ''}`}>
-                <img loading="lazy" decoding="async" alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
-                {person.linkedin && (
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${person.name} on LinkedIn`}
-                    className="absolute right-[10px] bottom-[10px] flex size-[34px] items-center justify-center rounded-[10px] bg-white shadow-[0px_4px_10px_rgba(11,26,74,0.25)] transition duration-300 ease-out hover:scale-110"
-                  >
-                    <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[28px]" />
-                  </a>
-                )}
+              <div
+                key={person.name}
+                data-reveal
+                className={`group relative flex rounded-[24px] bg-white p-[10px] pb-5 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#0b1a4a] hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.35)] ${layout.span}`}
+              >
+                <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
+                <div
+                  className={`relative aspect-[228/262] shrink-0 overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${
+                    person.cutout ? 'bg-[#ebf1ff]' : 'bg-[#dce6ff]'
+                  } ${layout.photo}`}
+                >
+                  <img loading="lazy" decoding="async" alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
+                </div>
+
+                <div className={`flex min-w-0 items-start justify-between gap-2 ${layout.text}`}>
+                  <div className="flex min-w-0 flex-col items-start">
+                    <p className="text-[16px] leading-[21px] font-bold text-[#0b1430] transition duration-300 group-hover:text-white sm:text-[17px]">
+                      {person.name}
+                    </p>
+                    <p className="pt-[4px] text-[13.5px] leading-[19px] text-[#5a6378] transition duration-300 group-hover:text-[rgba(255,255,255,0.75)]">
+                      {person.role}
+                    </p>
+                  </div>
+                  {person.linkedin ? (
+                    <a
+                      href={person.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${person.name} on LinkedIn`}
+                      className="shrink-0 rounded-[8px] transition duration-300 ease-out hover:scale-110 group-hover:shadow-[0_0_0_2px_rgba(255,255,255,0.9)]"
+                    >
+                      <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px]" />
+                    </a>
+                  ) : (
+                    <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px] shrink-0" />
+                  )}
+                </div>
               </div>
-              <div className={`flex min-w-0 flex-col items-start ${isLast ? 'flex-1 pl-[16px] md:flex-none md:px-[6px] md:pt-[14px]' : 'px-[6px] pt-[14px]'}`}>
-                <p className="text-[16px] leading-[21px] font-bold text-[#0b1430] transition duration-300 group-hover:text-white sm:text-[17px]">
-                  {person.name}
-                </p>
-                <p className="pt-[4px] text-[13.5px] leading-[19px] text-[#5a6378] transition duration-300 group-hover:text-[rgba(255,255,255,0.75)]">
-                  {person.role}
-                </p>
-              </div>
-            </div>
             )
           })}
         </div>
