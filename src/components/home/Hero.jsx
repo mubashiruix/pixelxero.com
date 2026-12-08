@@ -41,7 +41,7 @@ export default function HeroSection() {
   }, [])
 
   return (
-    <section ref={rootRef} id="top" className="relative overflow-hidden bg-[#06102e] pb-3">
+    <section ref={rootRef} id="top" className="relative overflow-hidden bg-[#06102e]">
       <img alt="" src={imgImage} className="pointer-events-none absolute inset-0 size-full object-cover" />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: heroShade }} />
       <div

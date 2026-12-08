@@ -35,7 +35,7 @@ const industries = [
 // The list is rendered twice so the track can loop seamlessly (see `.industry-track` in index.css).
 export default function IndustryStrip() {
   return (
-    <div data-hero="strip" className="relative h-[220px] overflow-hidden sm:h-[274px]">
+    <div data-hero="strip" className="relative h-[200px] overflow-hidden sm:h-[244px]">
       <div className="industry-track flex h-full w-max items-center">
         {[...industries, ...industries].map((industry, index) => (
           <IndustryCard key={index} aria-hidden={index >= industries.length} {...industry} />
