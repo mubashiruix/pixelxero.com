@@ -625,7 +625,7 @@ function ServiceRow({ icon, title, text, art }) {
 function ServiceCard({ icon, title, text, art, fluid = false }) {
   return (
     <div className={`relative flex ${fluid ? 'w-full' : 'w-[424px] max-w-[85vw] md:w-[calc((100%-20px)/2)] md:max-w-none xl:w-[calc((100%-40px)/3)]'} shrink-0 flex-col rounded-[24px] bg-white px-[12px] pt-[12px] pb-[28px] shadow-[0px_18px_36px_-18px_rgba(11,26,74,0.35),0px_2px_6px_-2px_rgba(11,26,74,0.12)] transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_24px_40px_-18px_rgba(36,87,255,0.4)] hover:ring-1 hover:ring-[rgba(36,87,255,0.35)]`}>
-      <ScaleToFit width={400} height={260} className="rounded-[18px]">
+      <ScaleToFit width={400} height={260} centered className="rounded-[18px]">
         {art}
       </ScaleToFit>
 
