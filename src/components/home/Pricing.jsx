@@ -58,7 +58,7 @@ export default function Pricing() {
             <ul className="mt-[22px] flex flex-1 flex-col gap-3 border-t-[0.667px] border-[rgba(128,140,170,0.25)] pt-[22px]">
               {websiteFeatures.map((item) => (
                 <li key={item} className="flex items-center gap-[10px]">
-                  <img alt="" src={imgCheckWhite} className="size-[13px] shrink-0" />
+                  <img loading="lazy" decoding="async" alt="" src={imgCheckWhite} className="size-[13px] shrink-0" />
                   <span className="text-[15.5px] text-white">{item}</span>
                 </li>
               ))}
@@ -83,7 +83,7 @@ export default function Pricing() {
             <ul className="mt-[22px] flex flex-1 flex-col gap-3 border-t-[0.667px] border-[rgba(128,140,170,0.25)] pt-[22px]">
               {growthFeatures.map((item) => (
                 <li key={item} className="flex items-center gap-[10px]">
-                  <img alt="" src={imgCheckBlue} className="size-[13px] shrink-0" />
+                  <img loading="lazy" decoding="async" alt="" src={imgCheckBlue} className="size-[13px] shrink-0" />
                   <span className="text-[15.5px] text-[#0b1430]">{item}</span>
                 </li>
               ))}
@@ -97,7 +97,7 @@ export default function Pricing() {
         <ul className="mt-[26px] flex flex-wrap justify-center gap-x-[30px] gap-y-3">
           {reassurance.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <img alt="" src={imgCheckSmall} className="size-[13px]" />
+              <img loading="lazy" decoding="async" alt="" src={imgCheckSmall} className="size-[13px]" />
               <span className="text-[14.5px] text-[#5a6378]">{item}</span>
             </li>
           ))}

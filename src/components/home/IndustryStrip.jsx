@@ -1,18 +1,18 @@
-import imgRoofing from '../../assets/images/figma/ffe23.png'
-import imgHvacHeating from '../../assets/images/figma/65103.png'
-import imgPlumbing from '../../assets/images/figma/b8e0f.png'
-import imgDentists from '../../assets/images/figma/87462.png'
-import imgMedSpas from '../../assets/images/figma/b4e79.png'
-import imgLawFirms from '../../assets/images/figma/9b6f1.png'
-import imgRemodelers from '../../assets/images/figma/1c807.png'
-import imgSeniorHomeCare from '../../assets/images/figma/094a1.png'
-import imgConstruction from '../../assets/images/figma/1e9bb.png'
-import imgTruckDispatch from '../../assets/images/figma/84cee.png'
-import imgRealEstate from '../../assets/images/figma/8ccea.png'
-import imgHealthCare from '../../assets/images/figma/a2f1b.png'
-import imgFitness from '../../assets/images/figma/b110a.png'
-import imgFoodRestaurants from '../../assets/images/figma/76217.png'
-import imgEcommerce from '../../assets/images/figma/5e0e2.png'
+import imgRoofing from '../../assets/images/figma/ffe23.webp'
+import imgHvacHeating from '../../assets/images/figma/65103.webp'
+import imgPlumbing from '../../assets/images/figma/b8e0f.webp'
+import imgDentists from '../../assets/images/figma/87462.webp'
+import imgMedSpas from '../../assets/images/figma/b4e79.webp'
+import imgLawFirms from '../../assets/images/figma/9b6f1.webp'
+import imgRemodelers from '../../assets/images/figma/1c807.webp'
+import imgSeniorHomeCare from '../../assets/images/figma/094a1.webp'
+import imgConstruction from '../../assets/images/figma/1e9bb.webp'
+import imgTruckDispatch from '../../assets/images/figma/84cee.webp'
+import imgRealEstate from '../../assets/images/figma/8ccea.webp'
+import imgHealthCare from '../../assets/images/figma/a2f1b.webp'
+import imgFitness from '../../assets/images/figma/b110a.webp'
+import imgFoodRestaurants from '../../assets/images/figma/76217.webp'
+import imgEcommerce from '../../assets/images/figma/5e0e2.webp'
 
 const industries = [
   { image: imgRoofing, title: 'Roofing', tag: 'More calls' },
@@ -51,7 +51,7 @@ function IndustryCard({ image, title, tag, ...rest }) {
       {...rest}
       className="group relative mr-[16px] h-[170px] w-[240px] shrink-0 overflow-hidden rounded-[18px] shadow-[0px_30px_60px_-20px_black] [transform:translateZ(0)] transition duration-300 ease-out hover:-translate-y-1.5 sm:h-[214px] sm:w-[296px]"
     >
-      <img alt="" src={image} className="size-full object-cover transition duration-700 ease-out group-hover:scale-110" />
+      <img loading="lazy" decoding="async" alt="" src={image} className="size-full object-cover transition duration-700 ease-out group-hover:scale-110" />
       <div className="absolute inset-0 bg-gradient-to-b from-[40%] from-[rgba(6,16,46,0)] to-[rgba(6,16,46,0.85)]" />
       <p className="absolute bottom-[16px] left-[18px] text-[17px] font-semibold whitespace-nowrap text-white sm:text-[19px]">
         {title}

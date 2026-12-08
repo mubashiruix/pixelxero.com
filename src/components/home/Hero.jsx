@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import imgImage from '../../assets/images/figma/31ca8.png'
+import imgImage from '../../assets/images/figma/31ca8.webp'
 import imgIcon from '../../assets/images/figma/fcb50.svg'
 import imgIcon1 from '../../assets/images/figma/36713.svg'
 import imgIcon2 from '../../assets/images/figma/f1eb4.svg'

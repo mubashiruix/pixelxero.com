@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import imgImage from '../../assets/images/figma/418f8.png'
+import imgImage from '../../assets/images/figma/418f8.webp'
 import imgIcon from '../../assets/images/figma/db30b.svg'
 import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
@@ -31,7 +31,7 @@ export default function AuditCta({ lead, updateLead }) {
               'linear-gradient(147.47688328795368deg, rgb(23, 52, 142) 7.735%, rgb(15, 35, 104) 54.226%, rgb(8, 18, 63) 92.265%)',
           }}
         >
-          <img alt="" src={imgImage} className="pointer-events-none absolute inset-0 size-full object-cover opacity-30" />
+          <img loading="lazy" decoding="async" alt="" src={imgImage} className="pointer-events-none absolute inset-0 size-full object-cover opacity-30" />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
@@ -52,7 +52,7 @@ export default function AuditCta({ lead, updateLead }) {
               <ul className="flex flex-col gap-[10px] pt-[26px]">
                 {checks.map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <img alt="" src={imgIcon} className="size-[14px] shrink-0" />
+                    <img loading="lazy" decoding="async" alt="" src={imgIcon} className="size-[14px] shrink-0" />
                     <span className="text-[15.5px] text-[rgba(255,255,255,0.88)]">{item}</span>
                   </li>
                 ))}

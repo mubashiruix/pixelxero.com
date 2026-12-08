@@ -51,11 +51,11 @@ export default function Faq() {
             <p className="pt-1 text-[15px] text-[#5a6378]">Talk to the team, not a sales rep.</p>
             <div className="flex gap-[10px] pt-[18px]">
               <div className="relative flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
-                <img alt="" src={imgWhatsApp} className="size-[18px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgWhatsApp} className="size-[18px]" />
                 <p className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">WhatsApp us</p>
               </div>
               <div className="relative flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
-                <img alt="" src={imgEmail} className="size-[18px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgEmail} className="size-[18px]" />
                 <p className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">Email us</p>
               </div>
             </div>
@@ -94,7 +94,7 @@ function FaqItem({ question, answer, open, onToggle }) {
             open ? 'bg-[#2457ff]' : 'bg-[#f4f7ff] group-hover:bg-[#e3eaff]'
           }`}
         >
-          <img alt="" className={`size-[16px] transition duration-300 ${open ? 'rotate-45' : ''}`} src={open ? imgPlus : imgArrow} />
+          <img loading="lazy" decoding="async" alt="" className={`size-[16px] transition duration-300 ${open ? 'rotate-45' : ''}`} src={open ? imgPlus : imgArrow} />
         </div>
       </div>
       {answer && (

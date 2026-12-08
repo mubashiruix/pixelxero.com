@@ -1,8 +1,8 @@
 import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
-import imgRehan from '../../assets/images/figma/1e987.png'
-import imgMudassir from '../../assets/images/figma/0d21d.png'
-import imgDaniel from '../../assets/images/figma/7e55b.png'
-import imgJessica from '../../assets/images/figma/3fdb4.png'
+import imgRehan from '../../assets/images/figma/1e987.webp'
+import imgMudassir from '../../assets/images/figma/0d21d.webp'
+import imgDaniel from '../../assets/images/figma/7e55b.webp'
+import imgJessica from '../../assets/images/figma/3fdb4.webp'
 import imgLinkedIn from '../../assets/images/figma/263bf.svg'
 import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
@@ -35,7 +35,7 @@ export default function Team() {
             >
               <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
               <div className={`relative aspect-[228/262] overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${person.cutout ? 'bg-[#ebf1ff]' : 'bg-[#dce6ff]'}`}>
-                <img alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
+                <img loading="lazy" decoding="async" alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
               </div>
               <div className="flex items-start justify-between px-[6px] pt-[14px]">
                 <div className="flex min-w-0 flex-col items-start">
@@ -52,10 +52,10 @@ export default function Team() {
                     aria-label={`${person.name} on LinkedIn`}
                     className="shrink-0 rounded-[8px] transition duration-300 ease-out hover:scale-110 group-hover:shadow-[0_0_0_2px_rgba(255,255,255,0.9)]"
                   >
-                    <img alt="" src={imgLinkedIn} className="size-[30px]" />
+                    <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px]" />
                   </a>
                 ) : (
-                  <img alt="" src={imgLinkedIn} className="size-[30px] shrink-0" />
+                  <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px] shrink-0" />
                 )}
               </div>
             </div>

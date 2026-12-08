@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import imgRajPatel from '../../assets/images/figma/ca58f.png'
-import imgSarah from '../../assets/images/figma/de5e9.png'
+import imgSarah from '../../assets/images/figma/de5e9.webp'
 import imgAmanda from '../../assets/images/figma/8c8d0.png'
 import imgCarlos from '../../assets/images/figma/reviewer-carlos-martinez.webp'
 import imgDavid from '../../assets/images/figma/reviewer-david-lewis.webp'
@@ -52,7 +52,7 @@ export default function Reviews() {
 
         <div className="mt-[26px] flex flex-wrap items-stretch justify-center gap-[14px]">
           <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
-            <img alt="" src={imgGoogleLogo} className="size-[28px]" />
+            <img loading="lazy" decoding="async" alt="" src={imgGoogleLogo} className="size-[28px]" />
             <div className="flex flex-col items-start">
               <div className="flex items-center gap-2">
                 <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">5.0</p>
@@ -63,7 +63,7 @@ export default function Reviews() {
           </div>
 
           <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
-            <img alt="" src={imgTrustpilotLogo} className="size-[28px] shrink-0 object-contain" />
+            <img loading="lazy" decoding="async" alt="" src={imgTrustpilotLogo} className="size-[28px] shrink-0 object-contain" />
             <div className="flex flex-col items-start">
               <div className="flex items-center gap-2">
                 <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">4.9</p>
@@ -93,7 +93,7 @@ export default function Reviews() {
           aria-label="Previous review"
           className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_-_254px)]`}
         >
-          <img alt="" src={imgPrevArrow} className="size-[18px]" />
+          <img loading="lazy" decoding="async" alt="" src={imgPrevArrow} className="size-[18px]" />
         </button>
         <button
           type="button"
@@ -101,7 +101,7 @@ export default function Reviews() {
           aria-label="Next review"
           className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] lg:top-[calc(50%_-_20px)] lg:bottom-auto lg:left-[calc(50%_+_214px)]`}
         >
-          <img alt="" src={imgNextArrow} className="size-[18px]" />
+          <img loading="lazy" decoding="async" alt="" src={imgNextArrow} className="size-[18px]" />
         </button>
       </div>
 
@@ -149,7 +149,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
           style={{ width: centerWidth }}
         >
           {review.photo ? (
-            <img alt="" src={review.photo} className="absolute inset-0 size-full object-cover" />
+            <img loading="lazy" decoding="async" alt="" src={review.photo} className="absolute inset-0 size-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-[72px] font-bold text-white/85" style={avatarStyle(review.name)}>
               {initials}
@@ -161,7 +161,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
             <p className="text-[13px] whitespace-nowrap text-white/70">{review.role}</p>
           </div>
           <div className="absolute top-[18px] right-[18px] flex size-[40px] items-center justify-center rounded-[12px] bg-white">
-            <img alt="" src={imgGoogleLogo} className="size-[20px]" />
+            <img loading="lazy" decoding="async" alt="" src={imgGoogleLogo} className="size-[20px]" />
           </div>
           <div className="absolute right-6 bottom-7 left-6 text-white">
             <p className="text-[18px] leading-[26px] font-medium">&ldquo;{review.quote}&rdquo;</p>
@@ -175,7 +175,7 @@ function ReviewCard({ review, position, spread, centerWidth, onSelect }) {
         <div className="relative h-[300px] w-[380px] rounded-[24px] bg-white p-[22px] shadow-[0px_20px_40px_-24px_rgba(11,26,74,0.35)]">
           <div className="flex items-center gap-3">
             {review.photo ? (
-              <img alt="" src={review.photo} className="size-[40px] rounded-full object-cover" />
+              <img loading="lazy" decoding="async" alt="" src={review.photo} className="size-[40px] rounded-full object-cover" />
             ) : (
               <div className="flex size-[40px] items-center justify-center rounded-full text-[14px] font-semibold text-white" style={avatarStyle(review.name)}>
                 {initials}

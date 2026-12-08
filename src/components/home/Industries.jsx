@@ -1,4 +1,4 @@
-import imgImageRoofing from '../../assets/images/figma/ffe23.png'
+import imgImageRoofing from '../../assets/images/figma/ffe23.webp'
 import imgIcon from '../../assets/images/figma/033ae.svg'
 import imgIcon1 from '../../assets/images/figma/f73be.svg'
 import imgIcon2 from '../../assets/images/figma/c6117.svg'
@@ -80,7 +80,7 @@ export default function Industries() {
         <div
           className="relative mt-9 flex min-h-[520px] overflow-clip rounded-[32px] shadow-[0px_40px_70px_-40px_rgba(11,26,74,0.7)]"
         >
-          <img alt="" src={imgImageRoofing} className="absolute inset-0 size-full object-cover" />
+          <img loading="lazy" decoding="async" alt="" src={imgImageRoofing} className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[20%] from-[rgba(6,16,46,0.05)] to-[82%] to-[rgba(6,16,46,0.9)]" />
 
           <div className="relative flex w-full flex-col items-start justify-end px-6 pt-[140px] pb-10 sm:px-11">
@@ -93,7 +93,7 @@ export default function Industries() {
             <ul className="flex flex-col gap-[10px] pt-[18px] pb-[26px]">
               {roofingPoints.map((item) => (
                 <li key={item} className="flex items-center gap-[10px] text-[17px] text-white">
-                  <img alt="" src={imgIcon15} className="size-[15px] shrink-0" />
+                  <img loading="lazy" decoding="async" alt="" src={imgIcon15} className="size-[15px] shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -126,7 +126,7 @@ function IndustryPill({ icon, label, active = false, className = '', style }) {
           active ? 'bg-[rgba(255,255,255,0.2)]' : 'bg-[#eaf0ff]'
         }`}
       >
-        <img alt="" src={icon} className="size-[20px]" />
+        <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px]" />
       </div>
       <p className={`text-[16px] font-semibold whitespace-nowrap ${active ? 'text-white' : 'text-[#3b4460]'}`}>{label}</p>
     </div>

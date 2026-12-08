@@ -93,7 +93,7 @@ function StepItem({ index, icon, day, title, text }) {
           style={{ animationDelay: `${index * 0.7}s` }}
         >
           <div aria-hidden className="absolute inset-0 rounded-[52px] bg-[#ebeffd] shadow-[inset_0px_0px_0px_1px_rgba(36,87,255,0.12)]" />
-          <img alt="" src={icon} className="relative size-[44px] transition duration-300 ease-out group-hover:scale-110" />
+          <img loading="lazy" decoding="async" alt="" src={icon} className="relative size-[44px] transition duration-300 ease-out group-hover:scale-110" />
         </div>
       </div>
       <span data-step-day className="mt-[26px] flex h-[28px] items-center rounded-full bg-[#f1f5ff] px-[13px] text-[13px] font-semibold whitespace-nowrap text-[#5c86f5]">

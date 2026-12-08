@@ -51,14 +51,14 @@ export default function Footer() {
 
         <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[314px_209px_209px_209px_209px]">
           <div className="col-span-2 flex flex-col items-start lg:col-span-1">
-            <img alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
+            <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
             <p className="max-w-[320px] pt-4 text-[15px] leading-[24.75px] text-[rgba(255,255,255,0.62)]">
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
             </p>
             <div className="flex gap-[10px] pt-[22px]">
               {socials.map((icon, index) => (
                 <div key={index} className={`flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] bg-white ${liftClass}`}>
-                  <img alt="" src={icon} className="size-[20px]" />
+                  <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px]" />
                 </div>
               ))}
             </div>

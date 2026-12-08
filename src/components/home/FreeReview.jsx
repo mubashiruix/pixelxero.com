@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import imgBackground from '../../assets/images/figma/418f8.png'
+import imgBackground from '../../assets/images/figma/418f8.webp'
 import imgMubashir from '../../assets/images/figma/75395-navy.webp'
 import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
@@ -23,7 +23,7 @@ export default function FreeReview({ lead, updateLead }) {
 
   return (
     <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <img alt="" src={imgBackground} className="pointer-events-none absolute inset-0 size-full object-cover opacity-55" />
+      <img loading="lazy" decoding="async" alt="" src={imgBackground} className="pointer-events-none absolute inset-0 size-full object-cover opacity-55" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -57,7 +57,7 @@ export default function FreeReview({ lead, updateLead }) {
 
           <div className="relative mt-[30px] flex w-full items-center gap-[14px] rounded-[20px] p-4">
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(255,255,255,0.07)]" />
-            <img alt="" src={imgMubashir} className="relative size-[56px] shrink-0 rounded-[28px] object-cover" />
+            <img loading="lazy" decoding="async" alt="" src={imgMubashir} className="relative size-[56px] shrink-0 rounded-[28px] object-cover" />
             <div className="relative flex flex-col items-start">
               <p className="text-[16px] font-bold text-white">Mubashir reads every request</p>
               <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Founder &amp; CEO, PixelXero</p>
@@ -166,10 +166,10 @@ export default function FreeReview({ lead, updateLead }) {
                 Send my free audit request
               </Button>
               <div className="flex flex-wrap items-center justify-center gap-x-[6px] gap-y-1 pt-1 text-[13.5px] text-[#5a6378]">
-                <img alt="" src={imgCheck} className="size-[14px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgCheck} className="size-[14px]" />
                 <span>Reply in 1 business day</span>
                 <span aria-hidden>·</span>
-                <img alt="" src={imgCheck} className="size-[14px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgCheck} className="size-[14px]" />
                 <span>Your info stays private</span>
               </div>
             </>
@@ -185,7 +185,7 @@ function ContactRow({ icon, label, value, href }) {
     <>
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[18px] bg-[rgba(255,255,255,0.08)]" />
       <div className="relative flex size-[48px] shrink-0 items-center justify-center rounded-[14px] bg-white">
-        <img alt="" src={icon} className="size-[26px]" />
+        <img loading="lazy" decoding="async" alt="" src={icon} className="size-[26px]" />
       </div>
       <div className="relative flex min-w-0 flex-col items-start">
         <p className="text-[12.5px] text-[rgba(255,255,255,0.65)]">{label}</p>

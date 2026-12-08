@@ -1,10 +1,10 @@
-import imgImageUpEstimating from '../../assets/images/figma/10a4c.png'
-import imgImagePalmerEstimating from '../../assets/images/figma/e5446.png'
-import imgImageCustomFiltersDirect from '../../assets/images/figma/15b37.png'
+import imgImageUpEstimating from '../../assets/images/figma/10a4c.webp'
+import imgImagePalmerEstimating from '../../assets/images/figma/e5446.webp'
+import imgImageCustomFiltersDirect from '../../assets/images/figma/15b37.webp'
 import imgImagePackAndPackaging from '../../assets/images/figma/51312.png'
-import imgImageEllaMason from '../../assets/images/figma/29f25.png'
+import imgImageEllaMason from '../../assets/images/figma/29f25.webp'
 import imgImageArviaIcon from '../../assets/images/figma/cd0d8.png'
-import imgImageOpulentSpaces from '../../assets/images/figma/38cd2.png'
+import imgImageOpulentSpaces from '../../assets/images/figma/38cd2.webp'
 import Container from '../ui/Container.jsx'
 
 // Each logo sits in a fixed-width slot, so the row loops by exactly half the track.
@@ -53,13 +53,13 @@ function LogoSlot({ children }) {
 }
 
 function LogoImage({ src, width, height }) {
-  return <img alt="" src={src} style={{ width, height }} className="max-w-none shrink-0 object-contain" />
+  return <img loading="lazy" decoding="async" alt="" src={src} style={{ width, height }} className="max-w-none shrink-0 object-contain" />
 }
 
 function ArviaLogo() {
   return (
     <div className="flex shrink-0 items-center gap-[8px]">
-      <img alt="" src={imgImageArviaIcon} style={{ width: 36, height: 34 }} className="shrink-0 object-contain" />
+      <img loading="lazy" decoding="async" alt="" src={imgImageArviaIcon} style={{ width: 36, height: 34 }} className="shrink-0 object-contain" />
       <div className="text-[13px] leading-[14.3px] font-semibold tracking-[1.82px] whitespace-nowrap text-[#4a5066]">
         <p>ARVIA</p>
         <p>TOURS</p>

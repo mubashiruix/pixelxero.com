@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import useCarousel from '../../lib/useCarousel.js'
-import imgImageUpEstimating from '../../assets/images/figma/8ca4f.png'
-import imgImagePalmer from '../../assets/images/figma/6b251.png'
-import imgImagePack from '../../assets/images/figma/d070c.png'
-import imgImageConstruction from '../../assets/images/figma/743a4.png'
-import imgImageOpulent from '../../assets/images/figma/17bbb.png'
-import imgImageEllaMason from '../../assets/images/figma/358f6.png'
+import imgImageUpEstimating from '../../assets/images/figma/8ca4f.webp'
+import imgImagePalmer from '../../assets/images/figma/6b251.webp'
+import imgImagePack from '../../assets/images/figma/d070c.webp'
+import imgImageConstruction from '../../assets/images/figma/743a4.webp'
+import imgImageOpulent from '../../assets/images/figma/17bbb.webp'
+import imgImageEllaMason from '../../assets/images/figma/358f6.webp'
 import imgIcon from '../../assets/images/figma/40c76.svg'
 import imgIcon1 from '../../assets/images/figma/1b7c5.svg'
 import imgIcon2 from '../../assets/images/figma/14947.svg'
@@ -93,7 +93,7 @@ export default function WebsiteShowcase() {
               aria-label="Previous projects"
               className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass}`}
             >
-              <img alt="" src={imgIcon} className="size-[18px]" />
+              <img loading="lazy" decoding="async" alt="" src={imgIcon} className="size-[18px]" />
             </button>
             <button
               type="button"
@@ -101,7 +101,7 @@ export default function WebsiteShowcase() {
               aria-label="Next projects"
               className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6]`}
             >
-              <img alt="" src={imgIcon1} className="size-[18px]" />
+              <img loading="lazy" decoding="async" alt="" src={imgIcon1} className="size-[18px]" />
             </button>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function WebsiteShowcase() {
                 </div>
               </div>
               <div className="relative min-h-0 flex-1">
-                <img alt="" src={project.image} className="absolute inset-0 size-full object-cover object-top" />
+                <img loading="lazy" decoding="async" alt="" src={project.image} className="absolute inset-0 size-full object-cover object-top" />
               </div>
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function WebsiteShowcase() {
           <div ref={featuredRef} className="flex flex-1 flex-col p-6 sm:p-10 lg:w-[492px] lg:flex-none lg:p-[44px]">
             <div className="flex items-center gap-[14px]">
               <div className="flex size-[52px] shrink-0 items-center justify-center rounded-[14px] bg-[#eef3ff]">
-                <img alt="" src={imgIcon2} className="size-[22px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgIcon2} className="size-[22px]" />
               </div>
               <div className="flex flex-col items-start">
                 <p className="text-[18px] font-bold text-[#0b1430]">{project.title}</p>
@@ -150,7 +150,7 @@ export default function WebsiteShowcase() {
                 <ul className="flex flex-col gap-[11px] pt-3">
                   {project.points.map((item) => (
                     <li key={item} className="flex items-start gap-[10px] text-[16px] leading-[22.4px] text-[#0b1430]">
-                      <img alt="" src={imgIcon3} className="mt-1 size-[14px] shrink-0" />
+                      <img loading="lazy" decoding="async" alt="" src={imgIcon3} className="mt-1 size-[14px] shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -204,7 +204,7 @@ function ShowcaseCard({ image, title, subtitle, active, onSelect }) {
         active ? 'shadow-[0_0_0_3px_#2457ff]' : ''
       }`}
     >
-      <img alt="" src={image} className="absolute inset-0 size-full object-cover" />
+      <img loading="lazy" decoding="async" alt="" src={image} className="absolute inset-0 size-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[rgba(11,20,48,0.85)] to-[rgba(11,20,48,0.3)]" />
       {active && (
         <span className="absolute top-3 left-3 flex h-[26px] items-center rounded-full bg-[#2457ff] px-3 text-[12px] font-semibold whitespace-nowrap text-white">

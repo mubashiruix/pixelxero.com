@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import imgImageWebsiteDesignedByPixelXero from '../../assets/images/figma/a6b1e.png'
-import imgImageLandingPageDesignedByPixelXero from '../../assets/images/figma/8ca4f.png'
-import imgImageWebsiteDesignedAndBuiltByPixelXero from '../../assets/images/figma/d070c.png'
-import imgContainer from '../../assets/images/figma/17bbb.png'
+import imgImageWebsiteDesignedByPixelXero from '../../assets/images/figma/a6b1e.webp'
+import imgImageLandingPageDesignedByPixelXero from '../../assets/images/figma/8ca4f.webp'
+import imgImageWebsiteDesignedAndBuiltByPixelXero from '../../assets/images/figma/d070c.webp'
+import imgContainer from '../../assets/images/figma/17bbb.webp'
 import imgIcon from '../../assets/images/figma/40c76.svg'
 import imgIcon1 from '../../assets/images/figma/1b7c5.svg'
 import imgIcon2 from '../../assets/images/figma/50f98.svg'
@@ -51,7 +51,7 @@ const services = [
             </div>
           </div>
           <div className="relative h-[248px] w-full shrink-0">
-            <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedByPixelXero} />
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedByPixelXero} />
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@ const services = [
               <div className="flex w-full items-center gap-px">
                 {[0, 1, 2, 3, 4].map((star) => (
                   <div key={star} className="relative size-[11px] shrink-0">
-                    <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon3} />
+                    <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon3} />
                   </div>
                 ))}
                 <p className="text-[11.5px] whitespace-nowrap text-[#5f6368]">5.0 · Open now</p>
@@ -132,7 +132,7 @@ const services = [
         <div className="flex w-[356px] flex-col items-start rounded-[14px] bg-white px-[16px] py-[14px] shadow-[0px_20px_20px_rgba(11,26,74,0.4)]">
           <div className="flex h-[34px] w-full items-center gap-[8px] rounded-[999px] px-[12px]">
             <div className="relative size-[16px] shrink-0">
-              <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon5} />
+              <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon5} />
             </div>
             <p className="text-[12.5px] whitespace-nowrap text-[#0b1430]">roof repair dallas</p>
           </div>
@@ -168,7 +168,7 @@ const services = [
             </div>
           </div>
           <div className="relative h-[210px] w-full shrink-0">
-            <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageLandingPageDesignedByPixelXero} />
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageLandingPageDesignedByPixelXero} />
           </div>
         </div>
       </div>
@@ -244,7 +244,7 @@ const services = [
                   <div className="flex w-full items-center gap-[3px]">
                     {[0, 1, 2, 3, 4].map((star) => (
                       <div key={star} className="relative size-[11px] shrink-0">
-                        <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon9} />
+                        <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon9} />
                       </div>
                     ))}
                     <p className="text-[11.5px] whitespace-nowrap text-[#5a6482]">4.9 · Same-day quotes</p>
@@ -334,7 +334,7 @@ const services = [
           <div className="flex w-full items-center gap-[12px] border-b-[0.667px] border-[#f1f3f6] py-[9px]">
             <div className="flex size-[24px] shrink-0 items-center justify-center rounded-[12px] bg-[#e6f4ea]">
               <div className="relative size-[12px] shrink-0">
-                <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
               </div>
             </div>
             <div className="flex w-[141px] shrink-0 flex-col items-start">
@@ -345,7 +345,7 @@ const services = [
           <div className="flex w-full items-center gap-[12px] border-b-[0.667px] border-[#f1f3f6] py-[9px]">
             <div className="flex size-[24px] shrink-0 items-center justify-center rounded-[12px] bg-[#e6f4ea]">
               <div className="relative size-[12px] shrink-0">
-                <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
               </div>
             </div>
             <div className="flex w-[80px] shrink-0 flex-col items-start">
@@ -356,7 +356,7 @@ const services = [
           <div className="flex w-full items-center gap-[12px] border-b-[0.667px] border-[#f1f3f6] py-[9px]">
             <div className="flex size-[24px] shrink-0 items-center justify-center rounded-[12px] bg-[#e6f4ea]">
               <div className="relative size-[12px] shrink-0">
-                <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
               </div>
             </div>
             <div className="flex w-[104px] shrink-0 flex-col items-start">
@@ -367,7 +367,7 @@ const services = [
           <div className="flex w-full items-center gap-[12px] py-[9px]">
             <div className="flex size-[24px] shrink-0 items-center justify-center rounded-[12px] bg-[#e6f4ea]">
               <div className="relative size-[12px] shrink-0">
-                <img alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none" src={imgIcon12} />
               </div>
             </div>
             <div className="flex w-[128px] shrink-0 flex-col items-start">
@@ -397,7 +397,7 @@ const services = [
             </div>
           </div>
           <div className="relative h-[210px] w-full shrink-0">
-            <img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedAndBuiltByPixelXero} />
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedAndBuiltByPixelXero} />
           </div>
         </div>
         <div className="absolute top-[202px] left-[224.97px] flex h-[40px] items-center gap-[10px] rounded-[12px] bg-[#0f1a3d] px-[14px] drop-shadow-[0px_14px_13px_rgba(6,16,46,0.7)]">
@@ -421,13 +421,13 @@ const services = [
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
         <div className="absolute top-0 left-0 h-[260px] w-[400px]">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <img alt="" className="absolute size-full max-w-none object-cover" src={imgContainer} />
+            <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover" src={imgContainer} />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(11,20,48,0.7)] to-[rgba(11,20,48,0.3)]" />
           </div>
           <div className="absolute top-[100px] left-[170px] flex size-[60px] items-center justify-center overflow-clip rounded-[30px] bg-[rgba(79,123,255,0.9)] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.22)]">
             <div className="flex items-start pl-[3px]">
               <div className="relative size-[22px] shrink-0">
-                <img alt="" className="absolute size-full max-w-none" src={imgIcon14} />
+                <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none" src={imgIcon14} />
               </div>
             </div>
           </div>
@@ -551,7 +551,7 @@ export default function ServicesSection() {
                 aria-label="Previous services"
                 className={`relative flex size-[50px] items-center justify-center rounded-[14px] border-2 border-solid border-[rgba(0,0,0,0.92)] bg-white ${liftClass} disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
               >
-                <img alt="" src={imgIcon} className="size-[18px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgIcon} className="size-[18px]" />
               </button>
               <button
                 type="button"
@@ -560,7 +560,7 @@ export default function ServicesSection() {
                 aria-label="Next services"
                 className={`flex size-[50px] items-center justify-center rounded-[14px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none`}
               >
-                <img alt="" src={imgIcon1} className="size-[18px]" />
+                <img loading="lazy" decoding="async" alt="" src={imgIcon1} className="size-[18px]" />
               </button>
             </div>
           )}
@@ -613,7 +613,7 @@ function ServiceRow({ icon, title, text, art }) {
       </div>
       <div className="flex min-w-0 flex-col items-start">
         <div className="flex items-center gap-[8px]">
-          <img alt="" src={icon} className="size-[20px] shrink-0" />
+          <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px] shrink-0" />
           <h3 className="text-[17px] leading-[22px] font-semibold tracking-[-0.2px] text-[#0b1430]">{title}</h3>
         </div>
         <p className="pt-[6px] text-[14px] leading-[21px] text-[#5a6378]">{text}</p>
@@ -632,7 +632,7 @@ function ServiceCard({ icon, title, text, art, fluid = false }) {
       <div className="flex flex-col items-start px-[22px] pt-[26px]">
         <div className="relative flex size-[56px] items-center justify-center rounded-[16px]">
           <div aria-hidden className="absolute inset-0 rounded-[16px] bg-[#f2f6ff]" />
-          <img alt="" src={icon} className="relative size-[34px]" />
+          <img loading="lazy" decoding="async" alt="" src={icon} className="relative size-[34px]" />
         </div>
         <h3 className="pt-[18px] text-[22px] font-semibold tracking-[-0.5px] text-[#0b1430] sm:text-[25px]">{title}</h3>
         <p className="pt-[10px] text-[16px] leading-[25.6px] text-[#5a6378]">{text}</p>
