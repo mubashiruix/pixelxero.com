@@ -241,7 +241,7 @@ function IndustryPill({ icon, label, active = false, className = '', style, onSe
           active ? 'bg-[rgba(255,255,255,0.2)]' : 'bg-[#eaf0ff]'
         }`}
       >
-        <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px]" />
+        <img loading="lazy" decoding="async" alt="" src={icon} className={`size-[20px] ${active ? 'brightness-0 invert' : ''}`} />
       </div>
       <p className={`text-[16px] font-semibold whitespace-nowrap ${active ? 'text-white' : 'text-[#3b4460]'}`}>{label}</p>
     </button>
