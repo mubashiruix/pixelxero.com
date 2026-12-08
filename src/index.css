@@ -84,6 +84,30 @@
   }
 }
 
+@keyframes step-dashes-v {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 20px;
+  }
+}
+
+@keyframes step-pulse-v {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 9px);
+    opacity: 0;
+  }
+}
+
 @keyframes step-float {
   0%,
   100% {
@@ -101,6 +125,16 @@
 
 .step-line-pulse {
   animation: step-pulse 7s ease-in-out 2.4s infinite both;
+}
+
+/* Phone version of the connector: the same dashes and travelling dot, running top to bottom. */
+.step-line-dashes-v {
+  background-image: repeating-linear-gradient(180deg, rgba(36, 87, 255, 0.45) 0 10px, transparent 10px 20px);
+  animation: step-dashes-v 1.6s linear infinite;
+}
+
+.step-line-pulse-v {
+  animation: step-pulse-v 7s ease-in-out 2.4s infinite both;
 }
 
 .step-float {
@@ -125,6 +159,8 @@
 @media (prefers-reduced-motion: reduce) {
   .step-line-dashes,
   .step-line-pulse,
+  .step-line-dashes-v,
+  .step-line-pulse-v,
   .step-float,
   .step-ring {
     animation: none;
@@ -132,7 +168,8 @@
   .step-ring {
     display: none;
   }
-  .step-line-pulse {
+  .step-line-pulse,
+  .step-line-pulse-v {
     display: none;
   }
 }

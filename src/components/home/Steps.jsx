@@ -87,8 +87,14 @@ function StepItem({ index, last, icon, day, title, text }) {
         <span
           data-step-vline
           aria-hidden
-          className="pointer-events-none absolute top-[52px] -bottom-[100px] left-1/2 w-[2px] origin-top -translate-x-1/2 bg-[rgba(36,87,255,0.3)] md:hidden"
-        />
+          className="pointer-events-none absolute top-[52px] -bottom-[100px] left-1/2 w-[2px] origin-top -translate-x-1/2 md:hidden"
+        >
+          <span className="step-line-dashes-v absolute inset-0" />
+          <span
+            className="step-line-pulse-v absolute left-[-3.5px] top-0 size-[9px] rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]"
+            style={{ animationDelay: `${2.4 + index * 0.8}s` }}
+          />
+        </span>
       )}
       <div data-step-circle className="group relative">
         <span
