@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import useCarousel from '../../lib/useCarousel.js'
+import useIsPhone from '../../lib/useIsPhone.js'
 import imgImageUpEstimating from '../../assets/images/figma/8ca4f.webp'
 import imgImagePalmer from '../../assets/images/figma/6b251.webp'
 import imgImagePack from '../../assets/images/figma/d070c.webp'
@@ -77,10 +78,15 @@ export default function WebsiteShowcase() {
   const [active, setActive] = useState(0)
   const featuredRef = useRef(null)
   const { viewportRef, trackRef, step, maxOffset } = useCarousel(projects.length)
+  const isPhone = useIsPhone()
   const project = projects[active]
 
   // The row keeps the selected project in view: one card before it when possible.
   const offset = Math.min(Math.max(active - 1, 0), maxOffset)
+  // On phones each card fills the row, so the track moves one full card per step.
+  const trackTransform = isPhone
+    ? `translateX(calc(${-active} * 100% / ${projects.length}))`
+    : `translateX(${-offset * step}px)`
   // The row loops: after the last project it starts again from the first, and the other way round.
   const count = projects.length
   const go = (next) => setActive(((next % count) + count) % count)
@@ -208,8 +214,8 @@ export default function WebsiteShowcase() {
         <div ref={viewportRef} className="mt-[22px] overflow-hidden py-2">
           <div
             ref={trackRef}
-            className="flex gap-4 transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(${-offset * step}px)` }}
+            className="flex gap-0 transition-transform duration-500 ease-out md:gap-4"
+            style={{ transform: trackTransform, width: isPhone ? `${projects.length * 100}%` : undefined }}
           >
             {projects.map((item, index) => (
               <ShowcaseCard
@@ -219,6 +225,7 @@ export default function WebsiteShowcase() {
                 subtitle={item.subtitle}
                 active={index === active}
                 onSelect={() => setActive(index)}
+                style={isPhone ? { width: `${100 / projects.length}%` } : undefined}
               />
             ))}
           </div>
@@ -228,14 +235,15 @@ export default function WebsiteShowcase() {
   )
 }
 
-function ShowcaseCard({ image, title, subtitle, active, onSelect }) {
+function ShowcaseCard({ image, title, subtitle, active, onSelect, style }) {
   return (
     <button
       type="button"
       data-reveal
       onClick={onSelect}
       aria-pressed={active}
-      className={`relative h-[190px] w-[314px] max-w-[78vw] shrink-0 overflow-clip rounded-[18px] bg-[#0b1430] text-left [transform:translateZ(0)] transition duration-300 ease-out hover:-translate-y-1.5 ${
+      style={style}
+      className={`relative h-[190px] w-full shrink-0 overflow-clip md:w-[314px] md:max-w-[78vw] rounded-[18px] bg-[#0b1430] text-left [transform:translateZ(0)] transition duration-300 ease-out hover:-translate-y-1.5 ${
         active ? 'shadow-[0_0_0_3px_#2457ff]' : ''
       }`}
     >

@@ -29,7 +29,8 @@ import imgIcon12 from '../../assets/images/figma/c6422.svg'
 import imgIcon13 from '../../assets/images/figma/70836.svg'
 import imgIcon14 from '../../assets/images/figma/2a8ab.svg'
 import imgIcon15 from '../../assets/images/figma/43566.svg'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import useIsPhone from '../../lib/useIsPhone.js'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
@@ -155,22 +156,6 @@ const mobilePills = [
   ...mobileFeatured.map((label) => pills.find((pill) => pill.label === label)),
   ...pills.filter((pill) => !mobileFeatured.includes(pill.label)),
 ]
-
-const phoneQuery = '(max-width: 767px)'
-
-// Tracks whether the viewport is phone-sized, and updates when it is resized.
-function useIsPhone() {
-  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(phoneQuery).matches)
-
-  useEffect(() => {
-    const query = window.matchMedia(phoneQuery)
-    const update = () => setIsPhone(query.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  return isPhone
-}
 
 export default function Industries() {
   const [showAll, setShowAll] = useState(false)
