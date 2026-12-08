@@ -39,7 +39,7 @@ const services = [
     text: 'A fast website that works on phones. It shows what you do and makes it easy to call you.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[14px] bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.6)]">
+        <div className="absolute top-0 left-0 flex h-[260px] w-[400px] flex-col items-start overflow-clip bg-white shadow-[0px_40px_70px_-24px_rgba(0,0,0,0.6)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -50,8 +50,8 @@ const services = [
               </div>
             </div>
           </div>
-          <div className="relative h-[210px] w-full shrink-0">
-            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedByPixelXero} />
+          <div className="relative h-[230px] w-full shrink-0">
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover object-top" src={imgImageWebsiteDesignedByPixelXero} />
           </div>
         </div>
       </div>
@@ -60,8 +60,8 @@ const services = [
   {
     icon: imgIcon4,
     title: 'Local SEO',
-    // The map is a full-bleed background, so it fills the whole card image.
-    fillArt: true,
+    // The map is a full-bleed background; anchoring it bottom-left keeps the business card in view.
+    anchor: 'bottom-left',
     text: 'Show up on Google Maps in every town you serve, so people near you find you first.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
@@ -158,7 +158,7 @@ const services = [
     text: 'One focused page for one offer. Built to turn a click into a call or a quote request.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
+        <div className="absolute top-0 left-0 flex h-[260px] w-[400px] flex-col items-start overflow-clip bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -169,8 +169,8 @@ const services = [
               </div>
             </div>
           </div>
-          <div className="relative h-[210px] w-full shrink-0">
-            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageLandingPageDesignedByPixelXero} />
+          <div className="relative h-[230px] w-full shrink-0">
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover object-top" src={imgImageLandingPageDesignedByPixelXero} />
           </div>
         </div>
       </div>
@@ -376,7 +376,7 @@ const services = [
     text: 'Custom design and clean code, built around your brand and your customers.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[10px] left-[22px] flex h-[240px] w-[356px] flex-col items-start overflow-clip rounded-[12px] bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
+        <div className="absolute top-0 left-0 flex h-[260px] w-[400px] flex-col items-start overflow-clip bg-white shadow-[0px_24px_40px_-18px_rgba(11,26,74,0.5)]">
           <div className="relative flex h-[30px] w-full shrink-0 items-center gap-[6px] bg-[#f1f3f8] px-[12px]">
             <div className="size-[9px] rounded-[4.5px] bg-[#ff5f57]" />
             <div className="size-[9px] rounded-[4.5px] bg-[#febc2e]" />
@@ -387,7 +387,7 @@ const services = [
               </div>
             </div>
           </div>
-          <div className="relative h-[210px] w-full shrink-0">
+          <div className="relative h-[230px] w-full shrink-0">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImageWebsiteDesignedAndBuiltByPixelXero} />
           </div>
         </div>
@@ -410,19 +410,19 @@ const services = [
     text: 'Short videos of your work and your team. They build trust before the first call.',
     art: (
       <div className="relative h-[260px] w-full overflow-clip rounded-[18px]" style={mockBg}>
-        <div className="absolute top-[10px] left-[22px] h-[240px] w-[356px] overflow-clip rounded-[14px]">
+        <div className="absolute top-0 left-0 h-[260px] w-[400px] overflow-clip">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover" src={imgContainer} />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(11,20,48,0.7)] to-[rgba(11,20,48,0.3)]" />
           </div>
-          <div className="absolute top-[90px] left-[148px] flex size-[60px] items-center justify-center overflow-clip rounded-[30px] bg-[rgba(79,123,255,0.9)] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.22)]">
+          <div className="absolute top-[100px] left-[170px] flex size-[60px] items-center justify-center overflow-clip rounded-[30px] bg-[rgba(79,123,255,0.9)] shadow-[0px_0px_0px_8px_rgba(255,255,255,0.22)]">
             <div className="flex items-start pl-[3px]">
               <div className="relative size-[22px] shrink-0">
                 <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none" src={imgIcon14} />
               </div>
             </div>
           </div>
-          <div className="absolute top-[200px] left-[20px] flex w-[316px] items-center gap-[10px]">
+          <div className="absolute top-[228px] left-[20px] flex w-[340px] items-center gap-[10px]">
             <div className="h-[4px] min-w-px flex-[326_0_0] rounded-[99px] bg-gradient-to-r from-[38%] from-white to-[38%] to-[rgba(255,255,255,0.35)]" />
             <p className="text-[11.5px] whitespace-nowrap text-white">0:24</p>
           </div>
@@ -495,6 +495,9 @@ const services = [
 // The most popular services are shown first; the rest appear when "See all services" is pressed.
 const featuredTitles = ['Website design', 'Local SEO', 'Landing page design', 'Conversion rate optimization']
 const featured = services.filter((service) => featuredTitles.includes(service.title))
+
+// These cards show a full picture, so the picture fills the box. The other cards are UI widgets and keep their shape.
+const fillTitles = ['Website design', 'Local SEO', 'Landing page design', 'Design and development', 'Video']
 
 export default function ServicesSection() {
   const [showAll, setShowAll] = useState(false)
@@ -597,8 +600,8 @@ export default function ServicesSection() {
 function ServiceRow({ icon, title, text, art }) {
   return (
     <div className="flex items-center gap-[14px] rounded-[20px] bg-white p-[10px] pr-[16px] drop-shadow-[0px_6px_10px_rgba(11,26,74,0.12)]">
-      <div className="w-[118px] shrink-0 overflow-hidden rounded-[14px]">
-        <ScaleToFit width={400} height={260} className="rounded-[14px]">
+      <div className="h-[104px] w-[118px] shrink-0 overflow-hidden rounded-[14px]">
+        <ScaleToFit width={400} height={260} centered cover={fillTitles.includes(title)} fill className="rounded-[14px]">
           {art}
         </ScaleToFit>
       </div>
@@ -613,10 +616,10 @@ function ServiceRow({ icon, title, text, art }) {
   )
 }
 
-function ServiceCard({ icon, title, text, art, fluid = false, fillArt = false }) {
+function ServiceCard({ icon, title, text, art, fluid = false, anchor = 'center' }) {
   return (
     <div className={`relative flex ${fluid ? 'w-full' : 'w-[424px] max-w-[85vw] md:w-[calc((100%-20px)/2)] md:max-w-none xl:w-[calc((100%-40px)/3)]'} shrink-0 flex-col rounded-[24px] bg-white px-[12px] pt-[12px] pb-[28px] shadow-[0px_18px_36px_-18px_rgba(11,26,74,0.35),0px_2px_6px_-2px_rgba(11,26,74,0.12)] transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0px_24px_40px_-18px_rgba(36,87,255,0.4)] hover:ring-1 hover:ring-[rgba(36,87,255,0.35)]`}>
-      <ScaleToFit width={400} height={260} centered cover={fillArt} className="rounded-[18px]">
+      <ScaleToFit width={400} height={260} centered cover={fillTitles.includes(title)} align={anchor} className="rounded-[18px]">
         {art}
       </ScaleToFit>
 
