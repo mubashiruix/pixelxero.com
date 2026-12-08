@@ -24,9 +24,9 @@ export default function Header() {
       <Container>
         <nav className="pointer-events-auto relative flex h-[80px] items-center justify-between rounded-[20px] pr-[10px] pl-[18px]">
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(12,24,58,0.82)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18),0px_14px_30px_-16px_rgba(0,0,0,0.45)] ring-1 ring-[rgba(255,255,255,0.14)] backdrop-blur-xl" />
-          <img alt="PixelXero" src={imgLogo} className="relative h-[40px] w-auto brightness-0 invert" />
+          <img alt="PixelXero" src={imgLogo} className="relative h-[32px] w-auto brightness-0 invert sm:h-[40px]" />
 
-          <ul className="relative hidden items-center gap-[6px] lg:flex">
+          <ul className="relative hidden items-center gap-[6px] xl:flex">
             {navLinks.map((link) => (
               <li key={link.label}>
                 <a
@@ -47,7 +47,7 @@ export default function Header() {
           </ul>
 
           <div className="relative flex items-center gap-2">
-            <Button href="#free-audit" className="px-[18px] sm:px-[28px]">
+            <Button href="#free-audit" className="px-[14px] sm:px-[28px]">
               <span className="sm:hidden">Free audit</span>
               <span className="hidden sm:inline">Free website &amp; SEO audit</span>
             </Button>
@@ -57,7 +57,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className={`flex size-[48px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] text-white lg:hidden ${liftClass}`}
+              className={`flex size-[48px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] text-white xl:hidden ${liftClass}`}
             >
               <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -68,7 +68,7 @@ export default function Header() {
           {menuOpen && (
             <ul
               id="mobile-menu"
-              className="absolute top-full right-0 left-0 z-20 mt-2 flex flex-col gap-1 rounded-[20px] bg-[#0b1a4a] p-3 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] lg:hidden"
+              className="absolute top-full right-0 left-0 z-20 mt-2 flex flex-col gap-1 rounded-[20px] bg-[#0b1a4a] p-3 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] xl:hidden"
             >
               {navLinks.map((link) => (
                 <li key={link.label}>

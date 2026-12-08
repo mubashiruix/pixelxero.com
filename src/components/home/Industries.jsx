@@ -59,7 +59,7 @@ export default function Industries() {
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-[16px] rounded-[28px] bg-[rgba(255,255,255,0.72)] px-5 pt-5 pb-5 ring-1 ring-[rgba(255,255,255,0.7)] backdrop-blur-md">
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-[10px]">
+          <div className="-mx-5 flex w-[calc(100%+40px)] gap-x-3 md:w-auto gap-y-[10px] overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {visiblePills.map((pill, index) => {
               const entering = showAll && index >= featuredCount
               return (
@@ -111,7 +111,7 @@ function IndustryPill({ icon, label, active = false, className = '', style }) {
     <div
       data-reveal
       style={style}
-      className={`relative flex h-[52px] items-center gap-[10px] rounded-full pr-[20px] pl-[8px] ${liftClass} ${
+      className={`relative flex h-[52px] items-center gap-[10px] shrink-0 rounded-full pr-[20px] pl-[8px] ${liftClass} ${
         active ? 'bg-[#2457ff]' : 'bg-[#ecf0fc]'
       } ${className}`}
     >

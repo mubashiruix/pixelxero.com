@@ -543,7 +543,7 @@ export default function ServicesSection() {
             </SectionTitle>
           </div>
           {!showAll && (
-            <div className="flex shrink-0 gap-3">
+            <div className="hidden shrink-0 gap-3 md:flex">
               <button
                 type="button"
                 onClick={() => go(current - 1)}
@@ -566,14 +566,21 @@ export default function ServicesSection() {
           )}
         </div>
 
+        {/* Phones: the services stack as a list of compact cards, as in the mobile design. */}
+        <div className="mt-[28px] flex flex-col gap-[14px] md:hidden">
+          {list.map((service) => (
+            <ServiceRow key={service.title} {...service} />
+          ))}
+        </div>
+
         {showAll ? (
-          <div className="mt-[44px] grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-[44px] hidden gap-[20px] md:grid md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <ServiceCard key={service.title} fluid {...service} />
             ))}
           </div>
         ) : (
-          <div ref={viewportRef} className="mt-[44px] overflow-hidden px-[2px] pt-2 pb-7">
+          <div ref={viewportRef} className="mt-[44px] hidden overflow-hidden px-[2px] pt-2 pb-7 md:block">
             <div
               ref={trackRef}
               className="flex gap-[20px] transition-transform duration-500 ease-out"
@@ -593,6 +600,25 @@ export default function ServicesSection() {
         </div>
       </Container>
     </section>
+  )
+}
+
+function ServiceRow({ icon, title, text, art }) {
+  return (
+    <div className="flex items-center gap-[14px] rounded-[20px] bg-white p-[10px] pr-[16px] drop-shadow-[0px_6px_10px_rgba(11,26,74,0.12)]">
+      <div className="w-[118px] shrink-0 overflow-hidden rounded-[14px]">
+        <ScaleToFit width={400} height={260} className="rounded-[14px]">
+          {art}
+        </ScaleToFit>
+      </div>
+      <div className="flex min-w-0 flex-col items-start">
+        <div className="flex items-center gap-[8px]">
+          <img alt="" src={icon} className="size-[20px] shrink-0" />
+          <h3 className="text-[17px] leading-[22px] font-semibold tracking-[-0.2px] text-[#0b1430]">{title}</h3>
+        </div>
+        <p className="pt-[6px] text-[14px] leading-[21px] text-[#5a6378]">{text}</p>
+      </div>
+    </div>
   )
 }
 
