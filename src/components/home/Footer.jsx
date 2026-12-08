@@ -1,4 +1,6 @@
+import { useLayoutEffect, useRef } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
 import imgSocial1 from '../../assets/images/figma/493d2.svg'
 import imgSocial2 from '../../assets/images/figma/5a2a8.svg'
 import imgSocial3 from '../../assets/images/figma/b9d8d.svg'
@@ -37,8 +39,30 @@ const linkClass =
   'inline-block text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)] transition duration-200 ease-out hover:translate-x-1 hover:text-white'
 
 export default function Footer() {
+  const footerRef = useRef(null)
+
+  // Links and contact lines appear one after another, top to bottom, as the footer scrolls into view.
+  useLayoutEffect(() => {
+    const footer = footerRef.current
+    if (!footer || prefersReducedMotion()) return undefined
+
+    const ctx = gsap.context(() => {
+      gsap.from(footer.querySelectorAll('[data-link]'), {
+        autoAlpha: 0,
+        y: 14,
+        duration: 0.5,
+        stagger: 0.07,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: footer, start: 'top 85%', once: true },
+      })
+    }, footer)
+    ScrollTrigger.refresh()
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <footer className="bg-[#06102e] pt-20">
+    <footer ref={footerRef} className="bg-[#06102e] pt-20">
       <Container>
         <div className="flex flex-col gap-6 border-b border-[rgba(255,255,255,0.1)] pb-14 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-[620px] text-[32px] leading-[1.12] font-semibold tracking-[-0.025em] text-white sm:text-[40px] lg:text-[44px] lg:leading-[48.4px] lg:tracking-[-1.1px]">
@@ -49,8 +73,8 @@ export default function Footer() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-10 gap-y-12 py-14 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
-          <div className="col-span-2 flex flex-col items-start lg:col-span-1">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+          <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1">
             <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
             <p className="max-w-[320px] pt-4 text-[15px] leading-[24.75px] text-[rgba(255,255,255,0.62)]">
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
@@ -70,15 +94,15 @@ export default function Footer() {
 
           <div data-reveal className="flex flex-col items-start">
             <p className="text-[14px] font-semibold text-white">Contact</p>
-            <p className="pt-4 text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)]">
+            <p data-link className="pt-4 text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)]">
               1309 Coffeen Ave, Ste 1200
               <br />
               Sheridan, WY 82801, USA
             </p>
-            <a href="mailto:hello@pixelxero.com" className={`pt-[11px] ${linkClass}`}>
+            <a data-link href="mailto:hello@pixelxero.com" className={`pt-[11px] ${linkClass}`}>
               hello@pixelxero.com
             </a>
-            <a href="https://wa.me/13075550182" className={`pt-[11px] ${linkClass}`}>
+            <a data-link href="https://wa.me/13075550182" className={`pt-[11px] ${linkClass}`}>
               WhatsApp us
             </a>
           </div>
@@ -106,7 +130,7 @@ function FooterColumn({ title, links }) {
     <div data-reveal className="flex flex-col items-start">
       <p className="text-[14px] font-semibold text-white">{title}</p>
       {links.map((link, index) => (
-        <a key={link.label} href={link.href} className={`${index === 0 ? 'pt-4' : 'pt-[11px]'} ${linkClass}`}>
+        <a key={link.label} data-link href={link.href} className={`${index === 0 ? 'pt-4' : 'pt-[11px]'} ${linkClass}`}>
           {link.label}
         </a>
       ))}
