@@ -29,7 +29,7 @@ import imgIcon12 from '../../assets/images/figma/c6422.svg'
 import imgIcon13 from '../../assets/images/figma/70836.svg'
 import imgIcon14 from '../../assets/images/figma/2a8ab.svg'
 import imgIcon15 from '../../assets/images/figma/43566.svg'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
@@ -149,11 +149,36 @@ const industryDetails = {
 // The most common industries are shown first; the rest appear when "View more" is pressed.
 const featuredCount = 5
 
+// On phones these five lead the row, in this order. The rest follow once "View more" is pressed.
+const mobileFeatured = ['Roofing', 'Real estate', 'Plumbing', 'Ecommerce', 'Health care']
+const mobilePills = [
+  ...mobileFeatured.map((label) => pills.find((pill) => pill.label === label)),
+  ...pills.filter((pill) => !mobileFeatured.includes(pill.label)),
+]
+
+const phoneQuery = '(max-width: 767px)'
+
+// Tracks whether the viewport is phone-sized, and updates when it is resized.
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(phoneQuery).matches)
+
+  useEffect(() => {
+    const query = window.matchMedia(phoneQuery)
+    const update = () => setIsPhone(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return isPhone
+}
+
 export default function Industries() {
   const [showAll, setShowAll] = useState(false)
   const [selected, setSelected] = useState('Roofing')
+  const isPhone = useIsPhone()
   const detail = industryDetails[selected]
-  const visiblePills = showAll ? pills : pills.slice(0, featuredCount)
+  const orderedPills = isPhone ? mobilePills : pills
+  const visiblePills = showAll ? orderedPills : orderedPills.slice(0, featuredCount)
 
   return (
     <section id="industries" className="relative bg-white py-[80px] lg:py-[96px]">
