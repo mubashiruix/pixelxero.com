@@ -38,6 +38,7 @@ export default function Steps() {
           { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.35 },
           0.25,
         )
+        .fromTo('[data-step-vline]', { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: 'power1.inOut', stagger: 0.35 }, 0.6)
         .fromTo('[data-step-day]', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.35 }, 0.7)
         .fromTo('[data-step-text]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.35 }, 0.9)
     }, sectionRef)
@@ -66,7 +67,7 @@ export default function Steps() {
             <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
           </div>
           {steps.map((step, index) => (
-            <StepItem key={step.title} index={index} {...step} />
+            <StepItem key={step.title} index={index} last={index === steps.length - 1} {...step} />
           ))}
         </div>
 
@@ -79,9 +80,16 @@ export default function Steps() {
   )
 }
 
-function StepItem({ index, icon, day, title, text }) {
+function StepItem({ index, last, icon, day, title, text }) {
   return (
     <div data-reveal className="relative flex flex-col items-center px-[14px] text-center">
+      {!last && (
+        <span
+          data-step-vline
+          aria-hidden
+          className="pointer-events-none absolute top-[52px] -bottom-[100px] left-1/2 w-[2px] origin-top -translate-x-1/2 bg-[rgba(36,87,255,0.3)] md:hidden"
+        />
+      )}
       <div data-step-circle className="group relative">
         <span
           aria-hidden
