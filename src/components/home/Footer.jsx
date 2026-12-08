@@ -36,7 +36,7 @@ const legal = ['Privacy policy', 'Terms of service', 'Sitemap']
 
 // Shared hover for footer text links: the text brightens and slides a little to the right.
 const linkClass =
-  'inline-block text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)] transition duration-200 ease-out hover:translate-x-1 hover:text-white'
+  'inline-block text-[17px] leading-[26px] text-[rgba(255,255,255,0.62)] transition duration-200 ease-out hover:translate-x-1 hover:text-white'
 
 export default function Footer() {
   const footerRef = useRef(null)
@@ -76,7 +76,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1">
             <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
-            <p className="max-w-[320px] pt-4 text-[15px] leading-[24.75px] text-[rgba(255,255,255,0.62)]">
+            <p className="max-w-[340px] pt-4 text-[17px] leading-[27px] text-[rgba(255,255,255,0.62)]">
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
             </p>
             <div className="flex gap-[10px] pt-[22px]">
@@ -93,8 +93,8 @@ export default function Footer() {
           <FooterColumn title="Company" links={company} />
 
           <div data-reveal className="flex flex-col items-start">
-            <p className="text-[14px] font-semibold text-white">Contact</p>
-            <p data-link className="pt-4 text-[15px] leading-[22.5px] text-[rgba(255,255,255,0.62)]">
+            <p className="text-[17px] font-semibold text-white">Contact</p>
+            <p data-link className="pt-4 text-[17px] leading-[26px] text-[rgba(255,255,255,0.62)]">
               1309 Coffeen Ave, Ste 1200
               <br />
               Sheridan, WY 82801, USA
@@ -111,10 +111,10 @@ export default function Footer() {
 
       <div className="border-t border-[rgba(255,255,255,0.1)]">
         <Container className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13.5px] text-[rgba(255,255,255,0.5)]">© 2026 PixelXero. All rights reserved.</p>
+          <p className="text-[15px] text-[rgba(255,255,255,0.5)]">© 2026 PixelXero. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-[26px] gap-y-2">
             {legal.map((item) => (
-              <span key={item} className="inline-block text-[13.5px] text-[rgba(255,255,255,0.5)] transition duration-200 ease-out hover:translate-x-1 hover:text-white">
+              <span key={item} className="inline-block text-[15px] text-[rgba(255,255,255,0.5)] transition duration-200 ease-out hover:translate-x-1 hover:text-white">
                 {item}
               </span>
             ))}
@@ -128,7 +128,7 @@ export default function Footer() {
 function FooterColumn({ title, links }) {
   return (
     <div data-reveal className="flex flex-col items-start">
-      <p className="text-[14px] font-semibold text-white">{title}</p>
+      <p className="text-[17px] font-semibold text-white">{title}</p>
       {links.map((link, index) => (
         <a key={link.label} data-link href={link.href} className={`${index === 0 ? 'pt-4' : 'pt-[11px]'} ${linkClass}`}>
           {link.label}
