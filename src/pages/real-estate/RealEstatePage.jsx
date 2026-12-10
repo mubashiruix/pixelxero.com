@@ -817,43 +817,83 @@ function Towns() {
   )
 }
 
+// Same glow and timeline as the home page Steps section.
+const stepsGlow = {
+  backgroundImage:
+    'radial-gradient(circle at 0% 50%, rgba(79,123,255,0.1) 0%, rgba(79,123,255,0) 60%), radial-gradient(circle at 100% 70%, rgba(37,196,255,0.09) 0%, rgba(37,196,255,0) 60%)',
+}
+
 function Steps() {
+  const sectionRef = useRef(null)
+
+  // Same sequence as the home page: the line draws across, each circle pops in as the line reaches it,
+  // then the numbers, day labels and text fade up.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const ctx = gsap.context(() => {
+      gsap
+        .timeline({ scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', once: true } })
+        .fromTo('[data-step-line]', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' })
+        .fromTo('[data-step-circle]', { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.35 }, 0.25)
+        .fromTo('[data-step-num]', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.35 }, 0.6)
+        .fromTo('[data-step-day]', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.35 }, 0.75)
+        .fromTo('[data-step-text]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.35 }, 0.95)
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
+    <section ref={sectionRef} className="relative overflow-hidden bg-white py-[80px] lg:py-[96px]">
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={stepsGlow} />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">
-          <Eyebrow light>How it works</Eyebrow>
-          <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-white sm:text-[40px] lg:text-[46px]">
-            Four steps. <span className="re-gradient-text">You stay on the job.</span>
+          <Eyebrow>How it works</Eyebrow>
+          <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-[#0b1430] sm:text-[40px] lg:text-[46px]">
+            Four steps. <span className="text-[#2457ff]">You stay on the job.</span>
           </h2>
         </div>
-        <div className="relative mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div aria-hidden className="absolute top-[-20px] right-[10%] left-[10%] hidden h-[3px] rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
+
+        <div className="relative mt-20 grid gap-y-16 md:grid-cols-2 lg:grid-cols-4">
+          <div aria-hidden className="pointer-events-none absolute top-[52px] left-[12.5%] right-[12.5%] hidden h-[2px] lg:block">
+            <div data-step-line className="absolute inset-0 origin-left">
+              <div className="step-line-dashes absolute inset-0" />
+            </div>
+            <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
+          </div>
+
           {steps.map((step, index) => (
-            <article key={step.title} data-page-reveal className="relative h-[520px] overflow-hidden rounded-[30px] shadow-[0px_40px_60px_-40px_black]">
-              <img loading="lazy" decoding="async" src={step.image} alt="" className="absolute inset-0 size-full object-cover" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.3)] via-transparent to-[rgba(6,16,46,0.94)]" />
-              <span className="absolute top-[-24px] left-5 z-10 grid size-[48px] place-items-center rounded-[24px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white shadow-[0_0_0_8px_rgba(36,87,255,0.25)]">
+            <div key={step.title} className="relative flex flex-col items-center px-[14px] text-center">
+              <div data-step-circle className="group relative">
+                <span
+                  aria-hidden
+                  className="step-ring absolute inset-0 rounded-[52px] border-2 border-[#2457ff]"
+                  style={{ animationDelay: `${index * 0.7}s` }}
+                />
+                <div
+                  className="step-float relative flex size-[104px] shrink-0 items-center justify-center overflow-clip rounded-[52px] bg-white shadow-[0px_0px_0px_10px_white,0px_0px_0px_11px_rgba(36,87,255,0.08)]"
+                  style={{ animationDelay: `${index * 0.7}s` }}
+                >
+                  <img src={step.image} alt="" loading="lazy" decoding="async" className="size-full object-cover transition duration-300 ease-out group-hover:scale-110" />
+                </div>
+              </div>
+              <span
+                data-step-num
+                className="absolute -top-[22px] left-1/2 z-10 grid size-[40px] -translate-x-1/2 place-items-center rounded-full bg-[#2457ff] text-[16px] font-bold text-white shadow-[0_0_0_6px_white,0_10px_20px_-6px_rgba(36,87,255,0.6)]"
+              >
                 {index + 1}
               </span>
-              <span className="absolute top-5 left-5 inline-flex h-[34px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">{step.label}</span>
-              <div className="absolute inset-x-4 top-[70px] rounded-[20px] bg-white/90 px-4 py-3.5 shadow-[0px_24px_50px_0px_#06102e8c] backdrop-blur-md">
-                <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">{step.chipTitle}</p>
-                <p className="mt-1 text-[15.5px] font-bold text-[#0b1430]">{step.chipText}</p>
-                {step.progress && (
-                  <div className="mt-2 h-[7px] rounded-full bg-[#e4ecff]"><div className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" style={{ width: `${step.progress}%` }} /></div>
-                )}
-              </div>
-              <div className="absolute inset-x-5 bottom-6">
-                <p className="text-[26px] font-semibold tracking-[-0.5px] text-white">{step.title}</p>
-                <p className="mt-2 text-[14.5px] leading-[21px] text-white/80">{step.text}</p>
-              </div>
-            </article>
+              <span data-step-day className="mt-[26px] flex h-[28px] items-center rounded-full bg-[#f1f5ff] px-[13px] text-[13px] font-semibold whitespace-nowrap text-[#5c86f5]">
+                {step.label}
+              </span>
+              <h3 data-step-text className="pt-[14px] text-[25px] font-semibold tracking-[-0.375px] text-[#0b1430]">{step.title}</h3>
+              <p data-step-text className="max-w-[270px] pt-2 text-[16px] leading-[24.8px] text-[#5a6378]">{step.text}</p>
+              <p data-step-text className="mt-3 text-[13px] font-semibold text-[#2457ff]">{step.chipTitle}: {step.chipText}</p>
+            </div>
           ))}
         </div>
-        <div data-page-reveal className="mt-12 flex justify-center">
-          <span className="inline-flex h-[52px] items-center gap-2.5 rounded-full bg-white/10 px-[22px] text-[15px] font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
+
+        <div data-page-reveal className="mt-16 flex justify-center">
+          <span className="inline-flex h-[52px] items-center gap-2.5 rounded-full bg-[#f1f5ff] px-[22px] text-[15px] font-semibold text-[#0b1430] ring-1 ring-[#2457ff1f]">
             <Icon name="clock" className="size-[20px] text-[#2457ff]" />
             About 2 hours of your time in total
           </span>
