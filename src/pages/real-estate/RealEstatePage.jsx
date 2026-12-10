@@ -368,64 +368,70 @@ function Services() {
 }
 
 function Seasons() {
-  const count = seasons.length
-  // The row is written twice so it can wrap without a gap: when it reaches the second copy it looks identical to the start.
-  const loop = [...seasons, ...seasons]
-  const [index, setIndex] = useState(0)
-  const [animate, setAnimate] = useState(true)
-  const { viewportRef, trackRef, step } = useCarousel(loop.length)
+  // The four cards are shown side by side. Dragging moves them as a loop: the card that leaves one edge re-enters at the other.
+  const [order, setOrder] = useState(seasons)
+  const { viewportRef, trackRef, step } = useCarousel(order.length + 2)
+  const [dx, setDx] = useState(0)          // how far the pointer has moved while dragging
+  const [dragging, setDragging] = useState(false)
+  const [snap, setSnap] = useState(0)      // -1 = settling one card left, +1 = one card right, 0 = resting
+  const [settling, setSettling] = useState(false)
   const dragStart = useRef(null)
+  const dxRef = useRef(0)
   const reduced = prefersReducedMotion()
 
-  const next = () => setIndex((value) => value + 1)
-  const prev = () => {
-    if (index === 0) {
-      // Jump to the matching spot in the second copy without animating, then slide back one card.
-      setAnimate(false)
-      setIndex(count)
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        setAnimate(true)
-        setIndex(count - 1)
-      }))
-    } else {
-      setIndex((value) => value - 1)
+  // Rendered row: the last card in front and the first card at the back, so both edges always have a card to reveal.
+  const rendered = [order[order.length - 1], ...order, order[0]]
+
+  // Slide one card in a direction, then reorder the cards and jump back to the resting position with no animation.
+  const settleTo = (direction) => {
+    setSettling(true)
+    setSnap(direction)
+    setDx(0)
+    dxRef.current = 0
+    setTimeout(() => {
+      setSettling(false)
+      setSnap(0)
+      setOrder((current) => (direction < 0
+        ? [...current.slice(1), current[0]]
+        : [current[current.length - 1], ...current.slice(0, -1)]))
+    }, reduced ? 0 : 600)
+  }
+
+  // Moves one card to the left on its own every 10 seconds. The timer restarts after every move or drag.
+  useEffect(() => {
+    if (reduced || dragging || settling) return undefined
+    const timer = setTimeout(() => settleTo(-1), 10000)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [order, dragging, settling, reduced])
+
+  const onPointerDown = (event) => {
+    if (settling) return
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+    dragStart.current = event.clientX
+    setDragging(true)
+  }
+  const onPointerMove = (event) => {
+    if (!dragging || dragStart.current === null) return
+    const moved = event.clientX - dragStart.current
+    dxRef.current = moved
+    setDx(moved)
+  }
+  const onPointerEnd = () => {
+    if (!dragging) return
+    setDragging(false)
+    dragStart.current = null
+    const threshold = step * 0.15
+    if (dxRef.current < -threshold) settleTo(-1)
+    else if (dxRef.current > threshold) settleTo(1)
+    else {
+      setDx(0)
+      dxRef.current = 0
     }
   }
 
-  // Once the row has slid onto the second copy, jump back to the first copy with no animation.
-  useEffect(() => {
-    if (index !== count) return undefined
-    const timer = setTimeout(() => {
-      setAnimate(false)
-      setIndex(0)
-      requestAnimationFrame(() => setAnimate(true))
-    }, 720)
-    return () => clearTimeout(timer)
-  }, [index, count])
-
-  // Moves one card on its own every 10 seconds. The timer restarts after every move, so a click or swipe gets a full 10 seconds.
-  useEffect(() => {
-    if (reduced) return undefined
-    const timer = setTimeout(() => setIndex((value) => value + 1), 10000)
-    return () => clearTimeout(timer)
-  }, [index, reduced])
-
-  // Swipe or drag left/right to move one card. Vertical scrolling still works on phones (see real-estate.css).
-  const onPointerDown = (event) => {
-    dragStart.current = event.clientX
-  }
-  const onPointerUp = (event) => {
-    if (dragStart.current === null) return
-    const distance = event.clientX - dragStart.current
-    dragStart.current = null
-    if (distance < -50) next()
-    else if (distance > 50) prev()
-  }
-  const onPointerCancel = () => {
-    dragStart.current = null
-  }
-
-  const active = index % count
+  // Resting position shows the middle four cards; drag and settle offsets move it.
+  const offset = -step + dx + snap * step
 
   return (
     <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
@@ -444,17 +450,18 @@ function Seasons() {
         <div data-page-reveal className="mt-14">
           <div
             ref={viewportRef}
-            className="re-viewport"
+            className={`re-viewport ${dragging ? 'is-dragging' : ''}`}
             onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerCancel}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
           >
             <div
               ref={trackRef}
-              className={`re-track ${animate && !reduced ? '' : 'is-still'}`}
-              style={{ transform: `translateX(-${index * step}px)` }}
+              className={`re-track ${dragging || !settling || reduced ? 'is-still' : ''}`}
+              style={{ transform: `translateX(${offset}px)` }}
             >
-              {loop.map((season, position) => (
+              {rendered.map((season, position) => (
                 <article key={`${position}-${season.range}`} className={`re-season ${season.tilt} relative h-[400px] w-[260px] shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
                   <img src={season.image} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
@@ -469,30 +476,6 @@ function Seasons() {
                 </article>
               ))}
             </div>
-          </div>
-
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous season"
-              className="grid size-[44px] place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20"
-            >
-              <Icon name="arrowLeft" className="size-[18px]" />
-            </button>
-            <div className="flex items-center gap-2" aria-hidden>
-              {seasons.map((season, dot) => (
-                <span key={season.range} className={`h-[6px] rounded-full transition-all duration-300 ${dot === active ? 'w-[22px] bg-[#5cd3ff]' : 'w-[6px] bg-white/35'}`} />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next season"
-              className="grid size-[44px] place-items-center rounded-full bg-[#2457ff] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105"
-            >
-              <Icon name="arrowRight" className="size-[18px]" />
-            </button>
           </div>
         </div>
 

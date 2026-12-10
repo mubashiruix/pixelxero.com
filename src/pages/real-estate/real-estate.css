@@ -54,7 +54,6 @@
 .re-track {
   display: flex;
   gap: 24px;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -66,4 +65,10 @@
 /* Turned off for the jump back to the start of the loop, so it does not animate. */
 .re-track.is-still {
   transition: none;
+}
+.re-track:not(.is-still) {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.re-viewport.is-dragging {
+  cursor: grabbing;
 }
