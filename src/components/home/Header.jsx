@@ -28,11 +28,11 @@ export default function Header() {
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(12,24,58,0.82)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18),0px_14px_30px_-16px_rgba(0,0,0,0.45)] ring-1 ring-[rgba(255,255,255,0.14)] backdrop-blur-xl" />
           <img alt="PixelXero" src={imgLogo} className="relative h-[28px] w-auto brightness-0 invert sm:h-[40px]" />
 
-          <ul className="relative hidden items-center gap-[6px] xl:flex">
+          <ul className="hidden items-center gap-[6px] xl:flex">
             {navLinks.map((link) => (
               <li
                 key={link.label}
-                className="relative"
+                className={link.dropdown ? undefined : 'relative'}
                 onMouseEnter={link.dropdown ? () => setIndustriesOpen(true) : undefined}
                 onMouseLeave={link.dropdown ? () => setIndustriesOpen(false) : undefined}
               >
@@ -54,22 +54,35 @@ export default function Header() {
                   />
                 </a>
                 {link.dropdown && industriesOpen && (
-                  <div className="absolute top-full left-1/2 z-30 mt-2 max-h-[min(720px,80vh)] w-[260px] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-[18px] bg-[#0b1a4a] p-2 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-[rgba(255,255,255,0.14)]">
-                    {industryMenu.map((item) => (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
-                      >
-                        {item.label}
-                      </a>
-                    ))}
-                    <a
-                      href="/#industries"
-                      className="mt-1 flex h-[42px] items-center rounded-[12px] px-[14px] text-[14px] font-semibold text-[#8fb0ff] transition duration-200 hover:bg-[rgba(255,255,255,0.1)]"
-                    >
-                      View all industries
-                    </a>
+                  <div className="absolute inset-x-0 top-full pt-3">
+                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                      <div className="grid grid-cols-3 gap-x-10 px-8 pt-7 pb-6">
+                        {[0, 1, 2].map((col) => (
+                          <ul key={col} className="flex flex-col gap-[2px]">
+                            {industryMenu.slice(col * 5, col * 5 + 5).map((item) => (
+                              <li key={item.label}>
+                                <a
+                                  href={item.href}
+                                  className="group flex h-[44px] items-center justify-between rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                                >
+                                  {item.label}
+                                  <span aria-hidden className="text-[#8fb0ff] opacity-0 transition duration-200 group-hover:opacity-100">→</span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-8 py-4">
+                        <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Not sure which fits? Get a free website audit.</p>
+                        <a
+                          href="/#industries"
+                          className="flex h-[38px] items-center rounded-[10px] bg-[#2456ff] px-[16px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]"
+                        >
+                          View all industries
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 )}
               </li>
