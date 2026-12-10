@@ -1,7 +1,6 @@
 import './real-estate.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
-import useCarousel from '../../lib/useCarousel.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Reviews from './Reviews.jsx'
@@ -20,6 +19,7 @@ import proValuation from '../../assets/images/industries/real-estate/pro-valuati
 import proMoving from '../../assets/images/industries/real-estate/pro-moving.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
 import Pricing from '../../components/home/Pricing.jsx'
+import Seasons from '../../components/industry/Seasons.jsx'
 
 /*
  * Real estate industry page. Built from the Figma "Real Estate Website Design & Local SEO" frame.
@@ -80,11 +80,22 @@ const services = [
 ]
 
 const seasons = [
-  { range: 'Mar to May', image: greyHouse, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: 're-tilt-1' },
-  { range: 'Jun to Aug', image: brickHouse, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 're-tilt-2' },
-  { range: 'Sep to Nov', image: keysPhoto, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 're-tilt-3' },
-  { range: 'Dec to Feb', image: proSale, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
+  { range: 'Mar to May', image: greyHouse, title: 'Spring listings. Book a showing.', sub: 'Listing season' },
+  { range: 'Jun to Aug', image: brickHouse, title: 'Free home valuation, today.', sub: 'Summer move rush' },
+  { range: 'Sep to Nov', image: keysPhoto, title: 'Fall buyers: see new listings.', sub: 'Fall buyer season' },
+  { range: 'Dec to Feb', image: proSale, title: 'Relocating? See neighborhoods.', sub: 'Relocation tips' },
 ]
+
+const seasonsContent = {
+  eyebrow: 'The sales year',
+  title: 'Home sales come in waves.',
+  accent: 'Your website should too.',
+  text: 'We change the offer on your site with the season, so you always show what people are searching for.',
+  onYourSite: 'On your site',
+  items: seasons.map((item, i) => ({ ...item, icon: ['leaf', 'sun', 'cloud', 'snow'][i], alt: item.title })),
+  footerTitle: 'Always showing what people search for',
+  footerText: 'Four seasons. Four offers. One website that keeps up.',
+}
 
 const anatomyLeft = [
   { n: 1, title: 'Valuation bar', text: 'Phone number and hours at the very top.', tag: 'Calls' },
@@ -174,7 +185,7 @@ export default function RealEstatePage() {
         <Hero />
         <Difference />
         <Services />
-        <Seasons />
+        <Seasons c={{ seasons: seasonsContent }} />
         <Anatomy />
         <Towns />
         <Steps />
@@ -466,128 +477,6 @@ function Services() {
   )
 }
 
-function Seasons() {
-  // The four cards are shown side by side. Dragging moves them as a loop: the card that leaves one edge re-enters at the other.
-  const [order, setOrder] = useState(seasons)
-  const { viewportRef, trackRef, step } = useCarousel(order.length + 2)
-  const [dx, setDx] = useState(0)          // how far the pointer has moved while dragging
-  const [dragging, setDragging] = useState(false)
-  const [snap, setSnap] = useState(0)      // -1 = settling one card left, +1 = one card right, 0 = resting
-  const [settling, setSettling] = useState(false)
-  const dragStart = useRef(null)
-  const dxRef = useRef(0)
-  const reduced = prefersReducedMotion()
-
-  // Rendered row: the last card in front and the first card at the back, so both edges always have a card to reveal.
-  const rendered = [order[order.length - 1], ...order, order[0]]
-
-  // Slide one card in a direction, then reorder the cards and jump back to the resting position with no animation.
-  const settleTo = (direction) => {
-    setSettling(true)
-    setSnap(direction)
-    setDx(0)
-    dxRef.current = 0
-    setTimeout(() => {
-      setSettling(false)
-      setSnap(0)
-      setOrder((current) => (direction < 0
-        ? [...current.slice(1), current[0]]
-        : [current[current.length - 1], ...current.slice(0, -1)]))
-    }, reduced ? 0 : 600)
-  }
-
-  // Moves one card to the left on its own every 10 seconds. The timer restarts after every move or drag.
-  useEffect(() => {
-    if (reduced || dragging || settling) return undefined
-    const timer = setTimeout(() => settleTo(-1), 10000)
-    return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [order, dragging, settling, reduced])
-
-  const onPointerDown = (event) => {
-    if (settling) return
-    event.currentTarget.setPointerCapture?.(event.pointerId)
-    dragStart.current = event.clientX
-    setDragging(true)
-  }
-  const onPointerMove = (event) => {
-    if (!dragging || dragStart.current === null) return
-    const moved = event.clientX - dragStart.current
-    dxRef.current = moved
-    setDx(moved)
-  }
-  const onPointerEnd = () => {
-    if (!dragging) return
-    setDragging(false)
-    dragStart.current = null
-    const threshold = step * 0.15
-    if (dxRef.current < -threshold) settleTo(-1)
-    else if (dxRef.current > threshold) settleTo(1)
-    else {
-      setDx(0)
-      dxRef.current = 0
-    }
-  }
-
-  // Resting position shows the middle four cards; drag and settle offsets move it.
-  const offset = -step + dx + snap * step
-
-  return (
-    <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
-      <Container className="relative">
-        <div data-page-reveal className="flex flex-col items-center text-center">
-          <Eyebrow light>The sales year</Eyebrow>
-          <h2 className="mt-4 max-w-[900px] text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-white sm:text-[40px] lg:text-[46px]">
-            Home sales come in waves. <span className="re-gradient-text">Your website should too.</span>
-          </h2>
-          <p className="mt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">
-            We change the offer on your site with the season, so you always show what people are searching for.
-          </p>
-        </div>
-
-        <div data-page-reveal className="mt-14">
-          <div
-            ref={viewportRef}
-            className={`re-viewport ${dragging ? 'is-dragging' : ''}`}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerEnd}
-            onPointerCancel={onPointerEnd}
-          >
-            <div
-              ref={trackRef}
-              className={`re-track ${dragging || !settling || reduced ? 'is-still' : ''}`}
-              style={{ transform: `translateX(${offset}px)` }}
-            >
-              {rendered.map((season, position) => (
-                <article key={`${position}-${season.range}`} className={`re-season ${season.tilt} relative h-[400px] w-full shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
-                  <img src={season.image} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
-                  <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
-                    {season.range}
-                  </span>
-                  <div className="absolute inset-x-3 bottom-3 rounded-[18px] bg-[rgba(255,255,255,0.93)] px-4 py-3.5">
-                    <p className="text-[10.5px] font-extrabold tracking-[1.05px] text-[#f97316] uppercase">On your site</p>
-                    <p className="mt-1 text-[16.5px] leading-[20px] font-bold text-[#0b1430]">{season.title}</p>
-                    <p className="mt-1 text-[12.5px] text-[#5a6378]">{season.note}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div data-page-reveal className="mt-10 text-center">
-          <p className="text-[22px] font-semibold text-white sm:text-[24px]">Always showing what buyers search for</p>
-          <p className="mt-2 text-[15px] text-white/70">Four seasons. Four offers. One website that keeps up.</p>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-// Which side of the phone each callout sits on, and the order the lines are drawn in.
 const flowOrder = [1, 2, 3, 4, 5, 6]
 const flowSide = { 1: 'left', 3: 'left', 5: 'left', 2: 'right', 4: 'right', 6: 'right' }
 
