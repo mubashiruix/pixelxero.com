@@ -167,7 +167,7 @@ function Hero() {
                 </div>
               </div>
             </div>
-            <div className="absolute -left-3 top-4 w-[200px] rounded-[16px] bg-white p-3 shadow-[0px_30px_50px_-20px_#000000aa] sm:-left-8 sm:w-[210px]">
+            <div className="absolute -left-3 top-4 w-[400px] rounded-[16px] bg-white p-3 shadow-[0px_30px_50px_-20px_#000000aa] sm:-left-8 sm:w-[210px]">
               <p className="text-[12px] font-bold text-[#0b1430]">PixelXero</p>
               <p className="mt-2 rounded-[12px] bg-[#f1f5ff] px-3 py-2 text-[12.5px] text-[#0b1430]">Hi, can you look at my plumbing website?</p>
               <p className="mt-2 rounded-[12px] bg-[#e4f7ec] px-3 py-2 text-[12.5px] text-[#0b1430]">Yes. Send us the link and we will reply within 1 business day.</p>
