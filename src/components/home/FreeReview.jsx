@@ -33,7 +33,7 @@ export default function FreeReview({ lead, updateLead }) {
         }}
       />
 
-      <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:items-start lg:justify-between lg:gap-[72px]">
+      <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:items-start lg:justify-between lg:gap-[72px]">
         <div className="flex min-w-0 flex-col items-start">
           <div className="flex items-center gap-[10px]">
             <span aria-hidden className="h-[2px] w-[18px] shrink-0 rounded-[2px] bg-gradient-to-r from-[#8fb0ff] to-[#25c4ff]" />
@@ -68,14 +68,14 @@ export default function FreeReview({ lead, updateLead }) {
         <form
           data-reveal
           onSubmit={handleSubmit}
-          className="flex flex-col gap-3 overflow-clip rounded-[34px] bg-white p-6 shadow-[0px_0px_0px_8px_rgba(255,255,255,0.1),0px_60px_100px_-30px_rgba(0,0,0,0.8)] sm:p-10"
+          className="flex min-w-0 flex-col gap-3 overflow-clip rounded-[34px] bg-white p-6 shadow-[0px_0px_0px_8px_rgba(255,255,255,0.1),0px_60px_100px_-30px_rgba(0,0,0,0.8)] sm:p-10"
         >
           {sent ? (
             <ThankYou />
           ) : (
             <>
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[26px] font-semibold tracking-[-0.6px] whitespace-nowrap text-[#0b1430] sm:text-[30px]">
+                <p className="text-[26px] font-semibold tracking-[-0.6px] text-[#0b1430] sm:text-[30px] sm:whitespace-nowrap">
                   Get your free audit
                 </p>
                 <span className="flex h-[30px] shrink-0 items-center rounded-full bg-[#e7f8ee] px-[14px] text-[13px] font-bold whitespace-nowrap text-[#15803d]">
