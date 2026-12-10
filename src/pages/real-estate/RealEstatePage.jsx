@@ -6,6 +6,7 @@ import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Reviews from './Reviews.jsx'
 import Audit from './Audit.jsx'
+import Faq from './Faq.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Container from '../../components/ui/Container.jsx'
 import heroAgent from '../../assets/images/industries/real-estate/hero-agent.webp'
@@ -80,15 +81,6 @@ const steps = [
   { label: 'Day 3', image: houseB, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
   { label: 'Weeks 1 to 3', image: heroAgent, chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', progress: 66 },
   { label: 'Week 4', image: houseA, chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.' },
-]
-
-const faqs = [
-  { q: 'How much does a real estate website cost?', a: 'Websites start at $599, one-time. The final price depends on how many pages and towns you need. You get a fixed price in writing before we start.' },
-  { q: 'How long does it take?', a: 'Most sites go live within about four weeks. We check your site in the first two days, send a fixed price on day three, build over one to three weeks, then launch.' },
-  { q: 'Do I own my website?', a: 'Yes. You own the website and the domain, registered in your name. Nothing is locked to us, so you can take everything with you if you ever leave.' },
-  { q: 'Will my realtor website show up on Google Maps?', a: 'We set up your Google Business Profile and local SEO from the start, which is how local buyers and sellers find you. No one can promise a top spot, but most local sites start appearing in local searches within a few months.' },
-  { q: 'Can the site help with real estate lead generation?', a: 'Yes. Every page has a clear call button and a free valuation or showing request, and each new lead is sent straight to your inbox.' },
-  { q: 'Do I have to sign a long contract?', a: 'No. You pay once for the website. The Growth Plan is month to month, and you can stop it at any time.' },
 ]
 
 export default function RealEstatePage() {
@@ -1010,65 +1002,6 @@ function PriceItem({ text, dark = false }) {
       <Icon name="check" className={`size-[14px] shrink-0 ${dark ? 'text-[#2457ff]' : 'text-[#7fe0ff]'}`} />
       {text}
     </li>
-  )
-}
-
-function Faq() {
-  const [openIndex, setOpenIndex] = useState(0)
-  return (
-    <section className="bg-[#eef3ff] py-[80px] lg:py-[96px]">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div data-page-reveal className="flex min-w-0 flex-col items-start">
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 className="mt-4 text-[38px] leading-[1.05] font-semibold tracking-[-1.4px] text-[#0b1430] sm:text-[46px]">
-              Questions owners <span className="text-[#2457ff]">ask us.</span>
-            </h2>
-            <p className="mt-4 text-[17px] text-[#5a6378]">Straight answers, no jargon.</p>
-            <div className="mt-8 w-full max-w-[400px] rounded-[20px] bg-white p-6 shadow-[0px_20px_40px_-20px_#0b1a4a59]">
-              <p className="text-[18px] font-semibold text-[#0b1430]">Still have a question?</p>
-              <p className="mt-1 text-[13.5px] text-[#5a6378]">Talk to the team, not a sales rep.</p>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <a href="https://wa.me/" className="flex h-[46px] items-center justify-center gap-2 rounded-[12px] bg-[#f4f7ff] text-[14px] font-semibold text-[#0b1430]">
-                  <Icon name="whatsapp" className="size-[16px] text-[#25d366]" /> WhatsApp us
-                </a>
-                <a href="mailto:hello@pixelxero.com" className="flex h-[46px] items-center justify-center gap-2 rounded-[12px] bg-[#f4f7ff] text-[14px] font-semibold text-[#0b1430]">
-                  <Icon name="mail" className="size-[16px]" /> Email us
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-col gap-3">
-            {faqs.map((item, index) => {
-              const open = openIndex === index
-              return (
-                <div key={item.q} data-page-reveal className="rounded-[20px] bg-white px-5 py-4 shadow-[0px_20px_30px_-18px_#0b1a4a80] sm:px-6">
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setOpenIndex(open ? -1 : index)}
-                    className="flex w-full items-center justify-between gap-4 py-2 text-left text-[16px] font-semibold text-[#0b1430] sm:text-[17px]"
-                  >
-                    {item.q}
-                    <span className={`grid size-[36px] shrink-0 place-items-center rounded-full bg-[#eef3ff] text-[#2457ff] transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>
-                      <Icon name="plus" className="size-[16px]" />
-                    </span>
-                  </button>
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-out"
-                    style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="pt-2 pb-2 pr-12 text-[15px] leading-[24px] text-[#5a6378]">{item.a}</p>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </Container>
-    </section>
   )
 }
 
