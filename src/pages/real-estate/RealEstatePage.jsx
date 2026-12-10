@@ -14,7 +14,11 @@ import brickHouse from '../../assets/images/industries/real-estate/photo-brick.w
 import greyHouse from '../../assets/images/industries/real-estate/photo-grey.webp'
 import suitPhoto from '../../assets/images/industries/real-estate/photo-suit.webp'
 import blazerPhoto from '../../assets/images/industries/real-estate/photo-blazer.webp'
-import coatPhoto from '../../assets/images/industries/real-estate/photo-coat.webp'
+import proBuyers from '../../assets/images/industries/real-estate/pro-buyers.webp'
+import proSale from '../../assets/images/industries/real-estate/pro-sale.webp'
+import proValuation from '../../assets/images/industries/real-estate/pro-valuation.webp'
+import proMoving from '../../assets/images/industries/real-estate/pro-moving.webp'
+import proReview from '../../assets/images/industries/real-estate/pro-review.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
 
 /*
@@ -43,19 +47,19 @@ const pixelxeroFeatures = [
 ]
 
 const services = [
-  { label: 'Buyers', image: suitPhoto, page: '/buy-a-home', headline: 'Free valuation button on top' },
-  { label: 'Sellers', image: brickHouse, page: '/sell-your-home', headline: 'Free home valuation, today.' },
+  { label: 'Buyers', image: proBuyers, page: '/buy-a-home', headline: 'Free valuation button on top' },
+  { label: 'Sellers', image: proSale, page: '/sell-your-home', headline: 'Free home valuation, today.' },
   { label: 'Listings', image: greyHouse, page: '/listings', headline: 'Spring listings. Book a showing.' },
-  { label: 'Valuations', image: blazerPhoto, page: '/valuations', headline: 'Know what your home is worth.' },
-  { label: 'Relocation', image: keysPhoto, page: '/relocation', headline: 'Relocating? See neighborhoods.' },
-  { label: 'Neighborhood', image: coatPhoto, page: '/neighborhoods', headline: 'Find the right area for you.' },
+  { label: 'Valuations', image: proValuation, page: '/valuations', headline: 'Know what your home is worth.' },
+  { label: 'Relocation', image: proMoving, page: '/relocation', headline: 'Relocating? See neighborhoods.' },
+  { label: 'Neighborhood', image: brickHouse, page: '/neighborhoods', headline: 'Find the right area for you.' },
 ]
 
 const seasons = [
   { range: 'Mar to May', image: greyHouse, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: 're-tilt-1' },
   { range: 'Jun to Aug', image: brickHouse, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 're-tilt-2' },
   { range: 'Sep to Nov', image: keysPhoto, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 're-tilt-3' },
-  { range: 'Dec to Feb', image: coatPhoto, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
+  { range: 'Dec to Feb', image: proSale, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
 ]
 
 const anatomyLeft = [
@@ -80,8 +84,8 @@ const towns = [
 ]
 
 const steps = [
-  { label: 'Day 1 to 2', image: suitPhoto, chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.' },
-  { label: 'Day 3', image: keysPhoto, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
+  { label: 'Day 1 to 2', image: proBuyers, chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.' },
+  { label: 'Day 3', image: proValuation, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
   { label: 'Weeks 1 to 3', image: blazerPhoto, chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', progress: 66 },
   { label: 'Week 4', image: brickHouse, chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.' },
 ]
@@ -351,7 +355,7 @@ function Services() {
         </div>
 
         <div data-page-reveal data-clip-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
-          <img loading="lazy" decoding="async" src={brickHouse} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
+          <img loading="lazy" decoding="async" src={proReview} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(6,16,46,0.7)] via-[rgba(6,16,46,0.1)] to-[rgba(6,16,46,0.35)]" />
           <div className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
             <div className="flex items-center justify-between gap-3">
