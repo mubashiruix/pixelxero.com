@@ -1,7 +1,8 @@
 import './real-estate.css'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
 import { submitLead } from '../../lib/leads.js'
+import useCarousel from '../../lib/useCarousel.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Button from '../../components/ui/Button.jsx'
@@ -367,6 +368,36 @@ function Services() {
 }
 
 function Seasons() {
+  const [index, setIndex] = useState(0)
+  const { viewportRef, trackRef, step, maxOffset } = useCarousel(seasons.length)
+  const current = Math.min(index, maxOffset)
+  const dragStart = useRef(null)
+
+  const next = () => setIndex((value) => (value >= maxOffset ? 0 : value + 1))
+  const prev = () => setIndex((value) => (value <= 0 ? maxOffset : value - 1))
+
+  // Moves on its own every 10 seconds. The timer restarts after every move, so a click or swipe gets a full 10 seconds.
+  useEffect(() => {
+    if (maxOffset === 0 || prefersReducedMotion()) return undefined
+    const timer = setTimeout(() => setIndex((value) => (value >= maxOffset ? 0 : value + 1)), 10000)
+    return () => clearTimeout(timer)
+  }, [current, maxOffset])
+
+  // Swipe or drag left/right to move. Vertical scrolling still works on phones (see real-estate.css).
+  const onPointerDown = (event) => {
+    dragStart.current = event.clientX
+  }
+  const onPointerUp = (event) => {
+    if (dragStart.current === null) return
+    const distance = event.clientX - dragStart.current
+    dragStart.current = null
+    if (distance < -50) next()
+    else if (distance > 50) prev()
+  }
+  const onPointerCancel = () => {
+    dragStart.current = null
+  }
+
   return (
     <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
@@ -380,23 +411,61 @@ function Seasons() {
             We change the offer on your site with the season, so you always show what people are searching for.
           </p>
         </div>
-        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {seasons.map((season) => (
-            <article key={season.range} data-page-reveal className={`relative mx-auto h-[400px] w-full max-w-[300px] overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] re-season ${season.tilt}`}>
-              <img loading="lazy" decoding="async" src={season.image} alt="" className="absolute inset-0 size-full object-cover" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
-              <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
-                {season.range}
-              </span>
-              <div className="absolute inset-x-3 bottom-3 rounded-[18px] bg-[rgba(255,255,255,0.93)] px-4 py-3.5">
-                <p className="text-[10.5px] font-extrabold tracking-[1.05px] text-[#f97316] uppercase">On your site</p>
-                <p className="mt-1 text-[16.5px] leading-[20px] font-bold text-[#0b1430]">{season.title}</p>
-                <p className="mt-1 text-[12.5px] text-[#5a6378]">{season.note}</p>
-              </div>
-            </article>
-          ))}
+
+        <div data-page-reveal className="mt-14">
+          <div
+            ref={viewportRef}
+            className="re-viewport"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerCancel}
+          >
+            <div ref={trackRef} className="re-track" style={{ transform: `translateX(-${current * step}px)` }}>
+              {seasons.map((season) => (
+                <article key={season.range} className={`re-season ${season.tilt} relative h-[400px] w-[260px] shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[300px]`}>
+                  <img src={season.image} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
+                  <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
+                    {season.range}
+                  </span>
+                  <div className="absolute inset-x-3 bottom-3 rounded-[18px] bg-[rgba(255,255,255,0.93)] px-4 py-3.5">
+                    <p className="text-[10.5px] font-extrabold tracking-[1.05px] text-[#f97316] uppercase">On your site</p>
+                    <p className="mt-1 text-[16.5px] leading-[20px] font-bold text-[#0b1430]">{season.title}</p>
+                    <p className="mt-1 text-[12.5px] text-[#5a6378]">{season.note}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={prev}
+              disabled={maxOffset === 0}
+              aria-label="Previous season"
+              className="grid size-[44px] place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20 disabled:opacity-30"
+            >
+              <Icon name="arrowLeft" className="size-[18px]" />
+            </button>
+            <div className="flex items-center gap-2" aria-hidden>
+              {Array.from({ length: maxOffset + 1 }).map((_, dot) => (
+                <span key={dot} className={`h-[6px] rounded-full transition-all duration-300 ${dot === current ? 'w-[22px] bg-[#5cd3ff]' : 'w-[6px] bg-white/35'}`} />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={next}
+              disabled={maxOffset === 0}
+              aria-label="Next season"
+              className="grid size-[44px] place-items-center rounded-full bg-[#2457ff] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105 disabled:opacity-30"
+            >
+              <Icon name="arrowRight" className="size-[18px]" />
+            </button>
+          </div>
         </div>
-        <div data-page-reveal className="mt-14 text-center">
+
+        <div data-page-reveal className="mt-10 text-center">
           <p className="text-[22px] font-semibold text-white sm:text-[24px]">Always showing what buyers search for</p>
           <p className="mt-2 text-[15px] text-white/70">Four seasons. Four offers. One website that keeps up.</p>
         </div>
