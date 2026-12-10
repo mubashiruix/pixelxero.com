@@ -226,7 +226,7 @@ function Hero() {
               We build fast websites for real estate agents and teams and rank them on Google Maps, so more buyers and sellers reach out when they are ready to move.
             </p>
             <div data-hero="cta" className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-              <Button data-hero="cta-item" href="/#free-audit" className="w-full sm:w-auto">
+              <Button data-hero="cta-item" href="/contact#free-audit" className="w-full sm:w-auto">
                 Free website &amp; SEO audit →
               </Button>
               <Button data-hero="cta-item" href="/#pricing" variant="outline" className="w-full sm:w-auto">
@@ -258,7 +258,7 @@ function Hero() {
                 <p className="text-[12px] font-bold tracking-[0.84px] text-[#2457ff] uppercase">Founder &amp; CEO</p>
                 <p className="mt-1 text-[20px] font-bold text-[#0b1430] sm:text-[22px]">Mubashir Hussain</p>
                 <p className="mt-1 text-[14px] text-[#5a6378]">I review every real estate site myself.</p>
-                <a href="/#free-audit" className="mt-3 inline-flex h-[36px] items-center gap-2 rounded-[10px] bg-[#06102e] px-[14px] text-[13.5px] font-semibold text-white">
+                <a href="/contact#free-audit" className="mt-3 inline-flex h-[36px] items-center gap-2 rounded-[10px] bg-[#06102e] px-[14px] text-[13.5px] font-semibold text-white">
                   Let’s talk <Arrow />
                 </a>
               </div>
@@ -1051,7 +1051,7 @@ function Pricing() {
                 <PriceItem key={item} text={item} />
               ))}
             </ul>
-            <Button href="/#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
+            <Button href="/contact#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
           </div>
 
           <div data-page-reveal className="relative flex flex-col rounded-[28px] transition duration-300 hover:-translate-y-1 bg-[#e8efff] p-7 text-[#0b1430] sm:p-9">
@@ -1069,7 +1069,7 @@ function Pricing() {
                 <PriceItem key={item} text={item} dark />
               ))}
             </ul>
-            <Button href="/#free-audit" className="mt-8 w-full">Start growing</Button>
+            <Button href="/contact#free-audit" className="mt-8 w-full">Start growing</Button>
           </div>
         </div>
 

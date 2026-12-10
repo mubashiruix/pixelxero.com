@@ -112,7 +112,7 @@ export default function Reviews() {
       </div>
 
       <div className="mt-6 flex justify-center">
-        <Button href="#free-audit">Get a free audit</Button>
+        <Button href="/contact#free-audit">Get a free audit</Button>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import './contact.css'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import { submitLead } from '../../lib/leads.js'
 import Header from '../../components/home/Header.jsx'
@@ -39,6 +39,16 @@ const faqs = [
 ]
 
 export default function ContactPage() {
+  // Links from other pages open this page with #free-audit. The page loads in after the browser has tried
+  // to scroll to the hash, so scroll to the form once the page is in place.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return undefined
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [])
   const pageRef = useRef(null)
 
   // Same motion language as the Real Estate page: sections rise in, lists step in, and the hero enters first.
@@ -345,7 +355,7 @@ function Audit() {
   }
 
   return (
-    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+    <section id="free-audit" className="relative scroll-mt-24 overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-16">
           <div data-page-reveal className="min-w-0">

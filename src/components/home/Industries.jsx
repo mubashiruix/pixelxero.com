@@ -219,7 +219,7 @@ export default function Industries() {
                   </li>
                 ))}
               </ul>
-              <Button href="#free-audit">{detail.cta}</Button>
+              <Button href="/contact#free-audit">{detail.cta}</Button>
             </div>
           </div>
         </div>

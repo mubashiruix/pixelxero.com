@@ -90,7 +90,7 @@ export default function HeroSection() {
           </p>
 
           <div data-hero="cta" className="mt-[34px] flex flex-col items-center gap-3 sm:flex-row">
-            <Button href="#free-audit">Free website &amp; SEO audit</Button>
+            <Button href="/contact#free-audit">Free website &amp; SEO audit</Button>
             <Button href="#our-work" variant="light">
               See our work
             </Button>

@@ -112,7 +112,7 @@ function Hero() {
               Roofing marketing that works: we build fast websites for roofing companies and rank them on Google Maps, so more homeowners call after a leak or storm.
             </p>
             <div data-hero="copy" className="mt-8 flex flex-wrap gap-3">
-              <Button href="#free-audit">Free website &amp; SEO audit →</Button>
+              <Button href="/contact#free-audit">Free website &amp; SEO audit →</Button>
               <a href="#seasons" className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/[0.08] px-7 text-[16px] font-semibold whitespace-nowrap text-white ring-1 ring-white/20 transition duration-200 hover:bg-white/[0.14]">See the year plan</a>
             </div>
             <ul data-hero="copy" className="mt-9 grid gap-3 sm:grid-cols-3">
@@ -139,7 +139,7 @@ function Hero() {
                 <p className="text-[11px] font-semibold tracking-[0.8px] text-[#2457ff] uppercase">Founder &amp; CEO</p>
                 <p className="text-[16px] font-semibold text-[#0b1430]">Mubashir Hussain</p>
                 <p className="text-[12.5px] leading-[18px] text-[#5a6378]">I review every roofing site myself.</p>
-                <a href="#free-audit" className="mt-2 inline-flex h-[30px] items-center rounded-[10px] bg-[#0b1430] px-3 text-[12.5px] font-semibold text-white">Let’s talk →</a>
+                <a href="/contact#free-audit" className="mt-2 inline-flex h-[30px] items-center rounded-[10px] bg-[#0b1430] px-3 text-[12.5px] font-semibold text-white">Let’s talk →</a>
               </div>
             </div>
           </div>
@@ -914,7 +914,7 @@ function Pricing() {
                 <PriceItem key={item} text={item} dark />
               ))}
             </ul>
-            <Button href="#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
+            <Button href="/contact#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
           </div>
 
           <div className="rounded-[30px] bg-[#f4f7ff] p-8 ring-1 ring-[#dbe3f5]">
@@ -930,7 +930,7 @@ function Pricing() {
                 <PriceItem key={item} text={item} />
               ))}
             </ul>
-            <Button href="#free-audit" className="mt-8 w-full">Start growing</Button>
+            <Button href="/contact#free-audit" className="mt-8 w-full">Start growing</Button>
           </div>
         </div>
 
@@ -959,7 +959,7 @@ function FinalCta() {
       <Container>
         <div data-clip-reveal className="flex flex-col items-start justify-between gap-6 rounded-[32px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] p-8 sm:flex-row sm:items-center sm:p-12">
           <p className="max-w-[560px] text-[28px] leading-[1.2] font-semibold tracking-[-0.8px] text-white sm:text-[34px]">Ready to be the roofer customers call first?</p>
-          <Button href="#free-audit" variant="light">Get my free audit</Button>
+          <Button href="/contact#free-audit" variant="light">Get my free audit</Button>
         </div>
       </Container>
     </section>

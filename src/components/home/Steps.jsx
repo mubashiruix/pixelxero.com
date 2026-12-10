@@ -73,7 +73,7 @@ export default function Steps() {
 
         <div className="mt-16 flex flex-col items-center gap-[22px] sm:flex-row sm:justify-center">
           <p className="text-[18px] font-semibold text-[#0b1430]">Ready? The first step is free.</p>
-          <Button href="#free-audit">Get my free audit</Button>
+          <Button href="/contact#free-audit">Get my free audit</Button>
         </div>
       </Container>
     </section>

@@ -63,7 +63,7 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <Button href="#free-audit" variant="light" className="mt-7 w-full">
+            <Button href="/contact#free-audit" variant="light" className="mt-7 w-full">
               Get my website
             </Button>
           </div>
@@ -88,7 +88,7 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <Button href="#free-audit" className="mt-7 w-full">
+            <Button href="/contact#free-audit" className="mt-7 w-full">
               Start growing
             </Button>
           </div>

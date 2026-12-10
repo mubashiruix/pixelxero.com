@@ -66,7 +66,7 @@ function Hero({ industry }) {
             </h1>
             <p className="pt-5 text-[17px] leading-[28px] text-[#c7d2f5] sm:text-[18px] lg:max-w-[520px]">{industry.intro}</p>
             <div className="flex flex-col gap-3 pt-8 sm:flex-row">
-              <Button href="#free-audit">Free website &amp; SEO audit</Button>
+              <Button href="/contact#free-audit">Free website &amp; SEO audit</Button>
               <Button href="#our-work" variant="light" className="!bg-transparent !text-white ring-1 ring-white/40">
                 See our work
               </Button>
@@ -209,7 +209,7 @@ function Work({ industry }) {
             <p className="pt-5 text-[17px] leading-[27px] text-[#5a6378]">{work.text}</p>
             <p className="pt-4 text-[16px] font-semibold text-[#2457ff]">{work.url}</p>
             <p className="pt-3 text-[15px] leading-[23px] text-[#5a6378]">{work.note}</p>
-            <Button href="#free-audit" className="mt-7">
+            <Button href="/contact#free-audit" className="mt-7">
               {work.cta}
             </Button>
           </div>
@@ -275,7 +275,7 @@ function Pricing({ industry }) {
                   </li>
                 ))}
               </ul>
-              <Button href="#free-audit" variant={plan.featured ? 'light' : 'primary'} className="mt-auto w-full">
+              <Button href="/contact#free-audit" variant={plan.featured ? 'light' : 'primary'} className="mt-auto w-full">
                 {plan.cta}
               </Button>
             </article>
