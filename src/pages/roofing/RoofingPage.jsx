@@ -14,6 +14,7 @@ import houseBrick from '../../assets/images/industries/roofing/house-brick.webp'
 import houseBrick2 from '../../assets/images/industries/roofing/house-brick-2.webp'
 import houseGrey from '../../assets/images/industries/roofing/house-grey.webp'
 import houseGrey2 from '../../assets/images/industries/roofing/house-grey-2.webp'
+import buildOne from '../../assets/images/industries/roofing/build-1.webp'
 import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
 import buildFour from '../../assets/images/industries/roofing/build-4.webp'
 
@@ -367,61 +368,99 @@ function SeasonIcon({ name }) {
 }
 
 function Anatomy() {
-  const parts = [
-    ['Emergency bar', 'Phone number and hours at the very top.'],
-    ['Tap-to-call button', 'On every screen, on every phone.'],
-    ['Service tiles', 'Repair, replacement, gutters and inspections in one place.'],
-    ['Maintenance plan offer', 'Turns one-time jobs into repeat customers.'],
-    ['Trust badges', 'Licenses, brands you install and real reviews.'],
-    ['Towns you serve', 'Each one links to its own page.'],
+  const left = [
+    { n: 1, title: 'Emergency bar', text: 'Phone number and hours at the very top.', tag: 'Calls' },
+    { n: 3, title: 'Service tiles', text: 'Repair, replacement, gutters and inspections in one tap.', tag: 'Calls' },
+    { n: 5, title: 'Trust badges', text: 'Licenses, brands you install and real reviews.', tag: 'Trust' },
+  ]
+  const right = [
+    { n: 2, title: 'Tap-to-call button', text: 'On every screen, on every phone.', tag: 'Calls' },
+    { n: 4, title: 'Maintenance plan offer', text: 'Turns one-time jobs into repeat customers.', tag: 'Revenue' },
+    { n: 6, title: 'Towns you serve', text: 'Each one links to its own page.', tag: 'Local SEO' },
   ]
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
-          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Anatomy of the page</p>
-          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+          <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
+            <span aria-hidden className="h-[2px] w-[16px] rounded-full bg-[#2457ff]" />
+            Anatomy of the page
+          </p>
+          <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-1px] text-[#0b1430] sm:text-[40px]">
             Six parts of a roofing site <span className="text-[#2457ff]">that get the call.</span>
           </h2>
         </div>
 
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)_minmax(0,1fr)]">
-          <ol className="grid gap-4" data-stagger>
-            {parts.slice(0, 3).map(([title, text], index) => <Callout key={title} n={index + 1} title={title} text={text} />)}
-          </ol>
+        <div data-clip-reveal className="relative mt-12 overflow-hidden rounded-[32px] px-4 py-8 sm:px-8 sm:py-10 lg:px-10">
+          <img src={houseGrey} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover blur-[6px]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,16,46,0.82),rgba(6,16,46,0.9))]" />
 
-          <div data-clip-reveal className="mx-auto w-[260px] rounded-[40px] bg-[#0b1430] p-3 shadow-[0_40px_80px_-30px_rgba(6,16,46,0.6)]">
-            <div className="rounded-[30px] bg-white p-4">
-              <div className="rounded-[14px] bg-[#2457ff] px-3 py-2.5 text-[12.5px] font-semibold text-white">Storm repair · Call now</div>
-              <p className="mt-4 text-[15px] font-semibold text-[#0b1430]">Your Roofing Co.</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {['Repair', 'Replacement', 'Storm damage', 'Inspections'].map((tile) => (
-                  <span key={tile} className="rounded-[10px] bg-[#f4f7ff] px-2.5 py-3 text-[12px] font-semibold text-[#2b3550]">{tile}</span>
-                ))}
+          <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-10">
+            <div className="order-2 grid gap-4 lg:order-none lg:flex lg:flex-col lg:justify-between lg:gap-10 lg:self-stretch lg:py-4" data-stagger>
+              {left.map((item) => <AnatomyCallout key={item.n} {...item} />)}
+            </div>
+
+            <div className="order-1 mx-auto lg:order-none">
+              <div className="relative mx-auto w-[260px] rounded-[38px] bg-[#0b1430] p-2.5 shadow-[0_40px_80px_-30px_#000000cc] ring-1 ring-white/20 sm:w-[280px]">
+                <div className="overflow-hidden rounded-[30px] bg-white">
+                  <div className="bg-[#e5484d] py-1.5 text-center text-[10.5px] font-semibold text-white">Storm repair · Call now</div>
+                  <div className="flex items-center justify-between px-4 pt-3 pb-2.5">
+                    <p className="text-[13px] font-semibold text-[#0b1430]">Your Roofing Co.</p>
+                    <span className="rounded-full bg-[#2457ff] px-3 py-1 text-[11px] font-semibold text-white">Call now</span>
+                  </div>
+                  <div className="relative h-[170px]">
+                    <img src={buildOne} alt="" aria-hidden loading="lazy" decoding="async" className="size-full object-cover" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/90 via-[#06102e]/30 to-transparent" />
+                    <div className="absolute inset-x-4 bottom-4">
+                      <p className="text-[15px] leading-[18px] font-semibold text-white">Roof leaking? We are on the way.</p>
+                      <span className="mt-2 inline-flex h-[26px] items-center rounded-[8px] bg-[#f97316] px-3 text-[11px] font-semibold text-white">Request service</span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 px-3 pt-3">
+                    {['Repair', 'Replacement', 'Storm damage', 'Inspections'].map((tile) => (
+                      <span key={tile} className="rounded-[10px] bg-[#f4f7ff] px-2.5 py-2.5 text-[11.5px] font-semibold text-[#2b3550]">{tile}</span>
+                    ))}
+                  </div>
+                  <div className="mx-3 mt-3 flex items-center justify-between gap-2 rounded-[10px] bg-[#2457ff] px-3 py-2.5 text-[10.5px] leading-[14px] text-white">
+                    <span>Yearly inspection plan. Save on repairs.</span>
+                    <span className="shrink-0 rounded-[7px] bg-white px-2 py-1 font-semibold text-[#2457ff]">See plans</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 px-3 pt-3 text-[10px] text-[#2b3550]">
+                    <span className="rounded-full bg-[#f4f7ff] px-2 py-1">Licensed &amp; insured</span>
+                    <span className="rounded-full bg-[#f4f7ff] px-2 py-1">Real Google reviews</span>
+                    <span className="rounded-full bg-[#f4f7ff] px-2 py-1">Shingle brands</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 px-3 pt-2.5 text-[10px] text-[#2b3550]">
+                    <span className="font-semibold">We serve:</span>
+                    {['Plano', 'Frisco', 'Irving'].map((town) => (
+                      <span key={town} className="rounded-full border border-[#dbe3f5] px-2 py-0.5 text-[#2457ff]">{town}</span>
+                    ))}
+                  </div>
+                  <div className="mx-3 mt-3 mb-3 rounded-[12px] bg-[#22c55e] py-3 text-center text-[12px] font-semibold text-white">Tap to call</div>
+                </div>
               </div>
-              <p className="mt-4 rounded-[12px] bg-[#e4f7ec] px-3 py-2.5 text-[12.5px] text-[#0e7a43]">Yearly inspection plan. Save on repairs.</p>
-              <div className="mt-4 rounded-[14px] bg-[#22c55e] py-3 text-center text-[13px] font-semibold text-white">Tap to call</div>
+            </div>
+
+            <div className="order-3 grid gap-4 lg:order-none lg:flex lg:flex-col lg:justify-between lg:gap-10 lg:self-stretch lg:py-4" data-stagger>
+              {right.map((item) => <AnatomyCallout key={item.n} {...item} />)}
             </div>
           </div>
-
-          <ol className="grid gap-4" data-stagger>
-            {parts.slice(3).map(([title, text], index) => <Callout key={title} n={index + 4} title={title} text={text} />)}
-          </ol>
         </div>
       </Container>
     </section>
   )
 }
 
-function Callout({ n, title, text }) {
+function AnatomyCallout({ n, title, text, tag }) {
   return (
-    <li className="flex gap-4 rounded-[20px] bg-[#f4f7ff] p-5 ring-1 ring-[#e2e9fb]">
-      <span className="grid size-[36px] shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold text-white">{n}</span>
-      <div>
-        <p className="text-[16px] font-semibold text-[#0b1430]">{title}</p>
-        <p className="mt-1 text-[14px] leading-[22px] text-[#5a6378]">{text}</p>
+    <div className="flex items-start gap-3.5 rounded-[18px] bg-white/[0.08] p-4 ring-1 ring-white/15 backdrop-blur-sm sm:p-5">
+      <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold text-white shadow-[0_0_0_4px_rgba(36,87,255,0.25)]">{n}</span>
+      <div className="min-w-0">
+        <p className="text-[15.5px] font-semibold text-white">{title}</p>
+        <p className="mt-1 text-[13px] leading-[19px] text-white/70">{text}</p>
+        <span className="mt-2.5 inline-flex rounded-full bg-[#22d3ee]/15 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.8px] text-[#67e8f9] uppercase">{tag}</span>
       </div>
-    </li>
+    </div>
   )
 }
 
