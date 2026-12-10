@@ -1,0 +1,25 @@
+/* Contact page only. Shared sections, header and footer come from the home page components. */
+
+.co-gradient-text {
+  background: linear-gradient(90deg, #8fb0ff, #25c4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.co-card {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.co-card:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-card {
+    transition: none;
+  }
+  .co-card:hover {
+    transform: none;
+  }
+}

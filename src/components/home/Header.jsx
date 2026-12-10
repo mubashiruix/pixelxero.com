@@ -15,7 +15,7 @@ const navLinks = [
   { label: 'Work', href: '/#our-work' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'Team', href: '/#team', chevron: true },
-  { label: 'Contact', href: '/#free-audit' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export default function Header() {
