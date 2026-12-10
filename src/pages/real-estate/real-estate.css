@@ -77,3 +77,33 @@
 .anatomy-flow {
   filter: drop-shadow(0 0 6px rgba(92, 211, 255, 0.65));
 }
+
+/* Local SEO map: lines from each town to the agency pin. They fade in one after another, then the dashes flow toward the agency. */
+.towns-link {
+  stroke: #5cd3ff;
+  stroke-width: 2.2;
+  stroke-dasharray: 6 6;
+  opacity: 1;
+  animation: towns-in 0.6s ease both, towns-flow 1.2s linear infinite;
+}
+@keyframes towns-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes towns-flow {
+  to { stroke-dashoffset: -12px; }
+}
+/* A soft pulse around the agency pin. */
+.towns-ring {
+  animation: towns-ring 2.2s ease-out infinite;
+}
+@keyframes towns-ring {
+  0% { box-shadow: 0 0 0 0 rgba(47, 99, 255, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(47, 99, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .towns-link,
+  .towns-ring {
+    animation: none;
+  }
+}

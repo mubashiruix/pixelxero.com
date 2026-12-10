@@ -70,12 +70,12 @@ const anatomyRight = [
 ]
 
 const towns = [
-  { name: 'Georgetown', top: '14%', left: '10%' },
-  { name: 'Round Rock', top: '30%', left: '52%' },
-  { name: 'Cedar Park', top: '52%', left: '8%' },
-  { name: 'Your Realty Team', top: '51%', left: '34%', brand: true },
-  { name: 'Pflugerville', top: '70%', left: '60%' },
-  { name: 'Bee Cave', top: '84%', left: '22%' },
+  { name: 'Georgetown', top: '12%', left: '8%' },
+  { name: 'Round Rock', top: '22%', left: '56%' },
+  { name: 'Cedar Park', top: '40%', left: '6%' },
+  { name: 'Your Realty Team', top: '38%', left: '36%', brand: true },
+  { name: 'Pflugerville', top: '52%', left: '58%' },
+  { name: 'Bee Cave', top: '58%', left: '14%' },
 ]
 
 const steps = [
@@ -683,6 +683,30 @@ function PhoneScreen() {
 }
 
 function Towns() {
+  const mapRef = useRef(null)
+  const [links, setLinks] = useState({ hub: null, spokes: [] })
+
+  // Each town pin is linked to the agency's own pin. Positions are measured inside the map so the lines follow the pins.
+  useLayoutEffect(() => {
+    const map = mapRef.current
+    if (!map) return undefined
+    const measure = () => {
+      const base = map.getBoundingClientRect()
+      const hub = map.querySelector('[data-town="brand"]')
+      if (!hub) return
+      const h = hub.getBoundingClientRect()
+      const spokes = [...map.querySelectorAll('[data-town]:not([data-town="brand"])')].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { name: el.dataset.town, x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top }
+      })
+      setLinks({ hub: { x: h.left + h.width / 2 - base.left, y: h.top + h.height / 2 - base.top }, spokes })
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(map)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
       <Container>
@@ -699,15 +723,31 @@ function Towns() {
         </div>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,648px)_minmax(0,1fr)] lg:gap-4">
-          <div data-page-reveal className="relative min-h-[560px] overflow-hidden rounded-[30px] shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99] lg:min-h-[616px]">
+          <div ref={mapRef} data-page-reveal className="relative min-h-[560px] overflow-hidden rounded-[30px] shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99] lg:min-h-[616px]">
             <img loading="lazy" decoding="async" src={heroAgent} alt="" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-[rgba(6,16,46,0.88)]" />
+            {links.hub && (
+              <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+                {links.spokes.map((spoke, index) => (
+                  <line
+                    key={spoke.name}
+                    x1={spoke.x}
+                    y1={spoke.y}
+                    x2={links.hub.x}
+                    y2={links.hub.y}
+                    className="towns-link"
+                    style={{ animationDelay: `${index * 0.15}s, 0s` }}
+                  />
+                ))}
+              </svg>
+            )}
             {towns.map((town) => (
               <span
                 key={town.name}
+                data-town={town.brand ? 'brand' : town.name}
                 style={{ top: town.top, left: town.left }}
                 className={`absolute inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-bold shadow-[0px_14px_14px_#06102e99] ${
-                  town.brand ? 'bg-gradient-to-b from-[#2f63ff] to-[#1f4ff0] text-white' : 'bg-white text-[#0b1430]'
+                  town.brand ? 'towns-ring bg-gradient-to-b from-[#2f63ff] to-[#1f4ff0] text-white' : 'bg-white text-[#0b1430]'
                 }`}
               >
                 <Icon name="pin" className="size-[13px]" />
