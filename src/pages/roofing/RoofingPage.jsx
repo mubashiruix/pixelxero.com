@@ -95,44 +95,50 @@ export default function RoofingPage() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[80px] lg:pt-[150px] lg:pb-[96px]">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_10%,rgba(36,87,255,0.35),transparent_55%)]" />
+    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[80px] lg:pt-[140px] lg:pb-[96px]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(36,87,255,0.35),transparent_55%)]" />
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16">
           <div className="min-w-0">
-            <p data-hero="copy" className="text-[13px] text-white/60">Home → Industries → Roofing</p>
-            <h1 data-hero="copy" className="mt-5 text-[40px] leading-[1.04] font-semibold tracking-[-1.6px] text-white sm:text-[52px] lg:text-[60px]">
+            <p data-hero="copy" className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-3.5 py-1.5 text-[13px] text-white/75 ring-1 ring-white/15">
+              Industries <span aria-hidden className="text-white/45">→</span> <span className="font-semibold text-white">Roofing</span>
+            </p>
+            <h1 data-hero="copy" className="mt-6 text-[40px] leading-[1.06] font-semibold tracking-[-1.6px] text-white sm:text-[52px] lg:text-[56px]">
               Roofing Website Design <span className="roof-gradient-text">&amp; Local SEO That Fills Your Schedule</span>
             </h1>
-            <p data-hero="copy" className="mt-6 max-w-[540px] text-[17.5px] leading-[28.8px] text-white/80">
-              Roofing marketing that works: we build fast websites with a page for every service and town, so homeowners call you first when they need a roof.
+            <p data-hero="copy" className="mt-6 max-w-[560px] text-[17px] leading-[28px] text-white/80">
+              Roofing marketing that works: we build fast websites for roofing companies and rank them on Google Maps, so more homeowners call after a leak or storm.
             </p>
             <div data-hero="copy" className="mt-8 flex flex-wrap gap-3">
-              <Button href="#free-audit">Free website &amp; SEO audit</Button>
-              <Button href="#seasons" variant="outline">See the year plan</Button>
+              <Button href="#free-audit">Free website &amp; SEO audit →</Button>
+              <a href="#seasons" className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/[0.08] px-7 text-[16px] font-semibold whitespace-nowrap text-white ring-1 ring-white/20 transition duration-200 hover:bg-white/[0.14]">See the year plan</a>
             </div>
-            <ul data-hero="copy" className="mt-8 grid gap-3 sm:grid-cols-3">
-              <HeroChip title="Free audit" text="See what to fix. No cost." />
-              <HeroChip title="Fixed price" text="One price, in writing." />
-              <HeroChip title="Fast reply" text="Within 1 business day." />
+            <ul data-hero="copy" className="mt-9 grid gap-3 sm:grid-cols-3">
+              <HeroChip icon="chart" title="Free audit" text="See what to fix. No cost." />
+              <HeroChip icon="tag" title="Fixed price" text="One price, in writing." />
+              <HeroChip icon="clock" title="Fast reply" text="Within 1 business day." />
             </ul>
           </div>
 
-          <div className="relative min-w-0">
-            <div data-hero="photo" className="relative overflow-hidden rounded-[34px] shadow-[0_40px_80px_-30px_#000000aa]">
-              <img src={roofHero} alt="A roofer installing shingles on a house roof" className="aspect-[4/3] w-full object-cover" />
+          <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
+            <div data-hero="photo" className="relative overflow-hidden rounded-[36px] bg-[#0b1430] p-2 shadow-[0_40px_80px_-30px_#000000aa] ring-1 ring-white/15">
+              <img src={roofHero} alt="A roofer installing shingles on a house roof" className="aspect-[4/5] w-full rounded-[28px] object-cover object-[62%_50%]" />
             </div>
-            <div data-hero="card" className="absolute -bottom-6 -left-3 flex items-center gap-3 rounded-[20px] bg-white p-3.5 shadow-[0_24px_50px_-20px_rgba(6,16,46,0.6)] sm:-left-8">
-              <img src={founder} alt="Mubashir Hussain" className="size-[64px] shrink-0 rounded-[16px] bg-[#1d46e0] object-cover" />
-              <div className="min-w-0">
-                <p className="text-[12px] text-[#5a6378]">Founder &amp; CEO</p>
-                <p className="text-[15px] font-semibold text-[#0b1430]">Mubashir Hussain</p>
-                <p className="text-[12.5px] text-[#5a6378]">I review every roofing site myself.</p>
+            <div data-hero="card" className="absolute top-10 -left-3 flex items-center gap-2.5 rounded-[14px] bg-[#0f1d4a] px-3.5 py-2.5 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:-left-8">
+              <span className="grid size-[24px] shrink-0 place-items-center rounded-full bg-[#2457ff] text-[12px] font-bold text-white">1</span>
+              <div>
+                <p className="text-[13px] font-semibold text-white">“roof repair near me”</p>
+                <p className="text-[11px] text-white/60">Top of Google Maps</p>
               </div>
             </div>
-            <div data-hero="card" className="absolute -top-5 right-4 rounded-[16px] bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(6,16,46,0.5)]">
-              <p className="text-[12px] text-[#5a6378]">Top of Google Maps</p>
-              <p className="text-[14px] font-semibold text-[#0b1430]">“roof repair near me”</p>
+            <div data-hero="card" className="absolute right-4 bottom-4 left-4 flex items-center gap-3 rounded-[20px] bg-white p-3 shadow-[0_24px_50px_-20px_rgba(6,16,46,0.6)]">
+              <img src={founder} alt="Mubashir Hussain" className="size-[76px] shrink-0 rounded-[14px] bg-[#1d46e0] object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold tracking-[0.8px] text-[#2457ff] uppercase">Founder &amp; CEO</p>
+                <p className="text-[16px] font-semibold text-[#0b1430]">Mubashir Hussain</p>
+                <p className="text-[12.5px] leading-[18px] text-[#5a6378]">I review every roofing site myself.</p>
+                <a href="#free-audit" className="mt-2 inline-flex h-[30px] items-center rounded-[10px] bg-[#0b1430] px-3 text-[12.5px] font-semibold text-white">Let’s talk →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -141,11 +147,24 @@ function Hero() {
   )
 }
 
-function HeroChip({ title, text }) {
+const heroIcons = {
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  tag: <><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z" /><circle cx="7" cy="7" r="1.5" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+}
+
+function HeroChip({ icon, title, text }) {
   return (
-    <li className="rounded-[16px] bg-white/[0.08] px-4 py-3 ring-1 ring-white/15">
-      <p className="text-[14px] font-semibold text-white">{title}</p>
-      <p className="text-[12.5px] text-white/65">{text}</p>
+    <li className="flex items-center gap-3 rounded-[16px] bg-white/[0.06] px-3.5 py-3 ring-1 ring-white/12">
+      <span className="grid size-[38px] shrink-0 place-items-center rounded-[11px] bg-[#2457ff]">
+        <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          {heroIcons[icon]}
+        </svg>
+      </span>
+      <div className="min-w-0">
+        <p className="text-[14px] font-semibold text-white">{title}</p>
+        <p className="text-[12.5px] text-white/60">{text}</p>
+      </div>
     </li>
   )
 }
