@@ -10,7 +10,7 @@ const perColumn = Math.ceil(industryMenu.length / 3)
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/#services', chevron: true },
+  { label: 'Services', href: '/services', chevron: true },
   { label: 'Industries', href: '/#industries', chevron: true, dropdown: true },
   { label: 'Work', href: '/#our-work' },
   { label: 'Pricing', href: '/#pricing' },

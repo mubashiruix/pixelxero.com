@@ -7,13 +7,17 @@ import Container from '../ui/Container.jsx'
 import FormField from '../ui/FormField.jsx'
 import { submitLead } from '../../lib/leads.js'
 
-const checks = [
-  'A list of what to fix on your site and Google listing',
-  'How you compare with your top 3 competitors',
-  'A simple plan with one fixed price',
-]
+const defaultCopy = {
+  title: 'Find out what is costing you\u00a0customers.',
+  text: 'Send us your website. We check it against your top competitors and send you a clear, simple plan.',
+  checks: [
+    'A list of what to fix on your site and Google listing',
+    'How you compare with your top 3 competitors',
+    'A simple plan with one fixed price',
+  ],
+}
 
-export default function AuditCta({ lead, updateLead }) {
+export default function AuditCta({ lead, updateLead, copy = defaultCopy }) {
   const [sent, setSent] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -57,13 +61,13 @@ export default function AuditCta({ lead, updateLead }) {
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,54fr)_minmax(0,46fr)] lg:items-start lg:justify-between">
             <div className="flex flex-col items-start lg:pt-[37px]">
               <h2 className="text-[36px] leading-[1.08] font-semibold tracking-[-0.025em] text-white sm:text-[46px] sm:leading-[49.68px] sm:tracking-[-1.15px]">
-                Find out what is costing you&nbsp;customers.
+                {copy.title}
               </h2>
               <p className="pt-[14px] text-[18px] leading-[27.9px] text-[rgba(255,255,255,0.82)] lg:max-w-[480px]">
-                Send us your website. We check it against your top competitors and send you a clear, simple plan.
+                {copy.text}
               </p>
               <ul className="flex flex-col gap-[10px] pt-[26px]">
-                {checks.map((item) => (
+                {copy.checks.map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <img loading="lazy" decoding="async" alt="" src={imgIcon} className="size-[14px] shrink-0" />
                     <span className="text-[15.5px] text-[rgba(255,255,255,0.88)]">{item}</span>

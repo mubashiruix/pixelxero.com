@@ -14,6 +14,7 @@ const LawFirmPage = lazy(() => import('./pages/industries/law-firm/LawFirmPage.j
 const PlumbingPage = lazy(() => import('./pages/industries/plumbing/PlumbingPage.jsx'))
 const RemodelersPage = lazy(() => import('./pages/industries/remodelers/RemodelersPage.jsx'))
 const HvacHeatingPage = lazy(() => import('./pages/industries/hvac-heating/HvacHeatingPage.jsx'))
+const ServicesPage = lazy(() => import('./pages/services/ServicesPage.jsx'))
 
 const SITE = 'https://pixelxero.com'
 
@@ -26,6 +27,10 @@ const SEO = {
   '/contact': {
     title: 'Contact | PixelXero',
     description: 'Contact PixelXero for a free website and SEO audit. Reply within 1 business day.',
+  },
+  '/services': {
+    title: 'Website, Local SEO & Landing Pages | PixelXero',
+    description: 'Websites, local SEO and landing pages from one team, for one fixed price. Live in about 4 weeks. Free website and SEO audit.',
   },
   '/industries/roofing': {
     title: 'Roofing Website Design & Local SEO | PixelXero',
@@ -96,6 +101,7 @@ export default function App() {
   let page = <HomePage />
   if (path === '/industries/real-estate') page = <RealEstatePage />
   else if (path === '/contact') page = <ContactPage />
+  else if (path === '/services') page = <ServicesPage />
   else if (path === '/industries/roofing') page = <RoofingPage />
   else if (path === '/industries/construction') page = <ConstructionPage />
   else if (path === '/industries/dentists') page = <DentistsPage />

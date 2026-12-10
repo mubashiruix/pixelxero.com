@@ -33,7 +33,7 @@ const faqs = [
   },
 ]
 
-export default function Faq() {
+export default function Faq({ items = faqs }) {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
@@ -63,7 +63,7 @@ export default function Faq() {
         </div>
 
         <div className="flex flex-col gap-5">
-          {faqs.map((faq, index) => (
+          {items.map((faq, index) => (
             <FaqItem
               key={faq.question}
               question={faq.question}
