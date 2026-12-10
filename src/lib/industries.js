@@ -119,3 +119,31 @@ export function findIndustry(pathname) {
   if (!match) return null
   return industries.find((industry) => industry.slug === match[1]) ?? null
 }
+
+/*
+ * Every industry shown in the header dropdown, in the same order as the home
+ * Industries section. `slug` is set only once that industry has its own page;
+ * the others link to the home Industries section until their page is built.
+ */
+const pageSlugs = new Set(industries.map((item) => item.slug))
+
+export const industryMenu = [
+  { label: 'Roofing', slug: 'roofing' },
+  { label: 'HVAC & heating', slug: 'hvac-heating' },
+  { label: 'Plumbing', slug: 'plumbing' },
+  { label: 'Dentists', slug: 'dentists' },
+  { label: 'Med spas', slug: 'med-spas' },
+  { label: 'Law firms', slug: 'law-firms' },
+  { label: 'Remodelers', slug: 'remodelers' },
+  { label: 'Senior & home care', slug: 'senior-home-care' },
+  { label: 'Construction', slug: 'construction' },
+  { label: 'Truck dispatch', slug: 'truck-dispatch' },
+  { label: 'Real estate', slug: 'real-estate' },
+  { label: 'Health care', slug: 'health-care' },
+  { label: 'Fitness', slug: 'fitness' },
+  { label: 'Food & restaurants', slug: 'food-restaurants' },
+  { label: 'Ecommerce', slug: 'ecommerce' },
+].map((item) => ({
+  ...item,
+  href: pageSlugs.has(item.slug) ? `/industries/${item.slug}` : '/#industries',
+}))

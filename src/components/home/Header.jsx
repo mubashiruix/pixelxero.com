@@ -3,7 +3,7 @@ import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
-import { industries } from '../../lib/industries.js'
+import { industryMenu } from '../../lib/industries.js'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -54,14 +54,14 @@ export default function Header() {
                   />
                 </a>
                 {link.dropdown && industriesOpen && (
-                  <div className="absolute top-full left-1/2 z-30 mt-2 w-[260px] -translate-x-1/2 rounded-[18px] bg-[#0b1a4a] p-2 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-[rgba(255,255,255,0.14)]">
-                    {industries.map((item) => (
+                  <div className="absolute top-full left-1/2 z-30 mt-2 max-h-[min(720px,80vh)] w-[260px] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-[18px] bg-[#0b1a4a] p-2 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                    {industryMenu.map((item) => (
                       <a
-                        key={item.slug}
-                        href={`/industries/${item.slug}`}
+                        key={item.label}
+                        href={item.href}
                         className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
                       >
-                        {item.name}
+                        {item.label}
                       </a>
                     ))}
                     <a
@@ -111,14 +111,14 @@ export default function Header() {
                   </a>
                   {link.dropdown && (
                     <ul className="flex flex-col pl-4">
-                      {industries.map((item) => (
-                        <li key={item.slug}>
+                      {industryMenu.map((item) => (
+                        <li key={item.label}>
                           <a
-                            href={`/industries/${item.slug}`}
+                            href={item.href}
                             onClick={() => setMenuOpen(false)}
                             className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] text-[rgba(255,255,255,0.78)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
                           >
-                            {item.name}
+                            {item.label}
                           </a>
                         </li>
                       ))}
