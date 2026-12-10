@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
@@ -18,6 +18,23 @@ const navLinks = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [industriesOpen, setIndustriesOpen] = useState(false)
+  const industriesRef = useRef(null)
+
+  useEffect(() => {
+    if (!industriesOpen) return undefined
+    const onPointerDown = (event) => {
+      if (industriesRef.current && !industriesRef.current.contains(event.target)) setIndustriesOpen(false)
+    }
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIndustriesOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [industriesOpen])
 
   return (
     <header
@@ -32,14 +49,15 @@ export default function Header() {
             {navLinks.map((link) => (
               <li
                 key={link.label}
+                ref={link.dropdown ? industriesRef : undefined}
                 className={link.dropdown ? undefined : 'relative'}
-                onMouseEnter={link.dropdown ? () => setIndustriesOpen(true) : undefined}
-                onMouseLeave={link.dropdown ? () => setIndustriesOpen(false) : undefined}
               >
                 <a
                   href={link.href}
-                  onFocus={link.dropdown ? () => setIndustriesOpen(true) : undefined}
-                  onBlur={link.dropdown ? () => setIndustriesOpen(false) : undefined}
+                  onClick={link.dropdown ? (event) => {
+                    event.preventDefault()
+                    setIndustriesOpen((open) => !open)
+                  } : undefined}
                   aria-haspopup={link.dropdown ? 'true' : undefined}
                   aria-expanded={link.dropdown ? industriesOpen : undefined}
                   className={`group relative flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
