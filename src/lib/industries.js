@@ -129,22 +129,15 @@ export function findIndustry(pathname) {
 const customPageSlugs = ['real-estate']
 const pageSlugs = new Set([...industries.map((item) => item.slug), ...customPageSlugs])
 
+// Only the industry pages that exist in the Figma file (numbered 05-10, plus Real Estate). Hub and template pages are not listed.
 export const industryMenu = [
   { label: 'Roofing', slug: 'roofing' },
-  { label: 'HVAC & heating', slug: 'hvac-heating' },
   { label: 'Plumbing', slug: 'plumbing' },
+  { label: 'HVAC', slug: 'hvac-heating' },
   { label: 'Dentists', slug: 'dentists' },
-  { label: 'Med spas', slug: 'med-spas' },
-  { label: 'Law firms', slug: 'law-firms' },
   { label: 'Remodelers', slug: 'remodelers' },
-  { label: 'Senior & home care', slug: 'senior-home-care' },
   { label: 'Construction', slug: 'construction' },
-  { label: 'Truck dispatch', slug: 'truck-dispatch' },
   { label: 'Real estate', slug: 'real-estate' },
-  { label: 'Health care', slug: 'health-care' },
-  { label: 'Fitness', slug: 'fitness' },
-  { label: 'Food & restaurants', slug: 'food-restaurants' },
-  { label: 'Ecommerce', slug: 'ecommerce' },
 ].map((item) => ({
   ...item,
   href: pageSlugs.has(item.slug) ? `/industries/${item.slug}` : '/#industries',

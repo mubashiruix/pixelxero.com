@@ -6,13 +6,13 @@ import Footer from '../components/home/Footer.jsx'
 import Button from '../components/ui/Button.jsx'
 import Container from '../components/ui/Container.jsx'
 import FormField from '../components/ui/FormField.jsx'
-import heroAgent from '../assets/images/industries/real-estate/hero-agent.jpg'
-import houseA from '../assets/images/industries/real-estate/house-a.jpg'
-import houseB from '../assets/images/industries/real-estate/house-b.jpg'
-import founder from '../assets/images/industries/real-estate/founder.jpg'
-import reviewMaria from '../assets/images/industries/real-estate/review-maria.jpg'
-import reviewCarlos from '../assets/images/industries/real-estate/review-carlos.jpg'
-import reviewAmanda from '../assets/images/industries/real-estate/review-amanda.jpg'
+import heroAgent from '../assets/images/industries/real-estate/hero-agent.webp'
+import houseA from '../assets/images/industries/real-estate/house-a.webp'
+import houseB from '../assets/images/industries/real-estate/house-b.webp'
+import founder from '../assets/images/industries/real-estate/founder.webp'
+import reviewMaria from '../assets/images/industries/real-estate/review-maria.webp'
+import reviewCarlos from '../assets/images/industries/real-estate/review-carlos.webp'
+import reviewAmanda from '../assets/images/industries/real-estate/review-amanda.webp'
 
 /*
  * Real estate industry page. Built from the Figma "Real Estate Website Design & Local SEO" frame.
@@ -188,7 +188,7 @@ function Hero() {
               </div>
             </div>
             <div className="absolute inset-x-3 bottom-3 flex items-center gap-4 rounded-[26px] bg-white p-2 shadow-[0px_40px_35px_#000000b3] sm:inset-x-auto sm:-right-[44px] sm:bottom-[-20px] sm:w-[400px] sm:gap-4">
-              <img src={founder} alt="Mubashir Hussain" className="size-[120px] shrink-0 rounded-[19px] object-cover sm:h-[160px] sm:w-[150px] sm:size-auto" />
+              <img src={founder} alt="Mubashir Hussain" loading="lazy" decoding="async" className="size-[120px] shrink-0 rounded-[19px] object-cover sm:h-[160px] sm:w-[150px] sm:size-auto" />
               <div className="min-w-0 pr-2">
                 <p className="text-[12px] font-bold tracking-[0.84px] text-[#2457ff] uppercase">Founder &amp; CEO</p>
                 <p className="mt-1 text-[20px] font-bold text-[#0b1430] sm:text-[22px]">Mubashir Hussain</p>
@@ -251,7 +251,7 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
         <Icon name={isBad ? 'x' : 'check'} className="size-[26px]" />
       </div>
       <div className="relative overflow-hidden rounded-[34px] pb-10 shadow-[0px_50px_40px_#06102ee6]">
-        <img src={image} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-30" />
+        <img loading="lazy" decoding="async" src={image} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-30" />
         <div className={`absolute inset-0 ${isBad ? 'bg-[linear-gradient(180deg,#14090f,#2a0f18)]' : 'bg-[linear-gradient(180deg,#07123a,#0b1f66)]'} opacity-90`} />
         <div className="relative px-6 pt-20 text-center sm:px-10">
           <p className="text-[26px] font-normal text-white sm:text-[34px]">{title}</p>
@@ -306,14 +306,14 @@ function Services() {
                 index === active ? 'bg-[#0b1430] text-white' : 'bg-white text-[#5a6378] hover:text-[#0b1430]'
               }`}
             >
-              <img src={service.image} alt="" className="size-[42px] rounded-full object-cover" />
+              <img loading="lazy" decoding="async" src={service.image} alt="" className="size-[42px] rounded-full object-cover" />
               {service.label}
             </button>
           ))}
         </div>
 
         <div data-page-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
-          <img src={houseB} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
+          <img loading="lazy" decoding="async" src={houseB} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(6,16,46,0.7)] via-[rgba(6,16,46,0.1)] to-[rgba(6,16,46,0.35)]" />
           <div className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
             <div className="flex items-center justify-between gap-3">
@@ -382,7 +382,7 @@ function Seasons() {
         <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {seasons.map((season) => (
             <article key={season.range} data-page-reveal className={`relative mx-auto h-[400px] w-full max-w-[300px] overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] transition duration-500 hover:rotate-0 ${season.tilt}`}>
-              <img src={season.image} alt="" className="absolute inset-0 size-full object-cover" />
+              <img loading="lazy" decoding="async" src={season.image} alt="" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
               <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
                 {season.range}
@@ -415,7 +415,7 @@ function Anatomy() {
           </h2>
         </div>
         <div data-page-reveal className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
-          <img src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
+          <img loading="lazy" decoding="async" src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.4)] to-[rgba(6,16,46,0.85)]" />
           <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex flex-col gap-5">
@@ -456,7 +456,7 @@ function PhoneScreen() {
         <span className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-[#0e6bd6] px-3 text-[12.5px] font-bold text-white"><Icon name="phone" className="size-[14px]" />Call now</span>
       </div>
       <div className="relative h-[190px] shrink-0">
-        <img src={houseA} alt="" className="absolute inset-0 size-full object-cover" />
+        <img loading="lazy" decoding="async" src={houseA} alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.05)] via-transparent to-[rgba(6,16,46,0.9)]" />
         <div className="absolute inset-x-4 bottom-4">
           <p className="text-[20px] leading-[24px] font-bold text-white">Thinking of selling? Get a value.</p>
@@ -508,7 +508,7 @@ function Towns() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,648px)_minmax(0,1fr)] lg:gap-4">
           <div data-page-reveal className="relative min-h-[560px] overflow-hidden rounded-[30px] shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99] lg:min-h-[616px]">
-            <img src={heroAgent} alt="" className="absolute inset-0 size-full object-cover" />
+            <img loading="lazy" decoding="async" src={heroAgent} alt="" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-[rgba(6,16,46,0.88)]" />
             {towns.map((town) => (
               <span
@@ -600,7 +600,7 @@ function Steps() {
           <div aria-hidden className="absolute top-[-20px] right-[10%] left-[10%] hidden h-[3px] rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
           {steps.map((step, index) => (
             <article key={step.title} data-page-reveal className="relative h-[520px] overflow-hidden rounded-[30px] shadow-[0px_40px_60px_-40px_black]">
-              <img src={step.image} alt="" className="absolute inset-0 size-full object-cover" />
+              <img loading="lazy" decoding="async" src={step.image} alt="" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.3)] via-transparent to-[rgba(6,16,46,0.94)]" />
               <span className="absolute top-[-24px] left-5 z-10 grid size-[48px] place-items-center rounded-[24px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white shadow-[0_0_0_8px_rgba(36,87,255,0.25)]">
                 {index + 1}
@@ -666,7 +666,7 @@ function Reviews() {
             <ReviewCard review={prev} compact />
           </div>
           <article className="relative h-[520px] w-full max-w-[420px] overflow-hidden rounded-[28px] shadow-[0px_50px_80px_-40px_#0b1a4acc]">
-            <img key={current.name} src={current.photo} alt={current.name} className="absolute inset-0 size-full object-cover transition-opacity duration-500" />
+            <img loading="lazy" decoding="async" key={current.name} src={current.photo} alt={current.name} className="absolute inset-0 size-full object-cover transition-opacity duration-500" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.1)] via-transparent to-[rgba(6,16,46,0.95)]" />
             <span className="absolute top-5 right-5 grid size-[40px] place-items-center rounded-[11px] bg-white"><GoogleG /></span>
             <div className="absolute top-5 left-6">
@@ -705,7 +705,7 @@ function ReviewCard({ review, compact = false }) {
   return (
     <article className="flex h-[258px] flex-col rounded-[20px] bg-[#fafbfd] p-[18px] shadow-[0px_20px_20px_#0b1a4a73]">
       <div className="flex items-center gap-2.5">
-        <img src={review.photo} alt="" className="size-[36px] rounded-[18px] object-cover" />
+        <img loading="lazy" decoding="async" src={review.photo} alt="" className="size-[36px] rounded-[18px] object-cover" />
         <div>
           <p className="text-[14px] font-bold text-[#0b1430]">{review.name}</p>
           <p className="text-[11.5px] text-[#5a6378]">{review.role}</p>
@@ -885,7 +885,7 @@ function Audit() {
 
   return (
     <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <img src={heroAgent} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-25" />
+      <img loading="lazy" decoding="async" src={heroAgent} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-25" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#06102e] via-[rgba(6,16,46,0.85)] to-[rgba(6,16,46,0.6)]" />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-16">
@@ -902,7 +902,7 @@ function Audit() {
               <ContactRow icon="whatsapp" label="WhatsApp" value="(555) 123-4567" />
               <ContactRow icon="pin" label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
-                <img src={founder} alt="Mubashir Hussain" className="size-[48px] shrink-0 rounded-[14px] object-cover" />
+                <img loading="lazy" decoding="async" src={founder} alt="Mubashir Hussain" className="size-[48px] shrink-0 rounded-[14px] object-cover" />
                 <div>
                   <p className="text-[16.5px] font-semibold text-white">Mubashir reads every request</p>
                   <p className="text-[12.5px] text-white/60">Founder &amp; CEO, PixelXero</p>

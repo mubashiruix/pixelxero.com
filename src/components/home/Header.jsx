@@ -5,6 +5,9 @@ import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { industryMenu } from '../../lib/industries.js'
 
+// The mega menu has three columns; split the industries evenly across them.
+const perColumn = Math.ceil(industryMenu.length / 3)
+
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/#services', chevron: true },
@@ -77,7 +80,7 @@ export default function Header() {
                       <div className="grid grid-cols-3 gap-x-10 px-8 pt-7 pb-6">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-[2px]">
-                            {industryMenu.slice(col * 5, col * 5 + 5).map((item) => (
+                            {industryMenu.slice(col * perColumn, col * perColumn + perColumn).map((item) => (
                               <li key={item.label}>
                                 <a
                                   href={item.href}
