@@ -125,7 +125,9 @@ export function findIndustry(pathname) {
  * Industries section. `slug` is set only once that industry has its own page;
  * the others link to the home Industries section until their page is built.
  */
-const pageSlugs = new Set(industries.map((item) => item.slug))
+// Pages built outside the generic template (their own file) are listed here too.
+const customPageSlugs = ['real-estate']
+const pageSlugs = new Set([...industries.map((item) => item.slug), ...customPageSlugs])
 
 export const industryMenu = [
   { label: 'Roofing', slug: 'roofing' },
