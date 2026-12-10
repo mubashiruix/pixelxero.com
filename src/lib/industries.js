@@ -126,7 +126,7 @@ export function findIndustry(pathname) {
  * the others link to the home Industries section until their page is built.
  */
 // Pages built outside the generic template (their own file) are listed here too.
-const customPageSlugs = ['real-estate']
+const customPageSlugs = ['real-estate', 'construction', 'dentists', 'law-firm', 'plumbing', 'hvac-heating', 'remodelers']
 const pageSlugs = new Set([...industries.map((item) => item.slug), ...customPageSlugs])
 
 // Only the industry pages that exist in the Figma file (numbered 05-10, plus Real Estate). Hub and template pages are not listed.
@@ -135,6 +135,7 @@ export const industryMenu = [
   { label: 'Plumbing', slug: 'plumbing' },
   { label: 'HVAC', slug: 'hvac-heating' },
   { label: 'Dentists', slug: 'dentists' },
+  { label: 'Law firms', slug: 'law-firm' },
   { label: 'Remodelers', slug: 'remodelers' },
   { label: 'Construction', slug: 'construction' },
   { label: 'Real estate', slug: 'real-estate' },

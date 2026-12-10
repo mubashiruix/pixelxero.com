@@ -127,7 +127,7 @@ export default function Header() {
           </ul>
 
           <div className="relative flex items-center gap-1 sm:gap-2">
-            <Button href="/#free-audit" className="px-[10px] max-[359px]:hidden sm:px-[28px]">
+            <Button href="/contact#free-audit" className="px-[10px] max-[359px]:hidden sm:px-[28px]">
               <span className="sm:hidden">Free audit</span>
               <span className="hidden sm:inline">Free website &amp; SEO audit</span>
             </Button>
