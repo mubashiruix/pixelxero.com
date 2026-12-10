@@ -1,6 +1,9 @@
 // Every form on the site sends its submission to this inbox.
 export const LEAD_EMAIL = 'mubashir6332@gmail.com'
 
+// Stop waiting after this long, so the visitor sees the error message instead of a form that never finishes.
+const SEND_TIMEOUT_MS = 15000
+
 /**
  * Sends a form submission to the business inbox, together with the page the
  * visitor filled the form on (URL, path and title).
@@ -29,11 +32,19 @@ export async function submitLead(lead) {
     if (value !== undefined && value !== null) body.append(key, String(value))
   })
 
-  const response = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    body,
-  })
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS)
+  let response
+  try {
+    response = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body,
+      signal: controller.signal,
+    })
+  } finally {
+    clearTimeout(timer)
+  }
 
   let result = null
   try {
