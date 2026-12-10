@@ -21,6 +21,7 @@ const navLinks = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [industriesOpen, setIndustriesOpen] = useState(false)
+  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false)
   const industriesRef = useRef(null)
 
   useEffect(() => {
@@ -134,32 +135,48 @@ export default function Header() {
               id="mobile-menu"
               className="absolute top-full right-0 left-0 z-20 mt-2 flex max-h-[80vh] flex-col gap-1 overflow-y-auto rounded-[20px] bg-[#0b1a4a] p-3 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] xl:hidden"
             >
-              {navLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex h-[48px] items-center rounded-[12px] px-[14px] text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                  {link.dropdown && (
-                    <ul className="flex flex-col pl-4">
-                      {industryMenu.map((item) => (
-                        <li key={item.label}>
-                          <a
-                            href={item.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] text-[rgba(255,255,255,0.78)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
-                          >
-                            {item.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
+              {navLinks.map((link) =>
+                link.dropdown ? (
+                  <li key={link.label}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileIndustriesOpen((open) => !open)}
+                      aria-expanded={mobileIndustriesOpen}
+                      className="flex h-[48px] w-full items-center justify-between rounded-[12px] px-[14px] text-left text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                    >
+                      {link.label}
+                      <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileIndustriesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    {mobileIndustriesOpen && (
+                      <ul className="flex flex-col pl-4">
+                        {industryMenu.map((item) => (
+                          <li key={item.label}>
+                            <a
+                              href={item.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] text-[rgba(255,255,255,0.78)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ) : (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex h-[48px] items-center rounded-[12px] px-[14px] text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ),
+              )}
             </ul>
           )}
         </nav>

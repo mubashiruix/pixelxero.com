@@ -446,6 +446,20 @@ function Services() {
             </div>
           </div>
         </div>
+        <div className="mt-4 grid gap-3 md:hidden">
+          <div className="rounded-[20px] bg-white p-4 shadow-[0_18px_30px_-20px_#06102e80]">
+            <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">Google · realtor near me</p>
+            <p className="mt-2 text-[16px] font-medium text-[#1a56db]">{current.googleTitle}</p>
+            <p className="mt-1 text-[12px] text-[#5a6378]"><span className="text-[#f5b301]">★★★★★</span> Open now · Call</p>
+          </div>
+          <div className="flex items-center gap-3 rounded-[20px] bg-white p-4 shadow-[0_18px_30px_-20px_#06102e80]">
+            <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-white"><Icon name="calendar" className="size-[18px]" /></span>
+            <div>
+              <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">Service page</p>
+              <p className="text-[15.5px] font-bold text-[#0b1430]">{current.page}</p>
+            </div>
+          </div>
+        </div>
       </Container>
     </section>
   )
