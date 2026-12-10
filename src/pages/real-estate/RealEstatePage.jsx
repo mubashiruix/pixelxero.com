@@ -902,7 +902,7 @@ function Steps() {
 
 function Pricing() {
   return (
-    <section className="bg-[#f4f6fb] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <span className="inline-flex h-[30px] items-center gap-2 rounded-full bg-white px-[14px] text-[13px] font-semibold text-[#2457ff] shadow-[0_0_0_1px_rgba(36,87,255,0.16)]">
