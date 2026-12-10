@@ -8,53 +8,73 @@ const SEND_TIMEOUT_MS = 15000
  * Sends a form submission to the business inbox, together with the page the
  * visitor filled the form on (URL, path and title).
  *
- * Uses FormSubmit (https://formsubmit.co), which needs no API key. The first
- * submission sends a one-time activation email to LEAD_EMAIL; the inbox owner
- * must click that link once before later submissions are delivered.
+ * Primary route: /api/lead, a Vercel serverless function that emails the lead
+ * through Resend (needs RESEND_API_KEY set in Vercel).
+ * Fallback: FormSubmit, used only if the primary route fails.
  *
- * Rejects when the request fails, so the caller can keep the form open.
+ * Rejects when both routes fail, so the caller can keep the form open.
  */
 export async function submitLead(lead) {
-  const payload = {
-    ...lead,
-    _subject: `New request from ${lead.business || lead.name || 'website visitor'} (${window.location.pathname})`,
-    _template: 'table',
-    _captcha: 'false',
-    _replyto: lead.email || undefined,
+  const page = {
     page_url: window.location.href,
     page_path: window.location.pathname,
     page_title: document.title,
     submitted_at: new Date().toISOString(),
   }
 
+  try {
+    await postJson('/api/lead', { ...lead, ...page })
+    return lead
+  } catch (primaryError) {
+    console.warn('Primary lead route failed, trying fallback', primaryError)
+  }
+
+  await postFormSubmit({ ...lead, ...page })
+  return lead
+}
+
+async function fetchWithTimeout(url, options) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS)
+  try {
+    return await fetch(url, { ...options, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function postJson(url, data) {
+  const response = await fetchWithTimeout(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data),
+  })
+  const result = await response.json().catch(() => null)
+  if (!response.ok || !result?.success) {
+    throw new Error(`Lead route failed: ${result?.message || response.status}`)
+  }
+}
+
+async function postFormSubmit(data) {
+  const payload = {
+    ...data,
+    _subject: `New request from ${data.business || data.name || 'website visitor'} (${data.page_path})`,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: data.email || undefined,
+  }
   const body = new FormData()
   Object.entries(payload).forEach(([key, value]) => {
     if (value !== undefined && value !== null) body.append(key, String(value))
   })
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS)
-  let response
-  try {
-    response = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body,
-      signal: controller.signal,
-    })
-  } finally {
-    clearTimeout(timer)
-  }
-
-  let result = null
-  try {
-    result = await response.json()
-  } catch {
-    result = null
-  }
-  const accepted = response.ok && result && String(result.success) === 'true'
-  if (!accepted) {
+  const response = await fetchWithTimeout(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body,
+  })
+  const result = await response.json().catch(() => null)
+  if (!response.ok || !result || String(result.success) !== 'true') {
     throw new Error(`Lead submission failed: ${result?.message || response.status}`)
   }
-  return lead
 }
