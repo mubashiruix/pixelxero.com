@@ -57,7 +57,7 @@ export default function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className={`flex size-[40px] items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] sm:size-[48px] text-white xl:hidden ${liftClass}`}
+              className={`flex size-[40px] items-center justify-center rounded-[14px] sm:size-[48px] text-white xl:hidden ${liftClass}`}
             >
               <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                 {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
