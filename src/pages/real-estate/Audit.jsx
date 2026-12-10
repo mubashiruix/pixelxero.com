@@ -42,7 +42,7 @@ export default function Audit() {
             </p>
             <ul className="mt-8 space-y-3">
               <ContactRow icon={imgEmail} label="Email us" value="mubashir6332@gmail.com" href="mailto:mubashir6332@gmail.com" />
-              <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+1 (307) 555-0182" />
+              <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+92 329 7536841" href="https://wa.me/923297536841" />
               <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
             </ul>
             <div className="mt-3 flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">

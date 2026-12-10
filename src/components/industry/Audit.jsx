@@ -40,7 +40,7 @@ export default function Audit({ c }) {
             <p className="mt-6 max-w-[560px] text-[17.5px] leading-[28.8px] text-white/80">{a.text}</p>
             <ul className="mt-8 space-y-3">
               <ContactRow icon={imgEmail} label={a.contacts.emailLabel} value={a.contacts.email} href={`mailto:${a.contacts.email}`} />
-              <ContactRow icon={imgWhatsApp} label={a.contacts.whatsAppLabel} value={a.contacts.whatsApp} />
+              <ContactRow icon={imgWhatsApp} label={a.contacts.whatsAppLabel} value={a.contacts.whatsApp} href="https://wa.me/923297536841" />
               <ContactRow icon={imgLocation} label={a.contacts.officeLabel} value={a.contacts.office} />
             </ul>
             <div className="mt-3 flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">

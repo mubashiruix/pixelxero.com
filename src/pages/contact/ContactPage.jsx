@@ -19,7 +19,7 @@ import imgFaqEmail from '../../assets/images/figma/562d5.svg'
 
 const channels = [
   { icon: imgEmail, label: 'Email', value: 'mubashir6332@gmail.com', note: 'Send us a note. We reply within 1 business day.', href: 'mailto:mubashir6332@gmail.com' },
-  { icon: imgWhatsApp, label: 'WhatsApp', value: '(555) 123-4567', note: 'Quick question? Message us.', href: 'https://wa.me/' },
+  { icon: imgWhatsApp, label: 'WhatsApp', value: '+92 329 7536841', note: 'Quick question? Message us.', href: 'https://wa.me/923297536841' },
   { icon: imgLocation, label: 'Our office', value: '1309 Coffeen Ave, Ste 1200 Sheridan, WY 82801', note: 'Visit by appointment.' },
 ]
 
@@ -300,7 +300,7 @@ function Faq() {
             <p className="text-[18px] font-semibold text-[#0b1430]">Still have a question?</p>
             <p className="pt-1 text-[15px] text-[#5a6378]">Talk to the team, not a sales rep.</p>
             <div className="flex gap-[10px] pt-[18px]">
-              <a href="https://wa.me/" className="flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+              <a href="https://wa.me/923297536841" target="_blank" rel="noopener noreferrer" className="flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
                 <img src={imgFaqWhatsApp} alt="" aria-hidden className="size-[18px]" />
                 <span className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">WhatsApp us</span>
               </a>
@@ -376,7 +376,7 @@ function Audit() {
               </li>
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgWhatsApp} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
-                <div><p className="text-[12.5px] text-white/60">WhatsApp</p><p className="text-[16.5px] font-semibold text-white">(555) 123-4567</p></div>
+                <div><p className="text-[12.5px] text-white/60">WhatsApp</p><p className="text-[16.5px] font-semibold text-white">+92 329 7536841</p></div>
               </li>
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgLocation} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />

@@ -221,7 +221,7 @@ const content = {
       emailLabel: 'Email us',
       email: 'mubashir6332@gmail.com',
       whatsAppLabel: 'WhatsApp',
-      whatsApp: '(555) 123-4567',
+      whatsApp: '+92 329 7536841',
       officeLabel: 'Our office',
       office: '1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA',
     },

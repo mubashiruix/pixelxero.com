@@ -105,7 +105,7 @@ export default function Footer() {
             <a data-link href="mailto:mubashir6332@gmail.com" className={`pt-[11px] ${linkClass}`}>
               mubashir6332@gmail.com
             </a>
-            <a data-link href="https://wa.me/13075550182" className={`pt-[11px] ${linkClass}`}>
+            <a data-link href="https://wa.me/923297536841" className={`pt-[11px] ${linkClass}`}>
               WhatsApp us
             </a>
           </div>
