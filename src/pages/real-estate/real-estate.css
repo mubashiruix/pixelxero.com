@@ -1,0 +1,41 @@
+/*
+ * Styles that belong only to the Real Estate page. Layout and colour use Tailwind classes in the JSX;
+ * these rules cover what Tailwind cannot express cleanly here.
+ */
+
+/* Blue-to-cyan highlight on the key phrase in each heading. */
+.re-gradient-text {
+  background-image: linear-gradient(to right, #8fb0ff, #5cd3ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/*
+ * The four season cards sit at slight angles. They use the CSS `rotate` property (not `transform`),
+ * so the GSAP reveal, which animates `transform`, does not fight with the tilt.
+ */
+.re-season {
+  transition: rotate 500ms ease;
+}
+.re-season:hover {
+  rotate: 0deg;
+}
+.re-tilt-1 {
+  rotate: -6deg;
+}
+.re-tilt-2 {
+  rotate: 2deg;
+}
+.re-tilt-3 {
+  rotate: 3deg;
+}
+.re-tilt-4 {
+  rotate: 5deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-season {
+    transition: none;
+  }
+}

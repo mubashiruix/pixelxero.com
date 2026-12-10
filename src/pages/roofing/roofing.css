@@ -1,0 +1,10 @@
+/*
+ * Styles that belong only to the Roofing page. The sections use the shared industry layout
+ * (src/pages/IndustryPage.jsx); this file holds the page-level rules for Roofing.
+ */
+
+.roofing-page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #fff;
+}

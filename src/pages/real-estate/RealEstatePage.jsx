@@ -1,18 +1,19 @@
+import './real-estate.css'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion.js'
-import { submitLead } from '../lib/leads.js'
-import Header from '../components/home/Header.jsx'
-import Footer from '../components/home/Footer.jsx'
-import Button from '../components/ui/Button.jsx'
-import Container from '../components/ui/Container.jsx'
-import FormField from '../components/ui/FormField.jsx'
-import heroAgent from '../assets/images/industries/real-estate/hero-agent.webp'
-import houseA from '../assets/images/industries/real-estate/house-a.webp'
-import houseB from '../assets/images/industries/real-estate/house-b.webp'
-import founder from '../assets/images/industries/real-estate/founder.webp'
-import reviewMaria from '../assets/images/industries/real-estate/review-maria.webp'
-import reviewCarlos from '../assets/images/industries/real-estate/review-carlos.webp'
-import reviewAmanda from '../assets/images/industries/real-estate/review-amanda.webp'
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
+import { submitLead } from '../../lib/leads.js'
+import Header from '../../components/home/Header.jsx'
+import Footer from '../../components/home/Footer.jsx'
+import Button from '../../components/ui/Button.jsx'
+import Container from '../../components/ui/Container.jsx'
+import FormField from '../../components/ui/FormField.jsx'
+import heroAgent from '../../assets/images/industries/real-estate/hero-agent.webp'
+import houseA from '../../assets/images/industries/real-estate/house-a.webp'
+import houseB from '../../assets/images/industries/real-estate/house-b.webp'
+import founder from '../../assets/images/industries/real-estate/founder.webp'
+import reviewMaria from '../../assets/images/industries/real-estate/review-maria.webp'
+import reviewCarlos from '../../assets/images/industries/real-estate/review-carlos.webp'
+import reviewAmanda from '../../assets/images/industries/real-estate/review-amanda.webp'
 
 /*
  * Real estate industry page. Built from the Figma "Real Estate Website Design & Local SEO" frame.
@@ -49,10 +50,10 @@ const services = [
 ]
 
 const seasons = [
-  { range: 'Mar to May', image: heroAgent, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: '-rotate-6' },
-  { range: 'Jun to Aug', image: houseB, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 'rotate-2' },
-  { range: 'Sep to Nov', image: houseA, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 'rotate-3' },
-  { range: 'Dec to Feb', image: houseA, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 'rotate-[5deg]' },
+  { range: 'Mar to May', image: heroAgent, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: 're-tilt-1' },
+  { range: 'Jun to Aug', image: houseB, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 're-tilt-2' },
+  { range: 'Sep to Nov', image: houseA, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 're-tilt-3' },
+  { range: 'Dec to Feb', image: houseA, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
 ]
 
 const anatomyLeft = [
@@ -155,7 +156,7 @@ function Hero() {
             </nav>
             <h1 className="mt-6 text-[40px] leading-[1.05] font-semibold tracking-[-1.6px] text-white sm:text-[54px] lg:text-[68px] lg:leading-[70px] lg:tracking-[-2.4px]">
               Real Estate Website Design &amp; Local SEO That{' '}
-              <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">Gets You More Leads</span>
+              <span className="re-gradient-text">Gets You More Leads</span>
             </h1>
             <p className="mt-5 max-w-[600px] text-[17px] leading-[27px] text-[rgba(255,255,255,0.78)] sm:text-[19px] sm:leading-[29px]">
               We build fast websites for real estate agents and teams and rank them on Google Maps, so more buyers and sellers reach out when they are ready to move.
@@ -373,7 +374,7 @@ function Seasons() {
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow light>The sales year</Eyebrow>
           <h2 className="mt-4 max-w-[900px] text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-white sm:text-[40px] lg:text-[46px]">
-            Home sales come in waves. <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">Your website should too.</span>
+            Home sales come in waves. <span className="re-gradient-text">Your website should too.</span>
           </h2>
           <p className="mt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">
             We change the offer on your site with the season, so you always show what people are searching for.
@@ -381,7 +382,7 @@ function Seasons() {
         </div>
         <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {seasons.map((season) => (
-            <article key={season.range} data-page-reveal className={`relative mx-auto h-[400px] w-full max-w-[300px] overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] transition duration-500 hover:rotate-0 ${season.tilt}`}>
+            <article key={season.range} data-page-reveal className={`relative mx-auto h-[400px] w-full max-w-[300px] overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] re-season ${season.tilt}`}>
               <img loading="lazy" decoding="async" src={season.image} alt="" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
               <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
@@ -593,7 +594,7 @@ function Steps() {
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow light>How it works</Eyebrow>
           <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-white sm:text-[40px] lg:text-[46px]">
-            Four steps. <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">You stay on the job.</span>
+            Four steps. <span className="re-gradient-text">You stay on the job.</span>
           </h2>
         </div>
         <div className="relative mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
