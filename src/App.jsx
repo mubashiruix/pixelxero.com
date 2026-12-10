@@ -8,6 +8,8 @@ const IndustryPage = lazy(() => import('./pages/IndustryPage.jsx'))
 const RoofingPage = lazy(() => import('./pages/roofing/RoofingPage.jsx'))
 const RealEstatePage = lazy(() => import('./pages/real-estate/RealEstatePage.jsx'))
 const ContactPage = lazy(() => import('./pages/contact/ContactPage.jsx'))
+const ConstructionPage = lazy(() => import('./pages/industries/construction/ConstructionPage.jsx'))
+const DentistsPage = lazy(() => import('./pages/industries/dentists/DentistsPage.jsx'))
 
 // Industry pages live at /industries/<slug>; everything else is the home page.
 export default function App() {
@@ -16,6 +18,8 @@ export default function App() {
   if (path === '/industries/real-estate') page = <RealEstatePage />
   else if (path === '/contact') page = <ContactPage />
   else if (path === '/industries/roofing') page = <RoofingPage />
+  else if (path === '/industries/construction') page = <ConstructionPage />
+  else if (path === '/industries/dentists') page = <DentistsPage />
   else {
     const industry = findIndustry(window.location.pathname)
     if (industry) page = <IndustryPage industry={industry} />

@@ -1,0 +1,105 @@
+/*
+ * Shared page-level styles for every industry page built on IndustryLanding.jsx.
+ */
+
+.industry-page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #fff;
+}
+
+.industry-gradient-text {
+  background: linear-gradient(90deg, #8fb0ff, #25c4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Seasons slider: the viewport hides cards at the sides; the track slides them in. Same behaviour as the Real Estate slider. */
+.rf-season {
+  transition: rotate 500ms ease;
+}
+.rf-season:hover {
+  rotate: 0deg;
+}
+.rf-tilt-1 {
+  rotate: -6deg;
+}
+.rf-tilt-2 {
+  rotate: 2deg;
+}
+.rf-tilt-3 {
+  rotate: 3deg;
+}
+.rf-tilt-4 {
+  rotate: 5deg;
+}
+.rf-viewport {
+  overflow: hidden;
+  padding: 28px 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.rf-viewport:active,
+.rf-viewport.is-dragging {
+  cursor: grabbing;
+}
+.rf-track {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+}
+.rf-track.is-still {
+  transition: none;
+}
+.rf-track:not(.is-still) {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 639px) {
+  .rf-tilt-1,
+  .rf-tilt-2,
+  .rf-tilt-3,
+  .rf-tilt-4 {
+    rotate: 0deg;
+  }
+}
+
+/* Anatomy connector lines glow. */
+.rf-anatomy-flow {
+  filter: drop-shadow(0 0 6px rgba(92, 211, 255, 0.65));
+}
+
+/* Local SEO: lines from each town to the agency pin. They fade in, then the dashes flow toward the agency. */
+.towns-link {
+  stroke: #5cd3ff;
+  stroke-width: 2.2;
+  stroke-dasharray: 6 6;
+  opacity: 1;
+  animation: towns-in 0.6s ease both, towns-flow 1.2s linear infinite;
+}
+@keyframes towns-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes towns-flow {
+  to { stroke-dashoffset: -12px; }
+}
+/* A soft pulse around the agency pin. */
+.towns-ring {
+  animation: towns-ring 2.2s ease-out infinite;
+}
+@keyframes towns-ring {
+  0% { box-shadow: 0 0 0 0 rgba(47, 99, 255, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(47, 99, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-season,
+  .rf-track,
+  .towns-link,
+  .towns-ring {
+    transition: none;
+    animation: none;
+  }
+}

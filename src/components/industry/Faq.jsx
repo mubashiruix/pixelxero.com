@@ -1,0 +1,85 @@
+import { useState } from 'react'
+import imgWhatsApp from '../../assets/images/figma/371ea.svg'
+import imgEmail from '../../assets/images/figma/562d5.svg'
+import imgPlus from '../../assets/images/figma/63c7f.svg'
+import imgArrow from '../../assets/images/figma/c46e0.svg'
+import Container from '../ui/Container.jsx'
+import { Eyebrow, SectionTitle } from '../ui/Typography.jsx'
+
+// FAQ block for an industry page. `content` comes from the page file.
+export default function Faq({ c }) {
+  const f = c.faq
+  const [openIndex, setOpenIndex] = useState(null)
+
+  return (
+    <section className="bg-[#eef3ff] py-[80px] lg:py-[96px]">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:justify-between lg:gap-[72px]">
+        <div className="flex flex-col items-start">
+          <Eyebrow>{f.eyebrow}</Eyebrow>
+          <SectionTitle className="max-w-[430px] pt-4">
+            {f.title} <span className="text-[#2457ff]">{f.accent}</span>
+          </SectionTitle>
+          <p className="pt-4 text-[18px] leading-[28.8px] text-[#5a6378]">{f.text}</p>
+
+          <div className="mt-10 w-full rounded-[24px] bg-white p-[26px] shadow-[0px_5px_20px_rgba(11,26,74,0.15)]">
+            <p className="text-[18px] font-semibold text-[#0b1430]">{f.stillTitle}</p>
+            <p className="pt-1 text-[15px] text-[#5a6378]">{f.stillText}</p>
+            <div className="flex gap-[10px] pt-[18px]">
+              <div className="relative flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+                <img loading="lazy" decoding="async" alt="" src={imgWhatsApp} className="size-[18px]" />
+                <p className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">{f.whatsApp}</p>
+              </div>
+              <div className="relative flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+                <img loading="lazy" decoding="async" alt="" src={imgEmail} className="size-[18px]" />
+                <p className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">{f.email}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-5">
+          {f.items.map((item, index) => (
+            <FaqItem
+              key={item.question}
+              question={item.question}
+              answer={item.answer}
+              open={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+            />
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function FaqItem({ question, answer, open, onToggle }) {
+  return (
+    <button
+      type="button"
+      data-page-reveal
+      onClick={onToggle}
+      aria-expanded={open}
+      className="group relative flex w-full cursor-pointer flex-col items-start rounded-[20px] bg-white px-[22px] py-[20px] text-left drop-shadow-[0px_4px_15.5px_rgba(11,26,74,0.15)] transition duration-200 hover:-translate-y-0.5 hover:drop-shadow-[0px_8px_20px_rgba(11,26,74,0.2)] sm:px-[26px] sm:py-[22px]"
+    >
+      <div className="flex w-full items-center justify-between gap-4">
+        <p className="text-[17px] font-semibold text-[#0b1430] sm:text-[18.5px]">{question}</p>
+        <div
+          className={`flex size-[34px] shrink-0 items-center justify-center rounded-[17px] transition duration-200 ${
+            open ? 'bg-[#2457ff]' : 'bg-[#f4f7ff] group-hover:bg-[#e3eaff]'
+          }`}
+        >
+          <img loading="lazy" decoding="async" alt="" className={`size-[16px] transition duration-300 ${open ? 'rotate-45' : ''}`} src={open ? imgPlus : imgArrow} />
+        </div>
+      </div>
+      {answer && (
+        <div aria-hidden={!open} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+          <div className="overflow-hidden">
+            <p className="pt-3 text-[16px] leading-[26.4px] text-[#5a6378]">{answer}</p>
+          </div>
+        </div>
+      )}
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09),inset_0px_-4px_0px_0px_rgba(11,20,48,0.03)]" />
+    </button>
+  )
+}
