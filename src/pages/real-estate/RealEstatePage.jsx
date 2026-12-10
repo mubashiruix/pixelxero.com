@@ -934,6 +934,7 @@ function Steps() {
             <div data-step-line className="absolute inset-0 origin-left">
               <div className="step-line-dashes absolute inset-0" />
             </div>
+            <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
           </div>
 
           {steps.map((step, index) => (
