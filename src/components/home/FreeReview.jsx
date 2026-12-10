@@ -50,7 +50,7 @@ export default function FreeReview({ lead, updateLead }) {
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-[30px]">
-            <ContactRow icon={imgEmail} label="Email us" value="hello@pixelxero.com" href="mailto:hello@pixelxero.com" />
+            <ContactRow icon={imgEmail} label="Email us" value="mubashir6332@gmail.com" href="mailto:mubashir6332@gmail.com" />
             <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+1 (307) 555-0182" />
             <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
           </div>

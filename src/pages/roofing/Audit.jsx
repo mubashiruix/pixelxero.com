@@ -41,7 +41,7 @@ export default function Audit() {
               Tell us about your roofing business. We check your website, your Google listing and your competitors. Then we show you what to fix.
             </p>
             <ul className="mt-8 space-y-3">
-              <ContactRow icon={imgEmail} label="Email us" value="hello@pixelxero.com" href="mailto:hello@pixelxero.com" />
+              <ContactRow icon={imgEmail} label="Email us" value="mubashir6332@gmail.com" href="mailto:mubashir6332@gmail.com" />
               <ContactRow icon={imgWhatsApp} label="WhatsApp" value="(555) 123-4567" />
               <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, US" />
             </ul>

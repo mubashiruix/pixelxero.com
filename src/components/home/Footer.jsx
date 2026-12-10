@@ -102,8 +102,8 @@ export default function Footer() {
               <br />
               Sheridan, WY 82801, USA
             </p>
-            <a data-link href="mailto:hello@pixelxero.com" className={`pt-[11px] ${linkClass}`}>
-              hello@pixelxero.com
+            <a data-link href="mailto:mubashir6332@gmail.com" className={`pt-[11px] ${linkClass}`}>
+              mubashir6332@gmail.com
             </a>
             <a data-link href="https://wa.me/13075550182" className={`pt-[11px] ${linkClass}`}>
               WhatsApp us

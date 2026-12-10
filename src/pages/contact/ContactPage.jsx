@@ -18,7 +18,7 @@ import imgFaqWhatsApp from '../../assets/images/figma/371ea.svg'
 import imgFaqEmail from '../../assets/images/figma/562d5.svg'
 
 const channels = [
-  { icon: imgEmail, label: 'Email', value: 'hello@pixelxero.com', note: 'Send us a note. We reply within 1 business day.', href: 'mailto:hello@pixelxero.com' },
+  { icon: imgEmail, label: 'Email', value: 'mubashir6332@gmail.com', note: 'Send us a note. We reply within 1 business day.', href: 'mailto:mubashir6332@gmail.com' },
   { icon: imgWhatsApp, label: 'WhatsApp', value: '(555) 123-4567', note: 'Quick question? Message us.', href: 'https://wa.me/' },
   { icon: imgLocation, label: 'Our office', value: '1309 Coffeen Ave, Ste 1200 Sheridan, WY 82801', note: 'Visit by appointment.' },
 ]
@@ -176,7 +176,7 @@ function Hero() {
               <img src={imgEmail} alt="" aria-hidden className="size-[22px]" />
               <div>
                 <p className="text-[11px] text-[#5a6378]">Email</p>
-                <p className="text-[14px] font-semibold text-[#0b1430]">hello@pixelxero.com</p>
+                <p className="text-[14px] font-semibold text-[#0b1430]">mubashir6332@gmail.com</p>
               </div>
             </div>
           </div>
@@ -304,7 +304,7 @@ function Faq() {
                 <img src={imgFaqWhatsApp} alt="" aria-hidden className="size-[18px]" />
                 <span className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">WhatsApp us</span>
               </a>
-              <a href="mailto:hello@pixelxero.com" className="flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+              <a href="mailto:mubashir6332@gmail.com" className="flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
                 <img src={imgFaqEmail} alt="" aria-hidden className="size-[18px]" />
                 <span className="text-[15px] font-semibold whitespace-nowrap text-[#0b1430]">Email us</span>
               </a>
@@ -372,7 +372,7 @@ function Audit() {
             <ul className="mt-8 space-y-3">
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgEmail} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
-                <div><p className="text-[12.5px] text-white/60">Email us</p><p className="text-[16.5px] font-semibold text-white">hello@pixelxero.com</p></div>
+                <div><p className="text-[12.5px] text-white/60">Email us</p><p className="text-[16.5px] font-semibold text-white">mubashir6332@gmail.com</p></div>
               </li>
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgWhatsApp} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />

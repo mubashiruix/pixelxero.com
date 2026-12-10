@@ -219,7 +219,7 @@ const content = {
     backgroundImage: auditBg, bgAlt: 'A bright dental clinic with an orange chair',
     contacts: {
       emailLabel: 'Email us',
-      email: 'hello@pixelxero.com',
+      email: 'mubashir6332@gmail.com',
       whatsAppLabel: 'WhatsApp',
       whatsApp: '(555) 123-4567',
       officeLabel: 'Our office',
