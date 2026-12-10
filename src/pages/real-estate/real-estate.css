@@ -107,3 +107,13 @@
     animation: none;
   }
 }
+
+/* On phones the season card fills the row, so the tilt is removed to keep its corners inside the screen. */
+@media (max-width: 639px) {
+  .re-tilt-1,
+  .re-tilt-2,
+  .re-tilt-3,
+  .re-tilt-4 {
+    rotate: 0deg;
+  }
+}
