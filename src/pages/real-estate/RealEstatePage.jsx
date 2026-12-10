@@ -851,30 +851,48 @@ function Steps() {
           </div>
 
           {steps.map((step, index) => (
-            <div key={step.title} className="relative flex flex-col items-center text-center">
+            <div key={step.title} className="relative flex flex-col">
               <span
                 data-step-circle
-                className="relative z-10 grid size-[56px] place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)]"
+                className="relative z-10 mx-auto grid size-[56px] place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)]"
               >
                 {index + 1}
               </span>
 
-              <div data-step-card className="mt-8 w-full overflow-hidden rounded-[24px] shadow-[0px_40px_60px_-40px_black] ring-1 ring-white/10">
-                <div className="relative h-[230px]">
-                  <img src={step.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.2)] via-transparent to-[rgba(6,16,46,0.8)]" />
-                  <span className="absolute top-4 left-4 inline-flex h-[30px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[12px] text-[12px] font-bold tracking-[0.7px] text-white uppercase backdrop-blur-md">
-                    {step.label}
-                  </span>
-                  <div className="absolute inset-x-3 bottom-3 rounded-[14px] bg-[rgba(255,255,255,0.93)] px-3.5 py-2.5 text-left">
-                    <p className="text-[10.5px] font-extrabold tracking-[1px] text-[#f97316] uppercase">{step.chipTitle}</p>
-                    <p className="text-[14px] font-bold text-[#0b1430]">{step.chipText}</p>
+              <div data-step-card className="relative mt-8 h-[520px] overflow-hidden rounded-[28px] ring-1 ring-white/15 shadow-[0px_40px_60px_-40px_black]">
+                <img src={step.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.15)] via-transparent to-[rgba(6,16,46,0.92)]" />
+
+                <span className="absolute top-4 left-4 inline-flex h-[34px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
+                  {step.label}
+                </span>
+
+                <div className="absolute inset-x-3 top-[64px] rounded-[16px] bg-white/95 px-4 py-3 shadow-[0_18px_30px_-16px_black]">
+                  <div className="flex items-center gap-2.5">
+                    {index === 1 ? (
+                      <span className="grid size-[18px] shrink-0 place-items-center rounded-[5px] bg-[#22c55e]">
+                        <Icon name="check" className="size-[11px] text-white" />
+                      </span>
+                    ) : (
+                      !step.progress && <span className="size-[9px] shrink-0 rounded-full bg-[#22c55e]" />
+                    )}
+                    <div className="min-w-0 text-left">
+                      <p className="text-[10px] font-bold tracking-[0.9px] text-[#5a6378] uppercase">{step.chipTitle}</p>
+                      <p className="text-[14.5px] font-bold text-[#0b1430]">{step.chipText}</p>
+                    </div>
                   </div>
+                  {step.progress && (
+                    <div className="mt-2.5 h-[7px] rounded-full bg-[#e4ecff]">
+                      <div className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" style={{ width: `${step.progress}%` }} />
+                    </div>
+                  )}
+                </div>
+
+                <div className="absolute inset-x-5 bottom-6 text-left">
+                  <h3 data-step-text className="text-[24px] font-semibold tracking-[-0.4px] text-white">{step.title}</h3>
+                  <p data-step-text className="mt-2 text-[14.5px] leading-[21px] text-white/80">{step.text}</p>
                 </div>
               </div>
-
-              <h3 data-step-text className="mt-6 text-[24px] font-semibold tracking-[-0.4px] text-white">{step.title}</h3>
-              <p data-step-text className="mt-2 max-w-[280px] text-[15.5px] leading-[24px] text-white/70">{step.text}</p>
             </div>
           ))}
         </div>
