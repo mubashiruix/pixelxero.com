@@ -225,54 +225,79 @@ function Services() {
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end" data-page-reveal>
           <div>
-            <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Pages we build</p>
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
+              <span aria-hidden className="h-[2px] w-[16px] rounded-full bg-[#2457ff]" />
+              Pages we build
+            </p>
             <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
               A page for every <span className="text-[#2457ff]">service you sell.</span>
             </h2>
           </div>
-          <p className="text-[15.5px] leading-[26px] text-[#5a6378]">Each service gets its own page, so Google can match it to the search. Pick a service to see its page.</p>
+          <p className="text-[15px] leading-[24px] text-[#5a6378]">Each service gets its own page, so Google can match it to what people search.</p>
         </div>
 
-        <div role="tablist" aria-label="Services" className="mt-8 flex flex-wrap gap-2" data-stagger>
-          {services.map((service, index) => (
-            <button
-              key={service.label}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              onClick={() => setActive(index)}
-              className={`rounded-full px-4 py-2 text-[14px] font-semibold transition duration-200 ${index === active ? 'bg-[#0b1430] text-white' : 'bg-white text-[#0b1430] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
-            >
-              {service.label}
-            </button>
-          ))}
+        <div role="tablist" aria-label="Services" className="mt-8 flex flex-wrap gap-2.5" data-stagger>
+          {services.map((service, index) => {
+            const isActive = index === active
+            return (
+              <button
+                key={service.label}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActive(index)}
+                className={`inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[14px] font-medium transition duration-200 ${isActive ? 'bg-[#0b1430] text-white' : 'bg-white text-[#2b3550] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
+              >
+                <img src={service.image} alt="" aria-hidden loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
+                {service.label}
+              </button>
+            )
+          })}
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
-          <div data-clip-reveal className="relative overflow-hidden rounded-[32px] shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
-            <img key={current.image} src={current.image} alt={`${current.label} work on a roof`} loading="lazy" decoding="async" className="roof-fade aspect-[16/11] w-full object-cover" />
-            <div className="absolute inset-x-4 bottom-4 rounded-[20px] bg-white/95 p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.6)] sm:inset-x-6 sm:bottom-6">
-              <p className="text-[13px] text-[#5a6378]">Google · roof {current.label.toLowerCase()} near me</p>
-              <p key={`g-${active}`} className="roof-fade mt-1 text-[17px] font-semibold text-[#1a0dab]">{current.googleTitle}</p>
-              <p className="mt-1 text-[13px] text-[#0e7a43]">Open now · Call</p>
+        <div data-clip-reveal className="mt-8 md:relative md:h-[520px] md:overflow-hidden md:rounded-[32px] md:shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
+          <img key={current.image} src={current.image} alt={`${current.label} work on a roof`} loading="lazy" decoding="async" className="roof-fade aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none" />
+
+          <div className="mt-4 rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:left-6 md:mt-0 md:w-[300px]">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[15px] font-semibold text-[#0b1430]">{current.page} page</p>
+              <span className="rounded-full bg-[#e4f7ec] px-2.5 py-0.5 text-[11px] font-bold text-[#0e7a43]">Live</span>
             </div>
-          </div>
-
-          <div className="flex flex-col rounded-[32px] bg-white p-7 shadow-[0_24px_50px_-30px_rgba(6,16,46,0.35)]">
-            <p key={`h-${active}`} className="roof-fade text-[22px] leading-snug font-semibold text-[#0b1430]">{current.headline}</p>
-            <ul key={`p-${active}`} className="roof-fade mt-5 space-y-3">
+            <div className="mt-3 h-[6px] overflow-hidden rounded-full bg-[#e4eaf7]">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] transition-[width] duration-700 ease-out" style={{ width: `${current.progress * 100}%` }} />
+            </div>
+            <ul key={`p-${active}`} className="roof-fade mt-4 space-y-2">
               {current.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-[15px] text-[#2b3550]">
-                  <span aria-hidden className="mt-0.5 grid size-[20px] shrink-0 place-items-center rounded-full bg-[#e4f7ec] text-[12px] font-bold text-[#0e7a43]">✓</span>
+                <li key={point} className="flex items-start gap-2.5 text-[13.5px] text-[#2b3550]">
+                  <span aria-hidden className="mt-[3px] grid size-[14px] shrink-0 place-items-center rounded-full bg-[#22c55e] text-[9px] font-bold text-white">✓</span>
                   {point}
                 </li>
               ))}
             </ul>
-            <div className="mt-auto pt-7">
-              <div className="h-[6px] overflow-hidden rounded-full bg-[#e4eaf7]">
-                <div className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] transition-[width] duration-700 ease-out" style={{ width: `${current.progress * 100}%` }} />
+          </div>
+
+          <div className="mt-4 rounded-[16px] bg-white p-4 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:right-6 md:mt-0 md:w-[330px]">
+            <p className="text-[10.5px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">Google · roof {current.label.toLowerCase()} near me</p>
+            <div className="mt-2 flex items-center gap-3">
+              <span aria-hidden className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#2457ff] text-[16px] font-bold text-white">G</span>
+              <div className="min-w-0">
+                <p key={`g-${active}`} className="roof-fade truncate text-[14.5px] font-semibold text-[#1a4fd8]">{current.googleTitle}</p>
+                <p className="text-[12px] text-[#5a6378]"><span className="text-[#f5b301]">★★★★★</span> Open now · Call</p>
               </div>
-              <p className="mt-3 text-[13px] text-[#5a6378]">Service page: <span className="font-semibold text-[#0b1430]">{current.page}</span></p>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-[16px] bg-[#0f1d4a] p-4 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] md:absolute md:right-6 md:bottom-6 md:mt-0 md:w-[260px]">
+            <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.8px] text-white/60 uppercase"><span aria-hidden className="size-[7px] rounded-full bg-[#22c55e]" />New call</p>
+            <p className="mt-1 text-[14px] font-semibold">From the call button</p>
+            <span className="mt-3 inline-flex h-[32px] items-center rounded-[9px] bg-[#22c55e] px-3.5 text-[12.5px] font-semibold text-white">Call now</span>
+          </div>
+
+          <div className="mt-4 flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:bottom-6 md:left-6 md:mt-0">
+            <span aria-hidden className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#2457ff] text-[14px] font-bold text-white">▦</span>
+            <div>
+              <p className="text-[10.5px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">Service page</p>
+              <p className="text-[14px] font-semibold text-[#0b1430]">{current.page}</p>
             </div>
           </div>
         </div>
