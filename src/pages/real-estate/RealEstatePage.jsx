@@ -5,6 +5,7 @@ import { submitLead } from '../../lib/leads.js'
 import useCarousel from '../../lib/useCarousel.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
+import Reviews from './Reviews.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Container from '../../components/ui/Container.jsx'
 import FormField from '../../components/ui/FormField.jsx'
@@ -12,9 +13,6 @@ import heroAgent from '../../assets/images/industries/real-estate/hero-agent.web
 import houseA from '../../assets/images/industries/real-estate/house-a.webp'
 import houseB from '../../assets/images/industries/real-estate/house-b.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
-import reviewMaria from '../../assets/images/industries/real-estate/review-maria.webp'
-import reviewCarlos from '../../assets/images/industries/real-estate/review-carlos.webp'
-import reviewAmanda from '../../assets/images/industries/real-estate/review-amanda.webp'
 
 /*
  * Real estate industry page. Built from the Figma "Real Estate Website Design & Local SEO" frame.
@@ -83,12 +81,6 @@ const steps = [
   { label: 'Day 3', image: houseB, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
   { label: 'Weeks 1 to 3', image: heroAgent, chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', progress: 66 },
   { label: 'Week 4', image: houseA, chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.' },
-]
-
-const reviews = [
-  { name: 'Maria Gonzalez', role: 'Owner, Gonzalez Plumbing', quote: 'Clear price from the start and no pushy sales talk. Our calls went up in the first month.', date: '09/09/2026', photo: reviewMaria },
-  { name: 'Carlos Martinez', role: 'Owner, Martinez HVAC', quote: 'Fast replies and good advice. We now show up on Google Maps when people search for us.', date: '09/15/2026', photo: reviewCarlos },
-  { name: 'Amanda Brooks', role: 'Owner, Brooks Landscaping', quote: 'Good team. They explained everything in simple words and finished on time.', date: '09/02/2026', photo: reviewAmanda },
 ]
 
 const faqs = [
@@ -905,121 +897,6 @@ function Steps() {
         </div>
       </Container>
     </section>
-  )
-}
-
-function Reviews() {
-  const [index, setIndex] = useState(1)
-  const count = reviews.length
-  const prev = reviews[(index - 1 + count) % count]
-  const current = reviews[index]
-  const next = reviews[(index + 1) % count]
-  const move = (direction) => setIndex((value) => (value + direction + count) % count)
-
-  return (
-    <section className="bg-[#f4f6fb] py-[80px] lg:py-[96px]">
-      <Container>
-        <div data-page-reveal className="flex flex-col items-center text-center">
-          <span className="inline-flex h-[30px] items-center gap-2 rounded-full bg-white px-[14px] text-[13px] font-semibold text-[#2457ff] shadow-[0_0_0_1px_rgba(36,87,255,0.16)]">
-            <span className="size-[6px] rounded-full bg-[#2457ff]" /> Reviews
-          </span>
-          <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-[#0b1430] sm:text-[40px] lg:text-[46px]">
-            Local business owners <span className="text-[#2457ff]">love working with us.</span>
-          </h2>
-          <p className="mt-4 text-[17px] leading-[28px] text-[#5a6378]">
-            See what our clients say about their experience <br className="hidden sm:block" />and the results they got.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-4">
-            <RatingBadge rating="5.0" label="on Google" stars="★★★★★" starColor="text-[#fbbc04]" />
-            <RatingBadge rating="4.9" label="on Trustpilot" stars="★★★★★" starColor="text-[#00b67a]" />
-          </div>
-        </div>
-
-        <div data-page-reveal className="mt-14 flex items-center justify-center gap-4">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous review" className="hidden size-[40px] shrink-0 place-items-center rounded-[10px] bg-[#0b1a4a] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105 md:grid">
-            <Icon name="arrowLeft" className="size-[18px]" />
-          </button>
-          <div className="hidden w-[300px] shrink-0 md:block">
-            <ReviewCard review={prev} compact />
-          </div>
-          <article className="relative h-[520px] w-full max-w-[420px] overflow-hidden rounded-[28px] shadow-[0px_50px_80px_-40px_#0b1a4acc]">
-            <img loading="lazy" decoding="async" key={current.name} src={current.photo} alt={current.name} className="absolute inset-0 size-full object-cover transition-opacity duration-500" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.1)] via-transparent to-[rgba(6,16,46,0.95)]" />
-            <span className="absolute top-5 right-5 grid size-[40px] place-items-center rounded-[11px] bg-white"><GoogleG /></span>
-            <div className="absolute top-5 left-6">
-              <p className="text-[19px] font-semibold text-white">{current.name}</p>
-              <p className="text-[12.5px] text-white/75">{current.role}</p>
-            </div>
-            <div className="absolute inset-x-6 bottom-6">
-              <p className="text-[18px] leading-[26px] text-white">“{current.quote}”</p>
-              <div className="mt-4 flex items-center justify-between text-[13px] text-white/75">
-                <span className="text-[#fbbc04]">★★★★★</span>
-                <span>{current.date}</span>
-              </div>
-            </div>
-          </article>
-          <div className="hidden w-[300px] shrink-0 md:block">
-            <ReviewCard review={next} compact />
-          </div>
-          <button type="button" onClick={() => move(1)} aria-label="Next review" className="hidden size-[40px] shrink-0 place-items-center rounded-[10px] bg-[#2457ff] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105 md:grid">
-            <Icon name="arrowRight" className="size-[18px]" />
-          </button>
-        </div>
-        <div className="mt-6 flex items-center justify-center gap-3 md:hidden">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous review" className="grid size-[40px] place-items-center rounded-[10px] bg-[#0b1a4a] text-white"><Icon name="arrowLeft" className="size-[18px]" /></button>
-          <button type="button" onClick={() => move(1)} aria-label="Next review" className="grid size-[40px] place-items-center rounded-[10px] bg-[#2457ff] text-white"><Icon name="arrowRight" className="size-[18px]" /></button>
-        </div>
-
-        <div data-page-reveal className="mt-12 flex justify-center">
-          <Button href="/#free-audit">Get a free audit</Button>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function ReviewCard({ review, compact = false }) {
-  return (
-    <article className="flex h-[258px] flex-col rounded-[20px] bg-[#fafbfd] p-[18px] shadow-[0px_20px_20px_#0b1a4a73]">
-      <div className="flex items-center gap-2.5">
-        <img loading="lazy" decoding="async" src={review.photo} alt="" className="size-[36px] rounded-[18px] object-cover" />
-        <div>
-          <p className="text-[14px] font-bold text-[#0b1430]">{review.name}</p>
-          <p className="text-[11.5px] text-[#5a6378]">{review.role}</p>
-        </div>
-      </div>
-      <p className={`mt-4 flex-1 text-[13.5px] leading-[21px] text-[#4a5268] ${compact ? '' : ''}`}>“{review.quote}”</p>
-      <div className="flex items-center justify-between text-[12px] text-[#9aa2b4]">
-        <span className="tracking-[2px] text-[#3dbe8b]">★★★★★</span>
-        <span>{review.date}</span>
-      </div>
-    </article>
-  )
-}
-
-function RatingBadge({ rating, label, stars, starColor }) {
-  return (
-    <div className="flex items-center gap-3.5 rounded-[18px] bg-white px-5 py-4 shadow-[0px_14px_15px_#0b1a4a66]">
-      <span className="grid size-[34px] place-items-center rounded-full bg-[#f4f7ff] text-[17px] font-bold text-[#2457ff]">{rating === '5.0' ? 'G' : 'T'}</span>
-      <div>
-        <p className="flex items-center gap-2 text-[22px] font-bold text-[#06102e]">
-          {rating}
-          <span className={`text-[13px] tracking-[2px] ${starColor}`}>{stars}</span>
-        </p>
-        <p className="text-[13px] font-medium text-[#5a6378]">{label}</p>
-      </div>
-    </div>
-  )
-}
-
-function GoogleG() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-[22px]" aria-hidden>
-      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z" />
-      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.5 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.4 7.4 24 12 24z" />
-      <path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5H1.4C.5 8.2 0 10 0 12s.5 3.8 1.4 5.5l4-3.1z" />
-      <path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.6 1.4 6.5l4 3.1C6.3 6.9 8.9 4.8 12 4.8z" />
-    </svg>
   )
 }
 
