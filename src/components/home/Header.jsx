@@ -18,11 +18,23 @@ const navLinks = [
   { label: 'Contact', href: '/contact' },
 ]
 
+// Which nav item is active for the current page. Industry pages light up "Industries";
+// the contact page lights up "Contact"; everything else keeps "Home" as before.
+function getActiveLabel(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  if (path.startsWith('/industries/')) return 'Industries'
+  if (path === '/contact') return 'Contact'
+  return 'Home'
+}
+
+const activeClass = 'bg-[rgba(255,255,255,0.1)] text-white'
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [industriesOpen, setIndustriesOpen] = useState(false)
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false)
   const industriesRef = useRef(null)
+  const activeLabel = getActiveLabel(window.location.pathname)
 
   useEffect(() => {
     if (!industriesOpen) return undefined
@@ -66,8 +78,9 @@ export default function Header() {
                   } : undefined}
                   aria-haspopup={link.dropdown ? 'true' : undefined}
                   aria-expanded={link.dropdown ? industriesOpen : undefined}
+                  aria-current={link.label === activeLabel ? 'page' : undefined}
                   className={`group relative flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
-                    link.label === 'Home' ? 'bg-[rgba(255,255,255,0.1)] text-white' : 'text-[rgba(255,255,255,0.78)]'
+                    link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.78)]'
                   }`}
                 >
                   {link.label}
@@ -144,7 +157,10 @@ export default function Header() {
                       type="button"
                       onClick={() => setMobileIndustriesOpen((open) => !open)}
                       aria-expanded={mobileIndustriesOpen}
-                      className="flex h-[48px] w-full items-center justify-between rounded-[12px] px-[14px] text-left text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                      aria-current={link.label === activeLabel ? 'page' : undefined}
+                      className={`flex h-[48px] w-full items-center justify-between rounded-[12px] px-[14px] text-left text-[16px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
+                        link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.86)]'
+                      }`}
                     >
                       {link.label}
                       <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileIndustriesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -172,7 +188,10 @@ export default function Header() {
                     <a
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex h-[48px] items-center rounded-[12px] px-[14px] text-[16px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                      aria-current={link.label === activeLabel ? 'page' : undefined}
+                      className={`flex h-[48px] items-center rounded-[12px] px-[14px] text-[16px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
+                        link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.86)]'
+                      }`}
                     >
                       {link.label}
                     </a>
