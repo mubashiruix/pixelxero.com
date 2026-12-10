@@ -15,6 +15,7 @@ import houseBrick2 from '../../assets/images/industries/roofing/house-brick-2.we
 import houseGrey from '../../assets/images/industries/roofing/house-grey.webp'
 import houseGrey2 from '../../assets/images/industries/roofing/house-grey-2.webp'
 import buildOne from '../../assets/images/industries/roofing/build-1.webp'
+import buildThree from '../../assets/images/industries/roofing/build-3.webp'
 import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
 import buildFour from '../../assets/images/industries/roofing/build-4.webp'
 
@@ -35,10 +36,10 @@ const seasons = [
 ]
 
 const steps = [
-  { day: 'Day 1 to 2', title: 'Free check', text: 'We look at your website and Google listing, and tell you the three things to fix first.' },
-  { day: 'Day 3', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
-  { day: 'Weeks 1 to 3', title: 'We build it', text: 'We design, write and build your site. You approve each page before it goes live.' },
-  { day: 'Week 4', title: 'Go live', text: 'Your site goes live and starts bringing calls. We check the first results with you.' },
+  { day: 'Day 1 to 2', chip: { label: 'Audit ready', value: '3 things to fix', kind: 'dot' }, title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.', image: houseGrey },
+  { day: 'Day 3', chip: { label: 'Quote', value: 'Website from $599 · signed', kind: 'check' }, title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.', image: houseBrick },
+  { day: 'Weeks 1 to 3', chip: { label: 'Progress', value: 'Pages built: 6 of 9', kind: 'bar', progress: 0.66 }, title: 'We build it', text: 'We design, write and build your site. You approve every page.', image: buildOne },
+  { day: 'Week 4', chip: { label: 'Live', value: 'New call just now', kind: 'dot' }, title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: buildThree },
 ]
 
 export default function RoofingPage() {
@@ -577,46 +578,76 @@ function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
-      <Container className="relative">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[80px] lg:py-[96px]">
+      <Container>
         <div className="text-center" data-page-reveal>
-          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">How it works</p>
-          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-white sm:text-[44px]">
+          <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">
+            <span aria-hidden className="h-[2px] w-[16px] rounded-full bg-[#8fb0ff]" />
+            How it works
+          </p>
+          <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-1px] text-white sm:text-[40px]">
             Four steps. <span className="text-[#8fb0ff]">You stay on the job.</span>
           </h2>
         </div>
 
-        <div className="relative mt-14">
-          <div className="absolute top-[27px] right-[calc(12.5%-9px)] left-[calc(12.5%-9px)] hidden h-[2px] md:block">
+        <div className="relative mt-12 hidden md:grid md:grid-cols-4 md:gap-5">
+          <div className="absolute top-1/2 left-[calc(12.5%-8px)] right-[calc(12.5%-8px)] h-[2px] -translate-y-1/2">
             <div data-step-line className="absolute inset-0 origin-left">
               <div className="step-line-dashes absolute inset-0" />
             </div>
             <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
           </div>
+          {steps.map((step, index) => (
+            <div key={step.title} className="relative z-10 flex justify-center">
+              <span data-step-circle className="group relative grid size-[40px]">
+                <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
+                <span className="step-float relative grid size-full place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold text-white shadow-[0_0_0_5px_rgba(36,87,255,0.2),0_0_20px_rgba(36,87,255,0.6)]">{index + 1}</span>
+              </span>
+            </div>
+          ))}
+        </div>
 
-          <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
-            {steps.map((step, index) => (
-              <li key={step.title} className="relative flex flex-col items-center">
-                {index < steps.length - 1 && (
-                  <span aria-hidden className="absolute top-[64px] left-1/2 h-[56px] w-[2px] md:hidden">
-                    <span className="step-line-dashes-v absolute inset-0" />
-                  </span>
-                )}
-                <span data-step-circle className="group relative z-10 grid size-[56px]">
-                  <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
-                  <span className="step-float relative grid size-full place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)] transition duration-300 group-hover:scale-110">
-                    {index + 1}
-                  </span>
-                </span>
-                <div data-step-card className="mt-8 w-full rounded-[26px] bg-white/[0.06] p-7 text-center ring-1 ring-white/15">
-                  <p className="text-[12px] font-semibold tracking-[1px] text-[#8fb0ff] uppercase">{step.day}</p>
-                  <p className="mt-2 text-[20px] font-semibold text-white">{step.title}</p>
-                  <p className="mt-3 text-[14.5px] leading-[23px] text-white/70">{step.text}</p>
+        <ol className="mt-8 grid gap-5 md:mt-6 md:grid-cols-4">
+          {steps.map((step, index) => (
+            <li key={step.title} data-step-card className="relative h-[460px] overflow-hidden rounded-[28px] bg-[#0b1430] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
+              <img src={step.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[rgba(6,16,46,0.55)] to-[rgba(6,16,46,0.1)]" />
+
+              <span className="absolute top-4 left-4 inline-flex items-center rounded-full bg-[#0b1430]/75 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.8px] text-white uppercase ring-1 ring-white/15 backdrop-blur">{step.day}</span>
+              <span className="absolute top-4 right-4 grid size-[34px] place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[14px] font-bold text-white md:hidden">{index + 1}</span>
+
+              <div className="absolute inset-x-4 top-16 rounded-[16px] bg-white p-3.5 shadow-[0_14px_26px_-14px_rgba(0,0,0,0.5)]">
+                <div className="flex items-center gap-2.5">
+                  {step.chip.kind === 'check' ? (
+                    <span aria-hidden className="grid size-[18px] shrink-0 place-items-center rounded-[5px] bg-[#22c55e] text-[11px] font-bold text-white">✓</span>
+                  ) : (
+                    <span aria-hidden className="size-[8px] shrink-0 rounded-full bg-[#22c55e]" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-[9.5px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">{step.chip.label}</p>
+                    <p className="text-[13px] font-semibold text-[#0b1430]">{step.chip.value}</p>
+                  </div>
                 </div>
-              </li>
-            ))}
-          </ol>
+                {step.chip.kind === 'bar' && (
+                  <div className="mt-2.5 h-[5px] overflow-hidden rounded-full bg-[#e4eaf7]">
+                    <div className="h-full rounded-full bg-gradient-to-r from-[#25c4ff] to-[#2457ff]" style={{ width: `${step.chip.progress * 100}%` }} />
+                  </div>
+                )}
+              </div>
+
+              <div className="absolute inset-x-5 bottom-5">
+                <p className="text-[22px] font-semibold text-white">{step.title}</p>
+                <p className="mt-2 text-[13.5px] leading-[21px] text-white/75">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 flex justify-center">
+          <p className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.08] px-4 py-2.5 text-[13px] text-white ring-1 ring-white/15">
+            <svg viewBox="0 0 24 24" className="size-[16px] text-[#8fb0ff]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            About 2 hours of your time in total
+          </p>
         </div>
       </Container>
     </section>
