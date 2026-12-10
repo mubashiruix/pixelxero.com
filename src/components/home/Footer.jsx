@@ -9,27 +9,27 @@ import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
 const services = [
-  { label: 'Website design', href: '#services' },
-  { label: 'Local SEO & AI search', href: '#services' },
-  { label: 'Landing pages & CRO', href: '#services' },
-  { label: 'Website care & hosting', href: '#services' },
+  { label: 'Website design', href: '/#services' },
+  { label: 'Local SEO & AI search', href: '/#services' },
+  { label: 'Landing pages & CRO', href: '/#services' },
+  { label: 'Website care & hosting', href: '/#services' },
 ]
 const industries = [
-  { label: 'Roofing', href: '#industries' },
-  { label: 'HVAC & plumbing', href: '#industries' },
-  { label: 'Dentists', href: '#industries' },
-  { label: 'Law firms', href: '#industries' },
-  { label: 'Remodelers', href: '#industries' },
-  { label: 'Construction', href: '#industries' },
-  { label: 'Real estate', href: '#industries' },
-  { label: 'Restaurants', href: '#industries' },
-  { label: 'View all', href: '#industries' },
+  { label: 'Roofing', href: '/industries/roofing' },
+  { label: 'HVAC & plumbing', href: '/#industries' },
+  { label: 'Dentists', href: '/#industries' },
+  { label: 'Law firms', href: '/#industries' },
+  { label: 'Remodelers', href: '/#industries' },
+  { label: 'Construction', href: '/#industries' },
+  { label: 'Real estate', href: '/#industries' },
+  { label: 'Restaurants', href: '/#industries' },
+  { label: 'View all', href: '/#industries' },
 ]
 const company = [
-  { label: 'Our team', href: '#team' },
-  { label: 'Our work', href: '#our-work' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Contact', href: '#free-audit' },
+  { label: 'Our team', href: '/#team' },
+  { label: 'Our work', href: '/#our-work' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Contact', href: '/#free-audit' },
 ]
 const socials = [imgSocial1, imgSocial2, imgSocial3, imgSocial4]
 const legal = ['Privacy policy', 'Terms of service', 'Sitemap']
@@ -68,7 +68,7 @@ export default function Footer() {
           <h2 className="max-w-[620px] text-[32px] leading-[1.12] font-semibold tracking-[-0.025em] text-white sm:text-[40px] lg:text-[44px] lg:leading-[48.4px] lg:tracking-[-1.1px]">
             Ready to be the business <span className="text-[#8fb0ff]">customers call first?</span>
           </h2>
-          <Button href="#free-audit" className="shrink-0">
+          <Button href="/#free-audit" className="shrink-0">
             Free website &amp; SEO audit
           </Button>
         </div>
