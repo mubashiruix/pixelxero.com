@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import heroAgent from '../../assets/images/industries/real-estate/hero-agent.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
+import imgEmail from '../../assets/images/figma/9c408.svg'
+import imgWhatsApp from '../../assets/images/figma/233c0.svg'
+import imgLocation from '../../assets/images/figma/0397d.svg'
 import Button from '../../components/ui/Button.jsx'
 import Container from '../../components/ui/Container.jsx'
 import FormField from '../../components/ui/FormField.jsx'
@@ -38,9 +41,9 @@ export default function Audit() {
               Tell us about your real estate business. We check your website, your Google listing and your competitors. Then we show you what to fix.
             </p>
             <ul className="mt-8 space-y-3">
-              <ContactRow icon="mail" label="Email us" value="hello@pixelxero.com" />
-              <ContactRow icon="whatsapp" label="WhatsApp" value="+1 (307) 555-0182" />
-              <ContactRow icon="pin" label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
+              <ContactRow icon={imgEmail} label="Email us" value="hello@pixelxero.com" href="mailto:hello@pixelxero.com" />
+              <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+1 (307) 555-0182" />
+              <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
             </ul>
             <div className="mt-3 flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
               <img loading="lazy" decoding="async" src={founder} alt="Mubashir Hussain" className="size-[48px] shrink-0 rounded-[14px] object-cover" />
@@ -86,26 +89,27 @@ export default function Audit() {
   )
 }
 
-function ContactRow({ icon, label, value }) {
-  return (
-    <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
-      <span className="grid size-[48px] shrink-0 place-items-center rounded-[12px] bg-white text-[#2457ff]">
-        <Icon name={icon} className="size-[22px]" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-[12.5px] text-white/60">{label}</p>
-        <p className="text-[16.5px] font-semibold break-words text-white">{value}</p>
+// Same contact row as the home page: white tile with the brand icon, label and value.
+function ContactRow({ icon, label, value, href }) {
+  const content = (
+    <>
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[18px] bg-[rgba(255,255,255,0.08)]" />
+      <div className="relative flex size-[48px] shrink-0 items-center justify-center rounded-[14px] bg-white">
+        <img loading="lazy" decoding="async" alt="" src={icon} className="size-[26px]" />
       </div>
-    </li>
+      <div className="relative flex min-w-0 flex-col items-start">
+        <p className="text-[12.5px] text-[rgba(255,255,255,0.65)]">{label}</p>
+        <p className="text-[16px] leading-[22px] font-semibold break-words text-white sm:text-[16.5px]">{value}</p>
+      </div>
+    </>
   )
+  const className = 'relative flex w-full items-center gap-[14px] rounded-[18px] px-4 py-[14px]'
+  return <li>{href ? <a href={href} className={className}>{content}</a> : <div className={className}>{content}</div>}</li>
 }
 
 function Icon({ name, className = '' }) {
   const paths = {
     check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-    pin: <path d="M12 21s-7-6.2-7-11.5a7 7 0 1114 0C19 14.8 12 21 12 21zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />,
-    mail: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
-    whatsapp: <path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z" />,
   }
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
