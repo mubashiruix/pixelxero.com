@@ -9,6 +9,7 @@ import Audit from './Audit.jsx'
 import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import useCarousel from '../../lib/useCarousel.js'
+import Pricing from '../home/Pricing.jsx'
 
 /*
  * Shared layout for every industry page. Each industry page file passes its own copy and images
@@ -56,7 +57,7 @@ export default function IndustryLanding({ content }) {
         <Towns c={content} />
         <Steps c={content} />
         <Reviews />
-        <Pricing c={content} />
+        <Pricing />
         <Faq c={content} />
         <Audit c={content} />
         <FinalCta c={content} />
@@ -834,66 +835,6 @@ function Steps({ c }) {
         </div>
       </Container>
     </section>
-  )
-}
-
-function Pricing({ c }) {
-  const p = c.pricing
-  return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
-      <Container>
-        <div className="text-center" data-page-reveal>
-          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">{p.eyebrow}</p>
-          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
-            {p.title} <span className="text-[#2457ff]">{p.accent}</span>
-          </h2>
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-[900px] gap-6 md:grid-cols-2" data-stagger>
-          <div className="relative rounded-[30px] bg-[#0b1430] p-8 text-white shadow-[0_40px_70px_-30px_rgba(6,16,46,0.6)]">
-            <span className="absolute top-6 right-6 rounded-full bg-[#2457ff] px-3 py-1 text-[12px] font-semibold">{p.website.badge}</span>
-            <p className="text-[18px] font-semibold">{p.website.name}</p>
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-[14px] text-white/70">{p.website.from}</span>
-              <span className="text-[48px] font-semibold tracking-[-1.5px]">{p.website.price}</span>
-            </p>
-            <p className="text-[14px] text-white/70">{p.website.period}</p>
-            <p className="mt-4 text-[14.5px] leading-[23px] text-white/75">{p.website.text}</p>
-            <ul className="mt-6 space-y-2.5">
-              {p.website.points.map((item) => <PriceItem key={item} text={item} dark />)}
-            </ul>
-            <Button href="/contact#free-audit" variant="light" className="mt-8 w-full">{p.website.cta}</Button>
-          </div>
-
-          <div className="rounded-[30px] bg-[#f4f7ff] p-8 ring-1 ring-[#dbe3f5]">
-            <p className="text-[18px] font-semibold text-[#0b1430]">{p.growth.name}</p>
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-[48px] font-semibold tracking-[-1.5px] text-[#0b1430]">{p.growth.price}</span>
-              <span className="text-[14px] text-[#5a6378]">{p.growth.period}</span>
-            </p>
-            <p className="text-[14px] text-[#5a6378]">{p.growth.badge}</p>
-            <p className="mt-4 text-[14.5px] leading-[23px] text-[#2b3550]">{p.growth.text}</p>
-            <ul className="mt-6 space-y-2.5">
-              {p.growth.points.map((item) => <PriceItem key={item} text={item} />)}
-            </ul>
-            <Button href="/contact#free-audit" className="mt-8 w-full">{p.growth.cta}</Button>
-          </div>
-        </div>
-
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-[#5a6378]">
-          {p.notes.map((note) => <li key={note}>✓ {note}</li>)}
-        </ul>
-      </Container>
-    </section>
-  )
-}
-
-function PriceItem({ text, dark = false }) {
-  return (
-    <li className={`flex items-start gap-2.5 text-[14.5px] ${dark ? 'text-white/90' : 'text-[#2b3550]'}`}>
-      <span aria-hidden className={`mt-[2px] font-bold ${dark ? 'text-[#7cf0a6]' : 'text-[#22c55e]'}`}>✓</span>
-      {text}
-    </li>
   )
 }
 

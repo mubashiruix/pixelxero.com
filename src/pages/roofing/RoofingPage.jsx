@@ -19,6 +19,7 @@ import buildOne from '../../assets/images/industries/roofing/build-1.webp'
 import buildThree from '../../assets/images/industries/roofing/build-3.webp'
 import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
 import buildFour from '../../assets/images/industries/roofing/build-4.webp'
+import Pricing from '../../components/home/Pricing.jsx'
 
 const services = [
   { label: 'Repair', image: roofWorker, page: '/roof-repair', headline: 'Leaks and damage, fixed fast.', googleTitle: 'Roof Repair in Plano | Call Us Today', progress: 0.2, points: ['Emergency bar with your number on top', 'Hours and service area shown', 'Clear price before we start', 'Real reviews from your customers', 'Own page for Google to find'] },
@@ -885,71 +886,6 @@ function Steps() {
         </div>
       </Container>
     </section>
-  )
-}
-
-function Pricing() {
-  return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
-      <Container>
-        <div className="text-center" data-page-reveal>
-          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Pricing</p>
-          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
-            Simple pricing. <span className="text-[#2457ff]">No long contracts.</span>
-          </h2>
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-[900px] gap-6 md:grid-cols-2" data-stagger>
-          <div className="relative rounded-[30px] bg-[#0b1430] p-8 text-white shadow-[0_40px_70px_-30px_rgba(6,16,46,0.6)]">
-            <span className="absolute top-6 right-6 rounded-full bg-[#2457ff] px-3 py-1 text-[12px] font-semibold">Most popular</span>
-            <p className="text-[18px] font-semibold">Website</p>
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-[14px] text-white/70">from</span>
-              <span className="text-[48px] font-semibold tracking-[-1.5px]">$599</span>
-            </p>
-            <p className="text-[14px] text-white/70">one-time</p>
-            <p className="mt-4 text-[14.5px] leading-[23px] text-white/75">A custom website on your own domain. Domain and hosting are set up for you.</p>
-            <ul className="mt-6 space-y-2.5">
-              {['A page for every service and town', 'Custom, mobile-first design', 'All copywriting included', 'SEO set up from day one', 'Leads sent straight to your inbox'].map((item) => (
-                <PriceItem key={item} text={item} dark />
-              ))}
-            </ul>
-            <Button href="/contact#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
-          </div>
-
-          <div className="rounded-[30px] bg-[#f4f7ff] p-8 ring-1 ring-[#dbe3f5]">
-            <p className="text-[18px] font-semibold text-[#0b1430]">Growth Plan</p>
-            <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-[48px] font-semibold tracking-[-1.5px] text-[#0b1430]">$199</span>
-              <span className="text-[14px] text-[#5a6378]">/ month</span>
-            </p>
-            <p className="text-[14px] text-[#5a6378]">Optional</p>
-            <p className="mt-4 text-[14.5px] leading-[23px] text-[#2b3550]">Everything that brings in more calls, once your site is live.</p>
-            <ul className="mt-6 space-y-2.5">
-              {['Google Business Profile and reviews', 'Local SEO in every town you serve', 'AI search optimization', 'Landing pages when you need them', 'Care, backups and a monthly report'].map((item) => (
-                <PriceItem key={item} text={item} />
-              ))}
-            </ul>
-            <Button href="/contact#free-audit" className="mt-8 w-full">Start growing</Button>
-          </div>
-        </div>
-
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-[#5a6378]">
-          <li>✓ You own your website</li>
-          <li>✓ No setup fees</li>
-          <li>✓ Stop the monthly plan anytime</li>
-        </ul>
-      </Container>
-    </section>
-  )
-}
-
-function PriceItem({ text, dark = false }) {
-  return (
-    <li className={`flex items-start gap-2.5 text-[14.5px] ${dark ? 'text-white/90' : 'text-[#2b3550]'}`}>
-      <span aria-hidden className={`mt-[2px] font-bold ${dark ? 'text-[#7cf0a6]' : 'text-[#22c55e]'}`}>✓</span>
-      {text}
-    </li>
   )
 }
 

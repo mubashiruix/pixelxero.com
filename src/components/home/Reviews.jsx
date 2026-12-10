@@ -156,7 +156,7 @@ function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect
           style={{ width: centerWidth }}
         >
           {review.photo ? (
-            <img loading="lazy" decoding="async" alt="" src={review.photo} className="absolute inset-0 size-full object-cover" />
+            <img loading="lazy" decoding="async" alt={review.name} src={review.photo} className="absolute inset-0 size-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-[72px] font-bold text-white/85" style={avatarStyle(review.name)}>
               {initials}
@@ -182,7 +182,7 @@ function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect
         <div className="relative h-[300px] w-[380px] rounded-[24px] bg-white p-[22px] shadow-[0px_20px_40px_-24px_rgba(11,26,74,0.35)]">
           <div className="flex items-center gap-3">
             {review.photo ? (
-              <img loading="lazy" decoding="async" alt="" src={review.photo} className="size-[40px] rounded-full object-cover" />
+              <img loading="lazy" decoding="async" alt={review.name} src={review.photo} className="size-[40px] rounded-full object-cover" />
             ) : (
               <div className="flex size-[40px] items-center justify-center rounded-full text-[14px] font-semibold text-white" style={avatarStyle(review.name)}>
                 {initials}

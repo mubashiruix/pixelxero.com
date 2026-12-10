@@ -19,6 +19,7 @@ import proSale from '../../assets/images/industries/real-estate/pro-sale.webp'
 import proValuation from '../../assets/images/industries/real-estate/pro-valuation.webp'
 import proMoving from '../../assets/images/industries/real-estate/pro-moving.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
+import Pricing from '../../components/home/Pricing.jsx'
 
 /*
  * Real estate industry page. Built from the Figma "Real Estate Website Design & Local SEO" frame.
@@ -1015,80 +1016,6 @@ function Steps() {
         </div>
       </Container>
     </section>
-  )
-}
-
-function Pricing() {
-  return (
-    <section className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
-      <Container>
-        <div data-page-reveal className="flex flex-col items-center text-center">
-          <span className="inline-flex h-[30px] items-center gap-2 rounded-full bg-white px-[14px] text-[13px] font-semibold text-[#2457ff] shadow-[0_0_0_1px_rgba(36,87,255,0.16)]">
-            <span className="size-[6px] rounded-full bg-[#2457ff]" /> Pricing
-          </span>
-          <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold tracking-[-1.1px] text-[#0b1430] sm:text-[40px] lg:text-[46px]">
-            Simple pricing. <span className="text-[#2457ff]">No long contracts.</span>
-          </h2>
-          <p className="mt-4 max-w-[560px] text-[17px] leading-[28px] text-[#5a6378]">
-            Pay once for your website and it is yours. Add the Growth Plan when you are ready.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-14 grid max-w-[1000px] gap-6 md:grid-cols-2">
-          <div data-page-reveal className="relative flex flex-col rounded-[28px] transition duration-300 hover:-translate-y-1 bg-gradient-to-b from-[#16297a] to-[#0a1446] p-7 text-white shadow-[0_50px_70px_-40px_#06102e99] sm:p-9">
-            <div className="flex items-center justify-between">
-              <p className="text-[22px] font-semibold">Website</p>
-              <span className="rounded-full bg-[#2457ff] px-3 py-1 text-[12px] font-bold">Most popular</span>
-            </div>
-            <p className="mt-6 flex items-baseline gap-2">
-              <span className="text-[14px] text-white/70">from</span>
-              <span className="text-[56px] leading-none font-bold tracking-[-2px]">$599</span>
-              <span className="text-[14px] text-white/70">one-time</span>
-            </p>
-            <p className="mt-5 text-[15px] leading-[24px] text-white/75">A custom website on your own domain. Domain and hosting free for the first year.</p>
-            <ul data-stagger className="mt-6 space-y-3 border-t border-white/15 pt-6 text-[15px]">
-              {['A page for every service and town', 'Custom, mobile-first design', 'All copywriting included', 'SEO set up from day one', 'Leads sent straight to your inbox'].map((item) => (
-                <PriceItem key={item} text={item} />
-              ))}
-            </ul>
-            <Button href="/contact#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
-          </div>
-
-          <div data-page-reveal className="relative flex flex-col rounded-[28px] transition duration-300 hover:-translate-y-1 bg-[#e8efff] p-7 text-[#0b1430] sm:p-9">
-            <div className="flex items-center justify-between">
-              <p className="text-[22px] font-semibold">Growth Plan</p>
-              <span className="rounded-full bg-white px-3 py-1 text-[12px] font-bold text-[#5a6378]">Optional</span>
-            </div>
-            <p className="mt-6 flex items-baseline gap-2">
-              <span className="text-[56px] leading-none font-bold tracking-[-2px]">$199</span>
-              <span className="text-[14px] text-[#5a6378]">/ month</span>
-            </p>
-            <p className="mt-5 text-[15px] leading-[24px] text-[#4a5268]">Everything that brings in more calls, once your site is live. First month free with a new website.</p>
-            <ul data-stagger className="mt-6 space-y-3 border-t border-[#0b1a4a1a] pt-6 text-[15px]">
-              {['Google Business Profile and reviews', 'Local SEO in every town you serve', 'AI search optimization', 'Landing pages when you need them', 'Care, backups and a monthly report'].map((item) => (
-                <PriceItem key={item} text={item} dark />
-              ))}
-            </ul>
-            <Button href="/contact#free-audit" className="mt-8 w-full">Start growing</Button>
-          </div>
-        </div>
-
-        <ul data-page-reveal className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-[#5a6378]">
-          {['You own your website', 'No setup fees', 'Stop the monthly plan anytime'].map((item) => (
-            <li key={item} className="flex items-center gap-2"><Icon name="check" className="size-[13px] text-[#22c55e]" />{item}</li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  )
-}
-
-function PriceItem({ text, dark = false }) {
-  return (
-    <li className="flex items-center gap-3">
-      <Icon name="check" className={`size-[14px] shrink-0 ${dark ? 'text-[#2457ff]' : 'text-[#7fe0ff]'}`} />
-      {text}
-    </li>
   )
 }
 
