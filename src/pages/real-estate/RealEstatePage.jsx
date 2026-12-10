@@ -109,6 +109,27 @@ export default function RealEstatePage() {
           scrollTrigger: { trigger: element, start: 'top 88%', once: true },
         })
       })
+      // Lists inside a section (chips, plan features) step in one after another.
+      gsap.utils.toArray('[data-stagger]').forEach((group) => {
+        gsap.from(group.children, {
+          autoAlpha: 0,
+          y: 16,
+          scale: 0.96,
+          duration: 0.6,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility',
+          scrollTrigger: { trigger: group, start: 'top 90%', once: true },
+        })
+      })
+      // Background photos drift slowly as their section scrolls past.
+      gsap.utils.toArray('[data-parallax]').forEach((element) => {
+        gsap.fromTo(
+          element,
+          { yPercent: -6 },
+          { yPercent: 6, ease: 'none', scrollTrigger: { trigger: element.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } },
+        )
+      })
       ScrollTrigger.refresh()
     }, pageRef)
     return () => ctx.revert()
@@ -136,25 +157,44 @@ export default function RealEstatePage() {
 }
 
 function Hero() {
+  const heroRef = useRef(null)
+
+  // Entrance: breadcrumb, headline, copy and buttons rise in, the photo settles, then the overlay cards slide in.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !heroRef.current) return undefined
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('[data-hero="crumb"]', { autoAlpha: 0, y: -12, duration: 0.6 })
+        .from('[data-hero="title"]', { autoAlpha: 0, y: 40, duration: 0.9 }, '-=0.3')
+        .from('[data-hero="copy"]', { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.6')
+        .from('[data-hero="cta"] > *', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.5')
+        .from('[data-hero="chip"]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.4')
+        .from('[data-hero="photo"]', { autoAlpha: 0, scale: 1.06, duration: 1.2, ease: 'power2.out' }, 0.2)
+        .from('[data-hero="google"]', { autoAlpha: 0, x: -24, duration: 0.8 }, 0.9)
+        .from('[data-hero="founder"]', { autoAlpha: 0, y: 30, duration: 0.9 }, 1.1)
+    }, heroRef)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className="relative overflow-hidden rounded-b-[40px] bg-[#06102e] pb-[64px] lg:rounded-b-[56px] lg:pb-[80px]">
+    <section ref={heroRef} className="relative overflow-hidden rounded-b-[40px] bg-[#06102e] pb-[64px] lg:rounded-b-[56px] lg:pb-[80px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] h-[700px] w-[1000px] bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),transparent)]" />
       <Container className="relative pt-[120px] lg:pt-[150px]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:items-center lg:gap-16">
-          <div data-page-reveal className="flex min-w-0 flex-col items-start">
-            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full bg-[rgba(255,255,255,0.1)] px-[14px] py-[8px] text-[13.5px] font-medium text-[rgba(255,255,255,0.72)]">
+          <div className="flex min-w-0 flex-col items-start">
+            <nav data-hero="crumb" aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full bg-[rgba(255,255,255,0.1)] px-[14px] py-[8px] text-[13.5px] font-medium text-[rgba(255,255,255,0.72)]">
               <a href="/#industries" className="hover:text-white">Industries</a>
               <span aria-hidden>→</span>
               <span className="font-semibold text-white">Real Estate</span>
             </nav>
-            <h1 className="mt-6 text-[40px] leading-[1.05] font-semibold tracking-[-1.6px] text-white sm:text-[54px] lg:text-[68px] lg:leading-[70px] lg:tracking-[-2.4px]">
+            <h1 data-hero="title" className="mt-6 text-[40px] leading-[1.05] font-semibold tracking-[-1.6px] text-white sm:text-[54px] lg:text-[68px] lg:leading-[70px] lg:tracking-[-2.4px]">
               Real Estate Website Design &amp; Local SEO That{' '}
               <span className="re-gradient-text">Gets You More Leads</span>
             </h1>
-            <p className="mt-5 max-w-[600px] text-[17px] leading-[27px] text-[rgba(255,255,255,0.78)] sm:text-[19px] sm:leading-[29px]">
+            <p data-hero="copy" className="mt-5 max-w-[600px] text-[17px] leading-[27px] text-[rgba(255,255,255,0.78)] sm:text-[19px] sm:leading-[29px]">
               We build fast websites for real estate agents and teams and rank them on Google Maps, so more buyers and sellers reach out when they are ready to move.
             </p>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
+            <div data-hero="cta" className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
               <Button href="/#free-audit" className="w-full sm:w-auto">
                 Free website &amp; SEO audit →
               </Button>
@@ -169,19 +209,19 @@ function Hero() {
             </ul>
           </div>
 
-          <div data-page-reveal className="relative mx-auto w-full max-w-[470px]">
-            <div className="relative h-[520px] overflow-hidden rounded-[34px] shadow-[0px_50px_90px_-40px_#000000cc] ring-8 ring-[rgba(255,255,255,0.06)] sm:h-[640px]">
+          <div className="relative mx-auto w-full max-w-[470px]">
+            <div data-hero="photo" className="relative h-[520px] overflow-hidden rounded-[34px] shadow-[0px_50px_90px_-40px_#000000cc] ring-8 ring-[rgba(255,255,255,0.06)] sm:h-[640px]">
               <img src={heroAgent} alt="A real estate agent handing house keys to a young couple" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-[rgba(6,16,46,0.55)]" />
             </div>
-            <div className="absolute -top-2 left-[-18px] flex items-center gap-3 rounded-[20px] bg-[rgba(10,24,70,0.72)] px-[14px] py-[12px] shadow-[0px_30px_50px_0px_rgba(0,0,0,0.6)] backdrop-blur-md sm:-left-[120px] sm:top-[60px]">
+            <div data-hero="google" className="absolute -top-2 left-[-18px] flex items-center gap-3 rounded-[20px] bg-[rgba(10,24,70,0.72)] px-[14px] py-[12px] shadow-[0px_30px_50px_0px_rgba(0,0,0,0.6)] backdrop-blur-md sm:-left-[120px] sm:top-[60px]">
               <span className="grid size-[34px] place-items-center rounded-[10px] bg-[#2457ff] text-[12px] font-bold text-white/70">1</span>
               <div>
                 <p className="text-[14px] font-bold text-white">“realtor near me”</p>
                 <p className="text-[12px] text-white/65">Top of Google Maps</p>
               </div>
             </div>
-            <div className="absolute inset-x-3 bottom-3 flex items-center gap-4 rounded-[26px] bg-white p-2 shadow-[0px_40px_35px_#000000b3] sm:inset-x-auto sm:-right-[44px] sm:bottom-[-20px] sm:w-[400px] sm:gap-4">
+            <div data-hero="founder" className="absolute inset-x-3 bottom-3 flex items-center gap-4 rounded-[26px] bg-white p-2 shadow-[0px_40px_35px_#000000b3] sm:inset-x-auto sm:-right-[44px] sm:bottom-[-20px] sm:w-[400px] sm:gap-4">
               <img src={founder} alt="Mubashir Hussain" loading="lazy" decoding="async" className="size-[120px] shrink-0 rounded-[19px] object-cover sm:h-[160px] sm:w-[150px] sm:size-auto" />
               <div className="min-w-0 pr-2">
                 <p className="text-[12px] font-bold tracking-[0.84px] text-[#2457ff] uppercase">Founder &amp; CEO</p>
@@ -201,7 +241,7 @@ function Hero() {
 
 function HeroChip({ title, text, icon }) {
   return (
-    <li className="flex min-w-0 items-center gap-3 rounded-[16px] bg-[rgba(255,255,255,0.08)] px-[12px] py-[12px] ring-1 ring-[rgba(255,255,255,0.1)]">
+    <li data-hero="chip" className="flex min-w-0 items-center gap-3 rounded-[16px] bg-[rgba(255,255,255,0.08)] px-[12px] py-[12px] ring-1 ring-[rgba(255,255,255,0.1)]">
       <span className="grid size-[42px] shrink-0 place-items-center rounded-[12px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-white">
         <Icon name={icon} className="size-[20px]" />
       </span>
@@ -251,7 +291,7 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
           <p className="text-[26px] font-normal text-white sm:text-[34px]">{title}</p>
           <p className="text-[26px] font-bold text-white sm:text-[34px]">{subtitle}</p>
           <p className="mt-2 font-serif text-[20px] text-white/75 italic">You’ll get this:</p>
-          <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          <ul data-stagger className="mt-8 flex flex-wrap justify-center gap-3">
             {items.map((item) => (
               <li
                 key={item}
@@ -583,7 +623,7 @@ function Anatomy() {
           </h2>
         </div>
         <div ref={panelRef} className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
-          <img src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
+          <img data-parallax src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.4)] to-[rgba(6,16,46,0.85)]" />
           <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex flex-col gap-5">
@@ -917,7 +957,7 @@ function Pricing() {
         </div>
 
         <div className="mx-auto mt-14 grid max-w-[1000px] gap-6 md:grid-cols-2">
-          <div data-page-reveal className="relative flex flex-col rounded-[28px] bg-gradient-to-b from-[#16297a] to-[#0a1446] p-7 text-white shadow-[0_50px_70px_-40px_#06102e99] sm:p-9">
+          <div data-page-reveal className="relative flex flex-col rounded-[28px] transition duration-300 hover:-translate-y-1 bg-gradient-to-b from-[#16297a] to-[#0a1446] p-7 text-white shadow-[0_50px_70px_-40px_#06102e99] sm:p-9">
             <div className="flex items-center justify-between">
               <p className="text-[22px] font-semibold">Website</p>
               <span className="rounded-full bg-[#2457ff] px-3 py-1 text-[12px] font-bold">Most popular</span>
@@ -928,7 +968,7 @@ function Pricing() {
               <span className="text-[14px] text-white/70">one-time</span>
             </p>
             <p className="mt-5 text-[15px] leading-[24px] text-white/75">A custom website on your own domain. Domain and hosting free for the first year.</p>
-            <ul className="mt-6 space-y-3 border-t border-white/15 pt-6 text-[15px]">
+            <ul data-stagger className="mt-6 space-y-3 border-t border-white/15 pt-6 text-[15px]">
               {['A page for every service and town', 'Custom, mobile-first design', 'All copywriting included', 'SEO set up from day one', 'Leads sent straight to your inbox'].map((item) => (
                 <PriceItem key={item} text={item} />
               ))}
@@ -936,7 +976,7 @@ function Pricing() {
             <Button href="/#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
           </div>
 
-          <div data-page-reveal className="relative flex flex-col rounded-[28px] bg-[#e8efff] p-7 text-[#0b1430] sm:p-9">
+          <div data-page-reveal className="relative flex flex-col rounded-[28px] transition duration-300 hover:-translate-y-1 bg-[#e8efff] p-7 text-[#0b1430] sm:p-9">
             <div className="flex items-center justify-between">
               <p className="text-[22px] font-semibold">Growth Plan</p>
               <span className="rounded-full bg-white px-3 py-1 text-[12px] font-bold text-[#5a6378]">Optional</span>
@@ -946,7 +986,7 @@ function Pricing() {
               <span className="text-[14px] text-[#5a6378]">/ month</span>
             </p>
             <p className="mt-5 text-[15px] leading-[24px] text-[#4a5268]">Everything that brings in more calls, once your site is live. First month free with a new website.</p>
-            <ul className="mt-6 space-y-3 border-t border-[#0b1a4a1a] pt-6 text-[15px]">
+            <ul data-stagger className="mt-6 space-y-3 border-t border-[#0b1a4a1a] pt-6 text-[15px]">
               {['Google Business Profile and reviews', 'Local SEO in every town you serve', 'AI search optimization', 'Landing pages when you need them', 'Care, backups and a monthly report'].map((item) => (
                 <PriceItem key={item} text={item} dark />
               ))}
@@ -1015,7 +1055,14 @@ function Faq() {
                       <Icon name="plus" className="size-[16px]" />
                     </span>
                   </button>
-                  {open && <p className="pt-2 pb-2 pr-12 text-[15px] leading-[24px] text-[#5a6378]">{item.a}</p>}
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-out"
+                    style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pt-2 pb-2 pr-12 text-[15px] leading-[24px] text-[#5a6378]">{item.a}</p>
+                    </div>
+                  </div>
                 </div>
               )
             })}
