@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import { findIndustry } from './lib/industries.js'
 
@@ -15,9 +15,84 @@ const PlumbingPage = lazy(() => import('./pages/industries/plumbing/PlumbingPage
 const RemodelersPage = lazy(() => import('./pages/industries/remodelers/RemodelersPage.jsx'))
 const HvacHeatingPage = lazy(() => import('./pages/industries/hvac-heating/HvacHeatingPage.jsx'))
 
+const SITE = 'https://pixelxero.com'
+
+// Title, description and canonical URL for every page, so search engines see a different page for each route.
+const SEO = {
+  '/': {
+    title: 'PixelXero | Websites & Local SEO for Local Businesses',
+    description: 'PixelXero builds websites and local SEO that help local businesses get more customers. Free website and SEO audit, fixed price, reply within 1 business day.',
+  },
+  '/contact': {
+    title: 'Contact | PixelXero',
+    description: 'Contact PixelXero for a free website and SEO audit. Reply within 1 business day.',
+  },
+  '/industries/roofing': {
+    title: 'Roofing Website Design & Local SEO | PixelXero',
+    description: 'Roofing website design and local SEO that bring in more roofing calls. Free website and SEO audit.',
+  },
+  '/industries/real-estate': {
+    title: 'Real Estate Website Design & Local SEO | PixelXero',
+    description: 'Real estate website design and local SEO that help agents get more listings and buyer leads. Free website and SEO audit.',
+  },
+  '/industries/construction': {
+    title: 'Construction Website Design & Local SEO | PixelXero',
+    description: 'Construction website design and local SEO that help contractors win more bids. Free website and SEO audit.',
+  },
+  '/industries/dentists': {
+    title: 'Dental Website Design & Local SEO | PixelXero',
+    description: 'Dental website design and local SEO that fill your schedule with new patients. Free website and SEO audit.',
+  },
+  '/industries/law-firm': {
+    title: 'Law Firm Website Design & Local SEO | PixelXero',
+    description: 'Law firm website design and local SEO that bring in more clients. Free website and SEO audit.',
+  },
+  '/industries/plumbing': {
+    title: 'Plumber Website Design & Local SEO | PixelXero',
+    description: 'Plumber website design and local SEO that fill your schedule with homeowner calls. Free website and SEO audit.',
+  },
+  '/industries/hvac-heating': {
+    title: 'HVAC Website Design & Local SEO | PixelXero',
+    description: 'HVAC website design and local SEO that fill your schedule with heating and cooling calls. Free website and SEO audit.',
+  },
+  '/industries/remodelers': {
+    title: 'Remodeler Website Design & Local SEO | PixelXero',
+    description: 'Remodeler website design and local SEO that fill your project list with kitchen, bath and addition leads. Free website and SEO audit.',
+  },
+}
+
+function applySeo(path) {
+  const meta = SEO[path] ?? SEO['/']
+  const url = `${SITE}${path === '/' ? '/' : path}`
+  document.title = meta.title
+  const set = (selector, attr, value) => {
+    let el = document.head.querySelector(selector)
+    if (!el) {
+      el = document.createElement(selector.startsWith('link') ? 'link' : 'meta')
+      document.head.appendChild(el)
+    }
+    el.setAttribute(attr, value)
+  }
+  set('meta[name="description"]', 'name', 'description')
+  document.head.querySelector('meta[name="description"]').setAttribute('content', meta.description)
+  set('meta[property="og:title"]', 'property', 'og:title')
+  document.head.querySelector('meta[property="og:title"]').setAttribute('content', meta.title)
+  set('meta[property="og:description"]', 'property', 'og:description')
+  document.head.querySelector('meta[property="og:description"]').setAttribute('content', meta.description)
+  set('meta[property="og:url"]', 'property', 'og:url')
+  document.head.querySelector('meta[property="og:url"]').setAttribute('content', url)
+  set('link[rel="canonical"]', 'rel', 'canonical')
+  document.head.querySelector('link[rel="canonical"]').setAttribute('href', url)
+}
+
 // Industry pages live at /industries/<slug>; everything else is the home page.
 export default function App() {
-  const path = window.location.pathname.replace(/\/$/, '')
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+
+  useEffect(() => {
+    applySeo(path)
+  }, [path])
+
   let page = <HomePage />
   if (path === '/industries/real-estate') page = <RealEstatePage />
   else if (path === '/contact') page = <ContactPage />
