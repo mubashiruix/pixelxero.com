@@ -61,6 +61,15 @@ export default function ContactPage() {
           scrollTrigger: { trigger: element, start: 'top 88%', once: true },
         })
       })
+      gsap.utils.toArray('[data-clip-reveal]').forEach((element) => {
+        gsap.from(element, {
+          clipPath: 'inset(0% 0% 100% 0% round 30px)',
+          duration: 1.2,
+          ease: 'power3.inOut',
+          clearProps: 'clipPath',
+          scrollTrigger: { trigger: element, start: 'top 85%', once: true },
+        })
+      })
       gsap.utils.toArray('[data-stagger]').forEach((group) => {
         gsap.from(group.children, {
           autoAlpha: 0,
@@ -139,7 +148,7 @@ function Hero() {
           </div>
 
           <div data-hero="card" className="relative mx-auto w-full max-w-[460px]">
-            <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-b from-[#2457ff] to-[#0b1a4a] p-3 shadow-[0px_50px_90px_-40px_#000000cc]">
+            <div data-clip-reveal className="relative overflow-hidden rounded-[30px] bg-gradient-to-b from-[#2457ff] to-[#0b1a4a] p-3 shadow-[0px_50px_90px_-40px_#000000cc]">
               <img src={founder} alt="Mubashir Hussain, founder of PixelXero" loading="lazy" decoding="async" className="h-[340px] w-full rounded-[22px] object-cover object-top sm:h-[380px]" />
               <div className="absolute inset-x-6 bottom-6 flex items-center justify-between gap-3">
                 <div>
@@ -148,10 +157,10 @@ function Hero() {
                 </div>
               </div>
             </div>
-            <div className="absolute -left-4 top-[18%] w-[250px] rounded-[18px] bg-white p-4 shadow-[0px_30px_50px_-20px_#000000aa] sm:-left-10">
+            <div className="absolute -left-3 top-4 w-[200px] rounded-[16px] bg-white p-3 shadow-[0px_30px_50px_-20px_#000000aa] sm:-left-8 sm:w-[210px]">
               <p className="text-[12px] font-bold text-[#0b1430]">PixelXero</p>
-              <p className="mt-2 rounded-[12px] bg-[#f1f5ff] px-3 py-2 text-[13px] text-[#0b1430]">Hi, can you look at my plumbing website?</p>
-              <p className="mt-2 rounded-[12px] bg-[#e4f7ec] px-3 py-2 text-[13px] text-[#0b1430]">Yes. Send us the link and we will reply within 1 business day.</p>
+              <p className="mt-2 rounded-[12px] bg-[#f1f5ff] px-3 py-2 text-[12.5px] text-[#0b1430]">Hi, can you look at my plumbing website?</p>
+              <p className="mt-2 rounded-[12px] bg-[#e4f7ec] px-3 py-2 text-[12.5px] text-[#0b1430]">Yes. Send us the link and we will reply within 1 business day.</p>
             </div>
             <div className="absolute -bottom-5 right-4 flex items-center gap-3 rounded-[16px] bg-white px-4 py-3 shadow-[0px_30px_50px_-20px_#000000aa]">
               <img src={imgEmail} alt="" aria-hidden className="size-[22px]" />
@@ -202,9 +211,25 @@ function Channels() {
 }
 
 function Steps() {
+  const sectionRef = useRef(null)
+
+  // The line draws across, each numbered circle pops in as the line reaches it, then the cards fade up.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !sectionRef.current) return undefined
+    const ctx = gsap.context(() => {
+      gsap.fromTo('[data-parallax]', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+      gsap
+        .timeline({ scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', once: true } })
+        .fromTo('[data-step-line]', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' })
+        .fromTo('[data-step-circle]', { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.35 }, 0.25)
+        .fromTo('[data-step-card]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.35 }, 0.7)
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
+    <section ref={sectionRef} id="steps" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+      <div data-parallax aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow light>What happens next</Eyebrow>
@@ -212,15 +237,39 @@ function Steps() {
             Three steps. <span className="co-gradient-text">No pressure.</span>
           </h2>
         </div>
-        <ol data-stagger className="mt-14 grid gap-5 md:grid-cols-3">
-          {steps.map((step) => (
-            <li key={step.no} className="rounded-[26px] bg-white/[0.06] p-7 ring-1 ring-white/15">
-              <p className="text-[13px] font-bold tracking-[1px] text-[#8fb0ff]">{step.no}</p>
-              <p className="mt-3 text-[22px] font-semibold text-white">{step.title}</p>
-              <p className="mt-2 text-[15.5px] leading-[24px] text-white/70">{step.text}</p>
-            </li>
+
+        <div className="relative mt-16 grid gap-x-6 gap-y-14 md:grid-cols-3">
+          <div aria-hidden className="pointer-events-none absolute top-[27px] left-[16.6%] right-[16.6%] hidden h-[3px] md:block">
+            <div data-step-line className="absolute inset-0 origin-left">
+              <div className="step-line-dashes absolute inset-0" />
+            </div>
+            <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
+          </div>
+
+          {steps.map((step, index) => (
+            <div key={step.no} className="relative flex flex-col">
+              {index < steps.length - 1 && (
+                <span aria-hidden className="absolute top-full left-1/2 h-[56px] w-[2px] -translate-x-1/2 md:hidden">
+                  <span className="step-line-dashes-v absolute inset-0" />
+                  <span className="step-line-pulse-v absolute top-0 left-[-3.5px] size-[9px] rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
+                </span>
+              )}
+              <span data-step-circle className="group relative z-10 mx-auto grid size-[56px]">
+                <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
+                <span
+                  className="step-float relative grid size-full place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)] transition duration-300 group-hover:scale-110"
+                  style={{ animationDelay: `${index * 0.7}s` }}
+                >
+                  {index + 1}
+                </span>
+              </span>
+              <div data-step-card className="mt-8 rounded-[26px] bg-white/[0.06] p-7 text-center ring-1 ring-white/15">
+                <p className="text-[22px] font-semibold text-white">{step.title}</p>
+                <p className="mt-2 text-[15.5px] leading-[24px] text-white/70">{step.text}</p>
+              </div>
+            </div>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   )
