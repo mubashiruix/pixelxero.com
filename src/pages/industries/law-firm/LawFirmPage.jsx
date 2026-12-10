@@ -234,7 +234,7 @@ const content = {
       name: 'John Carter',
       business: 'Hale & Turner Law',
       website: 'haleturnerlaw.com',
-      phone: '(555) 123-4567',
+      phone: '+92 329 7536841',
       email: 'jane@haleturnerlaw.com',
       need: 'A new website and more clients',
       details: 'Tell us about your services and the towns you cover',

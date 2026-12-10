@@ -232,7 +232,7 @@ const content = {
       name: 'John Carter',
       business: 'Carter Remodeling & Co.',
       website: 'carterremodeling.com',
-      phone: '(555) 123-4567',
+      phone: '+92 329 7536841',
       email: 'john@carterremodeling.com',
       need: 'A new website and more calls',
       details: 'Tell us about your services and the towns you cover',

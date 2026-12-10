@@ -234,7 +234,7 @@ const content = {
       name: 'John Carter',
       business: 'Harbor Oak Dental',
       website: 'harboroakdental.com',
-      phone: '(555) 123-4567',
+      phone: '+92 329 7536841',
       email: 'john@harboroakdental.com',
       need: 'A new website and more new patients',
       details: 'Tell us about your services and the towns you cover',

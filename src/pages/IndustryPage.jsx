@@ -355,7 +355,7 @@ function Audit({ industry }) {
               <div className="grid gap-4 sm:grid-cols-3">
                 <FormField label="Your website" name="website" value={lead.website} onChange={update('website')} placeholder="yourbusiness.com" inputMode="url" required />
                 <FormField label="Your name" name="name" value={lead.name} onChange={update('name')} placeholder="John Carter" autoComplete="name" required />
-                <FormField label="Phone" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="(555) 123-4567" autoComplete="tel" inputMode="tel" />
+                <FormField label="Phone" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="+92 329 7536841" autoComplete="tel" inputMode="tel" />
               </div>
               <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="you@yourbusiness.com" autoComplete="email" required />
               {failed && <p role="alert" className="mt-4 text-[14px] font-medium text-[#ffb4b4]">Sorry, we could not send your request. Please try again, or email mubashir6332@gmail.com.</p>}

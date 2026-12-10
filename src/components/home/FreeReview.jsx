@@ -135,7 +135,7 @@ export default function FreeReview({ lead, updateLead }) {
                   type="tel"
                   value={lead.phone}
                   onChange={(event) => updateLead('phone', event.target.value)}
-                  placeholder="(555) 123-4567"
+                  placeholder="+92 329 7536841"
                   autoComplete="tel"
                   inputMode="tel"
                 />

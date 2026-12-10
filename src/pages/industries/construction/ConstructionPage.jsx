@@ -234,7 +234,7 @@ const content = {
       name: 'John Carter',
       business: 'Mason Ridge Contracting',
       website: 'masonridgecontracting.com',
-      phone: '(555) 123-4567',
+      phone: '+92 329 7536841',
       email: 'john@masonridgecontracting.com',
       need: 'A new website and more bid requests',
       details: 'Tell us about your services and the towns you cover',

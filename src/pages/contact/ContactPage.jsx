@@ -411,7 +411,7 @@ function Audit() {
                   <FormField label="Your name" name="name" value={lead.name} onChange={update('name')} placeholder="John Carter" autoComplete="name" required />
                   <FormField label="Business name" name="business" value={lead.business} onChange={update('business')} placeholder="Carter Plumbing" />
                   <FormField label="Website" name="website" value={lead.website} onChange={update('website')} placeholder="carterplumbing.com" inputMode="url" required />
-                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="(555) 123-4567" autoComplete="tel" inputMode="tel" />
+                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="+92 329 7536841" autoComplete="tel" inputMode="tel" />
                 </div>
                 <div className="mt-3 grid gap-3">
                   <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="john@carterplumbing.com" autoComplete="email" required />
