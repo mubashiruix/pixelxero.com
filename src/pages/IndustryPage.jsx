@@ -347,6 +347,7 @@ function Audit({ industry }) {
           onSubmit={handleSubmit}
           className="mx-auto mt-12 flex max-w-[760px] min-w-0 flex-col gap-4 rounded-[28px] bg-white p-6 sm:p-10"
         >
+          {sent && (<p role="status" className="mb-5 rounded-[12px] bg-[#e4f7ec] px-4 py-2.5 text-center text-[14px] font-semibold text-[#0e7a43]">Form submitted</p>)}
           {sent ? (
             <p className="py-10 text-center text-[20px] font-semibold text-[#0b1430]">Thanks. We reply within 1 business day.</p>
           ) : (

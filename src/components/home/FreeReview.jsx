@@ -82,6 +82,7 @@ export default function FreeReview({ lead, updateLead }) {
           onSubmit={handleSubmit}
           className="flex min-w-0 flex-col gap-3 overflow-clip rounded-[34px] bg-white p-6 shadow-[0px_0px_0px_8px_rgba(255,255,255,0.1),0px_60px_100px_-30px_rgba(0,0,0,0.8)] sm:p-10"
         >
+          {sent && (<p role="status" className="mb-5 rounded-[12px] bg-[#e4f7ec] px-4 py-2.5 text-center text-[14px] font-semibold text-[#0e7a43]">Form submitted</p>)}
           {sent ? (
             <ThankYou />
           ) : (

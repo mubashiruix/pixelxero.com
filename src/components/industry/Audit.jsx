@@ -65,6 +65,7 @@ export default function Audit({ c }) {
           </div>
 
           <form data-page-reveal onSubmit={handleSubmit} className="min-w-0 rounded-[30px] bg-white p-6 shadow-[0px_0px_0px_8px_rgba(255,255,255,0.08),0px_60px_100px_-40px_#000000cc] sm:p-9">
+            {sent && (<p role="status" className="mb-5 rounded-[12px] bg-[#e4f7ec] px-4 py-2.5 text-center text-[14px] font-semibold text-[#0e7a43]">Form submitted</p>)}
             {sent ? (
               <p className="py-12 text-center text-[20px] font-semibold text-[#0b1430]">{a.thanks}</p>
             ) : (

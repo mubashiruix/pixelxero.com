@@ -76,6 +76,7 @@ export default function AuditCta({ lead, updateLead }) {
               onSubmit={handleSubmit}
               className="flex flex-col gap-3 rounded-[26px] bg-white p-6 drop-shadow-[0px_40px_35px_rgba(6,16,46,0.7)] sm:p-[30px]"
             >
+              {sent && (<p role="status" className="mb-5 rounded-[12px] bg-[#e4f7ec] px-4 py-2.5 text-center text-[14px] font-semibold text-[#0e7a43]">Form submitted</p>)}
               {sent ? (
                 <ThankYou />
               ) : (
