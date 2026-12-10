@@ -208,7 +208,7 @@ function Hero() {
   }, [])
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden rounded-b-[40px] bg-[#06102e] pb-[64px] lg:rounded-b-[56px] lg:pb-[80px]">
+    <section ref={heroRef} className="relative overflow-hidden rounded-b-[40px] bg-[#06102e] pb-[80px] lg:rounded-b-[56px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] h-[700px] w-[1000px] bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),transparent)]" />
       <Container className="relative pt-[120px] lg:pt-[150px]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:items-center lg:gap-16">
@@ -286,7 +286,7 @@ function HeroChip({ title, text, icon }) {
 
 function Difference() {
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[84px]">
+    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>The difference</Eyebrow>
@@ -366,7 +366,7 @@ function Services() {
     return () => ctx.revert()
   }, [active, current])
   return (
-    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[80px] lg:py-[84px]">
+    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
