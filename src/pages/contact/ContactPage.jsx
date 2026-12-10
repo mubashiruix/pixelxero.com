@@ -106,7 +106,6 @@ export default function ContactPage() {
         <Steps />
         <Faq />
         <Audit />
-        <Cta />
       </main>
       <Footer />
     </div>
@@ -431,21 +430,6 @@ function Audit() {
               </>
             )}
           </form>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function Cta() {
-  return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
-      <Container>
-        <div data-page-reveal className="flex flex-col items-start justify-between gap-8 rounded-[32px] bg-gradient-to-br from-[#2457ff] via-[#1b3fd0] to-[#0b1a4a] p-8 sm:flex-row sm:items-center sm:p-12">
-          <p className="max-w-[640px] text-[32px] leading-[1.1] font-semibold tracking-[-1px] text-white sm:text-[40px]">
-            Ready to be the business customers call first?
-          </p>
-          <Button href="#free-audit" variant="light">Free website &amp; SEO audit</Button>
         </div>
       </Container>
     </section>

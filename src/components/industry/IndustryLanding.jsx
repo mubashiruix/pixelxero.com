@@ -60,7 +60,6 @@ export default function IndustryLanding({ content }) {
         <Pricing />
         <Faq c={content} />
         <Audit c={content} />
-        <FinalCta c={content} />
       </main>
       <Footer />
     </div>
@@ -838,15 +837,3 @@ function Steps({ c }) {
   )
 }
 
-function FinalCta({ c }) {
-  return (
-    <section className="bg-white pb-[80px] lg:pb-[96px]">
-      <Container>
-        <div data-clip-reveal className="flex flex-col items-start justify-between gap-6 rounded-[32px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] p-8 sm:flex-row sm:items-center sm:p-12">
-          <p className="max-w-[560px] text-[28px] leading-[1.2] font-semibold tracking-[-0.8px] text-white sm:text-[34px]">{c.finalCta.title}</p>
-          <Button href="/contact#free-audit" variant="light">{c.finalCta.cta}</Button>
-        </div>
-      </Container>
-    </section>
-  )
-}
