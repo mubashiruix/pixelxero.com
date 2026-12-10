@@ -60,24 +60,28 @@ const industryDetails = {
     title: 'More roof jobs, from your own town.',
     points: ['Free inspection button on every page', 'Pages for each town you serve', 'Photos of your finished roofs'],
     cta: 'Get a plan for roofing',
+    href: '/industries/roofing',
   },
   'HVAC & heating': {
     image: imgHvacHeating,
     title: 'More AC and heating calls, from your own town.',
     points: ['Book-a-service button on every page', 'Pages for each area you cover', 'Seasonal offers and an emergency call button'],
     cta: 'Get a plan for HVAC',
+    href: '/industries/hvac-heating',
   },
   Plumbing: {
     image: imgPlumbing,
     title: 'Emergency plumbing calls, from people nearby.',
     points: ['24/7 emergency call button on every page', 'Pages for each service area', 'Reviews and before-and-after photos'],
     cta: 'Get a plan for plumbing',
+    href: '/industries/plumbing',
   },
   Dentists: {
     image: imgDentists,
     title: 'More new patients, from your own neighborhood.',
     points: ['Online booking on the first screen', 'Pages for each treatment you offer', 'Patient reviews and team photos'],
     cta: 'Get a plan for your practice',
+    href: '/industries/dentists',
   },
   'Med spas': {
     image: imgMedSpas,
@@ -90,12 +94,14 @@ const industryDetails = {
     title: 'More consultations from people who need a lawyer now.',
     points: ['Free consultation form on every page', 'Practice-area pages that rank locally', 'Clear attorney bios and case results'],
     cta: 'Get a plan for your firm',
+    href: '/industries/law-firm',
   },
   Remodelers: {
     image: imgRemodelers,
     title: 'More project quotes from homeowners near you.',
     points: ['Quote request form on the first screen', 'Project galleries for each type of job', 'Local pages for every town you serve'],
     cta: 'Get a plan for remodeling',
+    href: '/industries/remodelers',
   },
   'Senior & home care': {
     image: imgSeniorHomeCare,
@@ -108,6 +114,7 @@ const industryDetails = {
     title: 'More bids won from local builders and owners.',
     points: ['Bid request form on every page', 'Project pages that show your work', 'Local search pages for each city'],
     cta: 'Get a plan for construction',
+    href: '/industries/construction',
   },
   'Truck dispatch': {
     image: imgTruckDispatch,
@@ -120,6 +127,7 @@ const industryDetails = {
     title: 'More buyer and seller leads from your own market.',
     points: ['Home valuation form on the first screen', 'Neighborhood pages with local listings', 'Agent profiles and sold-home results'],
     cta: 'Get a plan for real estate',
+    href: '/industries/real-estate',
   },
   'Health care': {
     image: imgHealthCare,
@@ -219,7 +227,7 @@ export default function Industries() {
                   </li>
                 ))}
               </ul>
-              <Button href="/contact#free-audit">{detail.cta}</Button>
+              <Button href={detail.href ?? '/contact#free-audit'}>{detail.cta}</Button>
             </div>
           </div>
         </div>
