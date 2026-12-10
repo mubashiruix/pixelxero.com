@@ -931,16 +931,21 @@ function Steps() {
 
         <div className="relative mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-4">
           <div aria-hidden className="pointer-events-none absolute top-[27px] left-[12.5%] right-[12.5%] hidden h-[3px] lg:block">
-            <div data-step-line className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] shadow-[0_0_14px_rgba(37,196,255,0.55)]" />
+            <div data-step-line className="absolute inset-0 origin-left">
+              <div className="step-line-dashes absolute inset-0" />
+            </div>
           </div>
 
           {steps.map((step, index) => (
             <div key={step.title} className="relative flex flex-col">
-              <span
-                data-step-circle
-                className="relative z-10 mx-auto grid size-[56px] place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)]"
-              >
-                {index + 1}
+              <span data-step-circle className="group relative z-10 mx-auto grid size-[56px]">
+                <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
+                <span
+                  className="step-float relative grid size-full place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)] transition duration-300 group-hover:scale-110"
+                  style={{ animationDelay: `${index * 0.7}s` }}
+                >
+                  {index + 1}
+                </span>
               </span>
 
               <div data-step-card className="relative mt-8 h-[520px] overflow-hidden rounded-[28px] ring-1 ring-white/15 shadow-[0px_40px_60px_-40px_black]">
