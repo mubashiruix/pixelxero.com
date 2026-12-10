@@ -181,7 +181,7 @@ function Difference() {
             Most roofing websites lose the call. <span className="text-[#2457ff]">Here is why ours do not.</span>
           </h2>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2" data-stagger>
+        <div className="mt-6 grid gap-8 md:grid-cols-2" data-stagger>
           <DifferenceCard tone="bad" title="With a typical" subtitle="Roofing website" items={typical} image={houseBrick} />
           <DifferenceCard tone="good" title="With a PixelXero" subtitle="Roofing website" items={ours} image={houseGrey} />
         </div>
@@ -193,23 +193,25 @@ function Difference() {
 function DifferenceCard({ tone, title, subtitle, items, image }) {
   const good = tone === 'good'
   return (
-    <div data-clip-reveal className="relative overflow-hidden rounded-[32px] p-7 text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:p-9">
+    <div className="relative mt-8">
+    <span aria-hidden className={`absolute top-[-26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full text-[22px] font-bold text-white ring-4 ring-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>
+    <div data-clip-reveal className="relative overflow-hidden rounded-[32px] px-6 pt-16 pb-12 text-center text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:px-10">
       <img src={image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-      <div aria-hidden className={`absolute inset-0 ${good ? 'bg-[linear-gradient(180deg,rgba(36,87,255,0.88),rgba(6,16,46,0.94))]' : 'bg-[linear-gradient(180deg,rgba(180,40,40,0.82),rgba(6,16,46,0.94))]'}`} />
+      <div aria-hidden className={`absolute inset-0 ${good ? 'bg-[linear-gradient(180deg,rgba(36,87,255,0.78),rgba(6,16,46,0.9))]' : 'bg-[linear-gradient(180deg,rgba(200,40,40,0.8),rgba(6,16,46,0.9))]'}`} />
       <div className="relative">
-        <span className={`inline-grid size-[34px] place-items-center rounded-full text-[16px] font-bold ${good ? 'bg-[#22c55e]' : 'bg-[#e5484d]'}`}>{good ? '✓' : '✕'}</span>
-        <p className="mt-4 text-[22px] font-semibold">{title}</p>
-        <p className="text-[22px] font-semibold">{subtitle}</p>
-        <p className="mt-5 text-[14px] text-white/70">You’ll get this:</p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <p className="text-[24px] leading-tight text-white/90">{title}</p>
+        <p className="text-[24px] leading-tight font-semibold">{subtitle}</p>
+        <p className="mt-5 font-serif text-[18px] italic text-white/80">You’ll get this:</p>
+        <ul className="mx-auto mt-5 flex max-w-[520px] flex-wrap justify-center gap-2.5">
           {items.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-white/90">
-              <span aria-hidden className={`mt-[3px] shrink-0 text-[13px] font-bold ${good ? 'text-[#7cf0a6]' : 'text-[#ff8b8b]'}`}>{good ? '✓' : '✕'}</span>
+            <li key={item} className="inline-flex items-center gap-2 rounded-full bg-white/[0.12] px-3.5 py-2 text-[13.5px] text-white ring-1 ring-white/15">
+              <span aria-hidden className={`grid size-[17px] shrink-0 place-items-center rounded-full text-[10px] font-bold text-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>
               {item}
             </li>
           ))}
         </ul>
       </div>
+    </div>
     </div>
   )
 }
