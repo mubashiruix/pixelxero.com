@@ -92,7 +92,7 @@ const seasonsContent = {
   accent: 'Your website should too.',
   text: 'We change the offer on your site with the season, so you always show what people are searching for.',
   onYourSite: 'On your site',
-  items: seasons.map((item, i) => ({ ...item, icon: ['leaf', 'sun', 'cloud', 'snow'][i], alt: item.title })),
+  items: seasons.map((item, i) => ({ ...item, icon: ['leaf', 'sun', 'cloud', 'snow'][i], tilt: ['rf-tilt-1', 'rf-tilt-2', 'rf-tilt-3', 'rf-tilt-4'][i], alt: item.title })),
   footerTitle: 'Always showing what people search for',
   footerText: 'Four seasons. Four offers. One website that keeps up.',
 }

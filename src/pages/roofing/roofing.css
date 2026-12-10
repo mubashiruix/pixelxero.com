@@ -79,14 +79,6 @@
 .rf-track:not(.is-still) {
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (max-width: 639px) {
-  .rf-tilt-1,
-  .rf-tilt-2,
-  .rf-tilt-3,
-  .rf-tilt-4 {
-    rotate: 0deg;
-  }
-}
 
 /* Anatomy connector lines glow. */
 .rf-anatomy-flow {
