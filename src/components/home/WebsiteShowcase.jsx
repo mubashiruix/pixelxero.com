@@ -211,7 +211,7 @@ export default function WebsiteShowcase() {
           </div>
         </div>
 
-        <div ref={viewportRef} className="mt-[22px] overflow-hidden py-2">
+        <div ref={viewportRef} className="mt-[22px] hidden overflow-hidden py-2 md:block">
           <div
             ref={trackRef}
             className="flex gap-0 transition-transform duration-500 ease-out md:gap-4"

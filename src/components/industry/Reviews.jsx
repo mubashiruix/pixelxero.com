@@ -55,7 +55,7 @@ export default function Reviews() {
           and the results they got.
         </p>
 
-        <div className="mt-[26px] flex flex-wrap items-stretch justify-center gap-[14px]">
+        <div className="mt-[26px] flex w-full max-w-full flex-nowrap items-stretch justify-start gap-[10px] overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-[14px] sm:overflow-visible">
           <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
             <img loading="lazy" decoding="async" alt="" src={imgGoogleLogo} className="size-[28px]" />
             <div className="flex flex-col items-start">
