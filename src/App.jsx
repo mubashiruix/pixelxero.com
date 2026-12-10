@@ -10,6 +10,10 @@ const RealEstatePage = lazy(() => import('./pages/real-estate/RealEstatePage.jsx
 const ContactPage = lazy(() => import('./pages/contact/ContactPage.jsx'))
 const ConstructionPage = lazy(() => import('./pages/industries/construction/ConstructionPage.jsx'))
 const DentistsPage = lazy(() => import('./pages/industries/dentists/DentistsPage.jsx'))
+const LawFirmPage = lazy(() => import('./pages/industries/law-firm/LawFirmPage.jsx'))
+const PlumbingPage = lazy(() => import('./pages/industries/plumbing/PlumbingPage.jsx'))
+const RemodelersPage = lazy(() => import('./pages/industries/remodelers/RemodelersPage.jsx'))
+const HvacHeatingPage = lazy(() => import('./pages/industries/hvac-heating/HvacHeatingPage.jsx'))
 
 // Industry pages live at /industries/<slug>; everything else is the home page.
 export default function App() {
@@ -20,6 +24,10 @@ export default function App() {
   else if (path === '/industries/roofing') page = <RoofingPage />
   else if (path === '/industries/construction') page = <ConstructionPage />
   else if (path === '/industries/dentists') page = <DentistsPage />
+  else if (path === '/industries/law-firm') page = <LawFirmPage />
+  else if (path === '/industries/plumbing') page = <PlumbingPage />
+  else if (path === '/industries/remodelers') page = <RemodelersPage />
+  else if (path === '/industries/hvac-heating') page = <HvacHeatingPage />
   else {
     const industry = findIndustry(window.location.pathname)
     if (industry) page = <IndustryPage industry={industry} />
