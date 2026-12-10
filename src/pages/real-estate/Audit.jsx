@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import heroAgent from '../../assets/images/industries/real-estate/hero-agent.webp'
+import brickHouse from '../../assets/images/industries/real-estate/photo-brick.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
 import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
@@ -25,7 +25,7 @@ export default function Audit() {
 
   return (
     <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <img loading="lazy" decoding="async" src={heroAgent} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-25" />
+      <img loading="lazy" decoding="async" src={brickHouse} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-25" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#06102e] via-[rgba(6,16,46,0.85)] to-[rgba(6,16,46,0.6)]" />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-16">

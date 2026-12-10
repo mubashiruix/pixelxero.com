@@ -9,9 +9,12 @@ import Audit from './Audit.jsx'
 import Faq from './Faq.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Container from '../../components/ui/Container.jsx'
-import heroAgent from '../../assets/images/industries/real-estate/hero-agent.webp'
-import houseA from '../../assets/images/industries/real-estate/house-a.webp'
-import houseB from '../../assets/images/industries/real-estate/house-b.webp'
+import keysPhoto from '../../assets/images/industries/real-estate/photo-keys.webp'
+import brickHouse from '../../assets/images/industries/real-estate/photo-brick.webp'
+import greyHouse from '../../assets/images/industries/real-estate/photo-grey.webp'
+import suitPhoto from '../../assets/images/industries/real-estate/photo-suit.webp'
+import blazerPhoto from '../../assets/images/industries/real-estate/photo-blazer.webp'
+import coatPhoto from '../../assets/images/industries/real-estate/photo-coat.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
 
 /*
@@ -40,19 +43,19 @@ const pixelxeroFeatures = [
 ]
 
 const services = [
-  { label: 'Buyers', image: heroAgent, page: '/buy-a-home', headline: 'Free valuation button on top' },
-  { label: 'Sellers', image: houseB, page: '/sell-your-home', headline: 'Free home valuation, today.' },
-  { label: 'Listings', image: houseA, page: '/listings', headline: 'Spring listings. Book a showing.' },
-  { label: 'Valuations', image: heroAgent, page: '/valuations', headline: 'Know what your home is worth.' },
-  { label: 'Relocation', image: houseA, page: '/relocation', headline: 'Relocating? See neighborhoods.' },
-  { label: 'Neighborhood', image: houseB, page: '/neighborhoods', headline: 'Find the right area for you.' },
+  { label: 'Buyers', image: suitPhoto, page: '/buy-a-home', headline: 'Free valuation button on top' },
+  { label: 'Sellers', image: brickHouse, page: '/sell-your-home', headline: 'Free home valuation, today.' },
+  { label: 'Listings', image: greyHouse, page: '/listings', headline: 'Spring listings. Book a showing.' },
+  { label: 'Valuations', image: blazerPhoto, page: '/valuations', headline: 'Know what your home is worth.' },
+  { label: 'Relocation', image: keysPhoto, page: '/relocation', headline: 'Relocating? See neighborhoods.' },
+  { label: 'Neighborhood', image: coatPhoto, page: '/neighborhoods', headline: 'Find the right area for you.' },
 ]
 
 const seasons = [
-  { range: 'Mar to May', image: heroAgent, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: 're-tilt-1' },
-  { range: 'Jun to Aug', image: houseB, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 're-tilt-2' },
-  { range: 'Sep to Nov', image: houseA, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 're-tilt-3' },
-  { range: 'Dec to Feb', image: houseA, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
+  { range: 'Mar to May', image: greyHouse, title: 'Spring listings. Book a showing.', note: 'Listing season', tilt: 're-tilt-1' },
+  { range: 'Jun to Aug', image: brickHouse, title: 'Free home valuation, today.', note: 'Summer move rush', tilt: 're-tilt-2' },
+  { range: 'Sep to Nov', image: keysPhoto, title: 'Fall buyers: see new listings.', note: 'Fall buyer season', tilt: 're-tilt-3' },
+  { range: 'Dec to Feb', image: coatPhoto, title: 'Relocating? See neighborhoods.', note: 'Relocation tips', tilt: 're-tilt-4' },
 ]
 
 const anatomyLeft = [
@@ -77,10 +80,10 @@ const towns = [
 ]
 
 const steps = [
-  { label: 'Day 1 to 2', image: heroAgent, chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.' },
-  { label: 'Day 3', image: houseB, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
-  { label: 'Weeks 1 to 3', image: heroAgent, chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', progress: 66 },
-  { label: 'Week 4', image: houseA, chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.' },
+  { label: 'Day 1 to 2', image: suitPhoto, chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.' },
+  { label: 'Day 3', image: keysPhoto, chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
+  { label: 'Weeks 1 to 3', image: blazerPhoto, chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', progress: 66 },
+  { label: 'Week 4', image: brickHouse, chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.' },
 ]
 
 export default function RealEstatePage() {
@@ -111,6 +114,16 @@ export default function RealEstatePage() {
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
           scrollTrigger: { trigger: group, start: 'top 90%', once: true },
+        })
+      })
+      // Photos wipe open from the bottom as they enter the screen.
+      gsap.utils.toArray('[data-clip-reveal]').forEach((element) => {
+        gsap.from(element, {
+          clipPath: 'inset(0% 0% 100% 0% round 32px)',
+          duration: 1.2,
+          ease: 'power3.inOut',
+          clearProps: 'clipPath',
+          scrollTrigger: { trigger: element, start: 'top 85%', once: true },
         })
       })
       // Background photos drift slowly as their section scrolls past.
@@ -202,7 +215,7 @@ function Hero() {
 
           <div className="relative mx-auto w-full max-w-[470px]">
             <div data-hero="photo" className="relative h-[520px] overflow-hidden rounded-[34px] shadow-[0px_50px_90px_-40px_#000000cc] ring-8 ring-[rgba(255,255,255,0.06)] sm:h-[640px]">
-              <img src={heroAgent} alt="A real estate agent handing house keys to a young couple" className="absolute inset-0 size-full object-cover" />
+              <img src={keysPhoto} alt="A real estate agent handing house keys to a young couple" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-[rgba(6,16,46,0.55)]" />
             </div>
             <div data-hero="google" className="absolute -top-2 left-[-18px] flex items-center gap-3 rounded-[20px] bg-[rgba(10,24,70,0.72)] px-[14px] py-[12px] shadow-[0px_30px_50px_0px_rgba(0,0,0,0.6)] backdrop-blur-md sm:-left-[120px] sm:top-[60px]">
@@ -256,8 +269,8 @@ function Difference() {
           </h2>
         </div>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <DifferenceCard tone="bad" title="With a typical" subtitle="Agent website" items={typicalIssues} image={houseB} />
-          <DifferenceCard tone="good" title="With a PixelXero" subtitle="Agent website" items={pixelxeroFeatures} image={houseA} />
+          <DifferenceCard tone="bad" title="With a typical" subtitle="Agent website" items={typicalIssues} image={suitPhoto} />
+          <DifferenceCard tone="good" title="With a PixelXero" subtitle="Agent website" items={pixelxeroFeatures} image={greyHouse} />
         </div>
       </Container>
     </section>
@@ -275,8 +288,8 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
       >
         <Icon name={isBad ? 'x' : 'check'} className="size-[26px]" />
       </div>
-      <div className="relative overflow-hidden rounded-[34px] pb-10 shadow-[0px_22px_34px_-18px_#06102e66]">
-        <img loading="lazy" decoding="async" src={image} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-30" />
+      <div data-clip-reveal className="relative overflow-hidden rounded-[34px] pb-10 shadow-[0px_22px_34px_-18px_#06102e66]">
+        <img data-parallax loading="lazy" decoding="async" src={image} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-30" />
         <div className={`absolute inset-0 ${isBad ? 'bg-[linear-gradient(180deg,#14090f,#2a0f18)]' : 'bg-[linear-gradient(180deg,#07123a,#0b1f66)]'} opacity-90`} />
         <div className="relative px-6 pt-20 text-center sm:px-10">
           <p className="text-[26px] font-normal text-white sm:text-[34px]">{title}</p>
@@ -319,7 +332,7 @@ function Services() {
           </p>
         </div>
 
-        <div role="tablist" aria-label="Services" className="mt-10 flex flex-wrap justify-start gap-2 lg:justify-center">
+        <div role="tablist" aria-label="Services" data-stagger className="mt-10 flex flex-wrap justify-start gap-2 lg:justify-center">
           {services.map((service, index) => (
             <button
               key={service.label}
@@ -337,8 +350,8 @@ function Services() {
           ))}
         </div>
 
-        <div data-page-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
-          <img loading="lazy" decoding="async" src={houseB} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
+        <div data-page-reveal data-clip-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
+          <img loading="lazy" decoding="async" src={brickHouse} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(6,16,46,0.7)] via-[rgba(6,16,46,0.1)] to-[rgba(6,16,46,0.35)]" />
           <div className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
             <div className="flex items-center justify-between gap-3">
@@ -614,9 +627,9 @@ function Anatomy() {
           </h2>
         </div>
         <div ref={panelRef} className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
-          <img data-parallax src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
+          <img data-parallax src={brickHouse} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.4)] to-[rgba(6,16,46,0.85)]" />
-          <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
+          <div data-stagger className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex flex-col gap-5">
               {anatomyLeft.map((item) => <Callout key={item.n} {...item} />)}
             </div>
@@ -671,7 +684,7 @@ function PhoneScreen() {
         <span data-anchor="2" className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-[#0e6bd6] px-3 text-[12.5px] font-bold text-white"><Icon name="phone" className="size-[14px]" />Call now</span>
       </div>
       <div className="relative h-[190px] shrink-0">
-        <img loading="lazy" decoding="async" src={houseA} alt="" className="absolute inset-0 size-full object-cover" />
+        <img loading="lazy" decoding="async" src={greyHouse} alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.05)] via-transparent to-[rgba(6,16,46,0.9)]" />
         <div className="absolute inset-x-4 bottom-4">
           <p className="text-[20px] leading-[24px] font-bold text-white">Thinking of selling? Get a value.</p>
@@ -747,7 +760,7 @@ function Towns() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,648px)_minmax(0,1fr)] lg:gap-4">
           <div ref={mapRef} data-page-reveal className="relative min-h-[560px] overflow-hidden rounded-[30px] shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99] lg:min-h-[616px]">
-            <img loading="lazy" decoding="async" src={heroAgent} alt="" className="absolute inset-0 size-full object-cover" />
+            <img loading="lazy" decoding="async" src={keysPhoto} alt="" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-[rgba(6,16,46,0.88)]" />
             {links.hub && (
               <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
