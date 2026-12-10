@@ -6,8 +6,7 @@ import Container from '../../components/ui/Container.jsx'
 import FormField from '../../components/ui/FormField.jsx'
 import { submitLead } from '../../lib/leads.js'
 
-const needs = ['A new website', 'Website redesign', 'Local SEO', 'Not sure yet']
-const emptyLead = { name: '', business: '', website: '', phone: '', email: '', need: needs[0], details: '' }
+const emptyLead = { name: '', business: '', website: '', phone: '', email: '', need: '', details: '' }
 
 export default function Audit() {
   const [lead, setLead] = useState(emptyLead)
@@ -64,34 +63,13 @@ export default function Audit() {
                 <p className="mt-2 text-[15px] text-[#5a6378]">Takes 60 seconds. We reply in 1 business day.</p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   <FormField label="Your name" name="name" value={lead.name} onChange={update('name')} placeholder="John Carter" autoComplete="name" required />
-                  <FormField label="Business name" name="business" value={lead.business} onChange={update('business')} placeholder="Carter Realty" />
-                  <FormField label="Website" name="website" value={lead.website} onChange={update('website')} placeholder="carterrealty.com" inputMode="url" required />
+                  <FormField label="Business name" name="business" value={lead.business} onChange={update('business')} placeholder="Bluebonnet Realty Team" />
+                  <FormField label="Website" name="website" value={lead.website} onChange={update('website')} placeholder="bluebonnetrealty.com" inputMode="url" required />
                   <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="(555) 123-4567" autoComplete="tel" inputMode="tel" />
                 </div>
                 <div className="mt-3 grid gap-3">
-                  <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="john@carterrealty.com" autoComplete="email" required />
-                </div>
-                <p className="mt-5 text-[13px] font-semibold text-[#5a6378]">What do you need?</p>
-                <div role="radiogroup" aria-label="What do you need?" className="mt-2 flex flex-wrap gap-2">
-                  {needs.map((item) => {
-                    const active = lead.need === item
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        role="radio"
-                        aria-checked={active}
-                        onClick={() => setLead((current) => ({ ...current, need: item }))}
-                        className={`h-[38px] rounded-[10px] px-3.5 text-[14px] font-semibold transition-colors duration-200 ${
-                          active ? 'bg-[#e8efff] text-[#2457ff]' : 'bg-[#f3f5fa] text-[#0b1430] hover:bg-[#e8efff]'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    )
-                  })}
-                </div>
-                <div className="mt-4">
+                  <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="sarah@bluebonnetrealty.com" autoComplete="email" required />
+                  <FormField label="What do you need?" name="need" value={lead.need} onChange={update('need')} placeholder="A new website and more leads" />
                   <FormField label="Anything else? (optional)" name="details" value={lead.details} onChange={update('details')} placeholder="Tell us about your services and the towns you cover" multiline />
                 </div>
                 <Button type="submit" className="mt-6 w-full">Send my free audit request</Button>
