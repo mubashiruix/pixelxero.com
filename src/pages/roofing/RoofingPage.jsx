@@ -437,7 +437,7 @@ function Steps() {
         </div>
 
         <div className="relative mt-14">
-          <div className="absolute top-1/2 right-[12%] left-[12%] hidden h-[2px] -translate-y-1/2 md:block">
+          <div className="absolute top-[27px] right-[calc(12.5%-9px)] left-[calc(12.5%-9px)] hidden h-[2px] md:block">
             <div data-step-line className="absolute inset-0 origin-left">
               <div className="step-line-dashes absolute inset-0" />
             </div>
