@@ -47,7 +47,9 @@ export default function Header() {
       <Container>
         <nav className="pointer-events-auto relative flex h-[80px] items-center justify-between rounded-[20px] pr-[6px] pl-[10px] sm:pr-[10px] sm:pl-[18px]">
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(12,24,58,0.82)] shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.18),0px_14px_30px_-16px_rgba(0,0,0,0.45)] ring-1 ring-[rgba(255,255,255,0.14)] backdrop-blur-xl" />
-          <img alt="PixelXero" src={imgLogo} className="relative h-[28px] w-auto brightness-0 invert sm:h-[40px]" />
+          <a href="/" aria-label="PixelXero home page" className="relative inline-flex">
+            <img alt="PixelXero" src={imgLogo} className="h-[28px] w-auto brightness-0 invert sm:h-[40px]" />
+          </a>
 
           <ul className="hidden items-center gap-[6px] xl:flex">
             {navLinks.map((link) => (

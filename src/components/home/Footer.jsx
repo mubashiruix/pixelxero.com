@@ -75,7 +75,9 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1">
-            <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
+            <a href="/" aria-label="PixelXero home page" className="inline-flex">
+              <img loading="lazy" decoding="async" alt="PixelXero" src={imgLogo} className="h-[34px] w-auto brightness-0 invert" />
+            </a>
             <p className="max-w-[340px] pt-4 text-[17px] leading-[27px] text-[rgba(255,255,255,0.62)]">
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
             </p>

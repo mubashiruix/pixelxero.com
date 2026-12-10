@@ -953,6 +953,12 @@ function Steps() {
 
           {steps.map((step, index) => (
             <div key={step.title} className="relative flex flex-col">
+              {index < steps.length - 1 && (
+                <span aria-hidden className="absolute top-full left-1/2 h-[56px] w-[2px] -translate-x-1/2 md:hidden">
+                  <span className="step-line-dashes-v absolute inset-0" />
+                  <span className="step-line-pulse-v absolute top-0 left-[-3.5px] size-[9px] rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
+                </span>
+              )}
               <span data-step-circle className="group relative z-10 mx-auto grid size-[56px]">
                 <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
                 <span
