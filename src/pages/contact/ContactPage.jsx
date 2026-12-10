@@ -386,9 +386,11 @@ function Audit() {
                 <img src={imgEmail} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
                 <div><p className="text-[12.5px] text-white/60">Email us</p><p className="text-[16.5px] font-semibold text-white">mubashir6332@gmail.com</p></div>
               </li>
-              <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
-                <img src={imgWhatsApp} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
-                <div><p className="text-[12.5px] text-white/60">WhatsApp</p><p className="text-[16.5px] font-semibold text-white">+92 329 7536841</p></div>
+              <li>
+                <a href="https://wa.me/923297536841" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3 transition-colors hover:bg-white/15">
+                  <img src={imgWhatsApp} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
+                  <div><p className="text-[12.5px] text-white/60">WhatsApp</p><p className="text-[16.5px] font-semibold text-white">+92 329 7536841</p></div>
+                </a>
               </li>
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgLocation} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
