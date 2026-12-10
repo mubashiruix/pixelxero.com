@@ -151,21 +151,21 @@ function Difference({ c }) {
           </h2>
         </div>
         <div className="mt-6 grid gap-8 md:grid-cols-2" data-stagger>
-          <DifferenceCard tone="bad" title={d.badTitle} subtitle={d.badSubtitle} items={d.bad} image={d.badImage} label={d.youllGet} />
-          <DifferenceCard tone="good" title={d.goodTitle} subtitle={d.goodSubtitle} items={d.good} image={d.goodImage} label={d.youllGet} />
+          <DifferenceCard tone="bad" title={d.badTitle} subtitle={d.badSubtitle} items={d.bad} image={d.badImage} alt={d.badAlt} label={d.youllGet} />
+          <DifferenceCard tone="good" title={d.goodTitle} subtitle={d.goodSubtitle} items={d.good} image={d.goodImage} alt={d.goodAlt} label={d.youllGet} />
         </div>
       </Container>
     </section>
   )
 }
 
-function DifferenceCard({ tone, title, subtitle, items, image, label }) {
+function DifferenceCard({ tone, title, subtitle, items, image, alt, label }) {
   const good = tone === 'good'
   return (
     <div className="relative mt-8">
       <span aria-hidden className={`absolute top-[-26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full text-[22px] font-bold text-white ring-4 ring-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>
       <div data-clip-reveal className="relative overflow-hidden rounded-[32px] px-6 pt-16 pb-12 text-center text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:px-10">
-        <img data-parallax src={image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
+        <img data-parallax src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
         <div aria-hidden className={`absolute inset-0 ${good ? 'bg-[linear-gradient(180deg,rgba(36,87,255,0.78),rgba(6,16,46,0.9))]' : 'bg-[linear-gradient(180deg,rgba(200,40,40,0.8),rgba(6,16,46,0.9))]'}`} />
         <div className="relative">
           <p className="text-[24px] leading-tight text-white/90">{title}</p>
@@ -240,7 +240,7 @@ function Services({ c }) {
                 onClick={() => setActive(index)}
                 className={`inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[14px] font-medium transition duration-200 ${isActive ? 'bg-[#0b1430] text-white' : 'bg-white text-[#2b3550] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
               >
-                <img src={service.image} alt="" aria-hidden loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
+                <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
                 {service.label}
               </button>
             )
@@ -248,7 +248,7 @@ function Services({ c }) {
         </div>
 
         <div ref={stageRef} data-clip-reveal className="mt-8 md:relative md:h-[520px] md:overflow-hidden md:rounded-[32px] md:shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
-          <img ref={imgRef} src={current.image} alt={`${current.label}`} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none" />
+          <img ref={imgRef} src={current.image} alt={current.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none" />
 
           <div data-svc-card className="mt-4 rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:left-6 md:mt-0 md:w-[300px]">
             <div className="flex items-center justify-between gap-3">
@@ -396,7 +396,7 @@ function Seasons({ c }) {
             >
               {rendered.map((season, position) => (
                 <article key={`${position}-${season.range}`} className={`rf-season ${season.tilt} relative h-[400px] w-full shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
-                  <img src={season.image} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
+                  <img src={season.image} alt={season.alt} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
                   <span className="absolute top-4 left-4 inline-flex h-[36px] items-center gap-1.5 rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[11.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
                     <SeasonIcon name={season.icon} />
@@ -534,7 +534,7 @@ function Anatomy({ c }) {
         </div>
 
         <div ref={panelRef} data-clip-reveal className="relative mt-12 overflow-hidden rounded-[32px] px-4 py-8 sm:px-8 sm:py-10 lg:px-10">
-          <img data-parallax src={a.panelImage} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover blur-[6px]" />
+          <img data-parallax src={a.panelImage} alt={a.panelAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,16,46,0.82),rgba(6,16,46,0.9))]" />
 
           {/* Lines sit above the phone so each one reaches its part of the screen. Shown on desktop, where the callouts sit beside the phone. */}
@@ -568,7 +568,7 @@ function Anatomy({ c }) {
                     <span data-anchor="2" className="rounded-full bg-[#2457ff] px-3 py-1 text-[11px] font-semibold text-white">{p.callNow}</span>
                   </div>
                   <div className="relative h-[170px]">
-                    <img src={p.heroImage} alt="" aria-hidden loading="lazy" decoding="async" className="size-full object-cover" />
+                    <img src={p.heroImage} alt={p.heroAlt} loading="lazy" decoding="async" className="size-full object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/90 via-[#06102e]/30 to-transparent" />
                     <div className="absolute inset-x-4 bottom-4">
                       <p className="text-[15px] leading-[18px] font-semibold text-white">{p.heroText}</p>
@@ -665,7 +665,7 @@ function Towns({ c }) {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div ref={mapRef} data-clip-reveal className="relative min-h-[360px] overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(6,16,46,0.5)] lg:min-h-0">
-            <img src={t.mapImage} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <img src={t.mapImage} alt={t.mapAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/90 via-[#06102e]/25 to-transparent" />
             {links.hub && (
               <svg aria-hidden className="pointer-events-none absolute inset-0 hidden size-full overflow-visible sm:block">
@@ -793,7 +793,7 @@ function Steps({ c }) {
         <ol className="mt-8 grid gap-5 md:mt-6 md:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.title} data-step-card className="relative h-[460px] overflow-hidden rounded-[28px] bg-[#0b1430] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
-              <img src={step.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+              <img src={step.image} alt={step.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[rgba(6,16,46,0.55)] to-[rgba(6,16,46,0.1)]" />
 
               <span className="absolute top-4 left-4 inline-flex items-center rounded-full bg-[#0b1430]/75 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.8px] text-white uppercase ring-1 ring-white/15 backdrop-blur">{step.day}</span>
