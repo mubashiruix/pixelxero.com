@@ -24,12 +24,26 @@ export async function submitLead(lead) {
     submitted_at: new Date().toISOString(),
   }
 
-  const response = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
+  const body = new FormData()
+  Object.entries(payload).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) body.append(key, String(value))
   })
 
-  if (!response.ok) throw new Error(`Lead submission failed with status ${response.status}`)
+  const response = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body,
+  })
+
+  let result = null
+  try {
+    result = await response.json()
+  } catch {
+    result = null
+  }
+  const accepted = response.ok && result && String(result.success) === 'true'
+  if (!accepted) {
+    throw new Error(`Lead submission failed: ${result?.message || response.status}`)
+  }
   return lead
 }

@@ -14,11 +14,23 @@ const checks = [
 
 export default function AuditCta({ lead, updateLead }) {
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await submitLead(lead)
-    setSent(true)
+    try {
+
+      await submitLead(lead)
+
+      setFailed(false)
+
+      setSent(true)
+
+    } catch {
+
+      setFailed(true)
+
+    }
   }
 
   return (
@@ -111,6 +123,7 @@ export default function AuditCta({ lead, updateLead }) {
                     autoComplete="email"
                     required
                   />
+                  {failed && <p role="alert" className="mt-4 text-[14px] font-medium text-[#ffb4b4]">Sorry, we could not send your request. Please try again, or email mubashir6332@gmail.com.</p>}
                   <Button type="submit" className="mt-1.5 w-full">
                     Send my free audit
                   </Button>

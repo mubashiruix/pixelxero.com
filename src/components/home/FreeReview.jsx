@@ -14,11 +14,23 @@ const services = ['A new website', 'Website redesign', 'Local SEO', 'Not sure ye
 
 export default function FreeReview({ lead, updateLead }) {
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await submitLead(lead)
-    setSent(true)
+    try {
+
+      await submitLead(lead)
+
+      setFailed(false)
+
+      setSent(true)
+
+    } catch {
+
+      setFailed(true)
+
+    }
   }
 
   return (
@@ -161,6 +173,8 @@ export default function FreeReview({ lead, updateLead }) {
                 onChange={(event) => updateLead('notes', event.target.value)}
                 placeholder="Tell us about your services and the towns you cover"
               />
+
+              {failed && <p role="alert" className="mt-4 text-[14px] font-medium text-[#ffb4b4]">Sorry, we could not send your request. Please try again, or email mubashir6332@gmail.com.</p>}
 
               <Button type="submit" className="mt-1.5 w-full">
                 Send my free audit request

@@ -14,13 +14,25 @@ export default function Audit({ c }) {
   const a = c.audit
   const [lead, setLead] = useState(emptyLead)
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const update = (field) => (event) => setLead((current) => ({ ...current, [field]: event.target.value }))
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await submitLead({ ...lead, industry: c.slug })
-    setSent(true)
+    try {
+
+      await submitLead({ ...lead, industry: c.slug })
+
+      setFailed(false)
+
+      setSent(true)
+
+    } catch {
+
+      setFailed(true)
+
+    }
   }
 
   return (
@@ -73,6 +85,7 @@ export default function Audit({ c }) {
                   <FormField label={a.fields.need} name="need" value={lead.need} onChange={update('need')} placeholder={a.placeholders.need} />
                   <FormField label={a.fields.details} name="details" value={lead.details} onChange={update('details')} placeholder={a.placeholders.details} multiline />
                 </div>
+                {failed && <p role="alert" className="mt-4 text-[14px] font-medium text-[#ffb4b4]">Sorry, we could not send your request. Please try again, or email mubashir6332@gmail.com.</p>}
                 <Button type="submit" className="mt-6 w-full">{a.submit}</Button>
                 <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-[#5a6378]">
                   {a.trust.map((item) => (

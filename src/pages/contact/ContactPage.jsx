@@ -346,12 +346,24 @@ function Faq() {
 function Audit() {
   const [lead, setLead] = useState({ name: '', business: '', website: '', phone: '', email: '', need: '', details: '' })
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
   const update = (field) => (event) => setLead((current) => ({ ...current, [field]: event.target.value }))
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await submitLead({ ...lead, industry: 'contact' })
-    setSent(true)
+    try {
+
+      await submitLead({ ...lead, industry: 'contact' })
+
+      setFailed(false)
+
+      setSent(true)
+
+    } catch {
+
+      setFailed(true)
+
+    }
   }
 
   return (
@@ -406,6 +418,7 @@ function Audit() {
                   <FormField label="What do you need?" name="need" value={lead.need} onChange={update('need')} placeholder="A new website and more calls" />
                   <FormField label="Anything else? (optional)" name="details" value={lead.details} onChange={update('details')} placeholder="Tell us about your services and the towns you cover" multiline />
                 </div>
+                {failed && <p role="alert" className="mt-4 text-[14px] font-medium text-[#ffb4b4]">Sorry, we could not send your request. Please try again, or email mubashir6332@gmail.com.</p>}
                 <Button type="submit" className="mt-6 w-full">Send my free audit request</Button>
                 <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-[#5a6378]">
                   <span className="flex items-center gap-2"><img src={imgCheck} alt="" aria-hidden className="size-[13px]" />Reply in 1 business day</span>
