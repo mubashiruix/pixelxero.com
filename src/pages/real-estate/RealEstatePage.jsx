@@ -368,22 +368,49 @@ function Services() {
 }
 
 function Seasons() {
+  const count = seasons.length
+  // The row is written twice so it can wrap without a gap: when it reaches the second copy it looks identical to the start.
+  const loop = [...seasons, ...seasons]
   const [index, setIndex] = useState(0)
-  const { viewportRef, trackRef, step, maxOffset } = useCarousel(seasons.length)
-  const current = Math.min(index, maxOffset)
+  const [animate, setAnimate] = useState(true)
+  const { viewportRef, trackRef, step } = useCarousel(loop.length)
   const dragStart = useRef(null)
+  const reduced = prefersReducedMotion()
 
-  const next = () => setIndex((value) => (value >= maxOffset ? 0 : value + 1))
-  const prev = () => setIndex((value) => (value <= 0 ? maxOffset : value - 1))
+  const next = () => setIndex((value) => value + 1)
+  const prev = () => {
+    if (index === 0) {
+      // Jump to the matching spot in the second copy without animating, then slide back one card.
+      setAnimate(false)
+      setIndex(count)
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        setAnimate(true)
+        setIndex(count - 1)
+      }))
+    } else {
+      setIndex((value) => value - 1)
+    }
+  }
 
-  // Moves on its own every 10 seconds. The timer restarts after every move, so a click or swipe gets a full 10 seconds.
+  // Once the row has slid onto the second copy, jump back to the first copy with no animation.
   useEffect(() => {
-    if (maxOffset === 0 || prefersReducedMotion()) return undefined
-    const timer = setTimeout(() => setIndex((value) => (value >= maxOffset ? 0 : value + 1)), 10000)
+    if (index !== count) return undefined
+    const timer = setTimeout(() => {
+      setAnimate(false)
+      setIndex(0)
+      requestAnimationFrame(() => setAnimate(true))
+    }, 720)
     return () => clearTimeout(timer)
-  }, [current, maxOffset])
+  }, [index, count])
 
-  // Swipe or drag left/right to move. Vertical scrolling still works on phones (see real-estate.css).
+  // Moves one card on its own every 10 seconds. The timer restarts after every move, so a click or swipe gets a full 10 seconds.
+  useEffect(() => {
+    if (reduced) return undefined
+    const timer = setTimeout(() => setIndex((value) => value + 1), 10000)
+    return () => clearTimeout(timer)
+  }, [index, reduced])
+
+  // Swipe or drag left/right to move one card. Vertical scrolling still works on phones (see real-estate.css).
   const onPointerDown = (event) => {
     dragStart.current = event.clientX
   }
@@ -397,6 +424,8 @@ function Seasons() {
   const onPointerCancel = () => {
     dragStart.current = null
   }
+
+  const active = index % count
 
   return (
     <section className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
@@ -420,9 +449,13 @@ function Seasons() {
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
           >
-            <div ref={trackRef} className="re-track" style={{ transform: `translateX(-${current * step}px)` }}>
-              {seasons.map((season) => (
-                <article key={season.range} className={`re-season ${season.tilt} relative h-[400px] w-[260px] shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[300px]`}>
+            <div
+              ref={trackRef}
+              className={`re-track ${animate && !reduced ? '' : 'is-still'}`}
+              style={{ transform: `translateX(-${index * step}px)` }}
+            >
+              {loop.map((season, position) => (
+                <article key={`${position}-${season.range}`} className={`re-season ${season.tilt} relative h-[400px] w-[260px] shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
                   <img src={season.image} alt="" loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
                   <span className="absolute top-4 left-4 inline-flex h-[36px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
@@ -442,23 +475,21 @@ function Seasons() {
             <button
               type="button"
               onClick={prev}
-              disabled={maxOffset === 0}
               aria-label="Previous season"
-              className="grid size-[44px] place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20 disabled:opacity-30"
+              className="grid size-[44px] place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20"
             >
               <Icon name="arrowLeft" className="size-[18px]" />
             </button>
             <div className="flex items-center gap-2" aria-hidden>
-              {Array.from({ length: maxOffset + 1 }).map((_, dot) => (
-                <span key={dot} className={`h-[6px] rounded-full transition-all duration-300 ${dot === current ? 'w-[22px] bg-[#5cd3ff]' : 'w-[6px] bg-white/35'}`} />
+              {seasons.map((season, dot) => (
+                <span key={season.range} className={`h-[6px] rounded-full transition-all duration-300 ${dot === active ? 'w-[22px] bg-[#5cd3ff]' : 'w-[6px] bg-white/35'}`} />
               ))}
             </div>
             <button
               type="button"
               onClick={next}
-              disabled={maxOffset === 0}
               aria-label="Next season"
-              className="grid size-[44px] place-items-center rounded-full bg-[#2457ff] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105 disabled:opacity-30"
+              className="grid size-[44px] place-items-center rounded-full bg-[#2457ff] text-white shadow-[0_14px_12px_#06102e99] transition hover:scale-105"
             >
               <Icon name="arrowRight" className="size-[18px]" />
             </button>
