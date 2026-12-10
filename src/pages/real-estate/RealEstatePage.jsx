@@ -167,7 +167,7 @@ function Hero() {
         .from('[data-hero="crumb"]', { autoAlpha: 0, y: -12, duration: 0.6 })
         .from('[data-hero="title"]', { autoAlpha: 0, y: 40, duration: 0.9 }, '-=0.3')
         .from('[data-hero="copy"]', { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.6')
-        .from('[data-hero="cta"] > *', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.5')
+        .fromTo('[data-hero="cta-item"]', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, clearProps: 'transform,opacity,visibility' }, '-=0.5')
         .from('[data-hero="chip"]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.4')
         .from('[data-hero="photo"]', { autoAlpha: 0, scale: 1.06, duration: 1.2, ease: 'power2.out' }, 0.2)
         .from('[data-hero="google"]', { autoAlpha: 0, x: -24, duration: 0.8 }, 0.9)
@@ -195,10 +195,10 @@ function Hero() {
               We build fast websites for real estate agents and teams and rank them on Google Maps, so more buyers and sellers reach out when they are ready to move.
             </p>
             <div data-hero="cta" className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-              <Button href="/#free-audit" className="w-full sm:w-auto">
+              <Button data-hero="cta-item" href="/#free-audit" className="w-full sm:w-auto">
                 Free website &amp; SEO audit →
               </Button>
-              <Button href="/#pricing" variant="outline" className="w-full sm:w-auto">
+              <Button data-hero="cta-item" href="/#pricing" variant="outline" className="w-full sm:w-auto">
                 See the year plan
               </Button>
             </div>
