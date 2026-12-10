@@ -1,3 +1,4 @@
+import SubmitSuccess from '../components/ui/SubmitSuccess'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion.js'
 import { industries } from '../lib/industries.js'
@@ -349,7 +350,7 @@ function Audit({ industry }) {
         >
           {sent && (<p role="status" className="mb-5 rounded-[12px] bg-[#e4f7ec] px-4 py-2.5 text-center text-[14px] font-semibold text-[#0e7a43]">Form submitted</p>)}
           {sent ? (
-            <p className="py-10 text-center text-[20px] font-semibold text-[#0b1430]">Thanks. We reply within 1 business day.</p>
+            <SubmitSuccess />
           ) : (
             <>
               <p className="text-[24px] font-semibold text-[#0b1430]">{audit.formTitle}</p>

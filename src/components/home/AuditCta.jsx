@@ -1,3 +1,4 @@
+import SubmitSuccess from '../ui/SubmitSuccess'
 import { useState } from 'react'
 import imgImage from '../../assets/images/figma/418f8.webp'
 import imgIcon from '../../assets/images/figma/db30b.svg'
@@ -139,10 +140,5 @@ export default function AuditCta({ lead, updateLead }) {
 }
 
 function ThankYou() {
-  return (
-    <div role="status" className="flex flex-1 flex-col items-center justify-center gap-[10px] py-10 text-center">
-      <p className="text-[26px] font-semibold text-[#0b1430]">Thank you!</p>
-      <p className="text-[16px] text-[#5a6378]">We got your request. We will reply within 1 business day.</p>
-    </div>
-  )
+  return <SubmitSuccess />
 }
