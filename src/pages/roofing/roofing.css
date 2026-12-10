@@ -8,3 +8,32 @@
   overflow-x: clip;
   background: #fff;
 }
+
+/* Services tab content: a short fade and rise each time the tab changes. */
+.roof-fade {
+  animation: roof-fade 0.45s ease-out both;
+}
+
+@keyframes roof-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.roof-gradient-text {
+  background: linear-gradient(90deg, #8fb0ff, #25c4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roof-fade {
+    animation: none;
+  }
+}

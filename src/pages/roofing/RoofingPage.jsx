@@ -1,15 +1,551 @@
 import './roofing.css'
-import IndustryPage from '../IndustryPage.jsx'
-import { industries } from '../../lib/industries.js'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { gsap, prefersReducedMotion } from '../../lib/motion.js'
+import Header from '../../components/home/Header.jsx'
+import Footer from '../../components/home/Footer.jsx'
+import Reviews from './Reviews.jsx'
+import Audit from './Audit.jsx'
+import Faq from './Faq.jsx'
+import Button from '../../components/ui/Button.jsx'
+import Container from '../../components/ui/Container.jsx'
+import roofHero from '../../assets/images/industries/roofing/roof-hero.webp'
+import roofWorker from '../../assets/images/industries/roofing/roof-worker.webp'
+import houseBrick from '../../assets/images/industries/roofing/house-brick.webp'
+import houseBrick2 from '../../assets/images/industries/roofing/house-brick-2.webp'
+import houseGrey from '../../assets/images/industries/roofing/house-grey.webp'
+import houseGrey2 from '../../assets/images/industries/roofing/house-grey-2.webp'
+import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
 
-// Roofing page: its content (copy, images, steps, pricing, FAQ) comes from the Roofing entry in lib/industries.js,
-// and its page styles come from roofing.css next to this file.
-const roofing = industries.find((industry) => industry.slug === 'roofing')
+const services = [
+  { label: 'Repair', image: roofWorker, page: '/roof-repair', headline: 'Leaks and damage, fixed fast.', googleTitle: 'Roof Repair in Plano | Call Us Today', progress: 0.2, points: ['Emergency bar with your number on top', 'Hours and service area shown', 'Clear price before we start', 'Real reviews from your customers', 'Own page for Google to find'] },
+  { label: 'Replacement', image: houseBrick, page: '/roof-replacement', headline: 'New roofs, one clear price.', googleTitle: 'Roof Replacement in Frisco | Free Estimate', progress: 0.36, points: ['Free estimate request with a time slot', 'Shingle brands you install listed', 'Financing options explained', 'Before and after photos', 'Warranty details on the page'] },
+  { label: 'Storm damage', image: roofHero, page: '/storm-damage', headline: 'Storm hit? We are on the way.', googleTitle: 'Storm Damage Roof Repair in Irving', progress: 0.52, points: ['Urgent call button on every screen', 'Insurance claim help explained', 'Same-week inspections shown', 'Service area map for storm zones', 'Tap to call from any phone'] },
+  { label: 'Inspections', image: houseGrey, page: '/roof-inspection', headline: 'Know what needs fixing first.', googleTitle: 'Roof Inspection in McKinney | Book Online', progress: 0.68, points: ['Book an inspection online', 'Written report sent after the visit', 'Yearly plan with savings shown', 'Available by phone and form', 'Reminders before each season'] },
+  { label: 'Gutters', image: houseBrick2, page: '/gutter-installation', headline: 'Gutters that keep water away.', googleTitle: 'Gutter Installation in Garland', progress: 0.84, points: ['Seamless gutters with photos', 'Fixed price, no surprise add-ons', 'Downspout and drainage options', 'Quote request in under a minute', 'Reviews from local homeowners'] },
+  { label: 'Flat roofs', image: houseGrey2, page: '/flat-roofs', headline: 'Flat roofs that do not pond.', googleTitle: 'Flat Roof Repair Near Me | Local Team', progress: 1, points: ['Coating and membrane options', 'Commercial and home work', 'Maintenance plan offered', 'Local team, fast replies', 'Service page for each town'] },
+]
+
+const seasons = [
+  { range: 'Mar to May', title: 'Spring inspection', text: 'Spring inspection. Book online.' },
+  { range: 'Jun to Aug', title: 'Storm season', text: 'Storm damage? Call us now.' },
+  { range: 'Sep to Nov', title: 'Pre-winter checks', text: 'Roof check-up before winter.' },
+  { range: 'Dec to Feb', title: 'Leak calls', text: 'Leak after a freeze? Call us.' },
+]
+
+const towns = ['McKinney', 'Frisco', 'Irving', 'Garland', 'Plano']
+
+const steps = [
+  { day: 'Day 1 to 2', title: 'Free check', text: 'We look at your website and Google listing, and tell you the three things to fix first.' },
+  { day: 'Day 3', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.' },
+  { day: 'Weeks 1 to 3', title: 'We build it', text: 'We design, write and build your site. You approve each page before it goes live.' },
+  { day: 'Week 4', title: 'Go live', text: 'Your site goes live and starts bringing calls. We check the first results with you.' },
+]
 
 export default function RoofingPage() {
+  const pageRef = useRef(null)
+
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo('[data-hero="copy"]', { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 })
+        .fromTo('[data-hero="photo"]', { clipPath: 'inset(0% 0% 100% 0% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.2, ease: 'power3.inOut' }, 0.2)
+        .fromTo('[data-hero="card"]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.7)
+
+      gsap.utils.toArray('[data-page-reveal]').forEach((el) => {
+        gsap.fromTo(el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+      })
+
+      gsap.utils.toArray('[data-stagger]').forEach((parent) => {
+        gsap.fromTo(parent.children, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: parent, start: 'top 85%', once: true } })
+      })
+
+      gsap.utils.toArray('[data-clip-reveal]').forEach((el) => {
+        gsap.fromTo(el, { clipPath: 'inset(0% 0% 100% 0% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+      })
+
+      gsap.utils.toArray('[data-parallax]').forEach((el) => {
+        gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+    }, pageRef)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <div className="roofing-page">
-      <IndustryPage industry={roofing} />
+    <div ref={pageRef} className="roofing-page">
+      <Header />
+      <main>
+        <Hero />
+        <Difference />
+        <Services />
+        <Seasons />
+        <Anatomy />
+        <Towns />
+        <Steps />
+        <Reviews />
+        <Pricing />
+        <Faq />
+        <Audit />
+        <FinalCta />
+      </main>
+      <Footer />
     </div>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[80px] lg:pt-[150px] lg:pb-[96px]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_10%,rgba(36,87,255,0.35),transparent_55%)]" />
+      <Container className="relative">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-16">
+          <div className="min-w-0">
+            <p data-hero="copy" className="text-[13px] text-white/60">Home → Industries → Roofing</p>
+            <h1 data-hero="copy" className="mt-5 text-[40px] leading-[1.04] font-semibold tracking-[-1.6px] text-white sm:text-[52px] lg:text-[60px]">
+              Roofing Website Design <span className="roof-gradient-text">&amp; Local SEO That Fills Your Schedule</span>
+            </h1>
+            <p data-hero="copy" className="mt-6 max-w-[540px] text-[17.5px] leading-[28.8px] text-white/80">
+              Roofing marketing that works: we build fast websites with a page for every service and town, so homeowners call you first when they need a roof.
+            </p>
+            <div data-hero="copy" className="mt-8 flex flex-wrap gap-3">
+              <Button href="#free-audit">Free website &amp; SEO audit</Button>
+              <Button href="#seasons" variant="outline">See the year plan</Button>
+            </div>
+            <ul data-hero="copy" className="mt-8 grid gap-3 sm:grid-cols-3">
+              <HeroChip title="Free audit" text="See what to fix. No cost." />
+              <HeroChip title="Fixed price" text="One price, in writing." />
+              <HeroChip title="Fast reply" text="Within 1 business day." />
+            </ul>
+          </div>
+
+          <div className="relative min-w-0">
+            <div data-hero="photo" className="relative overflow-hidden rounded-[34px] shadow-[0_40px_80px_-30px_#000000aa]">
+              <img src={roofHero} alt="A roofer installing shingles on a house roof" className="aspect-[4/3] w-full object-cover" />
+            </div>
+            <div data-hero="card" className="absolute -bottom-6 -left-3 flex items-center gap-3 rounded-[20px] bg-white p-3.5 shadow-[0_24px_50px_-20px_rgba(6,16,46,0.6)] sm:-left-8">
+              <img src={founder} alt="Mubashir Hussain" className="size-[64px] shrink-0 rounded-[16px] bg-[#1d46e0] object-cover" />
+              <div className="min-w-0">
+                <p className="text-[12px] text-[#5a6378]">Founder &amp; CEO</p>
+                <p className="text-[15px] font-semibold text-[#0b1430]">Mubashir Hussain</p>
+                <p className="text-[12.5px] text-[#5a6378]">I review every roofing site myself.</p>
+              </div>
+            </div>
+            <div data-hero="card" className="absolute -top-5 right-4 rounded-[16px] bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(6,16,46,0.5)]">
+              <p className="text-[12px] text-[#5a6378]">Top of Google Maps</p>
+              <p className="text-[14px] font-semibold text-[#0b1430]">“roof repair near me”</p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function HeroChip({ title, text }) {
+  return (
+    <li className="rounded-[16px] bg-white/[0.08] px-4 py-3 ring-1 ring-white/15">
+      <p className="text-[14px] font-semibold text-white">{title}</p>
+      <p className="text-[12.5px] text-white/65">{text}</p>
+    </li>
+  )
+}
+
+function Difference() {
+  const typical = ['Phone number hidden in the footer', 'One page for every service', 'A generic “Contact us” box', 'Not on Google Maps', 'Slow on a phone', 'Missed emergency calls', 'No pages for your towns']
+  const ours = ['Tap-to-call on every screen', 'A page for each service', 'Service request with a time slot', 'Google profile set up', 'Fast, mobile-first design', 'Emergency bar on top', 'A page for every town']
+  return (
+    <section className="bg-white py-[80px] lg:py-[96px]">
+      <Container>
+        <div className="text-center" data-page-reveal>
+          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">The difference</p>
+          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+            Most roofing websites lose the call. <span className="text-[#2457ff]">Here is why ours do not.</span>
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2" data-stagger>
+          <DifferenceCard tone="bad" title="With a typical" subtitle="Roofing website" items={typical} image={houseBrick} />
+          <DifferenceCard tone="good" title="With a PixelXero" subtitle="Roofing website" items={ours} image={houseGrey} />
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function DifferenceCard({ tone, title, subtitle, items, image }) {
+  const good = tone === 'good'
+  return (
+    <div data-clip-reveal className="relative overflow-hidden rounded-[32px] p-7 text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:p-9">
+      <img src={image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+      <div aria-hidden className={`absolute inset-0 ${good ? 'bg-[linear-gradient(180deg,rgba(36,87,255,0.88),rgba(6,16,46,0.94))]' : 'bg-[linear-gradient(180deg,rgba(180,40,40,0.82),rgba(6,16,46,0.94))]'}`} />
+      <div className="relative">
+        <span className={`inline-grid size-[34px] place-items-center rounded-full text-[16px] font-bold ${good ? 'bg-[#22c55e]' : 'bg-[#e5484d]'}`}>{good ? '✓' : '✕'}</span>
+        <p className="mt-4 text-[22px] font-semibold">{title}</p>
+        <p className="text-[22px] font-semibold">{subtitle}</p>
+        <p className="mt-5 text-[14px] text-white/70">You’ll get this:</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {items.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-white/90">
+              <span aria-hidden className={`mt-[3px] shrink-0 text-[13px] font-bold ${good ? 'text-[#7cf0a6]' : 'text-[#ff8b8b]'}`}>{good ? '✓' : '✕'}</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function Services() {
+  const [active, setActive] = useState(0)
+  const current = services[active]
+
+  return (
+    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end" data-page-reveal>
+          <div>
+            <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Pages we build</p>
+            <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+              A page for every <span className="text-[#2457ff]">service you sell.</span>
+            </h2>
+          </div>
+          <p className="text-[15.5px] leading-[26px] text-[#5a6378]">Each service gets its own page, so Google can match it to the search. Pick a service to see its page.</p>
+        </div>
+
+        <div role="tablist" aria-label="Services" className="mt-8 flex flex-wrap gap-2" data-stagger>
+          {services.map((service, index) => (
+            <button
+              key={service.label}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              onClick={() => setActive(index)}
+              className={`rounded-full px-4 py-2 text-[14px] font-semibold transition duration-200 ${index === active ? 'bg-[#0b1430] text-white' : 'bg-white text-[#0b1430] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
+            >
+              {service.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
+          <div data-clip-reveal className="relative overflow-hidden rounded-[32px] shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
+            <img key={current.image} src={current.image} alt={`${current.label} work on a roof`} loading="lazy" decoding="async" className="roof-fade aspect-[16/11] w-full object-cover" />
+            <div className="absolute inset-x-4 bottom-4 rounded-[20px] bg-white/95 p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.6)] sm:inset-x-6 sm:bottom-6">
+              <p className="text-[13px] text-[#5a6378]">Google · roof {current.label.toLowerCase()} near me</p>
+              <p key={`g-${active}`} className="roof-fade mt-1 text-[17px] font-semibold text-[#1a0dab]">{current.googleTitle}</p>
+              <p className="mt-1 text-[13px] text-[#0e7a43]">Open now · Call</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col rounded-[32px] bg-white p-7 shadow-[0_24px_50px_-30px_rgba(6,16,46,0.35)]">
+            <p key={`h-${active}`} className="roof-fade text-[22px] leading-snug font-semibold text-[#0b1430]">{current.headline}</p>
+            <ul key={`p-${active}`} className="roof-fade mt-5 space-y-3">
+              {current.points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-[15px] text-[#2b3550]">
+                  <span aria-hidden className="mt-0.5 grid size-[20px] shrink-0 place-items-center rounded-full bg-[#e4f7ec] text-[12px] font-bold text-[#0e7a43]">✓</span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-7">
+              <div className="h-[6px] overflow-hidden rounded-full bg-[#e4eaf7]">
+                <div className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff] transition-[width] duration-700 ease-out" style={{ width: `${current.progress * 100}%` }} />
+              </div>
+              <p className="mt-3 text-[13px] text-[#5a6378]">Service page: <span className="font-semibold text-[#0b1430]">{current.page}</span></p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function Seasons() {
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined
+    const timer = setInterval(() => setActive((index) => (index + 1) % seasons.length), 4000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <section id="seasons" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+      <img src={houseGrey} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover opacity-20" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#06102e] via-[rgba(6,16,46,0.85)] to-[#06102e]" />
+      <Container className="relative">
+        <div className="text-center" data-page-reveal>
+          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">The roofing year</p>
+          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-white sm:text-[44px]">
+            Roofing calls come in waves. <span className="text-[#8fb0ff]">Your website should too.</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-[600px] text-[16px] text-white/70">We change the offer on your site with the season, so the right message is up when the calls come in.</p>
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+          {seasons.map((season, index) => (
+            <button
+              key={season.range}
+              type="button"
+              onClick={() => setActive(index)}
+              className={`rounded-[24px] p-6 text-left ring-1 transition duration-300 ${index === active ? 'bg-white text-[#0b1430] ring-white shadow-[0_30px_60px_-25px_rgba(36,87,255,0.6)]' : 'bg-white/[0.06] text-white ring-white/15 hover:bg-white/[0.1]'}`}
+            >
+              <p className={`text-[12px] font-semibold tracking-[1px] uppercase ${index === active ? 'text-[#2457ff]' : 'text-[#8fb0ff]'}`}>{season.range}</p>
+              <p className="mt-3 text-[20px] font-semibold">{season.title}</p>
+              <p className={`mt-3 rounded-[12px] px-3 py-2.5 text-[13.5px] ${index === active ? 'bg-[#eef3ff] text-[#2b3550]' : 'bg-white/[0.06] text-white/75'}`}>
+                <span className="block text-[11px] font-semibold tracking-[0.8px] uppercase opacity-70">On your site</span>
+                {season.text}
+              </p>
+            </button>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function Anatomy() {
+  const parts = [
+    ['Emergency bar', 'Phone number and hours at the very top.'],
+    ['Tap-to-call button', 'On every screen, on every phone.'],
+    ['Service tiles', 'Repair, replacement, gutters and inspections in one place.'],
+    ['Maintenance plan offer', 'Turns one-time jobs into repeat customers.'],
+    ['Trust badges', 'Licenses, brands you install and real reviews.'],
+    ['Towns you serve', 'Each one links to its own page.'],
+  ]
+  return (
+    <section className="bg-white py-[80px] lg:py-[96px]">
+      <Container>
+        <div className="text-center" data-page-reveal>
+          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Anatomy of the page</p>
+          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+            Six parts of a roofing site <span className="text-[#2457ff]">that get the call.</span>
+          </h2>
+        </div>
+
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)_minmax(0,1fr)]">
+          <ol className="grid gap-4" data-stagger>
+            {parts.slice(0, 3).map(([title, text], index) => <Callout key={title} n={index + 1} title={title} text={text} />)}
+          </ol>
+
+          <div data-clip-reveal className="mx-auto w-[260px] rounded-[40px] bg-[#0b1430] p-3 shadow-[0_40px_80px_-30px_rgba(6,16,46,0.6)]">
+            <div className="rounded-[30px] bg-white p-4">
+              <div className="rounded-[14px] bg-[#2457ff] px-3 py-2.5 text-[12.5px] font-semibold text-white">Storm repair · Call now</div>
+              <p className="mt-4 text-[15px] font-semibold text-[#0b1430]">Your Roofing Co.</p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {['Repair', 'Replacement', 'Storm damage', 'Inspections'].map((tile) => (
+                  <span key={tile} className="rounded-[10px] bg-[#f4f7ff] px-2.5 py-3 text-[12px] font-semibold text-[#2b3550]">{tile}</span>
+                ))}
+              </div>
+              <p className="mt-4 rounded-[12px] bg-[#e4f7ec] px-3 py-2.5 text-[12.5px] text-[#0e7a43]">Yearly inspection plan. Save on repairs.</p>
+              <div className="mt-4 rounded-[14px] bg-[#22c55e] py-3 text-center text-[13px] font-semibold text-white">Tap to call</div>
+            </div>
+          </div>
+
+          <ol className="grid gap-4" data-stagger>
+            {parts.slice(3).map(([title, text], index) => <Callout key={title} n={index + 4} title={title} text={text} />)}
+          </ol>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function Callout({ n, title, text }) {
+  return (
+    <li className="flex gap-4 rounded-[20px] bg-[#f4f7ff] p-5 ring-1 ring-[#e2e9fb]">
+      <span className="grid size-[36px] shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold text-white">{n}</span>
+      <div>
+        <p className="text-[16px] font-semibold text-[#0b1430]">{title}</p>
+        <p className="mt-1 text-[14px] leading-[22px] text-[#5a6378]">{text}</p>
+      </div>
+    </li>
+  )
+}
+
+function Towns() {
+  return (
+    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+          <div data-page-reveal>
+            <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Local SEO</p>
+            <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+              A page for every <span className="text-[#2457ff]">town you serve.</span>
+            </h2>
+            <p className="mt-4 text-[16px] leading-[26px] text-[#5a6378]">People search “roof repair in [town]”. We build a page for each town, with its own words and its own map pin.</p>
+
+            <ul className="mt-7 flex flex-wrap gap-2.5" data-stagger>
+              {towns.map((town) => (
+                <li key={town} className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-[#0b1430] shadow-[0_10px_20px_-14px_rgba(6,16,46,0.5)] ring-1 ring-[#dbe3f5]">
+                  📍 {town}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-2" data-stagger>
+              <div className="rounded-[20px] bg-white p-5 ring-1 ring-[#dbe3f5]">
+                <p className="text-[13px] text-[#5a6378]">Pages</p>
+                <p className="mt-1 text-[22px] font-semibold text-[#0b1430]">4 services × 6 towns</p>
+                <p className="mt-1 text-[13px] text-[#5a6378]">Own words for every town</p>
+              </div>
+              <div className="rounded-[20px] bg-white p-5 ring-1 ring-[#dbe3f5]">
+                <p className="text-[13px] text-[#5a6378]">Real URLs</p>
+                <p className="mt-1 text-[15px] font-semibold text-[#0b1430]">/roof-repair/plano</p>
+                <p className="text-[15px] font-semibold text-[#0b1430]">/roof-replacement/irving</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-clip-reveal className="relative overflow-hidden rounded-[32px] shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
+            <img src={houseBrick} alt="A brick house with a new roof in Plano" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            <div className="absolute inset-x-4 bottom-4 rounded-[20px] bg-white/95 p-4 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.6)] sm:inset-x-6">
+              <p className="text-[13px] text-[#5a6378]">Google Maps · roof repair near me</p>
+              <p className="mt-1 text-[15px] font-semibold text-[#0b1430]">1. Your Roofing Co. · Open now · Call us</p>
+              <p className="text-[13px] text-[#5a6378]">2. Another Roofing Co. · ★ 4.2</p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function Steps() {
+  const sectionRef = useRef(null)
+
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      gsap.timeline({ scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', once: true } })
+        .fromTo('[data-step-line]', { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: 'power2.inOut' })
+        .fromTo('[data-step-circle]', { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(1.7)', stagger: 0.35 }, 0.25)
+        .fromTo('[data-step-card]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.35 }, 0.7)
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+      <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
+      <Container className="relative">
+        <div className="text-center" data-page-reveal>
+          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">How it works</p>
+          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-white sm:text-[44px]">
+            Four steps. <span className="text-[#8fb0ff]">You stay on the job.</span>
+          </h2>
+        </div>
+
+        <div className="relative mt-14">
+          <div className="absolute top-1/2 right-[12%] left-[12%] hidden h-[2px] -translate-y-1/2 md:block">
+            <div data-step-line className="absolute inset-0 origin-left">
+              <div className="step-line-dashes absolute inset-0" />
+            </div>
+            <div className="step-line-pulse absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_12px_4px_rgba(36,87,255,0.45)]" />
+          </div>
+
+          <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
+            {steps.map((step, index) => (
+              <li key={step.title} className="relative flex flex-col items-center">
+                {index < steps.length - 1 && (
+                  <span aria-hidden className="absolute top-[64px] left-1/2 h-[56px] w-[2px] md:hidden">
+                    <span className="step-line-dashes-v absolute inset-0" />
+                  </span>
+                )}
+                <span data-step-circle className="group relative z-10 grid size-[56px]">
+                  <span aria-hidden className="step-ring absolute inset-0 rounded-full border-2 border-[#2457ff]" style={{ animationDelay: `${index * 0.7}s` }} />
+                  <span className="step-float relative grid size-full place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[20px] font-bold text-white shadow-[0_0_0_6px_rgba(36,87,255,0.2),0_0_24px_rgba(36,87,255,0.6)] transition duration-300 group-hover:scale-110">
+                    {index + 1}
+                  </span>
+                </span>
+                <div data-step-card className="mt-8 w-full rounded-[26px] bg-white/[0.06] p-7 text-center ring-1 ring-white/15">
+                  <p className="text-[12px] font-semibold tracking-[1px] text-[#8fb0ff] uppercase">{step.day}</p>
+                  <p className="mt-2 text-[20px] font-semibold text-white">{step.title}</p>
+                  <p className="mt-3 text-[14.5px] leading-[23px] text-white/70">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function Pricing() {
+  return (
+    <section className="bg-white py-[80px] lg:py-[96px]">
+      <Container>
+        <div className="text-center" data-page-reveal>
+          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">Pricing</p>
+          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[44px]">
+            Simple pricing. <span className="text-[#2457ff]">No long contracts.</span>
+          </h2>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-[900px] gap-6 md:grid-cols-2" data-stagger>
+          <div className="relative rounded-[30px] bg-[#0b1430] p-8 text-white shadow-[0_40px_70px_-30px_rgba(6,16,46,0.6)]">
+            <span className="absolute top-6 right-6 rounded-full bg-[#2457ff] px-3 py-1 text-[12px] font-semibold">Most popular</span>
+            <p className="text-[18px] font-semibold">Website</p>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-[14px] text-white/70">from</span>
+              <span className="text-[48px] font-semibold tracking-[-1.5px]">$599</span>
+            </p>
+            <p className="text-[14px] text-white/70">one-time</p>
+            <p className="mt-4 text-[14.5px] leading-[23px] text-white/75">A custom website on your own domain. Domain and hosting are set up for you.</p>
+            <ul className="mt-6 space-y-2.5">
+              {['A page for every service and town', 'Custom, mobile-first design', 'All copywriting included', 'SEO set up from day one', 'Leads sent straight to your inbox'].map((item) => (
+                <PriceItem key={item} text={item} dark />
+              ))}
+            </ul>
+            <Button href="#free-audit" variant="light" className="mt-8 w-full">Get my website</Button>
+          </div>
+
+          <div className="rounded-[30px] bg-[#f4f7ff] p-8 ring-1 ring-[#dbe3f5]">
+            <p className="text-[18px] font-semibold text-[#0b1430]">Growth Plan</p>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-[48px] font-semibold tracking-[-1.5px] text-[#0b1430]">$199</span>
+              <span className="text-[14px] text-[#5a6378]">/ month</span>
+            </p>
+            <p className="text-[14px] text-[#5a6378]">Optional</p>
+            <p className="mt-4 text-[14.5px] leading-[23px] text-[#2b3550]">Everything that brings in more calls, once your site is live.</p>
+            <ul className="mt-6 space-y-2.5">
+              {['Google Business Profile and reviews', 'Local SEO in every town you serve', 'AI search optimization', 'Landing pages when you need them', 'Care, backups and a monthly report'].map((item) => (
+                <PriceItem key={item} text={item} />
+              ))}
+            </ul>
+            <Button href="#free-audit" className="mt-8 w-full">Start growing</Button>
+          </div>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-[#5a6378]">
+          <li>✓ You own your website</li>
+          <li>✓ No setup fees</li>
+          <li>✓ Stop the monthly plan anytime</li>
+        </ul>
+      </Container>
+    </section>
+  )
+}
+
+function PriceItem({ text, dark = false }) {
+  return (
+    <li className={`flex items-start gap-2.5 text-[14.5px] ${dark ? 'text-white/90' : 'text-[#2b3550]'}`}>
+      <span aria-hidden className={`mt-[2px] font-bold ${dark ? 'text-[#7cf0a6]' : 'text-[#22c55e]'}`}>✓</span>
+      {text}
+    </li>
+  )
+}
+
+function FinalCta() {
+  return (
+    <section className="bg-white pb-[80px] lg:pb-[96px]">
+      <Container>
+        <div data-clip-reveal className="flex flex-col items-start justify-between gap-6 rounded-[32px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] p-8 sm:flex-row sm:items-center sm:p-12">
+          <p className="max-w-[560px] text-[28px] leading-[1.2] font-semibold tracking-[-0.8px] text-white sm:text-[34px]">Ready to be the roofer customers call first?</p>
+          <Button href="#free-audit" variant="light">Get my free audit</Button>
+        </div>
+      </Container>
+    </section>
   )
 }
