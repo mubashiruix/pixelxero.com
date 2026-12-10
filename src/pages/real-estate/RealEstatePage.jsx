@@ -18,7 +18,6 @@ import proBuyers from '../../assets/images/industries/real-estate/pro-buyers.web
 import proSale from '../../assets/images/industries/real-estate/pro-sale.webp'
 import proValuation from '../../assets/images/industries/real-estate/pro-valuation.webp'
 import proMoving from '../../assets/images/industries/real-estate/pro-moving.webp'
-import proReview from '../../assets/images/industries/real-estate/pro-review.webp'
 import founder from '../../assets/images/industries/real-estate/founder.webp'
 
 /*
@@ -47,12 +46,36 @@ const pixelxeroFeatures = [
 ]
 
 const services = [
-  { label: 'Buyers', image: proBuyers, page: '/buy-a-home', headline: 'Free valuation button on top' },
-  { label: 'Sellers', image: proSale, page: '/sell-your-home', headline: 'Free home valuation, today.' },
-  { label: 'Listings', image: greyHouse, page: '/listings', headline: 'Spring listings. Book a showing.' },
-  { label: 'Valuations', image: proValuation, page: '/valuations', headline: 'Know what your home is worth.' },
-  { label: 'Relocation', image: proMoving, page: '/relocation', headline: 'Relocating? See neighborhoods.' },
-  { label: 'Neighborhood', image: brickHouse, page: '/neighborhoods', headline: 'Find the right area for you.' },
+  {
+    label: 'Buyers', image: proBuyers, page: '/buy-a-home', headline: 'Free valuation button on top', progress: 82,
+    googleTitle: 'Homes for Sale in Austin | Free Valuation',
+    points: ['Free valuation button on top', 'Hours and service area shown', 'Clear fee before we start', 'Real reviews from your clients', 'Own page for Google to find'],
+  },
+  {
+    label: 'Sellers', image: proSale, page: '/sell-your-home', headline: 'Free home valuation, today.', progress: 64,
+    googleTitle: 'Sell Your Home in Austin | Free Valuation',
+    points: ['Free home valuation button on top', 'Recently sold homes with prices', 'Clear fee before we start', 'Open house dates in one place', 'Own page for Google to find'],
+  },
+  {
+    label: 'Listings', image: greyHouse, page: '/listings', headline: 'Spring listings. Book a showing.', progress: 90,
+    googleTitle: 'New Listings in Austin | Book a Showing',
+    points: ['Every listing on its own page', 'Photo gallery and floor plans', 'Book a showing button on each', 'Mortgage calculator on the page', 'Own page for Google to find'],
+  },
+  {
+    label: 'Valuations', image: proValuation, page: '/valuations', headline: 'Know what your home is worth.', progress: 72,
+    googleTitle: 'Home Valuation in Austin | Free Report',
+    points: ['Free valuation form above the fold', 'Local sales data for your street', 'Call back within 1 business day', 'Clear fee before we start', 'Own page for Google to find'],
+  },
+  {
+    label: 'Relocation', image: proMoving, page: '/relocation', headline: 'Relocating? See neighborhoods.', progress: 58,
+    googleTitle: 'Relocating to Austin | Neighborhood Guide',
+    points: ['Neighborhood guides for newcomers', 'School and commute information', 'Video tour request button', 'Clear fee before we start', 'Own page for Google to find'],
+  },
+  {
+    label: 'Neighborhood', image: brickHouse, page: '/neighborhoods', headline: 'Find the right area for you.', progress: 76,
+    googleTitle: 'Austin Neighborhoods | Local Market Stats',
+    points: ['A page for every town you cover', 'Local market stats for each area', 'Map with homes nearby', 'Real reviews from local clients', 'Own page for Google to find'],
+  },
 ]
 
 const seasons = [
@@ -177,7 +200,7 @@ function Hero() {
         .from('[data-hero="copy"]', { autoAlpha: 0, y: 24, duration: 0.8 }, '-=0.6')
         .fromTo('[data-hero="cta-item"]', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, clearProps: 'transform,opacity,visibility' }, '-=0.5')
         .from('[data-hero="chip"]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.4')
-        .from('[data-hero="photo"]', { autoAlpha: 0, scale: 1.06, duration: 1.2, ease: 'power2.out' }, 0.2)
+        .fromTo('[data-hero="photo"]', { clipPath: 'inset(0% 0% 100% 0% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.2)
         .from('[data-hero="google"]', { autoAlpha: 0, x: -24, duration: 0.8 }, 0.9)
         .from('[data-hero="founder"]', { autoAlpha: 0, y: 30, duration: 0.9 }, 1.1)
     }, heroRef)
@@ -219,7 +242,7 @@ function Hero() {
 
           <div className="relative mx-auto w-full max-w-[470px]">
             <div data-hero="photo" className="relative h-[520px] overflow-hidden rounded-[34px] shadow-[0px_50px_90px_-40px_#000000cc] ring-8 ring-[rgba(255,255,255,0.06)] sm:h-[640px]">
-              <img src={keysPhoto} alt="A real estate agent handing house keys to a young couple" className="absolute inset-0 size-full object-cover" />
+              <img src={proBuyers} alt="A realtor reviewing paperwork with a young couple" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-[rgba(6,16,46,0.55)]" />
             </div>
             <div data-hero="google" className="absolute -top-2 left-[-18px] flex items-center gap-3 rounded-[20px] bg-[rgba(10,24,70,0.72)] px-[14px] py-[12px] shadow-[0px_30px_50px_0px_rgba(0,0,0,0.6)] backdrop-blur-md sm:-left-[120px] sm:top-[60px]">
@@ -321,6 +344,27 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
 function Services() {
   const [active, setActive] = useState(0)
   const current = services[active]
+  const stageRef = useRef(null)
+  const imgRef = useRef(null)
+  const barRef = useRef(null)
+  const firstRun = useRef(true)
+
+  // Switching a service wipes the photo open, zooms it in, and steps the cards and checklist in again.
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false
+      return undefined
+    }
+    if (prefersReducedMotion() || !stageRef.current) return undefined
+    const ctx = gsap.context(() => {
+      gsap.fromTo(stageRef.current, { clipPath: 'inset(0% 0% 100% 0% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 0.9, ease: 'power3.inOut', clearProps: 'clipPath' })
+      gsap.fromTo(imgRef.current, { scale: 1.12 }, { scale: 1, duration: 1.4, ease: 'power3.out', clearProps: 'transform' })
+      gsap.fromTo('[data-svc-card]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.12, delay: 0.35, ease: 'power3.out', clearProps: 'transform,opacity,visibility' })
+      gsap.fromTo('[data-svc-item]', { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.06, delay: 0.45, clearProps: 'transform,opacity,visibility' })
+      gsap.fromTo(barRef.current, { width: '0%' }, { width: `${current.progress}%`, duration: 1, delay: 0.3, ease: 'power3.out' })
+    }, stageRef)
+    return () => ctx.revert()
+  }, [active, current])
   return (
     <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[80px] lg:py-[84px]">
       <Container>
@@ -354,37 +398,37 @@ function Services() {
           ))}
         </div>
 
-        <div data-page-reveal data-clip-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
-          <img loading="lazy" decoding="async" src={proReview} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
+        <div ref={stageRef} data-page-reveal data-clip-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
+          <img ref={imgRef} loading="lazy" decoding="async" src={current.image} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(6,16,46,0.7)] via-[rgba(6,16,46,0.1)] to-[rgba(6,16,46,0.35)]" />
-          <div className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
+          <div data-svc-card className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[18px] font-bold text-[#0b1430] lg:text-[20px]">{current.page} page</p>
               <span className="rounded-full bg-[#e5f7ec] px-[10px] py-[4px] text-[12px] font-bold text-[#15803d]">Live</span>
             </div>
             <div className="mt-3 h-[9px] rounded-full bg-[#e4ecff]">
-              <div className="h-full w-[82%] rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+              <div ref={barRef} style={{ width: `${current.progress}%` }} className="h-full rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
             </div>
             <ul className="mt-4 space-y-2 text-[14.5px] font-semibold text-[#0b1430]">
-              {['Free valuation button on top', 'Hours and service area shown', 'Clear fee before we start', 'Real reviews from your clients', 'Own page for Google to find'].map((item) => (
-                <li key={item} className="flex items-center gap-2">
+              {current.points.map((item) => (
+                <li key={item} data-svc-item className="flex items-center gap-2">
                   <span className="grid size-[18px] place-items-center rounded-full bg-[#22c55e]"><Icon name="check" className="size-[10px] text-white" /></span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="absolute top-6 right-5 hidden w-[430px] rounded-[20px] bg-[rgba(255,255,255,0.94)] px-5 py-4 shadow-[0_24px_25px_#06102e8c] md:block lg:right-10">
+          <div data-svc-card className="absolute top-6 right-5 hidden w-[430px] rounded-[20px] bg-[rgba(255,255,255,0.94)] px-5 py-4 shadow-[0_24px_25px_#06102e8c] md:block lg:right-10">
             <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">Google · realtor near me</p>
             <div className="mt-3 flex items-center gap-3">
               <span className="grid size-[40px] place-items-center rounded-[10px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-white"><Icon name="pin" className="size-[16px]" /></span>
               <div>
-                <p className="text-[17px] font-medium text-[#1a56db]">Homes for Sale in Austin | Free Valuation</p>
+                <p className="text-[17px] font-medium text-[#1a56db]">{current.googleTitle}</p>
                 <p className="text-[12px] text-[#5a6378]"><span className="text-[#f5b301]">★★★★★</span> Open now · Call</p>
               </div>
             </div>
           </div>
-          <div className="absolute right-5 bottom-5 w-[min(360px,calc(100%-40px))] rounded-[20px] bg-[rgba(11,20,48,0.94)] p-5 shadow-[0_24px_25px_#06102e8c] lg:right-12 lg:bottom-12">
+          <div data-svc-card className="absolute right-5 bottom-5 w-[min(360px,calc(100%-40px))] rounded-[20px] bg-[rgba(11,20,48,0.94)] p-5 shadow-[0_24px_25px_#06102e8c] lg:right-12 lg:bottom-12">
             <div className="flex items-center gap-3">
               <span className="size-[9px] rounded-full bg-[#22c55e]" />
               <div>
@@ -394,7 +438,7 @@ function Services() {
             </div>
             <span className="mt-4 inline-flex h-[34px] items-center gap-2 rounded-[10px] bg-[#22c55e] px-[14px] text-[13px] font-bold text-white"><Icon name="phone" className="size-[14px]" /> Call now</span>
           </div>
-          <div className="absolute bottom-5 left-5 hidden items-center gap-3 rounded-[20px] bg-[rgba(255,255,255,0.94)] px-4 py-3 shadow-[0_24px_25px_#06102e8c] sm:flex lg:bottom-12 lg:left-12">
+          <div data-svc-card className="absolute bottom-5 left-5 hidden items-center gap-3 rounded-[20px] bg-[rgba(255,255,255,0.94)] px-4 py-3 shadow-[0_24px_25px_#06102e8c] sm:flex lg:bottom-12 lg:left-12">
             <span className="grid size-[34px] place-items-center rounded-[10px] bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-white"><Icon name="calendar" className="size-[18px]" /></span>
             <div>
               <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">Service page</p>
