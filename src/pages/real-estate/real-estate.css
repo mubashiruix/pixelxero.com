@@ -72,3 +72,8 @@
 .re-viewport.is-dragging {
   cursor: grabbing;
 }
+
+/* Soft glow around the anatomy connector lines. */
+.anatomy-flow {
+  filter: drop-shadow(0 0 6px rgba(92, 211, 255, 0.65));
+}

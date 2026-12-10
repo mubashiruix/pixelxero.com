@@ -488,7 +488,99 @@ function Seasons() {
   )
 }
 
+// Which side of the phone each callout sits on, and the order the lines are drawn in.
+const flowOrder = [1, 2, 3, 4, 5, 6]
+const flowSide = { 1: 'left', 3: 'left', 5: 'left', 2: 'right', 4: 'right', 6: 'right' }
+
 function Anatomy() {
+  const panelRef = useRef(null)
+  const [flows, setFlows] = useState([])
+
+  // Works out where each line starts (its callout) and ends (its part of the phone), in pixels inside the panel.
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return undefined
+    const measure = () => {
+      const base = panel.getBoundingClientRect()
+      const next = []
+      for (const n of flowOrder) {
+        const from = panel.querySelector(`[data-callout="${n}"]`)
+        const to = panel.querySelector(`[data-anchor="${n}"]`)
+        if (!from || !to) continue
+        const side = flowSide[n]
+        const a = from.getBoundingClientRect()
+        const b = to.getBoundingClientRect()
+        const x1 = (side === 'left' ? a.right : a.left) - base.left
+        const y1 = a.top + a.height / 2 - base.top
+        const x2 = (side === 'left' ? b.left : b.right) - base.left
+        const y2 = b.top + b.height / 2 - base.top
+        const dir = side === 'left' ? 1 : -1
+        const k = Math.abs(x2 - x1) * 0.5
+        next.push({
+          n,
+          d: `M ${x1} ${y1} C ${x1 + dir * k} ${y1}, ${x2 - dir * k} ${y2}, ${x2} ${y2}`,
+          x2,
+          y2,
+        })
+      }
+      setFlows(next)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(panel)
+    return () => observer.disconnect()
+  }, [])
+
+  // Each line draws itself in order when the panel scrolls into view, then a small light travels along it.
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!panel || !flows.length) return undefined
+    const ctx = gsap.context(() => {
+      const lines = flows.map(({ n }) => panel.querySelector(`[data-flow-line="${n}"]`)).filter(Boolean)
+      const ends = flows.map(({ n }) => panel.querySelector(`[data-flow-end="${n}"]`)).filter(Boolean)
+      lines.forEach((line) => {
+        const length = line.getTotalLength()
+        gsap.set(line, { strokeDasharray: length, strokeDashoffset: length })
+      })
+      gsap.set(ends, { autoAlpha: 0, scale: 0.4, transformOrigin: '50% 50%' })
+
+      if (prefersReducedMotion()) {
+        gsap.set(lines, { strokeDashoffset: 0 })
+        gsap.set(ends, { autoAlpha: 1, scale: 1 })
+        return
+      }
+
+      const timeline = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 80%', once: true } })
+      timeline
+        .to(lines, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', stagger: 0.18 })
+        .to(ends, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2)', stagger: 0.18 }, '-=0.5')
+
+      flows.forEach(({ n }, index) => {
+        const line = panel.querySelector(`[data-flow-line="${n}"]`)
+        const dot = panel.querySelector(`[data-flow-pulse="${n}"]`)
+        if (!line || !dot) return
+        const length = line.getTotalLength()
+        const travel = { t: 0 }
+        const place = () => {
+          const point = line.getPointAtLength(length * travel.t)
+          dot.setAttribute('cx', point.x)
+          dot.setAttribute('cy', point.y)
+        }
+        place()
+        gsap.to(travel, {
+          t: 1,
+          duration: 2.8,
+          ease: 'power1.inOut',
+          repeat: -1,
+          repeatDelay: 1.2,
+          delay: 1.8 + index * 0.35,
+          onUpdate: place,
+        })
+      })
+    }, panel)
+    return () => ctx.revert()
+  }, [flows])
+
   return (
     <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e6f4ff] py-[80px] lg:py-[96px]">
       <Container>
@@ -498,8 +590,8 @@ function Anatomy() {
             Six parts of a real estate site <span className="text-[#2457ff]">that get the lead.</span>
           </h2>
         </div>
-        <div data-page-reveal className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
-          <img loading="lazy" decoding="async" src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
+        <div ref={panelRef} className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
+          <img src={houseA} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.4)] to-[rgba(6,16,46,0.85)]" />
           <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex flex-col gap-5">
@@ -512,6 +604,22 @@ function Anatomy() {
               {anatomyRight.map((item) => <Callout key={item.n} {...item} />)}
             </div>
           </div>
+          {/* Lines sit above the phone so each one reaches its part of the screen. Shown on desktop, where the callouts sit beside the phone. */}
+          <svg aria-hidden className="anatomy-flow pointer-events-none absolute inset-0 z-10 hidden size-full overflow-visible lg:block">
+            <defs>
+              <linearGradient id="anatomyFlow" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#5cd3ff" />
+                <stop offset="1" stopColor="#8fb0ff" />
+              </linearGradient>
+            </defs>
+            {flows.map(({ n, d, x2, y2 }) => (
+              <g key={n}>
+                <path data-flow-line={n} d={d} fill="none" stroke="url(#anatomyFlow)" strokeWidth="2.5" strokeLinecap="round" />
+                <circle data-flow-end={n} cx={x2} cy={y2} r="5" fill="#5cd3ff" />
+                <circle data-flow-end={n} data-flow-pulse={n} r="3.5" fill="#ffffff" />
+              </g>
+            ))}
+          </svg>
         </div>
       </Container>
     </section>
@@ -520,7 +628,7 @@ function Anatomy() {
 
 function Callout({ n, title, text, tag }) {
   return (
-    <div className="flex items-start gap-3.5 rounded-[22px] bg-[rgba(255,255,255,0.12)] px-5 py-4 ring-1 ring-white/20 backdrop-blur-md">
+    <div data-callout={n} className="flex items-start gap-3.5 rounded-[22px] bg-[rgba(255,255,255,0.12)] px-5 py-4 ring-1 ring-white/20 backdrop-blur-md">
       <span className="grid size-[36px] shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#4f7bff] to-[#1d46e0] text-[16px] font-bold text-white shadow-[0_0_0_5px_rgba(255,255,255,0.12)]">{n}</span>
       <div className="min-w-0">
         <p className="text-[18px] font-bold text-white">{title}</p>
@@ -534,10 +642,10 @@ function Callout({ n, title, text, tag }) {
 function PhoneScreen() {
   return (
     <div className="flex h-[650px] flex-col overflow-hidden rounded-[36px] bg-white text-[#0b1430]">
-      <div className="flex h-[34px] items-center justify-center bg-[#e5484d] text-[12px] font-bold text-white">Free valuation · Call now</div>
+      <div data-anchor="1" className="flex h-[34px] items-center justify-center bg-[#e5484d] text-[12px] font-bold text-white">Free valuation · Call now</div>
       <div className="flex h-[56px] items-center justify-between px-4">
         <p className="text-[15px] font-bold">Your Realty Team</p>
-        <span className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-[#0e6bd6] px-3 text-[12.5px] font-bold text-white"><Icon name="phone" className="size-[14px]" />Call now</span>
+        <span data-anchor="2" className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-[#0e6bd6] px-3 text-[12.5px] font-bold text-white"><Icon name="phone" className="size-[14px]" />Call now</span>
       </div>
       <div className="relative h-[190px] shrink-0">
         <img loading="lazy" decoding="async" src={houseA} alt="" className="absolute inset-0 size-full object-cover" />
@@ -547,21 +655,21 @@ function PhoneScreen() {
           <span className="mt-3 inline-flex h-[34px] items-center rounded-[9px] bg-[#f97316] px-[13px] text-[12.5px] font-bold text-white">Book a showing</span>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2 p-3">
+      <div data-anchor="3" className="grid grid-cols-2 gap-2 p-3">
         {['Buyers', 'Sellers', 'Listings', 'Valuations'].map((label) => (
           <div key={label} className="flex h-[48px] items-center rounded-[12px] bg-[#eef3ff] px-3 text-[13px] font-semibold">{label}</div>
         ))}
       </div>
-      <div className="mx-3 flex items-center justify-between rounded-[12px] bg-gradient-to-r from-[#0e6bd6] to-[#2457ff] px-3 py-3 text-[12px] font-semibold text-white">
+      <div data-anchor="4" className="mx-3 flex items-center justify-between rounded-[12px] bg-gradient-to-r from-[#0e6bd6] to-[#2457ff] px-3 py-3 text-[12px] font-semibold text-white">
         New listings every week. Get alerts.
         <span className="rounded-[8px] bg-white px-2.5 py-1 text-[12px] font-bold text-[#0e6bd6]">Get alerts</span>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2 px-3">
+      <div data-anchor="5" className="mt-3 flex flex-wrap gap-2 px-3">
         {['Licensed agents', 'Real Google reviews', 'Your brokerage'].map((badge) => (
           <span key={badge} className="rounded-full bg-[#f4f7ff] px-[11px] py-[5px] text-[11.5px] font-semibold ring-1 ring-[#0b14301a]">✓ {badge}</span>
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 px-3 text-[12px] font-bold">
+      <div data-anchor="6" className="mt-3 flex flex-wrap items-center gap-1.5 px-3 text-[12px] font-bold">
         We serve:
         {['Austin', 'Round Rock', 'Cedar Park'].map((town) => (
           <span key={town} className="rounded-full bg-[#eef3ff] px-2.5 py-[4px] font-semibold text-[#0b3fd0]">{town}</span>
