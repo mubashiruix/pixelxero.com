@@ -1,5 +1,5 @@
 import './roofing.css'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -15,6 +15,7 @@ import houseBrick2 from '../../assets/images/industries/roofing/house-brick-2.we
 import houseGrey from '../../assets/images/industries/roofing/house-grey.webp'
 import houseGrey2 from '../../assets/images/industries/roofing/house-grey-2.webp'
 import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
+import buildFour from '../../assets/images/industries/roofing/build-4.webp'
 
 const services = [
   { label: 'Repair', image: roofWorker, page: '/roof-repair', headline: 'Leaks and damage, fixed fast.', googleTitle: 'Roof Repair in Plano | Call Us Today', progress: 0.2, points: ['Emergency bar with your number on top', 'Hours and service area shown', 'Clear price before we start', 'Real reviews from your customers', 'Own page for Google to find'] },
@@ -26,10 +27,10 @@ const services = [
 ]
 
 const seasons = [
-  { range: 'Mar to May', title: 'Spring inspection', text: 'Spring inspection. Book online.' },
-  { range: 'Jun to Aug', title: 'Storm season', text: 'Storm damage? Call us now.' },
-  { range: 'Sep to Nov', title: 'Pre-winter checks', text: 'Roof check-up before winter.' },
-  { range: 'Dec to Feb', title: 'Leak calls', text: 'Leak after a freeze? Call us.' },
+  { range: 'Mar to May', icon: 'leaf', image: houseGrey, title: 'Spring inspection. Book online.', sub: 'Inspection season', rot: '-rotate-[4deg]', offset: 'translate-y-[14px]' },
+  { range: 'Jun to Aug', icon: 'sun', image: roofWorker, title: 'Storm damage? Call us now.', sub: 'Storm season', rot: '-rotate-[1.5deg]', offset: 'translate-y-0' },
+  { range: 'Sep to Nov', icon: 'cloud', image: houseBrick, title: 'Roof check-up before winter.', sub: 'Pre-winter checks', rot: 'rotate-[2deg]', offset: 'translate-y-[6px]' },
+  { range: 'Dec to Feb', icon: 'snow', image: buildFour, title: 'Leak after a freeze? Call us.', sub: 'Leak calls', rot: 'rotate-[4.5deg]', offset: 'translate-y-[18px]' },
 ]
 
 const towns = ['McKinney', 'Frisco', 'Irving', 'Garland', 'Plano']
@@ -307,46 +308,61 @@ function Services() {
 }
 
 function Seasons() {
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return undefined
-    const timer = setInterval(() => setActive((index) => (index + 1) % seasons.length), 4000)
-    return () => clearInterval(timer)
-  }, [])
-
   return (
     <section id="seasons" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
-      <img src={houseGrey} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover opacity-20" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#06102e] via-[rgba(6,16,46,0.85)] to-[#06102e]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(36,87,255,0.35),transparent_60%)]" />
       <Container className="relative">
         <div className="text-center" data-page-reveal>
-          <p className="text-[13px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">The roofing year</p>
-          <h2 className="mt-4 text-[34px] leading-[1.1] font-semibold tracking-[-1.2px] text-white sm:text-[44px]">
+          <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">
+            <span aria-hidden className="h-[2px] w-[16px] rounded-full bg-[#8fb0ff]" />
+            The roofing year
+          </p>
+          <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-1px] text-white sm:text-[40px]">
             Roofing calls come in waves. <span className="text-[#8fb0ff]">Your website should too.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-[600px] text-[16px] text-white/70">We change the offer on your site with the season, so the right message is up when the calls come in.</p>
+          <p className="mx-auto mt-4 max-w-[640px] text-[15px] text-white/70">We change the offer on your site with the season, so you always show what people are searching for.</p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-          {seasons.map((season, index) => (
-            <button
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:flex md:justify-center md:gap-0" data-stagger>
+          {seasons.map((season) => (
+            <article
               key={season.range}
-              type="button"
-              onClick={() => setActive(index)}
-              className={`rounded-[24px] p-6 text-left ring-1 transition duration-300 ${index === active ? 'bg-white text-[#0b1430] ring-white shadow-[0_30px_60px_-25px_rgba(36,87,255,0.6)]' : 'bg-white/[0.06] text-white ring-white/15 hover:bg-white/[0.1]'}`}
+              className={`relative overflow-hidden rounded-[22px] bg-[#0f1d4a] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)] md:h-[340px] md:w-[250px] md:shrink-0 md:-mx-3 md:rounded-[24px] lg:w-[270px] ${season.rot} ${season.offset}`}
             >
-              <p className={`text-[12px] font-semibold tracking-[1px] uppercase ${index === active ? 'text-[#2457ff]' : 'text-[#8fb0ff]'}`}>{season.range}</p>
-              <p className="mt-3 text-[20px] font-semibold">{season.title}</p>
-              <p className={`mt-3 rounded-[12px] px-3 py-2.5 text-[13.5px] ${index === active ? 'bg-[#eef3ff] text-[#2b3550]' : 'bg-white/[0.06] text-white/75'}`}>
-                <span className="block text-[11px] font-semibold tracking-[0.8px] uppercase opacity-70">On your site</span>
-                {season.text}
-              </p>
-            </button>
+              <img src={season.image} alt="" aria-hidden loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover md:absolute md:inset-0 md:aspect-auto md:h-full" />
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0b1430]/80 px-2.5 py-1.5 text-[10.5px] font-semibold tracking-[0.6px] text-white uppercase ring-1 ring-white/15 backdrop-blur">
+                <SeasonIcon name={season.icon} />
+                {season.range}
+              </span>
+              <div className="absolute inset-x-2.5 bottom-2.5 rounded-[14px] bg-white p-3 shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)] sm:p-3.5">
+                <p className="text-[9.5px] font-semibold tracking-[0.8px] text-[#f97316] uppercase">On your site</p>
+                <p className="mt-1 text-[13px] leading-[18px] font-semibold text-[#0b1430] sm:text-[14px]">{season.title}</p>
+                <p className="mt-1 text-[11px] text-[#5a6378]">{season.sub}</p>
+              </div>
+            </article>
           ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <p className="text-[18px] font-semibold text-white">Always showing what people search for</p>
+          <p className="mt-2 text-[13.5px] text-white/60">Four seasons. Four offers. One website that keeps up.</p>
         </div>
       </Container>
     </section>
+  )
+}
+
+function SeasonIcon({ name }) {
+  const paths = {
+    leaf: <><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19l7-7" /></>,
+    sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+    cloud: <path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z" />,
+    snow: <><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" /></>,
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="size-[13px] text-[#f97316]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {paths[name]}
+    </svg>
   )
 }
 
