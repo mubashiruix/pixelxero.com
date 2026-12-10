@@ -275,7 +275,7 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
       >
         <Icon name={isBad ? 'x' : 'check'} className="size-[26px]" />
       </div>
-      <div className="relative overflow-hidden rounded-[34px] pb-10 shadow-[0px_50px_40px_#06102ee6]">
+      <div className="relative overflow-hidden rounded-[34px] pb-10 shadow-[0px_22px_34px_-18px_#06102e66]">
         <img loading="lazy" decoding="async" src={image} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-30" />
         <div className={`absolute inset-0 ${isBad ? 'bg-[linear-gradient(180deg,#14090f,#2a0f18)]' : 'bg-[linear-gradient(180deg,#07123a,#0b1f66)]'} opacity-90`} />
         <div className="relative px-6 pt-20 text-center sm:px-10">
