@@ -1,13 +1,13 @@
 import Container from '../ui/Container.jsx'
-import { Eyebrow } from '../ui/Typography.jsx'
-import imgRoofing from '../../assets/images/industries/roofing/hero.webp'
-import imgPlumbing from '../../assets/images/industries/plumbing/hero.webp'
-import imgDentists from '../../assets/images/industries/dentists/hero.webp'
-import imgHvac from '../../assets/images/industries/hvac-heating/hero.webp'
-import imgLaw from '../../assets/images/industries/law-firm/hero.webp'
-import imgRemodelers from '../../assets/images/industries/remodelers/hero.webp'
-import imgConstruction from '../../assets/images/industries/construction/hero.webp'
-import imgRealEstate from '../../assets/images/industries/real-estate/pro-sale.webp'
+import imgRoofing from '../../assets/images/industries/grid/roofing.webp'
+import imgPlumbing from '../../assets/images/industries/grid/plumbing.webp'
+import imgDentists from '../../assets/images/industries/grid/dentists.webp'
+import imgHvac from '../../assets/images/industries/grid/hvac.webp'
+import imgLaw from '../../assets/images/industries/grid/law-firm.webp'
+import imgRemodelers from '../../assets/images/industries/grid/remodelers.webp'
+import imgConstruction from '../../assets/images/industries/grid/construction.webp'
+import imgRealEstate from '../../assets/images/industries/grid/real-estate.webp'
+import iconArrow from '../../assets/images/services/icon-arrow.svg'
 
 const industries = [
   { name: 'Roofing', text: 'Repairs, storms, replacements', image: imgRoofing, href: '/industries/roofing' },
@@ -22,16 +22,20 @@ const industries = [
 
 export default function IndustryGrid() {
   return (
-    <section id="industries" className="bg-[#06102e] pb-[80px] text-white lg:pb-[96px]">
-      <Container>
+    <section id="industries" className="relative overflow-hidden bg-[#06102e] pb-[80px] text-white lg:pb-[96px]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
+      <Container className="relative">
         <div className="flex flex-col items-center text-center">
-          <Eyebrow centered>By industry</Eyebrow>
-          <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-            Websites for your <span className="text-[#8fb0ff]">trade.</span>
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden className="h-[2px] w-[18px] rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+            <p className="text-[13px] font-semibold tracking-[1.17px] whitespace-nowrap text-[#8fb0ff] uppercase">By industry</p>
+          </div>
+          <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] sm:text-[46px] sm:leading-[50px]">
+            Websites for your <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">trade.</span>
           </h2>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-4">
           {industries.map((item) => (
             <li key={item.name}>
               <a
@@ -40,6 +44,7 @@ export default function IndustryGrid() {
               >
                 <img src={item.image} alt={`${item.name} business at work, example of an industry we build websites for`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[#06102e]/30 to-transparent" />
+                <span aria-hidden className="absolute top-3 right-3 flex size-[34px] items-center justify-center rounded-[19px] bg-white/20 backdrop-blur-md transition group-hover:bg-white/35 sm:top-4 sm:right-4"><img src={iconArrow} alt="" className="size-[14px]" /></span>
                 <div className="relative mt-auto flex w-full flex-col p-4 sm:p-5">
                   <p className="text-[17px] font-semibold sm:text-[22px]">{item.name}</p>
                   <p className="text-[12.5px] text-white/75 sm:text-[13.5px]">{item.text}</p>
