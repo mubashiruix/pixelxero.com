@@ -21,8 +21,10 @@ import logoEllaMason from '../../assets/images/services/logo-ella-mason.webp'
 import logoPack from '../../assets/images/services/logo-pack-packaging.webp'
 import logoPalmer from '../../assets/images/services/logo-palmer.webp'
 import logoEstimating from '../../assets/images/services/logo-estimating.webp'
-import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
-import imgLanding from '../../assets/images/services/svc-landing.webp'
+import imgStepFreeCheck from '../../assets/images/services/step-free-check.webp'
+import imgStepFixedPrice from '../../assets/images/services/step-fixed-price.webp'
+import imgStepBuild from '../../assets/images/services/step-build.webp'
+import imgStepGoLive from '../../assets/images/services/step-go-live.webp'
 
 // Pin positions are percentages of the 1312px stage (x) and pixels (y), from the Figma frame.
 const anatomy = [
@@ -148,10 +150,10 @@ const compareGood = [
 ]
 
 const steps = [
-  { label: 'Day 1 to 2', chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.', image: imgLocalSeo },
-  { label: 'Day 3', chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.', image: imgHeroMembership },
-  { label: 'Weeks 1 to 3', chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', image: imgWebDesign },
-  { label: 'Week 4', chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: imgLanding },
+  { label: 'Day 1 to 2', chipTitle: 'Audit ready', chipText: '3 things to fix', icon: 'dot', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.', image: imgStepFreeCheck },
+  { label: 'Day 3', chipTitle: 'Quote', chipText: 'Website from $599 · signed', icon: 'check', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.', image: imgStepFixedPrice },
+  { label: 'Weeks 1 to 3', chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', icon: 'bar', title: 'We build it', text: 'We design, write and build your site. You approve every page.', image: imgStepBuild },
+  { label: 'Week 4', chipTitle: 'Live', chipText: 'New call just now', icon: 'dot', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: imgStepGoLive },
 ]
 
 const hoodLeft = [
@@ -414,36 +416,72 @@ export default function WebsiteDesignPage() {
         good={compareGood}
       />
 
-      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
-        <Container>
+<section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
+        <Container className="relative">
           <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>How it works</Eyebrow>
-            <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-              Four steps. <span className="text-[#8fb0ff]">You stay on the job.</span>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden className="h-[2px] w-[18px] rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+              <p className="text-[13px] font-semibold tracking-[1.17px] whitespace-nowrap text-[#8fb0ff] uppercase">How it works</p>
+            </div>
+            <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] sm:text-[46px] sm:leading-[50px]">
+              Four steps. <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">You stay on the job.</span>
             </h2>
           </div>
-          <ol data-stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title} className="relative overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0_40px_60px_-44px_rgba(0,0,0,0.8)] ring-1 ring-inset ring-white/10">
-                <div className="relative h-[210px] overflow-hidden">
+
+          <div className="relative mt-16 lg:mt-[84px]">
+            {/* Desktop timeline: numbered circles over the card centres, joined by a line */}
+            <div aria-hidden className="absolute top-[24px] left-[12.04%] right-[12.04%] hidden h-[3px] rounded-[3px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
+            <ul aria-hidden className="absolute inset-x-0 top-0 hidden grid-cols-4 gap-4 lg:grid">
+              {steps.map((step, index) => (
+                <li key={step.title} className="flex justify-center">
+                  <span className="flex size-[48px] items-center justify-center rounded-[24px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white shadow-[0_0_0_8px_rgba(36,87,255,0.25)]">{index + 1}</span>
+                </li>
+              ))}
+            </ul>
+
+            <ol data-stagger className="grid gap-5 pt-0 md:grid-cols-2 lg:grid-cols-4 lg:gap-4 lg:pt-[64px]">
+              {steps.map((step, index) => (
+                <li key={step.title} className="relative h-[460px] overflow-hidden rounded-[30px] shadow-[0_40px_60px_-40px_#000] lg:h-[540px]">
                   <img data-parallax src={step.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.6px] text-[#0b1430] uppercase">{step.label}</span>
-                  <span className="absolute right-4 bottom-4 left-4 rounded-[14px] bg-white/92 px-3.5 py-2.5 text-[#0b1430] backdrop-blur">
-                    <span className="block text-[10px] font-bold tracking-[0.8px] text-[#2457ff] uppercase">{step.chipTitle}</span>
-                    <span className="block text-[13px] font-semibold">{step.chipText}</span>
-                  </span>
-                </div>
-                <div className="p-6">
-                  <span aria-hidden className="flex size-[34px] items-center justify-center rounded-full bg-[#2457ff] text-[15px] font-bold">{index + 1}</span>
-                  <h3 className="pt-4 text-[22px] font-bold">{step.title}</h3>
-                  <p className="pt-2 text-[15px] leading-[23px] text-white/72">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#06102e]/30 via-[#06102e]/0 via-30% to-[#06102e]/95 to-70%" />
+                  <span className="absolute top-[18px] left-[18px] flex h-[34px] items-center rounded-full bg-[#06102e]/60 px-3.5 text-[12.5px] font-bold tracking-[0.75px] whitespace-nowrap text-white uppercase backdrop-blur-[8px]">{step.label}</span>
+                  <span aria-hidden className="absolute top-[18px] right-[18px] flex size-[34px] items-center justify-center rounded-full bg-[#2457ff] text-[15px] font-bold lg:hidden">{index + 1}</span>
+
+                  <div className="absolute top-[70px] right-4 left-4 rounded-[20px] bg-white/90 px-4 py-3.5 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.55)] backdrop-blur-[14px]">
+                    <div className="flex items-center gap-2.5">
+                      {step.icon === 'dot' && <span aria-hidden className="size-[9px] shrink-0 rounded-full bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,0.22)]" />}
+                      {step.icon === 'check' && (
+                        <span aria-hidden className="flex size-[26px] shrink-0 items-center justify-center rounded-[8px] bg-[#22c55e]">
+                          <svg viewBox="0 0 24 24" className="size-[12px]" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        </span>
+                      )}
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">{step.chipTitle}</span>
+                        <span className="pt-0.5 text-[15.5px] font-bold whitespace-nowrap">{step.chipText}</span>
+                      </span>
+                    </div>
+                    {step.icon === 'bar' && (
+                      <span className="mt-2 block h-[7px] overflow-hidden rounded-full bg-[#e4ecff]">
+                        <span className="block h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="absolute inset-x-5 bottom-7">
+                    <h3 className="text-[26px] font-semibold tracking-[-0.5px]">{step.title}</h3>
+                    <p className="pt-1.5 text-[14.5px] leading-[21px] text-white/80">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
           <p className="pt-9 text-center">
-            <span className="inline-flex rounded-full bg-white/[0.08] px-5 py-2.5 text-[14px] font-semibold ring-1 ring-inset ring-white/10">About 2 hours of your time in total</span>
+            <span className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-[22px] py-3.5 text-[15px] font-semibold ring-1 ring-inset ring-white/[0.22] backdrop-blur-[14px]">
+              <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="#8fb0ff" strokeWidth="2" strokeLinecap="round" className="size-[20px]"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              About 2 hours of your time in total
+            </span>
           </p>
         </Container>
       </section>
