@@ -1,3 +1,4 @@
+
 import { lazy, Suspense, useEffect } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import { findIndustry } from './lib/industries.js'
@@ -32,11 +33,11 @@ const SEO = {
     description: 'PixelXero builds websites and local SEO that help local businesses get more customers. Free website and SEO audit, fixed price, reply within 1 business day.',
   },
   '/contact': {
-    title: 'Contact | PixelXero',
+    title: 'Contact PixelXero | Free Website & SEO Audit',
     description: 'Contact PixelXero for a free website and SEO audit. Reply within 1 business day.',
   },
   '/services': {
-    title: 'Website, Local SEO & Landing Pages | PixelXero',
+    title: 'Website Design, Local SEO & CRO Services | PixelXero',
     description: 'Websites, local SEO and landing pages from one team, for one fixed price. Live in about 4 weeks. Free website and SEO audit.',
   },
   '/services/website-design': {
@@ -96,7 +97,7 @@ const SEO = {
     description: 'HVAC website design and local SEO that fill your schedule with heating and cooling calls. Free website and SEO audit.',
   },
   '/industries/remodelers': {
-    title: 'Remodeler Website Design & Local SEO | PixelXero',
+    title: 'Remodeling Website Design & Local SEO | PixelXero',
     description: 'Remodeler website design and local SEO that fill your project list with kitchen, bath and addition leads. Free website and SEO audit.',
   },
 }
