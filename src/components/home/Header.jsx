@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
@@ -17,7 +18,7 @@ const serviceMenu = [
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', chevron: true, menu: 'services' },
-  { label: 'Industries', href: '/#industries', chevron: true, menu: 'industries' },
+  { label: 'Industries', href: '/industries', chevron: true, menu: 'industries' },
   { label: 'Work', href: '/our-work' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Team', href: '/about', chevron: true },

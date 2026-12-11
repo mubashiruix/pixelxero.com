@@ -1,3 +1,4 @@
+
 import { useLayoutEffect, useRef } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
@@ -23,17 +24,22 @@ const industries = [
   { label: 'Remodelers', href: '/industries/remodelers' },
   { label: 'Construction', href: '/industries/construction' },
   { label: 'Real estate', href: '/industries/real-estate' },
-  { label: 'Restaurants', href: '/#industries' },
-  { label: 'View all', href: '/#industries' },
+  { label: 'Restaurants', href: '/industries' },
+  { label: 'View all', href: '/industries' },
 ]
 const company = [
   { label: 'Our team', href: '/about' },
   { label: 'Our work', href: '/our-work' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ]
 const socials = [imgSocial1, imgSocial2, imgSocial3, imgSocial4]
-const legal = ['Privacy policy', 'Terms of service', 'Sitemap']
+const legal = [
+  { label: 'Privacy policy', href: '/privacy-policy' },
+  { label: 'Terms of service', href: '/terms-of-service' },
+  { label: 'Sitemap', href: '/sitemap.xml' },
+]
 
 // Shared hover for footer text links: the text brightens and slides a little to the right.
 const linkClass =
@@ -117,9 +123,9 @@ export default function Footer() {
           <p className="text-[15px] text-[rgba(255,255,255,0.5)]">© 2026 PixelXero. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-[26px] gap-y-2">
             {legal.map((item) => (
-              <span key={item} className="inline-block text-[15px] text-[rgba(255,255,255,0.5)] transition duration-200 ease-out hover:translate-x-1 hover:text-white">
-                {item}
-              </span>
+              <a key={item.label} data-link href={item.href} className="inline-block text-[15px] text-[rgba(255,255,255,0.5)] transition duration-200 ease-out hover:translate-x-1 hover:text-white">
+                {item.label}
+              </a>
             ))}
           </div>
         </Container>

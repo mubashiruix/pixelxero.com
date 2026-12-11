@@ -1,0 +1,108 @@
+import { useState } from 'react'
+import Header from '../../components/home/Header.jsx'
+import Footer from '../../components/home/Footer.jsx'
+import AuditCta from '../../components/home/AuditCta.jsx'
+import Container from '../../components/ui/Container.jsx'
+import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
+import PageHero from '../../components/site/PageHero.jsx'
+import IndustryGrid from '../../components/site/IndustryGrid.jsx'
+import imgRoofing from '../../assets/images/industries/roofing/hero.webp'
+
+const also = [
+  'Electricians',
+  'Med spas',
+  'Landscapers',
+  'Senior and home care',
+  'Truck dispatch',
+  'Health care',
+  'Fitness',
+  'Food and restaurants',
+  'Ecommerce',
+]
+
+const points = [
+  {
+    title: 'A page for every service',
+    text: 'Each service you sell gets its own page, so Google can match it to what people near you search.',
+  },
+  {
+    title: 'Found on Google Maps',
+    text: 'Your Google Business Profile, reviews and local SEO set up so nearby customers find you first.',
+  },
+  {
+    title: 'Calls, not just clicks',
+    text: 'Click to call on every page and a short quote form, so a visit turns into a real job.',
+  },
+]
+
+const emptyLead = { name: '', phone: '', website: '', email: '' }
+
+export default function IndustriesHubPage() {
+  const [lead, setLead] = useState(emptyLead)
+  const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
+
+  return (
+    <div className="min-h-screen bg-white text-[#0b1430]">
+      <Header />
+
+      <PageHero
+        eyebrow={<span className="font-semibold text-white">Industries</span>}
+        title="Websites for Local"
+        accent="Service Businesses."
+        text="We build websites and local SEO for trades and local services. Pick your industry to see what we would build for you, or ask us about yours."
+        primary={{ label: 'Free website & SEO audit' }}
+        secondary={{ label: 'See your industry', href: '#industries' }}
+        aside={
+          <img
+            src={imgRoofing}
+            alt="Roofing crew at work, one of the local trades PixelXero builds websites for"
+            className="aspect-[4/3] w-full rounded-[28px] object-cover"
+          />
+        }
+      />
+
+      <div className="bg-[#06102e] pt-[72px] lg:pt-[88px]">
+        <IndustryGrid />
+      </div>
+
+      <section className="bg-white py-[72px] lg:py-[96px]">
+        <Container>
+          <Eyebrow>How it works for your trade</Eyebrow>
+          <SectionTitle className="pt-4 max-w-[720px]">
+            The same simple plan, <span className="text-[#2457ff]">built around your work.</span>
+          </SectionTitle>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {points.map((point) => (
+              <div key={point.title} className="rounded-[24px] bg-[#eff2ff] p-6 lg:p-7">
+                <p className="text-[20px] font-semibold">{point.title}</p>
+                <p className="pt-2 text-[15.5px] leading-[24px] text-[#5a6378]">{point.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 rounded-[24px] bg-[#06102e] p-6 text-white lg:p-8">
+            <p className="text-[22px] font-semibold">Do not see your industry?</p>
+            <p className="pt-2 max-w-[720px] text-[15.5px] leading-[24px] text-white/75">
+              We also work with these businesses. If customers search for you on Google, the same plan works for you.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {also.map((name) => (
+                <li key={name}>
+                  <a
+                    href="/contact#free-audit"
+                    className="inline-flex rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium text-white transition hover:bg-white/15"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <AuditCta lead={lead} updateLead={updateLead} />
+      <Footer />
+    </div>
+  )
+}

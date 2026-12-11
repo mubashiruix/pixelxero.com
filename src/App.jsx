@@ -23,6 +23,12 @@ const AboutPage = lazy(() => import('./pages/about/AboutPage.jsx'))
 const PricingPage = lazy(() => import('./pages/pricing/PricingPage.jsx'))
 const OurWorkPage = lazy(() => import('./pages/our-work/OurWorkPage.jsx'))
 const UpEstimatingPage = lazy(() => import('./pages/work/UpEstimatingPage.jsx'))
+const IndustriesHubPage = lazy(() => import('./pages/industries/IndustriesHubPage.jsx'))
+const BlogPage = lazy(() => import('./pages/blog/BlogPage.jsx'))
+const BlogPostPage = lazy(() =>
+  import('./pages/blog/BlogPage.jsx').then((module) => ({ default: module.BlogPostPage })),
+)
+const LegalPage = lazy(() => import('./pages/legal/LegalPage.jsx'))
 
 const SITE = 'https://pixelxero.com'
 
@@ -100,6 +106,46 @@ const SEO = {
     title: 'Remodeling Website Design & Local SEO | PixelXero',
     description: 'Remodeler website design and local SEO that fill your project list with kitchen, bath and addition leads. Free website and SEO audit.',
   },
+  '/industries': {
+    title: 'Industries We Serve | PixelXero',
+    description: 'Websites and local SEO for roofers, plumbers, HVAC, dentists, law firms, remodelers, construction and real estate businesses. Free website and SEO audit.',
+  },
+  '/blog': {
+    title: 'Blog: Simple Advice to Get More Calls | PixelXero',
+    description: 'Plain, honest advice for local business owners on websites, Google Business Profile and local SEO. No jargon, just what brings in calls.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | PixelXero',
+    description: 'What PixelXero collects when you contact us, why we collect it, and what we never do with your details.',
+  },
+  '/terms-of-service': {
+    title: 'Terms of Service | PixelXero',
+    description: 'Simple, fair terms for working with PixelXero. Websites from $599, Growth Plan $199 per month, no long contracts, you own your website.',
+  },
+  '/blog/why-local-businesses-lose-calls-on-google': {
+    title: 'Why Local Businesses Lose Calls on Google | PixelXero',
+    description: 'Most lost calls come from three simple problems: map results, pages that do not answer the search, and hard to find phone numbers.',
+  },
+  '/blog/what-a-good-local-business-website-needs': {
+    title: 'What a Good Local Business Website Needs | PixelXero',
+    description: 'Six simple parts decide if a visitor calls you or leaves. Clear heading, real proof, and a page for every service.',
+  },
+  '/blog/google-business-profile-basics': {
+    title: 'Google Business Profile Basics That Bring Calls | PixelXero',
+    description: 'Correct details, fresh reviews and real photos. The Google Business Profile basics that turn searches into calls.',
+  },
+  '/blog/how-much-should-a-local-business-website-cost': {
+    title: 'How Much Should a Local Business Website Cost? | PixelXero',
+    description: 'What a local business website price should include, why fixed price in writing matters, and the monthly costs to watch.',
+  },
+  '/blog/dentist-website-bookings': {
+    title: 'How a Dentist Website Turns Searches into Bookings | PixelXero',
+    description: 'A page for every treatment, easy booking, and real photos of your team. How dentist websites turn searches into patients.',
+  },
+  '/blog/hvac-website-seasonal-calls': {
+    title: 'HVAC Websites: Be Ready Before the Season Hits | PixelXero',
+    description: 'Heating and cooling calls come in waves. Rank before the season, make emergency calling easy, and win each town you serve.',
+  },
 }
 
 function applySeo(path) {
@@ -152,6 +198,11 @@ export default function App() {
   else if (path === '/industries/plumbing') page = <PlumbingPage />
   else if (path === '/industries/remodelers') page = <RemodelersPage />
   else if (path === '/industries/hvac-heating') page = <HvacHeatingPage />
+  else if (path === '/industries') page = <IndustriesHubPage />
+  else if (path === '/blog') page = <BlogPage />
+  else if (path.startsWith('/blog/')) page = <BlogPostPage slug={path.replace('/blog/', '')} />
+  else if (path === '/privacy-policy') page = <LegalPage kind="privacy" />
+  else if (path === '/terms-of-service') page = <LegalPage kind="terms" />
   else {
     const industry = findIndustry(window.location.pathname)
     if (industry) page = <IndustryPage industry={industry} />
