@@ -66,6 +66,12 @@ export default function usePageAnimations(rootRef) {
         })
       })
 
+      // Untagged lists of chips or points (for example comparison chips and plan features) step in one after another.
+      gsap.utils.toArray('section ul, section ol', root).forEach((list) => {
+        if (list.matches(TAGGED) || list.closest(TAGGED) || list.querySelector(TAGGED)) return
+        if (list.children.length >= 3) step(list.children, list)
+      })
+
       // Untagged large photos wipe open; decorative background photos drift.
       gsap.utils.toArray('section img', root).forEach((img) => {
         if (img.closest('[data-hero]') || img.closest(TAGGED)) return
