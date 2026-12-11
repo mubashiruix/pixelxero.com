@@ -1,0 +1,38 @@
+/* Compare cards: the chips sit in fixed spots on desktop, as in the Figma design.
+   Phones and tablets get the same chips in a simple centred wrap. */
+.cmp-card { position: relative; border-radius: 34px; filter: drop-shadow(0 50px 40px rgba(6, 16, 46, 0.9)); }
+.cmp-bg { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; }
+.cmp-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; border-radius: 34px; }
+.cmp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 24px 32px; }
+.cmp-slot { display: flex; justify-content: center; }
+.cmp-chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 12px; border-radius: 99px; font-size: 15px; white-space: nowrap; position: relative; }
+.cmp-chip-bad { background: rgba(229, 72, 77, 0.14); color: rgba(255, 255, 255, 0.82); backdrop-filter: blur(4px); }
+.cmp-chip-good { background: rgba(255, 255, 255, 0.1); color: #fff; backdrop-filter: blur(4px); }
+.cmp-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 12px; }
+.cmp-rot-a { transform: rotate(-2deg); }
+.cmp-rot-b { transform: rotate(1.6deg); }
+.cmp-rot-c { transform: rotate(-0.8deg); }
+
+@media (min-width: 1024px) {
+  .cmp-card { height: 500px; }
+  .cmp-chips { display: block; position: absolute; left: 40px; top: 226.5px; width: 564px; height: 268px; padding: 0; }
+  .cmp-card-good .cmp-chips { height: 212px; }
+  .cmp-slot { position: absolute; align-items: center; }
+  .cmp-slot > .cmp-chip { flex: none; }
+  /* Left card: positions from Figma, relative to the chip area. */
+  .cmp-l1 { left: 148.3px; top: -4.6px; width: 267.4px; height: 53.3px; }
+  .cmp-l2 { left: 12.1px; top: 51.9px; width: 297.1px; height: 52.2px; }
+  .cmp-l3 { left: 317.4px; top: 54.4px; width: 234.6px; height: 47.3px; }
+  .cmp-l4 { left: 140px; top: 108px; width: 285.1px; height: 51.9px; }
+  .cmp-l5 { left: 16px; top: 163.2px; width: 276.4px; height: 53.6px; }
+  .cmp-l6 { left: 300.3px; top: 166.2px; width: 247.6px; height: 47.4px; }
+  .cmp-l7 { left: 171.3px; top: 220.1px; width: 221.4px; height: 51.7px; }
+  /* Right card. */
+  .cmp-r1 { left: 16px; top: -4.9px; width: 279.4px; height: 53.7px; }
+  .cmp-r2 { left: 303px; top: -3.4px; width: 245.1px; height: 50.8px; }
+  .cmp-r3 { left: 37.4px; top: 54.2px; width: 249.6px; height: 47.5px; }
+  .cmp-r4 { left: 295.1px; top: 52.8px; width: 232.1px; height: 50.4px; }
+  .cmp-r5 { left: 18.8px; top: 107.5px; width: 260.4px; height: 53px; }
+  .cmp-r6 { left: 287.4px; top: 110.2px; width: 258.6px; height: 47.6px; }
+  .cmp-r7 { left: 175.3px; top: 164.3px; width: 213.4px; height: 51.4px; }
+}
