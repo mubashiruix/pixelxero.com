@@ -27,9 +27,9 @@ const industries = [
   { label: 'View all', href: '/#industries' },
 ]
 const company = [
-  { label: 'Our team', href: '/#team' },
-  { label: 'Our work', href: '/#our-work' },
-  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Our team', href: '/about' },
+  { label: 'Our work', href: '/our-work' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Contact', href: '/contact' },
 ]
 const socials = [imgSocial1, imgSocial2, imgSocial3, imgSocial4]

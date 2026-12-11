@@ -12,9 +12,9 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', chevron: true },
   { label: 'Industries', href: '/#industries', chevron: true, dropdown: true },
-  { label: 'Work', href: '/#our-work' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Team', href: '/#team', chevron: true },
+  { label: 'Work', href: '/our-work' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Team', href: '/about', chevron: true },
   { label: 'Contact', href: '/contact' },
 ]
 

@@ -18,6 +18,10 @@ const ServicesPage = lazy(() => import('./pages/services/ServicesPage.jsx'))
 const WebsiteDesignPage = lazy(() => import('./pages/services/WebsiteDesignPage.jsx'))
 const LocalSeoPage = lazy(() => import('./pages/services/LocalSeoPage.jsx'))
 const LandingPagesPage = lazy(() => import('./pages/services/LandingPagesPage.jsx'))
+const AboutPage = lazy(() => import('./pages/about/AboutPage.jsx'))
+const PricingPage = lazy(() => import('./pages/pricing/PricingPage.jsx'))
+const OurWorkPage = lazy(() => import('./pages/our-work/OurWorkPage.jsx'))
+const UpEstimatingPage = lazy(() => import('./pages/work/UpEstimatingPage.jsx'))
 
 const SITE = 'https://pixelxero.com'
 
@@ -46,6 +50,22 @@ const SEO = {
   '/services/landing-pages': {
     title: 'Landing Pages & CRO for Local Businesses | PixelXero',
     description: 'Landing pages that turn clicks into booked jobs. One offer, one button, short form. Free website and SEO audit.',
+  },
+  '/about': {
+    title: 'About PixelXero | Websites & Local SEO for Local Businesses',
+    description: 'PixelXero is a small in-house team that builds websites and local SEO for service businesses. Fixed prices, plain words, reply within 1 business day.',
+  },
+  '/pricing': {
+    title: 'Pricing: Websites From $599 | PixelXero',
+    description: 'Websites from $599, paid once, and a Growth Plan from $199 a month. Fixed prices in writing and no long contracts.',
+  },
+  '/our-work': {
+    title: 'Our Work: Websites for Local & Service Businesses | PixelXero',
+    description: 'Recent websites, online stores and lead forms built by PixelXero for local and service businesses.',
+  },
+  '/work/up-estimating': {
+    title: 'Case Study: Up Estimating Website Design | PixelXero',
+    description: 'How PixelXero built a construction estimating site around the quote, with a clear form, fixed turnaround and plan upload.',
   },
   '/industries/roofing': {
     title: 'Roofing Website Design & Local SEO | PixelXero',
@@ -120,6 +140,10 @@ export default function App() {
   else if (path === '/services/website-design') page = <WebsiteDesignPage />
   else if (path === '/services/local-seo') page = <LocalSeoPage />
   else if (path === '/services/landing-pages') page = <LandingPagesPage />
+  else if (path === '/about') page = <AboutPage />
+  else if (path === '/pricing') page = <PricingPage />
+  else if (path === '/our-work') page = <OurWorkPage />
+  else if (path === '/work/up-estimating') page = <UpEstimatingPage />
   else if (path === '/industries/roofing') page = <RoofingPage />
   else if (path === '/industries/construction') page = <ConstructionPage />
   else if (path === '/industries/dentists') page = <DentistsPage />
