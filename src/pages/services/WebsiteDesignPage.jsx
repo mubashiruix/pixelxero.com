@@ -97,6 +97,22 @@ const auditCopy = {
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
+const heroIcons = {
+  chart: <path d="M3 21h18M6 17v-5M11 17V7M16 17v-8" />,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  tag: <><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z" /><circle cx="7.5" cy="7.5" r="1.5" /></>,
+  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+  calendar: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
+}
+
+function HeroIcon({ name, className = 'size-[18px]' }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {heroIcons[name]}
+    </svg>
+  )
+}
+
 function HeroAside() {
   const mocks = [
     { image: imgHeroTour, label: 'arviatours.com', className: 'left-[70px] top-0' },
@@ -104,23 +120,32 @@ function HeroAside() {
     { image: imgWebDesign, label: 'customfiltersdirect.com', className: 'left-[150px] top-[380px]' },
   ]
   const chips = [
-    { title: 'Mobile-first', text: 'Designed for the phone first', className: 'left-[-30px] top-[10px]' },
-    { title: 'Tap-to-call', text: 'On every screen', className: 'right-[-10px] top-[300px]' },
-    { title: 'Live in 4 weeks', text: 'Fixed price, in writing', className: 'left-[60px] bottom-[-10px]' },
+    { title: 'Mobile-first', text: 'Designed for the phone first', icon: 'check', tone: 'bg-[#22c55e]', className: 'left-[-30px] top-[10px]' },
+    { title: 'Tap-to-call', text: 'On every screen', icon: 'phone', tone: 'bg-[#2457ff]', className: 'right-[-10px] top-[300px]' },
+    { title: 'Live in 4 weeks', text: 'Fixed price, in writing', icon: 'calendar', tone: 'bg-[#f59e0b]', className: 'left-[60px] bottom-[-10px]' },
   ]
   return (
     <div className="relative hidden h-[560px] lg:block">
       {mocks.map((mock) => (
         <figure key={mock.label} className={`absolute w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)] ${mock.className}`}>
-          <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">{mock.label}</figcaption>
+          <div aria-hidden className="flex h-[30px] items-center gap-2 bg-[#eef1f7] px-3">
+            <span className="flex gap-1.5">
+              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
+              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
+              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
+            </span>
+            <span className="ml-2 flex h-[18px] flex-1 items-center rounded-full bg-white px-2.5 text-[10px] text-[#6b7690]">{mock.label}</span>
+          </div>
           <img src={mock.image} alt="" aria-hidden width="1200" height="750" loading="eager" decoding="async" className="block h-auto w-full" />
         </figure>
       ))}
       {chips.map((chip) => (
-        <div key={chip.title} data-hero="chip" className={`absolute flex items-center gap-2.5 rounded-[16px] bg-[#0a1846]/80 px-4 py-3 shadow-[0_24px_40px_0_rgba(0,0,0,0.6)] backdrop-blur-md ${chip.className}`}>
-          <span aria-hidden className="flex size-[26px] items-center justify-center rounded-[8px] bg-[#22c55e] text-[12px] font-bold text-white">✓</span>
+        <div key={chip.title} data-hero="chip" className={`absolute flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0c1a4a]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md ${chip.className}`}>
+          <span aria-hidden className={`flex size-[30px] shrink-0 items-center justify-center rounded-[9px] text-white ${chip.tone}`}>
+            {chip.icon === 'check' ? <span className="text-[13px] font-bold">✓</span> : <HeroIcon name={chip.icon} className="size-[16px]" />}
+          </span>
           <span className="flex flex-col">
-            <span className="text-[14px] font-semibold text-white">{chip.title}</span>
+            <span className="text-[13.5px] font-semibold text-white">{chip.title}</span>
             <span className="text-[11px] text-white/65">{chip.text}</span>
           </span>
         </div>
@@ -166,15 +191,17 @@ export default function WebsiteDesignPage() {
       >
         <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
           {[
-            ['From $599', 'One-time, fixed price.'],
-            ['Live in 4 weeks', 'About 2 hours of your time.'],
-            ['You own it', 'Site and domain, in your name.'],
-          ].map(([title, text]) => (
-            <li key={title} className="flex items-center gap-3 rounded-[16px] bg-white/[0.08] px-4 py-3">
-              <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold">✓</span>
+            ['chart', 'From $599', 'One-time, fixed price.'],
+            ['clock', 'Live in 4 weeks', 'About 2 hours of your time.'],
+            ['tag', 'You own it', 'Site and domain, in your name.'],
+          ].map(([icon, title, text]) => (
+            <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5">
+              <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
+                <HeroIcon name={icon} className="size-[20px]" />
+              </span>
               <span className="flex flex-col">
                 <span className="text-[15px] font-semibold">{title}</span>
-                <span className="text-[12.5px] text-white/65">{text}</span>
+                <span className="text-[12.5px] leading-[17px] text-white/60">{text}</span>
               </span>
             </li>
           ))}
