@@ -36,12 +36,12 @@ import imgStepGoLive from '../../assets/images/services/step-go-live.webp'
 
 // Pin positions are percentages of the 1312px stage (x) and pixels (y), from the Figma frame.
 const anatomy = [
-  { no: '01', side: 'right', top: 50, pin: [59.83, 72], title: 'Simple menu', text: 'Four or five links. No maze.' },
-  { no: '02', side: 'left', top: 97, pin: [23.09, 119], title: 'Proof near the top', text: 'A trust line where people look first.' },
-  { no: '03', side: 'left', top: 177, pin: [23.32, 199], title: 'A clear headline', text: 'Says what you do and who it is for.' },
-  { no: '04', side: 'right', top: 242, pin: [76.68, 265], title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
-  { no: '05', side: 'left', top: 356, pin: [24.54, 378], title: 'One main button', text: 'One clear next step, always easy to see.' },
-  { no: '06', side: 'right', top: 422, pin: [47.71, 444], title: 'Real photos', text: 'Your work and your team. Not stock.' },
+  { no: '01', side: 'right', top: 42, pin: [59.83, 72], title: 'Simple menu', text: 'Four or five links. No maze.' },
+  { no: '02', side: 'left', top: 80, pin: [23.09, 119], title: 'Proof near the top', text: 'A trust line where people look first.' },
+  { no: '03', side: 'left', top: 196, pin: [23.32, 199], title: 'A clear headline', text: 'Says what you do and who it is for.' },
+  { no: '04', side: 'right', top: 240, pin: [76.68, 265], title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
+  { no: '05', side: 'left', top: 362, pin: [24.54, 378], title: 'One main button', text: 'One clear next step, always easy to see.' },
+  { no: '06', side: 'right', top: 420, pin: [47.71, 444], title: 'Real photos', text: 'Your work and your team. Not stock.' },
 ]
 
 const logos = [
@@ -263,7 +263,7 @@ function AnatomyLabel({ item }) {
       className={`absolute flex w-[18.29%] min-w-[200px] flex-col ${right ? 'left-[81.71%] items-start text-left' : 'left-0 items-end text-right'}`}
       style={{ top: item.top }}
     >
-      <span className="inline-flex items-center rounded-full bg-[#2457ff]/10 px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#2457ff]">{item.no}</span>
+      <span className="inline-flex items-center rounded-full bg-[#2457ff]/12 px-3.5 py-1.5 font-mono text-[16px] font-bold text-[#1d4ed8]">{item.no}</span>
       <span className="pt-1.5 text-[20px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
       <span className="pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
     </div>
@@ -370,8 +370,9 @@ export default function WebsiteDesignPage() {
                 const d = `M ${x0} ${y0} C ${x0 + dx * 0.4} ${y0 + wave}, ${x0 + dx * 0.6} ${y1 - wave}, ${x1} ${y1}`
                 return (
                   <g key={item.no}>
-                    <path d={d} fill="none" stroke="url(#anat-line)" strokeOpacity="0.7" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-                    <path d={d} pathLength="1" fill="none" stroke="#2457ff" strokeWidth="3.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="anat-flow" />
+                    <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                    <path d={d} fill="none" stroke="#1d4ed8" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                    <path d={d} pathLength="1" fill="none" stroke="#06102e" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="anat-flow" />
                   </g>
                 )
               })}
