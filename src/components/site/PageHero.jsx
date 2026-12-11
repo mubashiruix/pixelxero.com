@@ -19,7 +19,7 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
           )}
           <h1 data-hero="title" className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[58px] lg:tracking-[-1.9px]">
             {title}
-            {accent && <span className="block bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">{accent}</span>}
+            {accent && <span className="block leading-[1.08] bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">{accent}</span>}
           </h1>
           {text && <p data-hero="copy" className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">{text}</p>}
           {(primary || secondary) && (

@@ -1,4 +1,3 @@
-
 import { useState, useRef } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
@@ -10,41 +9,85 @@ import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
-import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
-import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
+import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
+import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
+import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
+import imgLanding from '../../assets/images/services/svc-landing.webp'
 
-const anatomy = [
-  { title: 'Simple menu', text: 'Four or five links. No maze.' },
-  { title: 'Proof near the top', text: 'A trust line where people look first.' },
-  { title: 'A clear headline', text: 'Says what you do and who it is for.' },
-  { title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
-  { title: 'One main button', text: 'One clear next step, always easy to see.' },
-  { title: 'Real photos', text: 'Your work and your team. Not stock.' },
+const anatomyLeft = [
+  { no: '02', title: 'Proof near the top', text: 'A trust line where people look first.' },
+  { no: '03', title: 'A clear headline', text: 'Says what you do and who it is for.' },
+  { no: '05', title: 'One main button', text: 'One clear next step, always easy to see.' },
+]
+
+const anatomyRight = [
+  { no: '01', title: 'Simple menu', text: 'Four or five links. No maze.' },
+  { no: '04', title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
+  { no: '06', title: 'Real photos', text: 'Your work and your team. Not stock.' },
 ]
 
 const pageTypes = [
-  { title: 'Home', text: 'Tells visitors who you are and sends them to the right service.' },
-  { title: 'Service page', text: 'Ranks for one service and asks for the call.' },
-  { title: 'Location page', text: 'One real page for each town you serve.' },
-  { title: 'About', text: 'Shows the people behind the business.' },
-  { title: 'Reviews', text: 'Real customer reviews, placed where people decide.' },
-  { title: 'Contact', text: 'Makes it easy to call, text or send a request.' },
+  { title: 'Home', text: 'Tells visitors who you are and sends them to the right service.', tags: ['Headline', 'Services', 'Reviews'], tone: '#2457ff' },
+  { title: 'Service page', text: 'Ranks for one service and asks for the call.', tags: ['SEO', 'Price hints', 'Call button'], tone: '#22c55e' },
+  { title: 'Location page', text: 'One real page for each town you serve.', tags: ['Local SEO', 'Map', 'Reviews'], tone: '#0ea5e9' },
+  { title: 'About', text: 'Shows the people behind the business.', tags: ['Trust', 'Team', 'Story'], tone: '#64748b' },
+  { title: 'Contact', text: 'Makes it easy to call, text or send a request.', tags: ['Form', 'Phone', 'Hours'], tone: '#16a34a' },
 ]
 
-const underTheHood = [
+const compareBad = [
+  'A template shared with others',
+  'Low price, then add-ons',
+  'SEO is an extra cost',
+  'Locked to their platform',
+  'Changes take weeks',
+  'Unclear launch date',
+  'Slow on a phone',
+]
+
+const compareGood = [
+  'Designed for your business',
+  'From $599, fixed in writing',
+  'Local SEO built in from day one',
+  'You own the site and domain',
+  'Small edits done fast',
+  'Live in about 4 weeks',
+  'Phone-first, fast build',
+]
+
+const steps = [
+  { label: 'Day 1 to 2', chipTitle: 'Audit ready', chipText: '3 things to fix', title: 'Free check', text: 'We look at your website and Google listing, and tell you what to fix.', image: imgLocalSeo },
+  { label: 'Day 3', chipTitle: 'Quote', chipText: 'Website from $599 · signed', title: 'Fixed price', text: 'You get one price in writing. Nothing starts until you say yes.', image: imgHeroMembership },
+  { label: 'Weeks 1 to 3', chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', title: 'We build it', text: 'We design, write and build your site. You approve every page.', image: imgWebDesign },
+  { label: 'Week 4', chipTitle: 'Live', chipText: 'New call just now', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: imgLanding },
+]
+
+const hoodLeft = [
   { title: 'Fast loading', text: 'Light images, clean code. Pages open quickly on a phone.' },
   { title: 'Clean structure', text: 'One main heading per page and clear sections.' },
   { title: 'Schema markup', text: 'Tells Google who you are and where.' },
+]
+
+const hoodRight = [
   { title: 'Forms that reach you', text: 'Email and WhatsApp, at once.' },
   { title: 'Secure by default', text: 'HTTPS on every page.' },
   { title: 'Easy to update', text: 'Change hours, prices and photos yourself.' },
 ]
 
+const websiteFaqs = [
+  { question: 'How much does a website cost?', answer: 'Websites start at $599, one-time, with the domain and hosting free for the first year. You get one fixed price in writing before we start.' },
+  { question: 'How long does it take?', answer: 'Most websites go live in about 4 weeks. We need about 2 hours of your time in total.' },
+  { question: 'Do I own my website?', answer: 'Yes. The site and the domain are in your name, and you keep them even if you stop working with us.' },
+  { question: 'Do you use templates?', answer: 'No. Every site is designed for your business, your services and your towns. Nothing is copied from another business.' },
+  { question: 'Will my site show up on Google?', answer: 'Local SEO is built in from day one, with a page for every service and town you serve, so Google can match you to local searches.' },
+  { question: 'Can I edit the site myself?', answer: 'Yes. You can change hours, prices and photos yourself, and small edits are done fast if you would rather we handle them.' },
+  { question: 'Do I have to sign a long contract?', answer: 'No. You pay once for the website and you own it. The Growth Plan is optional and you can stop it at any time.' },
+]
+
 const auditCopy = {
   title: 'Let us look at your website. It is free.',
-  text: 'Tell us about your business and what you need first. We check your site and your Google listing, then show you what to fix.',
+  text: 'Tell us about your business. We check your website and Google listing, then show you what to fix.',
   checks: [
     'A list of what to fix on your site and Google listing',
     'How you compare with your top 3 competitors',
@@ -53,6 +96,48 @@ const auditCopy = {
 }
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
+
+function HeroAside() {
+  const mocks = [
+    { image: imgHeroTour, label: 'arviatours.com', className: 'left-[70px] top-0' },
+    { image: imgHeroMembership, label: 'ellamason.com', className: 'left-0 top-[190px]' },
+    { image: imgWebDesign, label: 'customfiltersdirect.com', className: 'left-[150px] top-[380px]' },
+  ]
+  const chips = [
+    { title: 'Mobile-first', text: 'Designed for the phone first', className: 'left-[-30px] top-[10px]' },
+    { title: 'Tap-to-call', text: 'On every screen', className: 'right-[-10px] top-[300px]' },
+    { title: 'Live in 4 weeks', text: 'Fixed price, in writing', className: 'left-[60px] bottom-[-10px]' },
+  ]
+  return (
+    <div className="relative hidden h-[560px] lg:block">
+      {mocks.map((mock) => (
+        <figure key={mock.label} className={`absolute w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)] ${mock.className}`}>
+          <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">{mock.label}</figcaption>
+          <img src={mock.image} alt="" aria-hidden width="1200" height="750" loading="eager" decoding="async" className="block h-auto w-full" />
+        </figure>
+      ))}
+      {chips.map((chip) => (
+        <div key={chip.title} data-hero="chip" className={`absolute flex items-center gap-2.5 rounded-[16px] bg-[#0a1846]/80 px-4 py-3 shadow-[0_24px_40px_0_rgba(0,0,0,0.6)] backdrop-blur-md ${chip.className}`}>
+          <span aria-hidden className="flex size-[26px] items-center justify-center rounded-[8px] bg-[#22c55e] text-[12px] font-bold text-white">✓</span>
+          <span className="flex flex-col">
+            <span className="text-[14px] font-semibold text-white">{chip.title}</span>
+            <span className="text-[11px] text-white/65">{chip.text}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function AnatomyCallout({ item, align }) {
+  return (
+    <li className={`flex flex-col ${align === 'right' ? 'items-start text-left' : 'items-end text-right'}`}>
+      <span className="font-mono text-[12px] font-bold text-[#2457ff]">{item.no}</span>
+      <span className="pt-1 text-[16px] font-bold text-[#0b1430]">{item.title}</span>
+      <span className="pt-1 max-w-[220px] text-[14px] leading-[21px] text-[#5a6378]">{item.text}</span>
+    </li>
+  )
+}
 
 export default function WebsiteDesignPage() {
   const pageRef = useRef(null)
@@ -69,24 +154,15 @@ export default function WebsiteDesignPage() {
           <>
             <a href="/services" className="hover:text-white">Services</a>
             <span aria-hidden>→</span>
-            <span className="font-semibold text-white">Website design</span>
+            <span className="font-semibold text-white">Website Design</span>
           </>
         }
-        title={
-          <>
-            Website design for local businesses that
-          </>
-        }
+        title="Website Design for Local Businesses That"
         accent="Turns Visitors Into Calls"
-        text="Custom design, clear pages and your own domain. We design and build fast, clear websites for local service businesses, and make them easy to update."
+        text="We design and build fast, clear websites for local service businesses. Every page has one job: get the visitor to call you or send a request."
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See our work', href: '/our-work' }}
-        aside={
-          <figure className="overflow-hidden rounded-[18px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
-            <figcaption className="flex h-[32px] items-center bg-[#edf1fa] px-3 text-[11px] text-[#6b7690]">arviatours.com</figcaption>
-            <img data-clip-reveal src={imgHeroTour} alt="Example website designed by PixelXero for a tour business" width="1200" height="750" loading="eager" decoding="async" className="aspect-[1200/750] w-full object-cover" />
-          </figure>
-        }
+        aside={<HeroAside />}
       >
         <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
           {[
@@ -94,31 +170,64 @@ export default function WebsiteDesignPage() {
             ['Live in 4 weeks', 'About 2 hours of your time.'],
             ['You own it', 'Site and domain, in your name.'],
           ].map(([title, text]) => (
-            <li key={title} className="flex flex-col rounded-[16px] bg-white/[0.08] px-4 py-3">
-              <span className="text-[15px] font-semibold">{title}</span>
-              <span className="text-[12.5px] text-white/65">{text}</span>
+            <li key={title} className="flex items-center gap-3 rounded-[16px] bg-white/[0.08] px-4 py-3">
+              <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold">✓</span>
+              <span className="flex flex-col">
+                <span className="text-[15px] font-semibold">{title}</span>
+                <span className="text-[12.5px] text-white/65">{text}</span>
+              </span>
             </li>
           ))}
         </ul>
       </PageHero>
 
+      <section data-page-reveal className="bg-white py-[56px]">
+        <Container>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-5 rounded-[20px] bg-white px-8 py-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_20px_40px_-30px_rgba(11,26,74,0.35)]">
+            <span className="text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Websites we have built</span>
+            {['Custom Filters Direct', 'Ella Mason', 'Palmer Estimating', 'Up Estimating'].map((name) => (
+              <span key={name} className="text-[16px] font-bold text-[#8a93a8]">{name}</span>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
-          <div className="flex flex-col items-start">
-            <Eyebrow>Websites we have built</Eyebrow>
-            <SectionTitle className="pt-4">
-              Anatomy of a website. <span className="text-[#2457ff]">Six things every page needs.</span>
+          <div className="flex flex-col items-center text-center">
+            <Eyebrow centered>Anatomy of a website</Eyebrow>
+            <SectionTitle className="pt-4 max-w-[820px]">
+              Six things every page needs to <span className="text-[#2457ff]">turn a visit into a call.</span>
             </SectionTitle>
             <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
-              This is how we build the top of every page. Each part has one job, and each one turns a visit into a call.
+              This is how we build the top of every page. Each part has a job.
             </p>
           </div>
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {anatomy.map((item, index) => (
-              <li key={item.title} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_20px_40px_-30px_rgba(11,26,74,0.35)]">
-                <span className="font-mono text-[14px] font-bold text-[#2457ff]">{String(index + 1).padStart(2, '0')}</span>
+          <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,640px)_1fr]">
+            <ul data-stagger className="hidden flex-col gap-14 lg:flex">
+              {anatomyLeft.map((item) => <AnatomyCallout key={item.no} item={item} align="left" />)}
+            </ul>
+            <figure data-clip-reveal className="overflow-hidden rounded-[18px] bg-white shadow-[0_30px_60px_-30px_rgba(11,26,74,0.45)] ring-1 ring-[rgba(11,26,74,0.08)]">
+              <figcaption className="flex h-[34px] items-center gap-2 bg-[#edf1fa] px-4 text-[11px] text-[#6b7690]">
+                <span aria-hidden className="flex gap-1.5">
+                  <span className="size-[9px] rounded-full bg-[#f87171]" />
+                  <span className="size-[9px] rounded-full bg-[#fbbf24]" />
+                  <span className="size-[9px] rounded-full bg-[#34d399]" />
+                </span>
+                yourbusiness.com
+              </figcaption>
+              <img src={imgWebDesign} alt="Example local business website built by PixelXero" width="1300" height="812" loading="lazy" decoding="async" className="aspect-[1300/812] w-full object-cover" />
+            </figure>
+            <ul data-stagger className="hidden flex-col gap-14 lg:flex">
+              {anatomyRight.map((item) => <AnatomyCallout key={item.no} item={item} align="right" />)}
+            </ul>
+          </div>
+          <ol data-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:hidden">
+            {[...anatomyRight, ...anatomyLeft].sort((a, b) => a.no.localeCompare(b.no)).map((item) => (
+              <li key={item.no} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
+                <span className="font-mono text-[14px] font-bold text-[#2457ff]">{item.no}</span>
                 <span className="flex flex-col">
-                  <span className="text-[18px] font-bold">{item.title}</span>
+                  <span className="text-[17px] font-bold">{item.title}</span>
                   <span className="pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
                 </span>
               </li>
@@ -127,49 +236,145 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Pages we design</Eyebrow>
-            <SectionTitle className="pt-4">
-              Every page has <span className="text-[#2457ff]">one clear job.</span>
-            </SectionTitle>
-            <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
-              A website is not one page. We plan each type of page so that every visitor knows what to do next.
+            <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
+              Every page has <span className="text-[#8fb0ff]">one clear job.</span>
+            </h2>
+            <p className="pt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">
+              A website is not one page. We plan each type of page around what the visitor wants next.
             </p>
           </div>
-          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {pageTypes.map((item) => (
-              <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
-                <p className="text-[19px] font-bold">{item.title}</p>
-                <p className="pt-2 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</p>
+              <li key={item.title} className="rounded-[22px] bg-white p-4 text-[#0b1430] shadow-[0_30px_60px_-35px_rgba(0,0,0,0.7)]">
+                <div aria-hidden className="flex flex-col gap-2 rounded-[14px] bg-[#f4f7ff] p-3">
+                  <span className="h-[10px] w-2/3 rounded-full" style={{ background: item.tone }} />
+                  <span className="h-[8px] w-full rounded-full bg-[#d7deef]" />
+                  <span className="h-[8px] w-5/6 rounded-full bg-[#d7deef]" />
+                  <span className="mt-1 h-[26px] w-1/2 rounded-[8px]" style={{ background: item.tone }} />
+                  <span className="h-[8px] w-full rounded-full bg-[#e4eaf7]" />
+                  <span className="h-[8px] w-3/4 rounded-full bg-[#e4eaf7]" />
+                </div>
+                <p className="pt-4 text-[18px] font-bold">{item.title}</p>
+                <p className="pt-1.5 text-[14px] leading-[21px] text-[#5a6378]">{item.text}</p>
+                <p className="flex flex-wrap gap-1.5 pt-3">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="rounded-full bg-[#eef3ff] px-2.5 py-1 text-[11px] font-semibold text-[#2457ff]">{tag}</span>
+                  ))}
+                </p>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <HowItWorks />
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+        <Container>
+          <div className="flex flex-col items-center text-center">
+            <Eyebrow centered>Compare your options</Eyebrow>
+            <SectionTitle className="pt-4 max-w-[860px]">
+              Builder, freelancer or big agency? <span className="text-[#2457ff]">Here is what you really get.</span>
+            </SectionTitle>
+          </div>
+          <div data-stagger className="mt-14 grid gap-6 lg:grid-cols-2">
+            <div className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#2a0f18,#14090f)] p-8 text-white shadow-[0_40px_60px_-44px_rgba(11,26,74,0.6)]">
+              <span aria-hidden className="absolute -top-1 left-1/2 grid size-[52px] -translate-x-1/2 place-items-center rounded-full bg-[#e11d48] text-[20px] font-bold shadow-[0_0_0_8px_#ffffff]">✕</span>
+              <h3 className="pt-8 text-center text-[26px] leading-[32px] font-semibold">With a builder, freelancer or typical agency</h3>
+              <p className="pt-2 text-center text-[15px] text-white/70">You’ll get this:</p>
+              <ul className="flex flex-wrap justify-center gap-2.5 pt-7">
+                {compareBad.map((item) => (
+                  <li key={item} className="rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-medium text-white/85 ring-1 ring-inset ring-white/10">{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#0b1f66,#07123a)] p-8 text-white shadow-[0_40px_60px_-44px_rgba(11,26,74,0.6)]">
+              <span aria-hidden className="absolute -top-1 left-1/2 grid size-[52px] -translate-x-1/2 place-items-center rounded-full bg-[#22c55e] text-[20px] font-bold shadow-[0_0_0_8px_#ffffff]">✓</span>
+              <h3 className="pt-8 text-center text-[26px] leading-[32px] font-semibold">With a PixelXero custom website</h3>
+              <p className="pt-2 text-center text-[15px] text-white/70">You’ll get this:</p>
+              <ul className="flex flex-wrap justify-center gap-2.5 pt-7">
+                {compareGood.map((item) => (
+                  <li key={item} className="flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-medium text-white/90 ring-1 ring-inset ring-white/10">
+                    <span aria-hidden className="text-[#4ade80]">✓</span>{item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>Under the hood</Eyebrow>
+            <Eyebrow centered>How it works</Eyebrow>
             <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-              Built right, <span className="text-[#8fb0ff]">not just built pretty.</span>
+              Four steps. <span className="text-[#8fb0ff]">You stay on the job.</span>
             </h2>
-            <p className="pt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">
-              The parts you cannot see matter just as much to Google and to your visitors.
-            </p>
           </div>
-          <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {underTheHood.map((item) => (
-              <li key={item.title} className="rounded-[20px] bg-white/[0.06] p-6 ring-1 ring-inset ring-white/10">
-                <p className="text-[18px] font-semibold">{item.title}</p>
-                <p className="pt-2 text-[15px] leading-[23px] text-white/70">{item.text}</p>
+          <ol data-stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <li key={step.title} className="relative overflow-hidden rounded-[26px] bg-[#0b1a4a] shadow-[0_40px_60px_-44px_rgba(0,0,0,0.8)] ring-1 ring-inset ring-white/10">
+                <div className="relative h-[210px] overflow-hidden">
+                  <img data-parallax src={step.image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.6px] text-[#0b1430] uppercase">{step.label}</span>
+                  <span className="absolute right-4 bottom-4 left-4 rounded-[14px] bg-white/92 px-3.5 py-2.5 text-[#0b1430] backdrop-blur">
+                    <span className="block text-[10px] font-bold tracking-[0.8px] text-[#2457ff] uppercase">{step.chipTitle}</span>
+                    <span className="block text-[13px] font-semibold">{step.chipText}</span>
+                  </span>
+                </div>
+                <div className="p-6">
+                  <span aria-hidden className="flex size-[34px] items-center justify-center rounded-full bg-[#2457ff] text-[15px] font-bold">{index + 1}</span>
+                  <h3 className="pt-4 text-[22px] font-bold">{step.title}</h3>
+                  <p className="pt-2 text-[15px] leading-[23px] text-white/72">{step.text}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
+          <p className="pt-9 text-center">
+            <span className="inline-flex rounded-full bg-white/[0.08] px-5 py-2.5 text-[14px] font-semibold ring-1 ring-inset ring-white/10">About 2 hours of your time in total</span>
+          </p>
+        </Container>
+      </section>
+
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+        <Container>
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,520px)_1fr]">
+            <ul data-stagger className="flex flex-col gap-10">
+              {hoodLeft.map((item) => (
+                <li key={item.title} className="flex items-start gap-4 lg:flex-row-reverse lg:text-right">
+                  <span aria-hidden className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#2457ff] shadow-[0_16px_30px_-18px_rgba(11,26,74,0.5)]">✓</span>
+                  <span>
+                    <span className="block text-[18px] font-bold">{item.title}</span>
+                    <span className="block pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col items-center text-center">
+              <Eyebrow centered>Under the hood</Eyebrow>
+              <SectionTitle className="pt-4">
+                Built right, <span className="text-[#2457ff]">not just built pretty.</span>
+              </SectionTitle>
+              <p className="pt-4 max-w-[460px] text-[17px] leading-[27px] text-[#5a6378]">
+                The parts you cannot see matter just as much to Google, and to the person tapping your number.
+              </p>
+            </div>
+            <ul data-stagger className="flex flex-col gap-10">
+              {hoodRight.map((item) => (
+                <li key={item.title} className="flex items-start gap-4">
+                  <span aria-hidden className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#2457ff] shadow-[0_16px_30px_-18px_rgba(11,26,74,0.5)]">✓</span>
+                  <span>
+                    <span className="block text-[18px] font-bold">{item.title}</span>
+                    <span className="block pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
@@ -177,7 +382,7 @@ export default function WebsiteDesignPage() {
       <Reviews />
       <Pricing />
       <div id="faq">
-        <Faq items={serviceFaqs} />
+        <Faq items={websiteFaqs} />
       </div>
       <div id="free-audit">
         <AuditCta lead={lead} updateLead={updateLead} copy={auditCopy} />
