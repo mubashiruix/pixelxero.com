@@ -326,8 +326,7 @@ function CareCard() {
 
 function HowTheyWork() {
   return (
-    <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
-      <div aria-hidden className="pointer-events-none absolute left-[144px] top-0 size-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),rgba(36,87,255,0))]" />
+    <section data-page-reveal className="relative overflow-hidden py-[80px] text-white lg:py-[96px]" style={{ background: 'radial-gradient(ellipse 70% 80% at 0% 0%, rgba(36,87,255,0.55), rgba(36,87,255,0) 70%), linear-gradient(160deg, #06102e 35%, #0a2a4a 100%)' }}>
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>How they work together</Eyebrow>
@@ -395,7 +394,7 @@ function StepVisual({ index }) {
           </span>
         </div>
         <div className="flex items-center gap-2.5 rounded-[14px] bg-white px-3.5 py-3 text-[#0b1430]">
-          <span className="flex size-[32px] items-center justify-center rounded-[10px] bg-[#2457ff] text-white">✉</span>
+          <span className="flex size-[32px] items-center justify-center rounded-[10px] bg-[#2457ff] text-white"><svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M4 11.5a7.5 7.5 0 1 1 3.4 6.3L4 19l1.3-3.9A7.4 7.4 0 0 1 4 11.5z" /></svg></span>
           <span className="flex flex-col">
             <span className="text-[10.5px] font-semibold tracking-[0.4px] text-[#6b7690] uppercase">New request</span>
             <span className="text-[14px] font-bold">Sent to your WhatsApp</span>
