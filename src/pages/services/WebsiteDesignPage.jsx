@@ -305,6 +305,7 @@ export default function WebsiteDesignPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See our work', href: '/our-work' }}
         aside={<HeroAside />}
+        leftClassName="lg:h-[650px] lg:justify-center"
       >
         <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
           {[

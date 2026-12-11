@@ -6,12 +6,12 @@ import Container from '../ui/Container.jsx'
  * Hero used by the service, About, Pricing and work pages. Same dark panel and
  * type scale as the home hero. `aside` is the page's own visual (mockup or card).
  */
-export default function PageHero({ eyebrow, title, accent, text, primary, secondary, aside, children }) {
+export default function PageHero({ eyebrow, title, accent, text, primary, secondary, aside, leftClassName = '', children }) {
   return (
     <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[120px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[190px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
       <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
-        <div className="flex min-w-0 flex-col items-start">
+        <div className={`flex min-w-0 flex-col items-start ${leftClassName}`}>
           {eyebrow && (
             <nav data-hero="crumb" aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-medium text-white/75">
               {eyebrow}
