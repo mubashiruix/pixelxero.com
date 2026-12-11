@@ -42,7 +42,7 @@ export default function IndustryGrid() {
                 href={item.href}
                 className="group relative flex aspect-[4/3] overflow-hidden rounded-[22px] bg-[#0b1a4a] sm:aspect-[286/210] sm:rounded-[24px]"
               >
-                <img src={item.image} alt={`${item.name} business at work, example of an industry we build websites for`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                <img src={item.image} alt={`${item.name} business at work, example of an industry we build websites for`} loading="lazy" decoding="async" className="absolute inset-0 size-full origin-center object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.12]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[#06102e]/30 to-transparent" />
                 <span data-fun="arrow" aria-hidden className="absolute top-3 right-3 flex size-[34px] items-center justify-center rounded-[19px] bg-white/20 backdrop-blur-md transition group-hover:bg-white/35 sm:top-4 sm:right-4"><img src={iconArrow} alt="" className="size-[14px]" /></span>
                 <div className="relative mt-auto flex w-full flex-col p-4 sm:p-5">
