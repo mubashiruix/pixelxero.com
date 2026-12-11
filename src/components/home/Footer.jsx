@@ -9,9 +9,9 @@ import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
 const services = [
-  { label: 'Website design', href: '/services' },
-  { label: 'Local SEO & AI search', href: '/services' },
-  { label: 'Landing pages & CRO', href: '/services' },
+  { label: 'Website design', href: '/services/website-design' },
+  { label: 'Local SEO & AI search', href: '/services/local-seo' },
+  { label: 'Landing pages & CRO', href: '/services/landing-pages' },
   { label: 'Website care & hosting', href: '/services' },
 ]
 const industries = [

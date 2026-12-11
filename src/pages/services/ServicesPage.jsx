@@ -8,20 +8,14 @@ import AuditCta from '../../components/home/AuditCta.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
+import IndustryGrid from '../../components/site/IndustryGrid.jsx'
+import { serviceFaqs as faqs } from '../../components/site/serviceFaqs.js'
 import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
 import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
 import imgLanding from '../../assets/images/services/svc-landing.webp'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
 import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
 import imgHeroStore from '../../assets/images/services/svc-web-design.webp'
-import imgRoofing from '../../assets/images/industries/roofing/hero.webp'
-import imgPlumbing from '../../assets/images/industries/plumbing/hero.webp'
-import imgDentists from '../../assets/images/industries/dentists/hero.webp'
-import imgHvac from '../../assets/images/industries/hvac-heating/hero.webp'
-import imgLaw from '../../assets/images/industries/law-firm/hero.webp'
-import imgRemodelers from '../../assets/images/industries/remodelers/hero.webp'
-import imgConstruction from '../../assets/images/industries/construction/hero.webp'
-import imgRealEstate from '../../assets/images/industries/real-estate/pro-sale.webp'
 
 const heroStats = [
   { title: 'From $599', text: 'One-time, fixed price.' },
@@ -42,16 +36,6 @@ const steps = [
   { no: '04', title: 'We keep it growing', text: 'Care, reports and fixes, month after month.' },
 ]
 
-const industries = [
-  { name: 'Roofing', text: 'Repairs, storms, replacements', image: imgRoofing, href: '/industries/roofing' },
-  { name: 'Plumbing', text: 'Emergency and routine calls', image: imgPlumbing, href: '/industries/plumbing' },
-  { name: 'Dentists', text: 'New patient bookings', image: imgDentists, href: '/industries/dentists' },
-  { name: 'HVAC', text: 'Heating and cooling jobs', image: imgHvac, href: '/industries/hvac-heating' },
-  { name: 'Law firms', text: 'Consult requests', image: imgLaw, href: '/industries/law-firm' },
-  { name: 'Remodelers', text: 'Estimate requests', image: imgRemodelers, href: '/industries/remodelers' },
-  { name: 'Construction', text: 'Bids and projects', image: imgConstruction, href: '/industries/construction' },
-  { name: 'Real estate', text: 'Buyers and sellers', image: imgRealEstate, href: '/industries/real-estate' },
-]
 
 const withoutUs = [
   'A designer who ignores SEO',
@@ -73,32 +57,6 @@ const withUs = [
   'We do the managing',
 ]
 
-const faqs = [
-  {
-    question: 'Which service do I need first?',
-    answer: 'Most local businesses start with the website, because it is the base for everything else. If you already have a good site, we start with local SEO.',
-  },
-  {
-    question: 'Can I buy only one service?',
-    answer: 'Yes. Many clients start with the website only. You can add local SEO or landing pages later, when you are ready.',
-  },
-  {
-    question: 'How much does it cost?',
-    answer: 'A website starts at $599, paid once. The Growth Plan is $199 a month and is optional.',
-  },
-  {
-    question: 'Do you work in my industry?',
-    answer: 'We build websites for local service businesses such as roofers, plumbers, dentists and law firms. Tell us your trade and we will show you examples.',
-  },
-  {
-    question: 'Who will I talk to?',
-    answer: 'You talk to the team that builds your site. Mubashir reads every request personally.',
-  },
-  {
-    question: 'Do I have to sign a long contract?',
-    answer: 'No. You pay once for the website and you own it. If you add the Growth Plan, you can stop it at any time.',
-  },
-]
 
 const auditCopy = {
   title: 'Let us look at your website. It is free.',
@@ -419,39 +377,6 @@ function StepVisual({ index }) {
         />
       ))}
     </div>
-  )
-}
-
-function IndustryGrid() {
-  return (
-    <section id="industries" className="bg-[#06102e] pb-[80px] text-white lg:pb-[96px]">
-      <Container>
-        <div className="flex flex-col items-center text-center">
-          <Eyebrow centered>By industry</Eyebrow>
-          <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-            Websites for your <span className="text-[#8fb0ff]">trade.</span>
-          </h2>
-        </div>
-
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {industries.map((item) => (
-            <li key={item.name}>
-              <a
-                href={item.href}
-                className="group relative flex aspect-[4/3] overflow-hidden rounded-[22px] bg-[#0b1a4a] sm:aspect-[286/210] sm:rounded-[24px]"
-              >
-                <img src={item.image} alt={`${item.name} business at work, example of an industry we build websites for`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[#06102e]/30 to-transparent" />
-                <div className="relative mt-auto flex w-full flex-col p-4 sm:p-5">
-                  <p className="text-[17px] font-semibold sm:text-[22px]">{item.name}</p>
-                  <p className="text-[12.5px] text-white/75 sm:text-[13.5px]">{item.text}</p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
   )
 }
 
