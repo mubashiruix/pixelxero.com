@@ -263,7 +263,7 @@ function AnatomyLabel({ item }) {
       className={`absolute flex w-[18.29%] min-w-[200px] flex-col ${right ? 'left-[81.71%] items-start text-left' : 'left-0 items-end text-right'}`}
       style={{ top: item.top }}
     >
-      <span className="font-mono text-[13px] font-bold text-[#2457ff]">{item.no}</span>
+      <span className="inline-flex items-center rounded-full bg-[#2457ff]/10 px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#2457ff]">{item.no}</span>
       <span className="pt-1.5 text-[20px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
       <span className="pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
     </div>
@@ -351,18 +351,40 @@ export default function WebsiteDesignPage() {
               <img src={imgAnatomy} alt="Example local service business website built by PixelXero, with the six parts marked" width="1300" height="805" loading="lazy" decoding="async" className="block h-[470px] w-full object-cover object-top" />
             </figure>
 
+            {/* Curved connectors from each label to its pin; a bright segment flows along each one. */}
+            <svg aria-hidden viewBox="0 0 100 540" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
+              <defs>
+                <linearGradient id="anat-line" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stopColor="#2457ff" />
+                  <stop offset="1" stopColor="#25c4ff" />
+                </linearGradient>
+              </defs>
+              {anatomy.map((item, index) => {
+                const [x1, y1] = item.pin
+                const x0 = item.side === 'right' ? 80.03 : 19.97
+                const y0 = item.top + 34
+                const dx = x1 - x0
+                const wave = index % 2 ? 26 : -26
+                const d = `M ${x0} ${y0} C ${x0 + dx * 0.4} ${y0 + wave}, ${x0 + dx * 0.6} ${y1 - wave}, ${x1} ${y1}`
+                return (
+                  <g key={item.no}>
+                    <path d={d} fill="none" stroke="url(#anat-line)" strokeOpacity="0.7" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                    <path d={d} pathLength="1" fill="none" stroke="#2457ff" strokeWidth="3.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="anat-flow" />
+                  </g>
+                )
+              })}
+            </svg>
+
             {anatomy.map((item) => {
               const [x, y] = item.pin
-              const lineLeft = item.side === 'right' ? x : 19.97
-              const lineWidth = item.side === 'right' ? 80.03 - x : x - 19.97
               return (
-                <div key={item.no}>
-                  <span aria-hidden className="absolute h-px bg-[#2457ff]/55" style={{ left: `${lineLeft}%`, width: `${lineWidth}%`, top: y }} />
-                  <span data-fun="pop" aria-hidden className="absolute size-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff]" style={{ left: `${x}%`, top: y }} />
-                  <AnatomyLabel item={item} />
-                </div>
+                <span key={item.no} data-fun="pop" aria-hidden className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: y }}>
+                  <span className="anat-ring absolute inset-0 rounded-full bg-[#2457ff]/40" />
+                  <span className="relative block size-[14px] rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff,0_0_18px_rgba(36,87,255,0.6)]" />
+                </span>
               )
             })}
+            {anatomy.map((item) => <AnatomyLabel key={`label-${item.no}`} item={item} />)}
           </div>
 
           {/* Tablet and phone: list of the six parts */}
