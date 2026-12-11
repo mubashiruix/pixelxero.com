@@ -12,6 +12,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from './motion.js'
  * - [data-fun="bob"]: chips gently float.
  * - [data-float]: mockups drift up and down.
  * - [data-fun="arrow"]: arrows spin in.
+ * - [data-fun="float"]: icon tiles float; [data-fun="arch"] arches drift; [data-fun="glow"] glows breathe.
  * Reduced motion is respected.
  */
 export default function useFunMotion(rootRef) {
@@ -50,6 +51,13 @@ export default function useFunMotion(rootRef) {
       gsap.to(all('[data-hero="chip"]'), { y: -8, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.4, delay: 2.6 })
       gsap.to(all('[data-float]'), { y: (i) => (i % 2 ? -10 : 10), duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.6 })
       gsap.to(all('[data-fun="bob"]'), { y: -5, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.35, delay: 1 })
+
+      // Under the hood: arches drift, icon tiles float, and the glow behind the heading breathes.
+      all('[data-fun="arch"]').forEach((arch, index) =>
+        gsap.to(arch, { yPercent: 3, duration: 5 + index, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5 }),
+      )
+      gsap.to(all('[data-fun="float"]'), { y: -7, rotate: 2, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: 0.25, from: 'random' }, delay: 1.8 })
+      gsap.fromTo(all('[data-fun="glow"]'), { scale: 0.92, opacity: 0.6 }, { scale: 1.1, opacity: 1, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 })
 
       ScrollTrigger.refresh()
     }, rootRef)

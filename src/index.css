@@ -256,3 +256,24 @@
     animation: none;
   }
 }
+
+/* Under the hood: the accent words shimmer. */
+.text-shimmer {
+  background: linear-gradient(90deg, #2457ff 0%, #25c4ff 50%, #2457ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 4s linear infinite;
+}
+
+@keyframes text-shimmer {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+  }
+}
