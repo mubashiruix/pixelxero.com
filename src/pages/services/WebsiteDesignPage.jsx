@@ -10,6 +10,7 @@ import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
+import CompareSection from '../../components/site/CompareCards.jsx'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
 import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
 import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
@@ -403,40 +404,15 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>Compare your options</Eyebrow>
-            <SectionTitle className="pt-4 max-w-[860px]">
-              Builder, freelancer or big agency? <span className="text-[#2457ff]">Here is what you really get.</span>
-            </SectionTitle>
-          </div>
-          <div data-stagger className="mt-14 grid gap-6 lg:grid-cols-2">
-            <div className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#2a0f18,#14090f)] p-8 text-white shadow-[0_40px_60px_-44px_rgba(11,26,74,0.6)]">
-              <span aria-hidden className="absolute -top-1 left-1/2 grid size-[52px] -translate-x-1/2 place-items-center rounded-full bg-[#e11d48] text-[20px] font-bold shadow-[0_0_0_8px_#ffffff]">✕</span>
-              <h3 className="pt-8 text-center text-[26px] leading-[32px] font-semibold">With a builder, freelancer or typical agency</h3>
-              <p className="pt-2 text-center text-[15px] text-white/70">You’ll get this:</p>
-              <ul className="flex flex-wrap justify-center gap-2.5 pt-7">
-                {compareBad.map((item) => (
-                  <li key={item} className="rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-medium text-white/85 ring-1 ring-inset ring-white/10">{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(180deg,#0b1f66,#07123a)] p-8 text-white shadow-[0_40px_60px_-44px_rgba(11,26,74,0.6)]">
-              <span aria-hidden className="absolute -top-1 left-1/2 grid size-[52px] -translate-x-1/2 place-items-center rounded-full bg-[#22c55e] text-[20px] font-bold shadow-[0_0_0_8px_#ffffff]">✓</span>
-              <h3 className="pt-8 text-center text-[26px] leading-[32px] font-semibold">With a PixelXero custom website</h3>
-              <p className="pt-2 text-center text-[15px] text-white/70">You’ll get this:</p>
-              <ul className="flex flex-wrap justify-center gap-2.5 pt-7">
-                {compareGood.map((item) => (
-                  <li key={item} className="flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-medium text-white/90 ring-1 ring-inset ring-white/10">
-                    <span aria-hidden className="text-[#4ade80]">✓</span>{item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CompareSection
+        heading={<>Builder, freelancer or big agency? <span className="text-[#2457ff]">Here is what you really get.</span></>}
+        badTitle="With a builder, freelancer"
+        badBold="or typical agency"
+        goodTitle="With a PixelXero"
+        goodBold="custom website"
+        bad={compareBad}
+        good={compareGood}
+      />
 
       <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container>
