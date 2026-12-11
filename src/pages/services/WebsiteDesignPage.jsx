@@ -21,6 +21,12 @@ import logoEllaMason from '../../assets/images/services/logo-ella-mason.webp'
 import logoPack from '../../assets/images/services/logo-pack-packaging.webp'
 import logoPalmer from '../../assets/images/services/logo-palmer.webp'
 import logoEstimating from '../../assets/images/services/logo-estimating.webp'
+import iconClock from '../../assets/images/services/icon-clock.svg'
+import iconWrench from '../../assets/images/services/icon-wrench.svg'
+import iconPin from '../../assets/images/services/icon-pin.svg'
+import iconMail from '../../assets/images/services/icon-mail.svg'
+import iconCheck from '../../assets/images/services/icon-check.svg'
+import iconCalendar from '../../assets/images/services/icon-calendar.svg'
 import imgStepFreeCheck from '../../assets/images/services/step-free-check.webp'
 import imgStepFixedPrice from '../../assets/images/services/step-fixed-price.webp'
 import imgStepBuild from '../../assets/images/services/step-build.webp'
@@ -157,15 +163,15 @@ const steps = [
 ]
 
 const hoodLeft = [
-  { title: 'Fast loading', text: 'Light images, clean code. Pages open quickly on a phone.' },
-  { title: 'Clean structure', text: 'One main heading per page and clear sections.' },
-  { title: 'Schema markup', text: 'Tells Google who you are and where.' },
+  { title: 'Fast loading', text: 'Light images, clean code. Pages open quickly on a phone.', icon: iconClock, tilt: '-rotate-7' },
+  { title: 'Clean structure', text: 'One main heading per page and clear sections.', icon: iconWrench, tilt: '-rotate-7' },
+  { title: 'Schema markup', text: 'Tells Google who you are and where.', icon: iconPin, tilt: '-rotate-7' },
 ]
 
 const hoodRight = [
-  { title: 'Forms that reach you', text: 'Email and WhatsApp, at once.' },
-  { title: 'Secure by default', text: 'HTTPS on every page.' },
-  { title: 'Easy to update', text: 'Change hours, prices and photos yourself.' },
+  { title: 'Forms that reach you', text: 'Email and WhatsApp, at once.', icon: iconMail, tilt: 'rotate-7' },
+  { title: 'Secure by default', text: 'HTTPS on every page.', icon: iconCheck, tilt: 'rotate-7', indent: true },
+  { title: 'Easy to update', text: 'Change hours, prices and photos yourself.', icon: iconCalendar, tilt: 'rotate-7' },
 ]
 
 const websiteFaqs = [
@@ -258,6 +264,14 @@ function AnatomyLabel({ item }) {
       <span className="pt-1.5 text-[20px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
       <span className="pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
     </div>
+  )
+}
+
+function HoodTile({ icon, tilt }) {
+  return (
+    <span aria-hidden className={`flex size-[76px] shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br from-white to-[#dce8fa] shadow-[0_0_0_1px_rgba(36,87,255,0.14),0_10px_24px_-14px_rgba(36,87,255,0.35)] ${tilt}`}>
+      <img src={icon} alt="" className="size-[22px]" />
+    </span>
   )
 }
 
@@ -486,36 +500,38 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,520px)_1fr]">
-            <ul data-stagger className="flex flex-col gap-10">
+<section data-page-reveal className="relative overflow-hidden bg-[#f4f6fb] py-[80px] lg:py-[96px]">
+        <div aria-hidden className="absolute top-0 left-0 hidden h-[760px] w-[29.2%] rounded-tr-[360px] bg-gradient-to-b from-[#cfe0f8] to-[#cfe0f8]/0 lg:block" />
+        <div aria-hidden className="absolute top-0 right-0 hidden h-[760px] w-[29.2%] rounded-tl-[360px] bg-gradient-to-b from-[#cfe0f8] to-[#cfe0f8]/0 lg:block" />
+        <Container className="relative">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,336px)_minmax(0,560px)_minmax(0,336px)] lg:gap-10">
+            <ul data-stagger className="flex flex-col gap-10 lg:gap-[46px]">
               {hoodLeft.map((item) => (
-                <li key={item.title} className="flex items-start gap-4 lg:flex-row-reverse lg:text-right">
-                  <span aria-hidden className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#2457ff] shadow-[0_16px_30px_-18px_rgba(11,26,74,0.5)]">✓</span>
-                  <span>
-                    <span className="block text-[18px] font-bold">{item.title}</span>
-                    <span className="block pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
+                <li key={item.title} className="flex items-center justify-end gap-[18px] text-right">
+                  <span className="max-w-[230px]">
+                    <span className="block text-[19px] font-bold tracking-[-0.19px] text-[#0b1430]">{item.title}</span>
+                    <span className="block pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
                   </span>
+                  <HoodTile icon={item.icon} tilt={item.tilt} />
                 </li>
               ))}
             </ul>
             <div className="flex flex-col items-center text-center">
               <Eyebrow centered>Under the hood</Eyebrow>
-              <SectionTitle className="pt-4">
+              <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0b1430] sm:text-[46px] sm:leading-[50px]">
                 Built right, <span className="text-[#2457ff]">not just built pretty.</span>
-              </SectionTitle>
-              <p className="pt-4 max-w-[460px] text-[17px] leading-[27px] text-[#5a6378]">
+              </h2>
+              <p className="pt-4 max-w-[460px] text-[18px] leading-[28.8px] text-[#5a6378]">
                 The parts you cannot see matter just as much to Google, and to the person tapping your number.
               </p>
             </div>
-            <ul data-stagger className="flex flex-col gap-10">
+            <ul data-stagger className="flex flex-col gap-10 lg:gap-[46px]">
               {hoodRight.map((item) => (
-                <li key={item.title} className="flex items-start gap-4">
-                  <span aria-hidden className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#2457ff] shadow-[0_16px_30px_-18px_rgba(11,26,74,0.5)]">✓</span>
-                  <span>
-                    <span className="block text-[18px] font-bold">{item.title}</span>
-                    <span className="block pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
+                <li key={item.title} className={`flex items-center gap-[18px] ${item.indent ? 'lg:pl-12' : ''}`}>
+                  <HoodTile icon={item.icon} tilt={item.tilt} />
+                  <span className="max-w-[230px]">
+                    <span className="block text-[19px] font-bold tracking-[-0.19px] text-[#0b1430]">{item.title}</span>
+                    <span className="block pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
                   </span>
                 </li>
               ))}
