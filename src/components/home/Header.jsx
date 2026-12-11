@@ -8,10 +8,16 @@ import { industryMenu } from '../../lib/industries.js'
 // The mega menu has three columns; split the industries evenly across them.
 const perColumn = Math.ceil(industryMenu.length / 3)
 
+const serviceMenu = [
+  { label: 'Website design', href: '/services/website-design' },
+  { label: 'Local SEO & AI search', href: '/services/local-seo' },
+  { label: 'Landing pages & CRO', href: '/services/landing-pages' },
+]
+
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services', chevron: true },
-  { label: 'Industries', href: '/#industries', chevron: true, dropdown: true },
+  { label: 'Services', href: '/services', chevron: true, menu: 'services' },
+  { label: 'Industries', href: '/#industries', chevron: true, menu: 'industries' },
   { label: 'Work', href: '/our-work' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Team', href: '/about', chevron: true },
@@ -23,6 +29,7 @@ const navLinks = [
 function getActiveLabel(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path.startsWith('/industries/')) return 'Industries'
+  if (path.startsWith('/services')) return 'Services'
   if (path === '/contact') return 'Contact'
   return 'Home'
 }
@@ -31,18 +38,21 @@ const activeClass = 'bg-[rgba(255,255,255,0.1)] text-white'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [industriesOpen, setIndustriesOpen] = useState(false)
-  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState(null)
+  const [mobileOpenMenu, setMobileOpenMenu] = useState(null)
   const industriesRef = useRef(null)
+  const servicesRef = useRef(null)
+  const menuRefs = { industries: industriesRef, services: servicesRef }
   const activeLabel = getActiveLabel(window.location.pathname)
 
   useEffect(() => {
-    if (!industriesOpen) return undefined
+    if (!openMenu) return undefined
     const onPointerDown = (event) => {
-      if (industriesRef.current && !industriesRef.current.contains(event.target)) setIndustriesOpen(false)
+      const ref = openMenu === 'services' ? servicesRef : industriesRef
+      if (ref.current && !ref.current.contains(event.target)) setOpenMenu(null)
     }
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setIndustriesOpen(false)
+      if (event.key === 'Escape') setOpenMenu(null)
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -50,7 +60,7 @@ export default function Header() {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [industriesOpen])
+  }, [openMenu])
 
   return (
     <header
@@ -67,17 +77,17 @@ export default function Header() {
             {navLinks.map((link) => (
               <li
                 key={link.label}
-                ref={link.dropdown ? industriesRef : undefined}
-                className={link.dropdown ? undefined : 'relative'}
+                ref={link.menu ? menuRefs[link.menu] : undefined}
+                className={link.menu ? undefined : 'relative'}
               >
                 <a
                   href={link.href}
-                  onClick={link.dropdown ? (event) => {
+                  onClick={link.menu ? (event) => {
                     event.preventDefault()
-                    setIndustriesOpen((open) => !open)
+                    setOpenMenu((current) => (current === link.menu ? null : link.menu))
                   } : undefined}
-                  aria-haspopup={link.dropdown ? 'true' : undefined}
-                  aria-expanded={link.dropdown ? industriesOpen : undefined}
+                  aria-haspopup={link.menu ? 'true' : undefined}
+                  aria-expanded={link.menu ? openMenu === link.menu : undefined}
                   aria-current={link.label === activeLabel ? 'page' : undefined}
                   className={`group relative flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
                     link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.78)]'
@@ -90,7 +100,29 @@ export default function Header() {
                     className="absolute right-[14px] bottom-[6px] left-[14px] h-[2px] origin-left scale-x-0 rounded-full bg-[#8fb0ff] transition duration-300 ease-out group-hover:scale-x-100"
                   />
                 </a>
-                {link.dropdown && industriesOpen && (
+                {link.menu === 'services' && openMenu === 'services' && (
+                  <div className="absolute left-0 top-full w-[340px] pt-3">
+                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] p-2 shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                      <ul className="flex flex-col gap-[2px]">
+                        {serviceMenu.map((item) => (
+                          <li key={item.label}>
+                            <a
+                              href={item.href}
+                              className="group flex h-[44px] items-center justify-between rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                            >
+                              {item.label}
+                              <span aria-hidden className="text-[#8fb0ff] opacity-0 transition duration-200 group-hover:opacity-100">→</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <a href="/services" className="mt-1 flex h-[44px] items-center rounded-[12px] bg-[#2456ff] px-[14px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]">
+                        View all services
+                      </a>
+                    </div>
+                  </div>
+                )}
+                {link.menu === 'industries' && openMenu === 'industries' && (
                   <div className="absolute inset-x-0 top-full pt-3">
                     <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
                       <div className="grid grid-cols-3 gap-x-10 px-8 pt-7 pb-6">
@@ -151,25 +183,25 @@ export default function Header() {
               className="absolute top-full right-0 left-0 z-20 mt-2 flex max-h-[80vh] flex-col gap-1 overflow-y-auto rounded-[20px] bg-[#0b1a4a] p-3 shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.5)] xl:hidden"
             >
               {navLinks.map((link) =>
-                link.dropdown ? (
+                link.menu ? (
                   <li key={link.label}>
                     <button
                       type="button"
-                      onClick={() => setMobileIndustriesOpen((open) => !open)}
-                      aria-expanded={mobileIndustriesOpen}
+                      onClick={() => setMobileOpenMenu((current) => (current === link.menu ? null : link.menu))}
+                      aria-expanded={mobileOpenMenu === link.menu}
                       aria-current={link.label === activeLabel ? 'page' : undefined}
                       className={`flex h-[48px] w-full items-center justify-between rounded-[12px] px-[14px] text-left text-[16px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
                         link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.86)]'
                       }`}
                     >
                       {link.label}
-                      <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileIndustriesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileOpenMenu === link.menu ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M6 9l6 6 6-6" />
                       </svg>
                     </button>
-                    {mobileIndustriesOpen && (
+                    {mobileOpenMenu === link.menu && (
                       <ul className="flex flex-col pl-4">
-                        {industryMenu.map((item) => (
+                        {(link.menu === 'services' ? [...serviceMenu, { label: 'View all services', href: '/services' }] : industryMenu).map((item) => (
                           <li key={item.label}>
                             <a
                               href={item.href}
