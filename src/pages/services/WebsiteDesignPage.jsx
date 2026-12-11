@@ -13,19 +13,33 @@ import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
 import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
 import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
+import imgAnatomy from '../../assets/images/services/svc-anatomy.webp'
+import logoArvia from '../../assets/images/services/logo-arvia.webp'
+import logoCustomFilters from '../../assets/images/services/logo-custom-filters.webp'
+import logoEllaMason from '../../assets/images/services/logo-ella-mason.webp'
+import logoPack from '../../assets/images/services/logo-pack-packaging.webp'
+import logoPalmer from '../../assets/images/services/logo-palmer.webp'
+import logoEstimating from '../../assets/images/services/logo-estimating.webp'
 import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
 import imgLanding from '../../assets/images/services/svc-landing.webp'
 
-const anatomyLeft = [
-  { no: '02', title: 'Proof near the top', text: 'A trust line where people look first.' },
-  { no: '03', title: 'A clear headline', text: 'Says what you do and who it is for.' },
-  { no: '05', title: 'One main button', text: 'One clear next step, always easy to see.' },
+// Pin positions are percentages of the 1312px stage (x) and pixels (y), from the Figma frame.
+const anatomy = [
+  { no: '01', side: 'right', top: 50, pin: [59.83, 72], title: 'Simple menu', text: 'Four or five links. No maze.' },
+  { no: '02', side: 'left', top: 97, pin: [23.09, 119], title: 'Proof near the top', text: 'A trust line where people look first.' },
+  { no: '03', side: 'left', top: 177, pin: [23.32, 199], title: 'A clear headline', text: 'Says what you do and who it is for.' },
+  { no: '04', side: 'right', top: 242, pin: [76.68, 265], title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
+  { no: '05', side: 'left', top: 356, pin: [24.54, 378], title: 'One main button', text: 'One clear next step, always easy to see.' },
+  { no: '06', side: 'right', top: 422, pin: [47.71, 444], title: 'Real photos', text: 'Your work and your team. Not stock.' },
 ]
 
-const anatomyRight = [
-  { no: '01', title: 'Simple menu', text: 'Four or five links. No maze.' },
-  { no: '04', title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
-  { no: '06', title: 'Real photos', text: 'Your work and your team. Not stock.' },
+const logos = [
+  { src: logoArvia, alt: '', width: 32 },
+  { src: logoCustomFilters, alt: 'Custom Filters Direct', width: 127 },
+  { src: logoEllaMason, alt: 'Ella Mason', width: 150 },
+  { src: logoPack, alt: 'Pack and Packaging', width: 64 },
+  { src: logoPalmer, alt: 'Palmer Estimating', width: 102 },
+  { src: logoEstimating, alt: 'Estimating', width: 132 },
 ]
 
 const pageTypes = [
@@ -154,13 +168,17 @@ function HeroAside() {
   )
 }
 
-function AnatomyCallout({ item, align }) {
+function AnatomyLabel({ item }) {
+  const right = item.side === 'right'
   return (
-    <li className={`flex flex-col ${align === 'right' ? 'items-start text-left' : 'items-end text-right'}`}>
-      <span className="font-mono text-[12px] font-bold text-[#2457ff]">{item.no}</span>
-      <span className="pt-1 text-[16px] font-bold text-[#0b1430]">{item.title}</span>
-      <span className="pt-1 max-w-[220px] text-[14px] leading-[21px] text-[#5a6378]">{item.text}</span>
-    </li>
+    <div
+      className={`absolute flex w-[18.29%] min-w-[200px] flex-col ${right ? 'left-[81.71%] items-start text-left' : 'left-0 items-end text-right'}`}
+      style={{ top: item.top }}
+    >
+      <span className="font-mono text-[13px] font-bold text-[#2457ff]">{item.no}</span>
+      <span className="pt-1.5 text-[20px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
+      <span className="pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
+    </div>
   )
 }
 
@@ -208,12 +226,12 @@ export default function WebsiteDesignPage() {
         </ul>
       </PageHero>
 
-      <section data-page-reveal className="bg-white py-[56px]">
+      <section data-page-reveal className="bg-[#f4f7ff] pt-[56px]">
         <Container>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-5 rounded-[20px] bg-white px-8 py-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_20px_40px_-30px_rgba(11,26,74,0.35)]">
-            <span className="text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Websites we have built</span>
-            {['Custom Filters Direct', 'Ella Mason', 'Palmer Estimating', 'Up Estimating'].map((name) => (
-              <span key={name} className="text-[16px] font-bold text-[#8a93a8]">{name}</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-[22px] bg-white px-9 py-[26px] shadow-[0_20px_40px_-28px_rgba(11,26,74,0.4),0_0_0_1px_rgba(11,26,74,0.06)]">
+            <span className="max-w-[150px] text-[13px] leading-[17px] font-semibold tracking-[0.78px] text-[#5a6378] uppercase">Websites we have built</span>
+            {logos.map((logo) => (
+              <img key={logo.src} src={logo.src} alt={logo.alt} aria-hidden={logo.alt ? undefined : true} width={logo.width} height="30" loading="lazy" decoding="async" style={{ width: logo.width, height: 30 }} className="h-[30px] max-w-[150px] object-contain opacity-80" />
             ))}
           </div>
         </Container>
@@ -223,43 +241,57 @@ export default function WebsiteDesignPage() {
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Anatomy of a website</Eyebrow>
-            <SectionTitle className="pt-4 max-w-[820px]">
-              Six things every page needs to <span className="text-[#2457ff]">turn a visit into a call.</span>
+            <SectionTitle className="pt-4 max-w-[820px] lg:max-w-none">
+              Six things every page needs <span className="text-[#2457ff]">to turn a visit into a call.</span>
             </SectionTitle>
             <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
               This is how we build the top of every page. Each part has a job.
             </p>
           </div>
-          <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,640px)_1fr]">
-            <ul data-stagger className="hidden flex-col gap-14 lg:flex">
-              {anatomyLeft.map((item) => <AnatomyCallout key={item.no} item={item} align="left" />)}
-            </ul>
-            <figure data-clip-reveal className="overflow-hidden rounded-[18px] bg-white shadow-[0_30px_60px_-30px_rgba(11,26,74,0.45)] ring-1 ring-[rgba(11,26,74,0.08)]">
-              <figcaption className="flex h-[34px] items-center gap-2 bg-[#edf1fa] px-4 text-[11px] text-[#6b7690]">
-                <span aria-hidden className="flex gap-1.5">
-                  <span className="size-[9px] rounded-full bg-[#f87171]" />
-                  <span className="size-[9px] rounded-full bg-[#fbbf24]" />
-                  <span className="size-[9px] rounded-full bg-[#34d399]" />
-                </span>
-                yourbusiness.com
-              </figcaption>
-              <img src={imgWebDesign} alt="Example local business website built by PixelXero" width="1300" height="812" loading="lazy" decoding="async" className="aspect-[1300/812] w-full object-cover" />
+
+          {/* Desktop: the screenshot with pins and labels, laid out on a 1312px stage */}
+          <div className="relative mx-auto mt-14 hidden h-[540px] w-full max-w-[1312px] lg:block">
+            <figure data-clip-reveal className="absolute top-0 left-[21.04%] w-[57.93%] overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgba(11,26,74,0.14),0_14px_30px_-24px_rgba(11,26,74,0.45)]">
+              <div aria-hidden className="flex h-[30px] items-center gap-1.5 bg-[#edf1fa] px-3">
+                <span className="size-[9px] rounded-full bg-[#c9d2e6]" />
+                <span className="size-[9px] rounded-full bg-[#c9d2e6]" />
+                <span className="size-[9px] rounded-full bg-[#c9d2e6]" />
+                <span className="ml-2.5 flex h-4 flex-1 items-center rounded-full bg-white px-2.5 text-[10px] text-[#6b7690]">yourbusiness.com</span>
+              </div>
+              <img src={imgAnatomy} alt="Example local service business website built by PixelXero, with the six parts marked" width="1300" height="805" loading="lazy" decoding="async" className="block h-[470px] w-full object-cover object-top" />
             </figure>
-            <ul data-stagger className="hidden flex-col gap-14 lg:flex">
-              {anatomyRight.map((item) => <AnatomyCallout key={item.no} item={item} align="right" />)}
-            </ul>
+
+            {anatomy.map((item) => {
+              const [x, y] = item.pin
+              const lineLeft = item.side === 'right' ? x : 19.97
+              const lineWidth = item.side === 'right' ? 80.03 - x : x - 19.97
+              return (
+                <div key={item.no}>
+                  <span aria-hidden className="absolute h-px bg-[#2457ff]/55" style={{ left: `${lineLeft}%`, width: `${lineWidth}%`, top: y }} />
+                  <span aria-hidden className="absolute size-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff]" style={{ left: `${x}%`, top: y }} />
+                  <AnatomyLabel item={item} />
+                </div>
+              )
+            })}
           </div>
-          <ol data-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:hidden">
-            {[...anatomyRight, ...anatomyLeft].sort((a, b) => a.no.localeCompare(b.no)).map((item) => (
-              <li key={item.no} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
-                <span className="font-mono text-[14px] font-bold text-[#2457ff]">{item.no}</span>
-                <span className="flex flex-col">
-                  <span className="text-[17px] font-bold">{item.title}</span>
-                  <span className="pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+
+          {/* Tablet and phone: list of the six parts */}
+          <div className="mt-12 lg:hidden">
+            <figure className="overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgba(11,26,74,0.14),0_14px_30px_-24px_rgba(11,26,74,0.45)]">
+              <img src={imgAnatomy} alt="" aria-hidden width="1300" height="805" loading="lazy" decoding="async" className="block aspect-[1300/805] w-full object-cover object-top" />
+            </figure>
+            <ol data-stagger className="mt-8 grid gap-5 sm:grid-cols-2">
+              {anatomy.map((item) => (
+                <li key={item.no} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
+                  <span className="font-mono text-[14px] font-bold text-[#2457ff]">{item.no}</span>
+                  <span className="flex flex-col">
+                    <span className="text-[17px] font-bold">{item.title}</span>
+                    <span className="pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
 
