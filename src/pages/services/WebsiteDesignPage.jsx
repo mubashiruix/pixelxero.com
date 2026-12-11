@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
+import useFunMotion from '../../lib/useFunMotion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -119,7 +120,7 @@ const pageTypes = [
 
 function Wireframe({ rows }) {
   return (
-    <div aria-hidden className="flex h-[250px] flex-col gap-[7px] overflow-hidden rounded-[14px] bg-[#f4f7ff] p-2.5">
+    <div aria-hidden data-fun="wire" className="flex h-[250px] flex-col gap-[7px] overflow-hidden rounded-[14px] bg-[#f4f7ff] p-2.5">
       {rows.map((row, i) => {
         if (row.cols) {
           return (
@@ -227,7 +228,7 @@ function HeroAside() {
   return (
     <div className="relative hidden h-[560px] lg:block">
       {mocks.map((mock) => (
-        <figure key={mock.label} className={`absolute w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)] ${mock.className}`}>
+        <figure key={mock.label} data-float className={`absolute w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)] ${mock.className}`}>
           <div aria-hidden className="flex h-[30px] items-center gap-2 bg-[#eef1f7] px-3">
             <span className="flex gap-1.5">
               <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
@@ -258,6 +259,7 @@ function AnatomyLabel({ item }) {
   const right = item.side === 'right'
   return (
     <div
+      data-fun={right ? 'label-right' : 'label-left'}
       className={`absolute flex w-[18.29%] min-w-[200px] flex-col ${right ? 'left-[81.71%] items-start text-left' : 'left-0 items-end text-right'}`}
       style={{ top: item.top }}
     >
@@ -270,7 +272,7 @@ function AnatomyLabel({ item }) {
 
 function HoodTile({ icon, tilt }) {
   return (
-    <span aria-hidden className={`flex size-[76px] shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br from-white to-[#dce8fa] shadow-[0_0_0_1px_rgba(36,87,255,0.14),0_10px_24px_-14px_rgba(36,87,255,0.35)] ${tilt}`}>
+    <span data-fun="tile" aria-hidden className={`flex size-[76px] shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br from-white to-[#dce8fa] shadow-[0_0_0_1px_rgba(36,87,255,0.14),0_10px_24px_-14px_rgba(36,87,255,0.35)] ${tilt}`}>
       <img src={icon} alt="" className="size-[22px]" />
     </span>
   )
@@ -279,6 +281,7 @@ function HoodTile({ icon, tilt }) {
 export default function WebsiteDesignPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
+  useFunMotion(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
@@ -308,7 +311,7 @@ export default function WebsiteDesignPage() {
             ['tag', 'You own it', 'Site and domain, in your name.'],
           ].map(([icon, title, text]) => (
             <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5">
-              <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
+              <span data-fun="pop" aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
                 <HeroIcon name={icon} className="size-[20px]" />
               </span>
               <span className="flex flex-col">
@@ -355,7 +358,7 @@ export default function WebsiteDesignPage() {
               return (
                 <div key={item.no}>
                   <span aria-hidden className="absolute h-px bg-[#2457ff]/55" style={{ left: `${lineLeft}%`, width: `${lineWidth}%`, top: y }} />
-                  <span aria-hidden className="absolute size-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff]" style={{ left: `${x}%`, top: y }} />
+                  <span data-fun="pop" aria-hidden className="absolute size-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff]" style={{ left: `${x}%`, top: y }} />
                   <AnatomyLabel item={item} />
                 </div>
               )
@@ -399,7 +402,7 @@ export default function WebsiteDesignPage() {
           </div>
           <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
             {pageTypes.map((item) => (
-              <li key={item.title} className="flex flex-col rounded-[24px] bg-white/[0.07] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+              <li key={item.title} className="flex flex-col rounded-[24px] bg-white/[0.07] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] transition duration-300 hover:-translate-y-1.5">
                 <Wireframe rows={item.wire} />
                 <p className="px-1 pt-4 text-[20px] font-bold">{item.title}</p>
                 <p className="px-1 pt-1.5 text-[14px] leading-[19.6px] text-white/75">{item.text}</p>
@@ -439,11 +442,11 @@ export default function WebsiteDesignPage() {
 
           <div className="relative mt-16 lg:mt-[84px]">
             {/* Desktop timeline: numbered circles over the card centres, joined by a line */}
-            <div aria-hidden className="absolute top-[24px] left-[12.04%] right-[12.04%] hidden h-[3px] rounded-[3px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
+            <div aria-hidden data-fun="draw" className="absolute top-[24px] left-[12.04%] right-[12.04%] hidden h-[3px] rounded-[3px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
             <ul aria-hidden className="absolute inset-x-0 top-0 hidden grid-cols-4 gap-4 lg:grid">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex justify-center">
-                  <span className="flex size-[48px] items-center justify-center rounded-[24px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white shadow-[0_0_0_8px_rgba(36,87,255,0.25)]">{index + 1}</span>
+                  <span data-fun="pop" className="flex size-[48px] items-center justify-center rounded-[24px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white shadow-[0_0_0_8px_rgba(36,87,255,0.25)]">{index + 1}</span>
                 </li>
               ))}
             </ul>
@@ -456,7 +459,7 @@ export default function WebsiteDesignPage() {
                   <span className="absolute top-[18px] left-[18px] flex h-[34px] items-center rounded-full bg-[#06102e]/60 px-3.5 text-[12.5px] font-bold tracking-[0.75px] whitespace-nowrap text-white uppercase backdrop-blur-[8px]">{step.label}</span>
                   <span aria-hidden className="absolute top-[18px] right-[18px] flex size-[34px] items-center justify-center rounded-full bg-[#2457ff] text-[15px] font-bold lg:hidden">{index + 1}</span>
 
-                  <div className="absolute top-[70px] right-4 left-4 rounded-[20px] bg-white/90 px-4 py-3.5 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.55)] backdrop-blur-[14px]">
+                  <div data-fun="bob" className="absolute top-[70px] right-4 left-4 rounded-[20px] bg-white/90 px-4 py-3.5 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.55)] backdrop-blur-[14px]">
                     <div className="flex items-center gap-2.5">
                       {step.icon === 'dot' && <span aria-hidden className="size-[9px] shrink-0 rounded-full bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,0.22)]" />}
                       {step.icon === 'check' && (
@@ -471,7 +474,7 @@ export default function WebsiteDesignPage() {
                     </div>
                     {step.icon === 'bar' && (
                       <span className="mt-2 block h-[7px] overflow-hidden rounded-full bg-[#e4ecff]">
-                        <span className="block h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+                        <span data-fun="fill" className="block h-full w-2/3 rounded-full bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
                       </span>
                     )}
                   </div>

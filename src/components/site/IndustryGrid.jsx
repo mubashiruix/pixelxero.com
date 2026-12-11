@@ -44,7 +44,7 @@ export default function IndustryGrid() {
               >
                 <img src={item.image} alt={`${item.name} business at work, example of an industry we build websites for`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e] via-[#06102e]/30 to-transparent" />
-                <span aria-hidden className="absolute top-3 right-3 flex size-[34px] items-center justify-center rounded-[19px] bg-white/20 backdrop-blur-md transition group-hover:bg-white/35 sm:top-4 sm:right-4"><img src={iconArrow} alt="" className="size-[14px]" /></span>
+                <span data-fun="arrow" aria-hidden className="absolute top-3 right-3 flex size-[34px] items-center justify-center rounded-[19px] bg-white/20 backdrop-blur-md transition group-hover:bg-white/35 sm:top-4 sm:right-4"><img src={iconArrow} alt="" className="size-[14px]" /></span>
                 <div className="relative mt-auto flex w-full flex-col p-4 sm:p-5">
                   <p className="text-[17px] font-semibold sm:text-[22px]">{item.name}</p>
                   <p className="text-[12.5px] text-white/75 sm:text-[13.5px]">{item.text}</p>
