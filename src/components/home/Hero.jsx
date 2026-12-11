@@ -89,9 +89,9 @@ export default function HeroSection() {
             searches into phone calls.
           </p>
 
-          <div data-hero="cta" className="mt-[34px] flex flex-col items-center gap-3 sm:flex-row">
-            <Button href="/contact#free-audit">Free website &amp; SEO audit</Button>
-            <Button href="#our-work" variant="light">
+          <div data-hero="cta" className="mt-[34px] flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <Button href="/contact#free-audit" className="w-full sm:w-auto">Free website &amp; SEO audit</Button>
+            <Button href="#our-work" variant="light" className="w-full sm:w-auto">
               See our work
             </Button>
           </div>

@@ -160,13 +160,13 @@ function HeroSection() {
             Everything a local service business needs to get found, trusted and called. Built by one in-house team, for one fair price.
           </p>
 
-          <div className="flex flex-col gap-3 pt-8 sm:flex-row sm:gap-3">
-            <Button href="/contact#free-audit" className="shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)]">
+          <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
+            <Button href="/contact#free-audit" className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
               Free website & SEO audit
             </Button>
             <a
               href="#services"
-              className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/10 px-6 text-[16px] font-semibold text-white transition hover:bg-white/15"
+              className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/10 px-6 w-full sm:w-auto text-[16px] font-semibold text-white transition hover:bg-white/15"
             >
               See the services
             </a>
