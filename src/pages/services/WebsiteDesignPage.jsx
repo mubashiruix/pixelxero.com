@@ -42,13 +42,89 @@ const logos = [
   { src: logoEstimating, alt: 'Estimating', width: 132 },
 ]
 
+// Wireframes copied from the Figma frame. Heights are px; `w` is the row width.
+const navy = '#0b1a4a'
+const line = '#d5def2'
 const pageTypes = [
-  { title: 'Home', text: 'Tells visitors who you are and sends them to the right service.', tags: ['Headline', 'Services', 'Reviews'], tone: '#2457ff' },
-  { title: 'Service page', text: 'Ranks for one service and asks for the call.', tags: ['SEO', 'Price hints', 'Call button'], tone: '#22c55e' },
-  { title: 'Location page', text: 'One real page for each town you serve.', tags: ['Local SEO', 'Map', 'Reviews'], tone: '#0ea5e9' },
-  { title: 'About', text: 'Shows the people behind the business.', tags: ['Trust', 'Team', 'Story'], tone: '#64748b' },
-  { title: 'Contact', text: 'Makes it easy to call, text or send a request.', tags: ['Form', 'Phone', 'Hours'], tone: '#16a34a' },
+  {
+    title: 'Home', text: 'Tells visitors who you are and sends them to the right service.', tags: ['Headline', 'Services', 'Reviews'],
+    wire: [
+      { h: 12, bg: navy },
+      { h: 70, bg: '#2457ff' },
+      { h: 9, bg: line, w: '60%' },
+      { h: 9, bg: line, w: '40%' },
+      { h: 22, cols: [{ bg: '#22c55e' }, { bg: line }] },
+      { h: 46, cols: [{ bg: line }, { bg: line }, { bg: line }] },
+      { h: 8, bg: line, w: '80%' },
+    ],
+  },
+  {
+    title: 'Service page', text: 'Ranks for one service and asks for the call.', tags: ['SEO', 'Price hints', 'Call button'],
+    wire: [
+      { h: 12, bg: navy },
+      { h: 12, bg: line, w: '70%' },
+      { h: 8, bg: line, w: '50%' },
+      { h: 90, cols: [{ bg: line, flex: 2 }, { bg: '#22c55e', flex: 1 }] },
+      { h: 8, bg: line, w: '90%' },
+      { h: 8, bg: line, w: '75%' },
+      { h: 8, bg: line, w: '85%' },
+      { h: 26, bg: '#2457ff' },
+    ],
+  },
+  {
+    title: 'Location page', text: 'One real page for each town you serve.', tags: ['Local SEO', 'Map', 'Reviews'],
+    wire: [
+      { h: 12, bg: navy },
+      { h: 12, bg: line, w: '65%' },
+      { h: 78, bg: '#bcd0ff' },
+      { h: 36, cols: [{ bg: line }, { bg: line }] },
+      { h: 8, bg: line, w: '90%' },
+      { h: 8, bg: line, w: '70%' },
+      { h: 24, bg: '#22c55e' },
+    ],
+  },
+  {
+    title: 'About', text: 'Shows the people behind the business.', tags: ['Trust', 'Team', 'Story'],
+    wire: [
+      { h: 12, bg: navy },
+      { h: 84, cols: [{ bg: line, flex: 1 }, { bg: '#eef2fb', flex: 1.4 }] },
+      { h: 9, bg: line, w: '80%' },
+      { h: 9, bg: line, w: '60%' },
+      { h: 40, cols: [{ bg: line, round: true }, { bg: line, round: true }, { bg: line, round: true }] },
+      { h: 8, bg: line, w: '70%' },
+    ],
+  },
+  {
+    title: 'Contact', text: 'Makes it easy to call, text or send a request.', tags: ['Form', 'Phone', 'Hours'],
+    wire: [
+      { h: 12, bg: navy },
+      { h: 12, bg: line, w: '55%' },
+      { h: 28, cols: [{ bg: line }, { bg: line }] },
+      { h: 28, bg: line },
+      { h: 60, bg: line },
+      { h: 28, bg: '#22c55e' },
+    ],
+  },
 ]
+
+function Wireframe({ rows }) {
+  return (
+    <div aria-hidden className="flex h-[250px] flex-col gap-[7px] overflow-hidden rounded-[14px] bg-[#f4f7ff] p-2.5">
+      {rows.map((row, i) => {
+        if (row.cols) {
+          return (
+            <div key={i} className="flex shrink-0 gap-1.5" style={{ height: row.h }}>
+              {row.cols.map((col, j) => (
+                <span key={j} className={`min-w-0 rounded-[6px] ${col.round ? 'rounded-full' : ''}`} style={{ flex: col.flex ?? 1, background: col.bg }} />
+              ))}
+            </div>
+          )
+        }
+        return <span key={i} className="shrink-0 rounded-[6px]" style={{ height: row.h, width: row.w ?? '100%', background: row.bg }} />
+      })}
+    </div>
+  )
+}
 
 const compareBad = [
   'A template shared with others',
@@ -295,33 +371,30 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
-        <Container>
+      <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
+        <Container className="relative">
           <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>Pages we design</Eyebrow>
-            <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-              Every page has <span className="text-[#8fb0ff]">one clear job.</span>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden className="h-[2px] w-[18px] rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+              <p className="text-[13px] font-semibold tracking-[1.17px] whitespace-nowrap text-[#8fb0ff] uppercase">Pages we design</p>
+            </div>
+            <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] sm:text-[46px] sm:leading-[50px]">
+              Every page has <span className="bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">one clear job.</span>
             </h2>
-            <p className="pt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">
+            <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-white/75 lg:max-w-none">
               A website is not one page. We plan each type of page around what the visitor wants next.
             </p>
           </div>
-          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
             {pageTypes.map((item) => (
-              <li key={item.title} className="rounded-[22px] bg-white p-4 text-[#0b1430] shadow-[0_30px_60px_-35px_rgba(0,0,0,0.7)]">
-                <div aria-hidden className="flex flex-col gap-2 rounded-[14px] bg-[#f4f7ff] p-3">
-                  <span className="h-[10px] w-2/3 rounded-full" style={{ background: item.tone }} />
-                  <span className="h-[8px] w-full rounded-full bg-[#d7deef]" />
-                  <span className="h-[8px] w-5/6 rounded-full bg-[#d7deef]" />
-                  <span className="mt-1 h-[26px] w-1/2 rounded-[8px]" style={{ background: item.tone }} />
-                  <span className="h-[8px] w-full rounded-full bg-[#e4eaf7]" />
-                  <span className="h-[8px] w-3/4 rounded-full bg-[#e4eaf7]" />
-                </div>
-                <p className="pt-4 text-[18px] font-bold">{item.title}</p>
-                <p className="pt-1.5 text-[14px] leading-[21px] text-[#5a6378]">{item.text}</p>
-                <p className="flex flex-wrap gap-1.5 pt-3">
+              <li key={item.title} className="flex flex-col rounded-[24px] bg-white/[0.07] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+                <Wireframe rows={item.wire} />
+                <p className="px-1 pt-4 text-[20px] font-bold">{item.title}</p>
+                <p className="px-1 pt-1.5 text-[14px] leading-[19.6px] text-white/75">{item.text}</p>
+                <p className="flex flex-wrap gap-1.5 px-1 pt-3">
                   {item.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-[#eef3ff] px-2.5 py-1 text-[11px] font-semibold text-[#2457ff]">{tag}</span>
+                    <span key={tag} className="rounded-full bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white">{tag}</span>
                   ))}
                 </p>
               </li>
