@@ -1,4 +1,5 @@
 import './industry.css'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import Header from '../home/Header.jsx'
@@ -18,32 +19,7 @@ import Seasons from './Seasons.jsx'
 export default function IndustryLanding({ content }) {
   const pageRef = useRef(null)
 
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return
-    const ctx = gsap.context(() => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo('[data-hero="copy"]', { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 })
-        .fromTo('[data-hero="photo"]', { clipPath: 'inset(0% 0% 100% 0% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.2, ease: 'power3.inOut' }, 0.2)
-        .fromTo('[data-hero="card"]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.7)
-
-      gsap.utils.toArray('[data-page-reveal]').forEach((el) => {
-        gsap.fromTo(el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
-      })
-
-      gsap.utils.toArray('[data-stagger]').forEach((parent) => {
-        gsap.fromTo(parent.children, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: parent, start: 'top 85%', once: true } })
-      })
-
-      gsap.utils.toArray('[data-clip-reveal]').forEach((el) => {
-        gsap.fromTo(el, { clipPath: 'inset(0% 0% 100% 0% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
-      })
-
-      gsap.utils.toArray('[data-parallax]').forEach((el) => {
-        gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
-      })
-    }, pageRef)
-    return () => ctx.revert()
-  }, [])
+  usePageAnimations(pageRef)
 
   return (
     <div ref={pageRef} className="industry-page">

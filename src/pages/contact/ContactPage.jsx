@@ -2,6 +2,7 @@ import SubmitSuccess from '../../components/ui/SubmitSuccess'
 import './contact.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import { submitLead } from '../../lib/leads.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -53,49 +54,7 @@ export default function ContactPage() {
   const pageRef = useRef(null)
 
   // Same motion language as the Real Estate page: sections rise in, lists step in, and the hero enters first.
-  useLayoutEffect(() => {
-    if (prefersReducedMotion() || !pageRef.current) return undefined
-    const ctx = gsap.context(() => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('[data-hero="title"]', { autoAlpha: 0, y: 36, duration: 0.9 })
-        .from('[data-hero="copy"]', { autoAlpha: 0, y: 20, duration: 0.7 }, '-=0.5')
-        .fromTo('[data-hero="cta-item"]', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, clearProps: 'transform,opacity,visibility' }, '-=0.4')
-        .from('[data-hero="chip"]', { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.1 }, '-=0.4')
-        .from('[data-hero="card"]', { autoAlpha: 0, y: 40, scale: 0.97, duration: 1 }, 0.2)
-      gsap.utils.toArray('[data-page-reveal]').forEach((element) => {
-        gsap.from(element, {
-          autoAlpha: 0,
-          y: 40,
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-        })
-      })
-      gsap.utils.toArray('[data-clip-reveal]').forEach((element) => {
-        gsap.from(element, {
-          clipPath: 'inset(0% 0% 100% 0% round 30px)',
-          duration: 1.2,
-          ease: 'power3.inOut',
-          clearProps: 'clipPath',
-          scrollTrigger: { trigger: element, start: 'top 85%', once: true },
-        })
-      })
-      gsap.utils.toArray('[data-stagger]').forEach((group) => {
-        gsap.from(group.children, {
-          autoAlpha: 0,
-          y: 16,
-          scale: 0.96,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: group, start: 'top 90%', once: true },
-        })
-      })
-    }, pageRef)
-    return () => ctx.revert()
-  }, [])
+  usePageAnimations(pageRef)
 
   return (
     <div ref={pageRef} className="contact-page min-h-screen overflow-x-clip bg-white">

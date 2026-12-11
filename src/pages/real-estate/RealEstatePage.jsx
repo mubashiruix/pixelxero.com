@@ -1,6 +1,7 @@
 import './real-estate.css'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
+import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Reviews from './Reviews.jsx'
@@ -128,55 +129,7 @@ const steps = [
 export default function RealEstatePage() {
   const pageRef = useRef(null)
 
-  // Sections and cards rise in as they scroll into view. Skipped when the visitor prefers reduced motion.
-  useLayoutEffect(() => {
-    if (prefersReducedMotion() || !pageRef.current) return undefined
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('[data-page-reveal]').forEach((element) => {
-        gsap.from(element, {
-          autoAlpha: 0,
-          y: 40,
-          duration: 0.9,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-        })
-      })
-      // Lists inside a section (chips, plan features) step in one after another.
-      gsap.utils.toArray('[data-stagger]').forEach((group) => {
-        gsap.from(group.children, {
-          autoAlpha: 0,
-          y: 16,
-          scale: 0.96,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: { trigger: group, start: 'top 90%', once: true },
-        })
-      })
-      // Photos wipe open from the bottom as they enter the screen.
-      gsap.utils.toArray('[data-clip-reveal]').forEach((element) => {
-        gsap.from(element, {
-          clipPath: 'inset(0% 0% 100% 0% round 32px)',
-          duration: 1.2,
-          ease: 'power3.inOut',
-          clearProps: 'clipPath',
-          scrollTrigger: { trigger: element, start: 'top 85%', once: true },
-        })
-      })
-      // Background photos drift slowly as their section scrolls past.
-      gsap.utils.toArray('[data-parallax]').forEach((element) => {
-        gsap.fromTo(
-          element,
-          { yPercent: -6 },
-          { yPercent: 6, ease: 'none', scrollTrigger: { trigger: element.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } },
-        )
-      })
-      ScrollTrigger.refresh()
-    }, pageRef)
-    return () => ctx.revert()
-  }, [])
+  usePageAnimations(pageRef)
 
   return (
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white">
