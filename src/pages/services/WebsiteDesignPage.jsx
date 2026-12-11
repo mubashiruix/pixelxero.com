@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -53,11 +55,13 @@ const auditCopy = {
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function WebsiteDesignPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -80,11 +84,11 @@ export default function WebsiteDesignPage() {
         aside={
           <figure className="overflow-hidden rounded-[18px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[32px] items-center bg-[#edf1fa] px-3 text-[11px] text-[#6b7690]">arviatours.com</figcaption>
-            <img src={imgHeroTour} alt="Example website designed by PixelXero for a tour business" width="1200" height="750" loading="eager" decoding="async" className="aspect-[1200/750] w-full object-cover" />
+            <img data-clip-reveal src={imgHeroTour} alt="Example website designed by PixelXero for a tour business" width="1200" height="750" loading="eager" decoding="async" className="aspect-[1200/750] w-full object-cover" />
           </figure>
         }
       >
-        <ul className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
+        <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
           {[
             ['From $599', 'One-time, fixed price.'],
             ['Live in 4 weeks', 'About 2 hours of your time.'],
@@ -98,7 +102,7 @@ export default function WebsiteDesignPage() {
         </ul>
       </PageHero>
 
-      <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Websites we have built</Eyebrow>
@@ -123,7 +127,7 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Pages we design</Eyebrow>
@@ -134,7 +138,7 @@ export default function WebsiteDesignPage() {
               A website is not one page. We plan each type of page so that every visitor knows what to do next.
             </p>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pageTypes.map((item) => (
               <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
                 <p className="text-[19px] font-bold">{item.title}</p>
@@ -147,7 +151,7 @@ export default function WebsiteDesignPage() {
 
       <HowItWorks />
 
-      <section className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Under the hood</Eyebrow>
@@ -158,7 +162,7 @@ export default function WebsiteDesignPage() {
               The parts you cannot see matter just as much to Google and to your visitors.
             </p>
           </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {underTheHood.map((item) => (
               <li key={item.title} className="rounded-[20px] bg-white/[0.06] p-6 ring-1 ring-inset ring-white/10">
                 <p className="text-[18px] font-semibold">{item.title}</p>

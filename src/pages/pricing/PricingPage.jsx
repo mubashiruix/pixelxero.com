@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -58,11 +60,13 @@ function Mark({ value }) {
 }
 
 export default function PricingPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -73,7 +77,7 @@ export default function PricingPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'What is included', href: '#included' }}
         aside={
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
             {[
               ['From $599', 'One-time, fixed price.'],
               ['Live in 4 weeks', 'About 2 hours of your time.'],
@@ -90,7 +94,7 @@ export default function PricingPage() {
 
       <Pricing />
 
-      <section id="included" className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal id="included" className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>What is included</Eyebrow>
@@ -101,7 +105,7 @@ export default function PricingPage() {
               No add-ons to unlock the basics. This is what you get.
             </p>
           </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+          <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2">
             {included.map((item) => (
               <li key={item.title} className="flex gap-4 rounded-[20px] bg-[#f4f7ff] p-5">
                 <span aria-hidden className="mt-0.5 flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#2457ff] text-[13px] font-bold text-white">✓</span>
@@ -115,7 +119,7 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Compare plans</Eyebrow>

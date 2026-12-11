@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Reviews from '../../components/home/Reviews.jsx'
@@ -109,13 +111,15 @@ function ProjectCard({ project }) {
 }
 
 export default function OurWorkPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
   const [active, setActive] = useState('All')
   const visible = active in kindFor ? projects.filter((project) => project.tags.includes(kindFor[active])) : projects
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -126,7 +130,7 @@ export default function OurWorkPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See the projects', href: '#projects' }}
         aside={
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               ['6', 'recent projects, built in-house'],
               ['4 wks', 'from start to live site'],
@@ -140,7 +144,7 @@ export default function OurWorkPage() {
         }
       />
 
-      <section id="projects" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal id="projects" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-col items-start">
@@ -168,7 +172,7 @@ export default function OurWorkPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((project) => (
               <ProjectCard key={project.name} project={project} />
             ))}
@@ -176,7 +180,7 @@ export default function OurWorkPage() {
         </Container>
       </section>
 
-      <section className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <Eyebrow>Featured case study</Eyebrow>

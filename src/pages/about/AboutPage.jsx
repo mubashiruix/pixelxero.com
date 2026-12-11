@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -61,11 +63,13 @@ const auditCopy = {
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function AboutPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -76,7 +80,7 @@ export default function AboutPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'Meet the team', href: '#team' }}
         aside={
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
             {stats.map((item) => (
               <div key={item.text} className="flex items-center gap-5 rounded-[20px] bg-white/[0.07] px-6 py-5 ring-1 ring-inset ring-white/10">
                 <span className="min-w-[110px] text-[34px] font-semibold tracking-[-0.5px] text-[#8fb0ff]">{item.value}</span>
@@ -87,7 +91,7 @@ export default function AboutPage() {
         }
       />
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
           <div>
             <Eyebrow>Our story</Eyebrow>
@@ -111,7 +115,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section id="team" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal id="team" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>The team</Eyebrow>
@@ -122,7 +126,7 @@ export default function AboutPage() {
               A small in-house team. You talk to the same people from start to finish.
             </p>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {team.map((member) => (
               <li key={member.name} className="flex flex-col rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_20px_40px_-30px_rgba(11,26,74,0.35)]">
                 <span aria-hidden className="flex size-[56px] items-center justify-center rounded-[16px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white">
@@ -137,7 +141,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>How we work</Eyebrow>
@@ -145,7 +149,7 @@ export default function AboutPage() {
               Six promises <span className="text-[#2457ff]">we keep on every project.</span>
             </SectionTitle>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {promises.map((item) => (
               <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
                 <p className="text-[19px] font-bold">{item.title}</p>
@@ -158,7 +162,7 @@ export default function AboutPage() {
 
       <HowItWorks />
 
-      <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Compare your options</Eyebrow>
@@ -166,7 +170,7 @@ export default function AboutPage() {
               A faceless agency, or <span className="text-[#2457ff]">a team you can name?</span>
             </SectionTitle>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <div data-stagger className="mt-14 grid gap-6 md:grid-cols-2">
             <div className="rounded-[26px] bg-gradient-to-br from-[#5b1d22] to-[#2a0d10] p-8 text-white">
               <p className="text-[24px] font-light">With a typical <span className="font-bold">agency</span></p>
               <ul className="mt-6 flex flex-col gap-3">

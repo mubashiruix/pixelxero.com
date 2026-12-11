@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
@@ -62,11 +64,13 @@ const auditCopy = {
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function UpEstimatingPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -91,7 +95,7 @@ export default function UpEstimatingPage() {
         }
       />
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <dl className="grid grid-cols-2 gap-4 self-start">
             {overview.map(([label, value]) => (
@@ -116,7 +120,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Branding</Eyebrow>
@@ -127,7 +131,7 @@ export default function UpEstimatingPage() {
               We kept the client’s own identity and built the page on it. Typeface: Hanken Grotesk, bold for headlines, regular for text.
             </p>
           </div>
-          <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <ul data-stagger className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {palette.map((colour) => (
               <li key={colour.hex} className="overflow-hidden rounded-[20px] bg-white/[0.06] ring-1 ring-inset ring-white/10">
                 <span aria-hidden className="block h-[110px]" style={{ backgroundColor: colour.hex }} />
@@ -139,7 +143,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Goals</Eyebrow>
@@ -168,7 +172,7 @@ export default function UpEstimatingPage() {
                 ))}
               </ul>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <div className="rounded-[24px] bg-[#2457ff] p-7 text-white">
                 <p className="text-[40px] font-semibold">393 px</p>
                 <p className="pt-2 text-[15px] text-white/85">Mobile width tested, with no sideways scroll.</p>
@@ -182,7 +186,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Research</Eyebrow>
@@ -191,7 +195,7 @@ export default function UpEstimatingPage() {
             </SectionTitle>
             <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">We looked at three estimating sites before designing anything.</p>
           </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
             {competitors.map((item) => (
               <li key={item.name} className="rounded-[24px] bg-white p-7 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
                 <p className="text-[19px] font-bold">{item.name}</p>
@@ -206,7 +210,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Process</Eyebrow>

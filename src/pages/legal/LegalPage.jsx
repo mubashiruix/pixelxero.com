@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Container from '../../components/ui/Container.jsx'
@@ -82,10 +84,12 @@ const terms = {
 }
 
 export default function LegalPage({ kind }) {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const page = kind === 'terms' ? terms : privacy
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -97,10 +101,10 @@ export default function LegalPage({ kind }) {
         secondary={{ label: 'Contact us', href: '/contact' }}
       />
 
-      <section className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
         <Container>
           <p className="text-[14px] font-medium text-[#5a6378]">Last updated: December 11, 2026</p>
-          <div className="mt-8 grid max-w-[860px] gap-10">
+          <div data-stagger className="mt-8 grid max-w-[860px] gap-10">
             {page.sections.map((section) => (
               <div key={section.heading}>
                 <h2 className="text-[24px] font-semibold tracking-[-0.5px]">{section.heading}</h2>

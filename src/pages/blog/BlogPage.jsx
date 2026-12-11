@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
@@ -150,10 +151,12 @@ function useLead() {
 }
 
 export default function BlogPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const { lead, updateLead } = useLead()
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -164,7 +167,7 @@ export default function BlogPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'Read the latest', href: '#posts' }}
         aside={
-          <img
+          <img data-clip-reveal
             src={posts[0].image}
             alt="Local trade business at work"
             className="aspect-[4/3] w-full rounded-[28px] object-cover"
@@ -172,21 +175,21 @@ export default function BlogPage() {
         }
       />
 
-      <section id="posts" className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal id="posts" className="bg-white py-[72px] lg:py-[96px]">
         <Container>
           <Eyebrow>Latest posts</Eyebrow>
           <SectionTitle className="pt-4">
             Read this before you <span className="text-[#2457ff]">spend on marketing.</span>
           </SectionTitle>
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <li key={post.slug}>
                 <a
                   href={`/blog/${post.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[#eff2ff] transition hover:bg-[#e3e9ff]"
                 >
-                  <img
+                  <img data-clip-reveal
                     src={post.image}
                     alt=""
                     loading="lazy"
@@ -213,12 +216,14 @@ export default function BlogPage() {
 }
 
 export function BlogPostPage({ slug }) {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const post = posts.find((item) => item.slug === slug) ?? posts[0]
   const { lead, updateLead } = useLead()
   const others = posts.filter((item) => item.slug !== post.slug).slice(0, 3)
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -227,12 +232,12 @@ export function BlogPostPage({ slug }) {
         text={post.text}
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'All posts', href: '/blog' }}
-        aside={<img src={post.image} alt="" className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
+        aside={<img data-clip-reveal src={post.image} alt="" className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
       />
 
-      <section className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
         <Container>
-          <div className="grid max-w-[860px] gap-10">
+          <div data-stagger className="grid max-w-[860px] gap-10">
             {post.sections.map((section) => (
               <div key={section.heading}>
                 <h2 className="text-[26px] font-semibold tracking-[-0.5px]">{section.heading}</h2>
@@ -243,7 +248,7 @@ export function BlogPostPage({ slug }) {
 
           <div className="mt-14">
             <p className="text-[22px] font-semibold">Keep reading</p>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <ul data-stagger className="mt-5 grid gap-4 sm:grid-cols-3">
               {others.map((item) => (
                 <li key={item.slug}>
                   <a href={`/blog/${item.slug}`} className="block h-full rounded-[20px] bg-[#eff2ff] p-5 transition hover:bg-[#e3e9ff]">

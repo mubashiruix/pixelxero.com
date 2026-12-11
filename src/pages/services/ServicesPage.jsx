@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+
+import { useLayoutEffect, useRef, useState  } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -72,11 +74,13 @@ const auditCopy = {
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function ServicesPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <HeroSection />
@@ -124,24 +128,25 @@ function HeroSection() {
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
       <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
         <div className="flex flex-col items-start">
-          <nav aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-semibold text-white">
+          <nav data-hero="crumb" aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-semibold text-white">
             Services
           </nav>
 
-          <h1 className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[56px] lg:tracking-[-1.9px]">
+          <h1 data-hero="title" className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[56px] lg:tracking-[-1.9px]">
             Website, Local SEO and Landing Pages.
             <span className="block bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">One Team. One Plan.</span>
           </h1>
 
-          <p className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">
+          <p data-hero="copy" className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">
             Everything a local service business needs to get found, trusted and called. Built by one in-house team, for one fair price.
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
-            <Button href="/contact#free-audit" className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
+            <Button data-hero="cta-item" href="/contact#free-audit" className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
               Free website & SEO audit
             </Button>
             <a
+              data-hero="cta-item"
               href="#services"
               className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/10 px-6 w-full sm:w-auto text-[16px] font-semibold text-white transition hover:bg-white/15"
             >
@@ -149,7 +154,7 @@ function HeroSection() {
             </a>
           </div>
 
-          <ul className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
+          <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
             {heroStats.map((item) => (
               <li key={item.title} className="flex items-center gap-3 rounded-[16px] bg-white/[0.08] px-4 py-3">
                 <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[15px] font-bold">
@@ -204,7 +209,7 @@ function HeroSection() {
 
 function ServicesGrid() {
   return (
-    <section id="services" className="bg-gradient-to-b from-[#f4f7ff] to-[#eaf0ff] py-[80px] lg:py-[96px]">
+    <section data-page-reveal id="services" className="bg-gradient-to-b from-[#f4f7ff] to-[#eaf0ff] py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col items-start">
@@ -216,7 +221,7 @@ function ServicesGrid() {
           <p className="max-w-[480px] text-[18px] leading-[28.8px] text-[#5a6378]">Start with one, or use all three. They are built to work together.</p>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[300px_300px] lg:gap-4">
+        <div data-stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[300px_300px] lg:gap-4">
           <ServiceCard
             className="md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[420px]"
             image={imgWebDesign}
@@ -309,7 +314,7 @@ function CareCard() {
 
 function HowTheyWork() {
   return (
-    <section className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+    <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute left-[144px] top-0 size-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),rgba(36,87,255,0))]" />
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
@@ -402,7 +407,7 @@ function StepVisual({ index }) {
 
 function Compare() {
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>Compare your options</Eyebrow>
@@ -411,7 +416,7 @@ function Compare() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-6">
+        <div data-stagger className="mt-14 grid gap-8 md:grid-cols-2 md:gap-6">
           <CompareCard tone="bad" title="With separate" bold="vendors" items={withoutUs} />
           <CompareCard tone="good" title="With PixelXero" bold="one team" items={withUs} />
         </div>

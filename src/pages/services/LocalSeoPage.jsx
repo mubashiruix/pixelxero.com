@@ -1,4 +1,6 @@
-import { useState } from 'react'
+
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -70,7 +72,7 @@ function MapCard() {
           <p className="text-[13px] text-[#475069]">Plumber · Open now</p>
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-2">
+      <div data-stagger className="mt-4 grid grid-cols-3 gap-2">
         {['Call', 'Directions', 'Website'].map((label) => (
           <span key={label} className="rounded-[10px] bg-[#eef3ff] py-2 text-center text-[13px] font-semibold text-[#1a56db]">
             {label}
@@ -83,11 +85,13 @@ function MapCard() {
 }
 
 export default function LocalSeoPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -106,7 +110,7 @@ export default function LocalSeoPage() {
         aside={<MapCard />}
       />
 
-      <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Where customers find you</Eyebrow>
@@ -114,7 +118,7 @@ export default function LocalSeoPage() {
               Three places people look. <span className="text-[#2457ff]">We cover all three.</span>
             </SectionTitle>
           </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
             {places.map((item) => (
               <li key={item.title} className="rounded-[26px] bg-white p-7 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
                 <p className="text-[22px] font-bold">{item.title}</p>
@@ -125,7 +129,7 @@ export default function LocalSeoPage() {
         </Container>
       </section>
 
-      <section className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Eyebrow>Google Business Profile</Eyebrow>
@@ -135,7 +139,7 @@ export default function LocalSeoPage() {
             <p className="pt-4 text-[17px] leading-[28px] text-white/75">
               Most people see your profile before your website. We make sure it is complete, accurate and kept up to date.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul data-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
               {profileItems.map((item) => (
                 <li key={item} className="flex items-center gap-3 rounded-[14px] bg-white/[0.07] px-4 py-3 text-[15px] font-medium">
                   <span aria-hidden className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[11px] text-white">✓</span>
@@ -152,7 +156,7 @@ export default function LocalSeoPage() {
         <HowItWorks />
       </div>
 
-      <section className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Every month</Eyebrow>
@@ -163,7 +167,7 @@ export default function LocalSeoPage() {
               Local SEO is ongoing work. Here is what lands in your inbox every month.
             </p>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {monthly.map((item) => (
               <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
                 <p className="text-[18px] font-bold">{item.title}</p>

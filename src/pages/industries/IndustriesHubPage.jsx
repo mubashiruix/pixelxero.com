@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
@@ -38,11 +39,13 @@ const points = [
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function IndustriesHubPage() {
+  const pageRef = useRef(null)
+  usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1430]">
+    <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
       <PageHero
@@ -53,7 +56,7 @@ export default function IndustriesHubPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See your industry', href: '#industries' }}
         aside={
-          <img
+          <img data-clip-reveal
             src={imgRoofing}
             alt="Roofing crew at work, one of the local trades PixelXero builds websites for"
             className="aspect-[4/3] w-full rounded-[28px] object-cover"
@@ -65,13 +68,13 @@ export default function IndustriesHubPage() {
         <IndustryGrid />
       </div>
 
-      <section className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
         <Container>
           <Eyebrow>How it works for your trade</Eyebrow>
           <SectionTitle className="pt-4 max-w-[720px]">
             The same simple plan, <span className="text-[#2457ff]">built around your work.</span>
           </SectionTitle>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div data-stagger className="mt-10 grid gap-4 md:grid-cols-3">
             {points.map((point) => (
               <div key={point.title} className="rounded-[24px] bg-[#eff2ff] p-6 lg:p-7">
                 <p className="text-[20px] font-semibold">{point.title}</p>

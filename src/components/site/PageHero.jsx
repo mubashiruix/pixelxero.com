@@ -1,3 +1,4 @@
+
 import Button from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
@@ -12,24 +13,25 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
       <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
         <div className="flex min-w-0 flex-col items-start">
           {eyebrow && (
-            <nav aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-medium text-white/75">
+            <nav data-hero="crumb" aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-medium text-white/75">
               {eyebrow}
             </nav>
           )}
-          <h1 className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[58px] lg:tracking-[-1.9px]">
+          <h1 data-hero="title" className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[58px] lg:tracking-[-1.9px]">
             {title}
             {accent && <span className="block bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">{accent}</span>}
           </h1>
-          {text && <p className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">{text}</p>}
+          {text && <p data-hero="copy" className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">{text}</p>}
           {(primary || secondary) && (
             <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
               {primary && (
-                <Button href={primary.href ?? '/contact#free-audit'} className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
+                <Button data-hero="cta-item" href={primary.href ?? '/contact#free-audit'} className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
                   {primary.label}
                 </Button>
               )}
               {secondary && (
                 <a
+                  data-hero="cta-item"
                   href={secondary.href}
                   className="inline-flex h-[52px] w-full items-center justify-center rounded-[14px] bg-white/10 px-6 text-[16px] font-semibold text-white transition hover:bg-white/15 sm:w-auto"
                 >
@@ -40,7 +42,7 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
           )}
           {children}
         </div>
-        {aside && <div className="relative min-w-0">{aside}</div>}
+        {aside && <div data-hero="photo" className="relative min-w-0">{aside}</div>}
       </Container>
     </section>
   )
