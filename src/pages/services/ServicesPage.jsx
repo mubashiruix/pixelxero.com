@@ -6,6 +6,7 @@ import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
 import Reviews from '../../components/home/Reviews.jsx'
+import { reviews as allReviews } from '../../components/home/reviewsData.js'
 import Faq from '../../components/home/Faq.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
 import Button from '../../components/ui/Button.jsx'
@@ -73,6 +74,9 @@ const auditCopy = {
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
+// The services page shows three of the client reviews, as in the Figma design.
+const serviceReviews = ['Maria Gonzalez', 'Carlos Martinez', 'Amanda Brooks'].map((name) => allReviews.find((review) => review.name === name))
+
 export default function ServicesPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
@@ -88,7 +92,7 @@ export default function ServicesPage() {
       <HowTheyWork />
       <IndustryGrid />
       <Compare />
-      <Reviews />
+      <Reviews items={serviceReviews} />
       <Pricing />
       <div id="faq">
         <Faq items={faqs} />
@@ -227,7 +231,12 @@ function ServicesGrid() {
             image={imgWebDesign}
             alt="Custom website built for a local business, with clear service pages"
             badge="Website design"
-            eyebrow="From $599 · one-time"
+            extra={
+              <div className="absolute top-6 left-6 rounded-[16px] bg-white px-4 py-3 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.5)]">
+                <span className="block text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">From $599 · one-time</span>
+                <span className="block pt-1 text-[15px] font-bold">Custom, mobile-first site</span>
+              </div>
+            }
             title="A website built to get calls"
             text="Custom design, clear pages and your own domain. Live in about 4 weeks."
             href="/services/website-design"
