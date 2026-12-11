@@ -11,6 +11,7 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
+import LogoMarquee from '../../components/site/LogoMarquee.jsx'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
 import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
 import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
@@ -320,14 +321,7 @@ export default function WebsiteDesignPage() {
       </PageHero>
 
       <section data-page-reveal className="bg-[#f4f7ff] pt-[56px]">
-        <Container>
-          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-[22px] bg-white px-9 py-[26px] shadow-[0_20px_40px_-28px_rgba(11,26,74,0.4),0_0_0_1px_rgba(11,26,74,0.06)]">
-            <span className="max-w-[150px] text-[13px] leading-[17px] font-semibold tracking-[0.78px] text-[#5a6378] uppercase">Websites we have built</span>
-            {logos.map((logo) => (
-              <img key={logo.src} src={logo.src} alt={logo.alt} aria-hidden={logo.alt ? undefined : true} width={logo.width} height="30" loading="lazy" decoding="async" style={{ width: logo.width, height: 30 }} className="h-[30px] max-w-[150px] object-contain opacity-80" />
-            ))}
-          </div>
-        </Container>
+        <LogoMarquee label={<>Websites we<br />have built</>} logos={logos} />
       </section>
 
       <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
