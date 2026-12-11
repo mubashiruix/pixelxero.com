@@ -22,7 +22,7 @@ const industries = [
 
 export default function IndustryGrid() {
   return (
-    <section id="industries" className="relative overflow-hidden bg-[#06102e] pb-[80px] text-white lg:pb-[96px]">
+    <section id="industries" className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
