@@ -81,26 +81,41 @@ export default function Header() {
                 ref={link.menu ? menuRefs[link.menu] : undefined}
                 className={link.menu ? undefined : 'relative'}
               >
-                <a
-                  href={link.href}
-                  onClick={link.menu ? (event) => {
-                    event.preventDefault()
-                    setOpenMenu((current) => (current === link.menu ? null : link.menu))
-                  } : undefined}
-                  aria-haspopup={link.menu ? 'true' : undefined}
-                  aria-expanded={link.menu ? openMenu === link.menu : undefined}
-                  aria-current={link.label === activeLabel ? 'page' : undefined}
-                  className={`group relative flex h-[40px] items-center gap-[6px] rounded-[12px] px-[14px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
+                <div
+                  className={`group relative flex h-[40px] items-center rounded-[12px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
                     link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.78)]'
                   }`}
                 >
-                  {link.label}
-                  {link.chevron && <img alt="" src={imgIcon5} className="size-[14px]" />}
+                  <a
+                    href={link.href}
+                    aria-current={link.label === activeLabel ? 'page' : undefined}
+                    className="flex h-full items-center pl-[14px] pr-[2px]"
+                  >
+                    {link.label}
+                  </a>
+                  {link.menu ? (
+                    <button
+                      type="button"
+                      onClick={() => setOpenMenu((current) => (current === link.menu ? null : link.menu))}
+                      aria-haspopup="true"
+                      aria-expanded={openMenu === link.menu}
+                      aria-label={`${openMenu === link.menu ? 'Close' : 'Open'} ${link.label} menu`}
+                      className="flex h-full items-center pr-[12px] pl-[4px]"
+                    >
+                      <img
+                        alt=""
+                        src={imgIcon5}
+                        className={`size-[14px] transition-transform duration-200 ${openMenu === link.menu ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  ) : (
+                    link.chevron && <img alt="" src={imgIcon5} className="mr-[12px] ml-[4px] size-[14px]" />
+                  )}
                   <span
                     aria-hidden
-                    className="absolute right-[14px] bottom-[6px] left-[14px] h-[2px] origin-left scale-x-0 rounded-full bg-[#8fb0ff] transition duration-300 ease-out group-hover:scale-x-100"
+                    className="pointer-events-none absolute right-[14px] bottom-[6px] left-[14px] h-[2px] origin-left scale-x-0 rounded-full bg-[#8fb0ff] transition duration-300 ease-out group-hover:scale-x-100"
                   />
-                </a>
+                </div>
                 {link.menu === 'services' && openMenu === 'services' && (
                   <div className="absolute left-0 top-full w-[340px] pt-3">
                     <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] p-2 shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
@@ -186,20 +201,31 @@ export default function Header() {
               {navLinks.map((link) =>
                 link.menu ? (
                   <li key={link.label}>
-                    <button
-                      type="button"
-                      onClick={() => setMobileOpenMenu((current) => (current === link.menu ? null : link.menu))}
-                      aria-expanded={mobileOpenMenu === link.menu}
-                      aria-current={link.label === activeLabel ? 'page' : undefined}
-                      className={`flex h-[48px] w-full items-center justify-between rounded-[12px] px-[14px] text-left text-[16px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
+                    <div
+                      className={`flex h-[48px] w-full items-center rounded-[12px] text-[16px] font-medium transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white ${
                         link.label === activeLabel ? activeClass : 'text-[rgba(255,255,255,0.86)]'
                       }`}
                     >
-                      {link.label}
-                      <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileOpenMenu === link.menu ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </button>
+                      <a
+                        href={link.href}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={link.label === activeLabel ? 'page' : undefined}
+                        className="flex h-full flex-1 items-center px-[14px] text-left"
+                      >
+                        {link.label}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setMobileOpenMenu((current) => (current === link.menu ? null : link.menu))}
+                        aria-expanded={mobileOpenMenu === link.menu}
+                        aria-label={`${mobileOpenMenu === link.menu ? 'Close' : 'Open'} ${link.label} menu`}
+                        className="flex h-full items-center pr-[14px] pl-[8px]"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden className={`size-[16px] transition-transform duration-200 ${mobileOpenMenu === link.menu ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </button>
+                    </div>
                     {mobileOpenMenu === link.menu && (
                       <ul className="flex flex-col pl-4">
                         {(link.menu === 'services' ? [...serviceMenu, { label: 'View all services', href: '/services' }] : industryMenu).map((item) => (
