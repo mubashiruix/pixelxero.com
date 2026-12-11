@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { gsap, prefersReducedMotion } from '../../lib/motion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -98,6 +99,26 @@ export default function ServicesPage() {
 }
 
 function HeroSection() {
+  const visualRef = useRef(null)
+
+  // Mockups rise in one after another, then the chips float gently. Skipped for reduced motion.
+  useLayoutEffect(() => {
+    const root = visualRef.current
+    if (!root || prefersReducedMotion()) return undefined
+    const mocks = root.querySelectorAll('[data-anim="mock"]')
+    const chips = root.querySelectorAll('[data-anim="chip"]')
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    intro.fromTo(mocks, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.15 })
+    intro.fromTo(chips, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.12 }, '-=0.4')
+    const floats = [...chips].map((chip, index) =>
+      gsap.to(chip, { y: index % 2 ? 8 : -8, duration: 2.4 + index * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.2 })
+    )
+    return () => {
+      intro.kill()
+      floats.forEach((tween) => tween.kill())
+    }
+  }, [])
+
   return (
     <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[120px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[190px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
@@ -143,22 +164,23 @@ function HeroSection() {
           </ul>
         </div>
 
-        <div className="relative hidden h-[560px] lg:block">
-          <figure className="absolute left-[70px] top-0 w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+        <div ref={visualRef} className="relative hidden h-[560px] lg:block">
+          <figure data-anim="mock" className="absolute left-[70px] top-0 w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">arviatours.com</figcaption>
-            <img src={imgHeroTour} alt="Example tour booking website built by PixelXero" width="470" height="290" loading="lazy" decoding="async" className="h-[290px] w-full object-cover" />
+            <img src={imgHeroTour} alt="Example tour booking website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
-          <figure className="absolute left-0 top-[200px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+          <figure data-anim="mock" className="absolute left-0 top-[200px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">ellamason.com</figcaption>
-            <img src={imgHeroMembership} alt="Example membership website built by PixelXero" width="470" height="290" loading="lazy" decoding="async" className="h-[290px] w-full object-cover" />
+            <img src={imgHeroMembership} alt="Example membership website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
-          <figure className="absolute left-[150px] top-[380px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+          <figure data-anim="mock" className="absolute left-[150px] top-[380px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">customfiltersdirect.com</figcaption>
-            <img src={imgHeroStore} alt="Example online store website built by PixelXero" width="470" height="290" loading="lazy" decoding="async" className="h-[290px] w-full object-cover" />
+            <img src={imgHeroStore} alt="Example online store website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
           {floatingChips.map((chip) => (
             <div
               key={chip.title}
+              data-anim="chip"
               className={`absolute flex items-center gap-2.5 rounded-[16px] bg-[#0a1846]/80 px-4 py-3 shadow-[0_24px_40px_0_rgba(0,0,0,0.6)] backdrop-blur-md ${chip.className}`}
             >
               <span
