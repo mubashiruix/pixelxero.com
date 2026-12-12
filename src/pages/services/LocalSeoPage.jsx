@@ -13,6 +13,7 @@ import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
+import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
 
 const places = [
   {
@@ -61,6 +62,109 @@ const auditCopy = {
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
+const heroIcons = {
+  chart: <path d="M3 21h18M6 17v-5M11 17V7M16 17v-8" />,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  tag: <><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z" /><circle cx="7.5" cy="7.5" r="1.5" /></>,
+  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+}
+
+function HeroIcon({ name, className = 'size-[18px]' }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {heroIcons[name]}
+    </svg>
+  )
+}
+
+function MapPin({ label, className, active = false }) {
+  return (
+    <span
+      data-hero="chip"
+      className={`absolute flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1.5 text-[11px] font-semibold whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] sm:text-[12.5px] ${
+        active ? 'bg-[#2457ff] text-white' : 'bg-white text-[#0b1430]'
+      } ${className}`}
+    >
+      <span aria-hidden className={`flex size-[18px] items-center justify-center rounded-full ${active ? 'bg-white/25' : 'bg-[#e8edf7]'}`}>
+        <svg viewBox="0 0 24 24" fill="currentColor" className="size-[11px]">
+          <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+        </svg>
+      </span>
+      {label}
+    </span>
+  )
+}
+
+const mapRows = [
+  { rank: '1', name: 'Your Business', detail: 'Open now · Call · Directions', active: true },
+  { rank: '2', name: 'Another Plumber', detail: 'Open 24 hours', active: false },
+  { rank: '3', name: 'Third Plumber', detail: 'Closed', active: false },
+]
+
+function HeroAside() {
+  return (
+    <div className="relative h-[520px] sm:h-[560px] lg:h-[640px]">
+      <figure data-hero="photo" className="absolute top-0 right-0 h-[350px] w-[90%] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:h-[420px] lg:h-[475px] lg:w-[84%] lg:rounded-[28px]">
+        <img
+          src={imgLocalSeo}
+          alt="Aerial view of a neighbourhood of houses, the area a local business serves"
+          width="800"
+          height="534"
+          loading="eager"
+          decoding="async"
+          className="block size-full object-cover"
+        />
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/45 via-transparent to-transparent" />
+        <MapPin label="Plumber Pro" className="top-[6%] left-[5%]" />
+        <MapPin label="Quick Drain" className="top-[13%] right-[4%]" />
+        <MapPin label="Your Business" active className="top-[29%] left-[36%]" />
+        <MapPin label="City Plumbing" className="top-[45%] right-[5%]" />
+      </figure>
+
+      <div className="absolute top-[205px] left-0 w-[84%] max-w-[440px] rounded-[20px] bg-white p-4 text-[#0b1430] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.65)] sm:top-[255px] sm:p-5 lg:top-[262px] lg:w-[68%]">
+        <p className="text-[10.5px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Google Maps · Plumber near me</p>
+        <ul className="pt-2">
+          {mapRows.map((row) => (
+            <li key={row.rank} className={`flex items-center gap-3 rounded-[12px] px-2 py-2.5 ${row.active ? 'bg-[#eef3ff]' : ''}`}>
+              <span
+                aria-hidden
+                className={`flex size-[28px] shrink-0 items-center justify-center rounded-[8px] text-[13px] font-bold ${
+                  row.active ? 'bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-white' : 'bg-[#eef1f7] text-[#5a6378]'
+                }`}
+              >
+                {row.rank}
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[15px] leading-[19px] font-bold">{row.name}</span>
+                <span className="text-[12.5px] leading-[17px] text-[#5a6378]">{row.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-hero="chip" className="absolute top-[345px] right-0 flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md sm:top-[405px] lg:top-[402px] lg:right-[3%]">
+        <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-[#22c55e] text-white">
+          <HeroIcon name="phone" className="size-[16px]" />
+        </span>
+        <span className="flex flex-col">
+          <span className="text-[13.5px] leading-[17px] font-semibold text-white">New call</span>
+          <span className="text-[11px] leading-[15px] text-white/65">From Google Maps</span>
+        </span>
+      </div>
+
+      <div data-hero="chip" className="absolute bottom-0 left-[6%] flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md lg:left-[20%]">
+        <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-[#2457ff] text-[13px] font-bold text-white">✓</span>
+        <span className="flex flex-col">
+          <span className="text-[13.5px] leading-[17px] font-semibold text-white">Business Profile</span>
+          <span className="text-[11px] leading-[15px] text-white/65">Fully set up</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+
 function MapCard() {
   return (
     <div className="rounded-[22px] bg-white p-5 text-[#0b1430] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
@@ -99,16 +203,35 @@ export default function LocalSeoPage() {
           <>
             <a href="/services" className="hover:text-white">Services</a>
             <span aria-hidden>→</span>
-            <span className="font-semibold text-white">Local SEO & AI search</span>
+            <span className="font-semibold text-white">Local SEO & AI Search</span>
           </>
         }
-        title="Local SEO that puts you"
+        title="Local SEO That Puts You"
         accent="On Google Maps and AI Answers"
-        text="When someone searches “plumber near me”, we make sure your business is the one they find. Google Maps, Google Search and AI answers, handled by one team."
-        primary={{ label: 'Free website & SEO audit' }}
+        text="When someone searches “plumber near me”, we make sure your business shows up, looks trusted and gets the call. Google Maps, Google Search and AI answers."
+        primary={{ label: 'Free website & SEO audit →' }}
         secondary={{ label: 'See how it works', href: '#how' }}
-        aside={<MapCard />}
-      />
+        aside={<HeroAside />}
+        leftClassName="lg:h-[640px] lg:justify-center"
+      >
+        <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 min-[560px]:grid-cols-3">
+          {[
+            ['chart', 'From $599', 'One-time, fixed price.'],
+            ['clock', 'Live in 4 weeks', 'About 2 hours of your time.'],
+            ['tag', 'You own it', 'Site and domain, in your name.'],
+          ].map(([icon, title, text]) => (
+            <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5">
+              <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
+                <HeroIcon name={icon} className="size-[20px]" />
+              </span>
+              <span className="flex flex-col">
+                <span className="text-[15px] font-semibold">{title}</span>
+                <span className="text-[12.5px] leading-[17px] text-white/60">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </PageHero>
 
       <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
         <Container>
