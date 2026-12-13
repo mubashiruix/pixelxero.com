@@ -58,7 +58,14 @@ function Seasons({ c }) {
     dxRef.current = moved
     setDx(moved)
   }
-  const onPointerEnd = () => {
+  // Clicking a side card slides the carousel toward it; middle cards slide one step their way.
+  const onCardClick = (position) => {
+    if (settling || Math.abs(dxRef.current) > 6) return
+    if (position <= 2) settleTo(1)
+    else settleTo(-1)
+  }
+
+  const onPointerEnd = (event) => {
     if (!dragging) return
     setDragging(false)
     dragStart.current = null
@@ -66,8 +73,12 @@ function Seasons({ c }) {
     if (dxRef.current < -threshold) settleTo(-1)
     else if (dxRef.current > threshold) settleTo(1)
     else {
+      const wasClick = Math.abs(dxRef.current) <= 6
       setDx(0)
       dxRef.current = 0
+      // Pointer capture retargets the click, so slide from here on a tap/click.
+      const card = event?.target?.closest?.('[data-season-position]')
+      if (wasClick && card) onCardClick(Number(card.dataset.seasonPosition))
     }
   }
 
@@ -89,7 +100,7 @@ function Seasons({ c }) {
           <p className="mt-4 max-w-[640px] text-[17px] leading-[28px] text-white/75">{t.text}</p>
         </div>
 
-        <div data-page-reveal className="mt-14">
+        <div data-page-reveal className="relative mt-14">
           <div
             ref={viewportRef}
             className={`rf-viewport ${dragging ? 'is-dragging' : ''}`}
@@ -104,7 +115,7 @@ function Seasons({ c }) {
               style={{ transform: `translateX(${offset}px)` }}
             >
               {rendered.map((season, position) => (
-                <article key={`${position}-${season.range}`} className={`rf-season ${season.tilt} relative h-[400px] w-full shrink-0 overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
+                <article key={`${position}-${season.range}`} data-season-position={position} onClick={() => onCardClick(position)} className={`rf-season ${season.tilt} relative h-[400px] w-full shrink-0 cursor-pointer overflow-hidden rounded-[30px] shadow-[0px_50px_80px_-30px_black] sm:w-[280px] lg:w-[calc((100%-72px)/4)]`}>
                   <img src={season.image} alt={season.alt} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 size-full object-cover" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.25)] via-transparent to-[rgba(6,16,46,0.6)]" />
                   <span className="absolute top-4 left-4 inline-flex h-[36px] items-center gap-1.5 rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[11.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">
@@ -120,6 +131,12 @@ function Seasons({ c }) {
               ))}
             </div>
           </div>
+          <button type="button" aria-label="Previous season" onClick={() => !settling && settleTo(1)} className="absolute top-1/2 -left-2 z-10 flex size-[48px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0b1a4a] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition hover:bg-[#2457ff] hover:text-white sm:-left-5">
+            <svg viewBox="0 0 24 24" className="size-[20px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" aria-label="Next season" onClick={() => !settling && settleTo(-1)} className="absolute top-1/2 -right-2 z-10 flex size-[48px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0b1a4a] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition hover:bg-[#2457ff] hover:text-white sm:-right-5">
+            <svg viewBox="0 0 24 24" className="size-[20px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
 
         <div data-page-reveal className="mt-10 text-center">
