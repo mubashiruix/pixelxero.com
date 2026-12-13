@@ -216,7 +216,7 @@ function Services({ c }) {
                 onClick={() => setActive(index)}
                 className={`inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[14px] font-medium transition duration-200 ${isActive ? 'bg-[#0b1430] text-white' : 'bg-white text-[#2b3550] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
               >
-                <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
+                <img src={service.thumb || service.image} alt={service.alt} loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
                 {service.label}
               </button>
             )
@@ -224,11 +224,11 @@ function Services({ c }) {
         </div>
 
         <div ref={stageRef} data-clip-reveal className="mt-8 md:relative md:h-[520px] md:overflow-hidden md:rounded-[32px] md:shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
-          <img ref={imgRef} src={current.image} alt={current.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none" />
+          <img ref={imgRef} src={s.stageImage || current.image} alt={s.stageAlt || current.alt} loading="lazy" decoding="async" className={`aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none ${s.stageBlurred ? 'scale-[1.03] blur-[2.5px] md:object-fill' : ''}`} />
 
-          <div data-svc-card className="mt-4 rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:left-6 md:mt-0 md:w-[300px]">
+          <div data-svc-card className={`mt-4 rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:left-6 md:mt-0 ${s.overlayWide ? 'md:w-[340px]' : 'md:w-[300px]'}`}>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[15px] font-semibold text-[#0b1430]">{current.page}</p>
+              <p className="text-[15px] font-semibold text-[#0b1430]">{current.pageLabel || current.page}</p>
               <span className="rounded-full bg-[#e4f7ec] px-2.5 py-0.5 text-[11px] font-bold text-[#0e7a43]">{s.liveLabel}</span>
             </div>
             <div className="mt-3 h-[6px] overflow-hidden rounded-full bg-[#e4eaf7]">
@@ -247,18 +247,18 @@ function Services({ c }) {
           <div data-svc-card className="mt-4 rounded-[16px] bg-white p-4 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:right-6 md:mt-0 md:w-[330px]">
             <p className="text-[10.5px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">{s.googleQuery}</p>
             <div className="mt-2 flex items-center gap-3">
-              <span aria-hidden className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#2457ff] text-[16px] font-bold text-white">G</span>
+              <span aria-hidden className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#2457ff] text-[16px] font-bold text-white">{s.googleWrap ? '✱' : 'G'}</span>
               <div className="min-w-0">
-                <p className="truncate text-[14.5px] font-semibold text-[#1a4fd8]">{current.googleTitle}</p>
+                <p className={`${s.googleWrap ? 'leading-[20px]' : 'truncate'} text-[14.5px] font-semibold text-[#1a4fd8]`}>{current.googleTitle}</p>
                 <p className="text-[12px] text-[#5a6378]"><span className="text-[#f5b301]">★★★★★</span> {s.googleLine}</p>
               </div>
             </div>
           </div>
 
-          <div data-svc-card className="mt-4 rounded-[16px] bg-[#0f1d4a] p-4 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] md:absolute md:right-6 md:bottom-6 md:mt-0 md:w-[260px]">
+          <div data-svc-card className={`mt-4 rounded-[16px] bg-[#0f1d4a] p-4 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] md:absolute md:right-6 md:bottom-6 md:mt-0 ${s.newCall.wide ? 'md:w-[340px]' : 'md:w-[260px]'}`}>
             <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.8px] text-white/60 uppercase"><span aria-hidden className="size-[7px] rounded-full bg-[#22c55e]" />{s.newCall.kicker}</p>
             <p className="mt-1 text-[14px] font-semibold">{s.newCall.title}</p>
-            <span className="mt-3 inline-flex h-[32px] items-center rounded-[9px] bg-[#22c55e] px-3.5 text-[12.5px] font-semibold text-white">{s.newCall.cta}</span>
+            <span className="mt-3 inline-flex h-[32px] items-center gap-1.5 rounded-[9px] bg-[#22c55e] px-3.5 text-[12.5px] font-semibold text-white">{s.newCall.phoneIcon && <span aria-hidden className="text-[11px]">☎</span>}{s.newCall.cta}</span>
           </div>
 
           <div data-svc-card className="mt-4 flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:bottom-6 md:left-6 md:mt-0">
