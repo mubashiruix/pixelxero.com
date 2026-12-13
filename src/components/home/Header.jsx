@@ -8,6 +8,7 @@ import { industryMenu } from '../../lib/industries.js'
 import iconWrench from '../../assets/images/services/icon-wrench.svg'
 import iconPin from '../../assets/images/services/icon-pin.svg'
 import iconMail from '../../assets/images/services/icon-mail.svg'
+import iconClock from '../../assets/images/services/icon-clock.svg'
 
 // The mega menu has three columns; split the industries evenly across them.
 const perColumn = Math.ceil(industryMenu.length / 3)
@@ -16,6 +17,7 @@ const serviceMenu = [
   { label: 'Website design & development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: iconWrench },
   { label: 'Local SEO & AI search', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: iconPin },
   { label: 'Landing pages & CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: iconMail },
+  { label: 'Website care & hosting', text: 'Updates, backups and fixes, handled for you', href: '/services', icon: iconClock },
 ]
 
 const companyMenu = [
@@ -130,7 +132,7 @@ export default function Header() {
                 {link.menu === 'services' && openMenu === 'services' && (
                   <div className="absolute inset-x-0 top-full pt-3">
                     <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
-                      <ul className="grid grid-cols-3 gap-3 p-4">
+                      <ul className="grid grid-cols-4 gap-3 p-4">
                         {serviceMenu.map((item) => (
                           <li key={item.label}>
                             <a
@@ -148,12 +150,6 @@ export default function Header() {
                           </li>
                         ))}
                       </ul>
-                      <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-8 py-4">
-                        <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Not sure what you need? Get a free website and SEO audit.</p>
-                        <a href="/services" className="flex h-[38px] items-center rounded-[10px] bg-[#2456ff] px-[16px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]">
-                          View all services
-                        </a>
-                      </div>
                     </div>
                   </div>
                 )}
@@ -267,7 +263,7 @@ export default function Header() {
                     {mobileOpenMenu === link.menu && (
                       <ul className="flex flex-col pl-4">
                         {(link.menu === 'services'
-                          ? [...serviceMenu, { label: 'View all services', href: '/services' }]
+                          ? serviceMenu
                           : link.menu === 'company'
                             ? companyMenu
                             : industryMenu
