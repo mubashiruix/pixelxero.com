@@ -67,7 +67,7 @@ const content = {
     liveLabel: 'Live',
     stageImage: hero,
     stageAlt: 'A construction estimating website that wins bids and protects the bottom line',
-    stageBlurred: true,
+    stageFill: true,
     overlayWide: true,
     googleWrap: true,
     googleQuery: 'Google · general contractor near me',

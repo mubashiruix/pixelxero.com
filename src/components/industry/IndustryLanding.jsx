@@ -224,7 +224,7 @@ function Services({ c }) {
         </div>
 
         <div ref={stageRef} data-clip-reveal className="mt-8 md:relative md:h-[520px] md:overflow-hidden md:rounded-[32px] md:shadow-[0_40px_80px_-40px_rgba(6,16,46,0.5)]">
-          <img ref={imgRef} src={s.stageImage || current.image} alt={s.stageAlt || current.alt} loading="lazy" decoding="async" className={`aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none ${s.stageBlurred ? 'scale-[1.03] blur-[2.5px] md:object-fill' : ''}`} />
+          <img ref={imgRef} src={s.stageImage || current.image} alt={s.stageAlt || current.alt} loading="lazy" decoding="async" className={`aspect-[4/3] w-full rounded-[28px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full md:rounded-none ${s.stageFill ? 'md:object-fill' : ''}`} />
 
           <div data-svc-card className={`mt-4 rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:top-6 md:left-6 md:mt-0 ${s.overlayWide ? 'md:w-[340px]' : 'md:w-[300px]'}`}>
             <div className="flex items-center justify-between gap-3">
