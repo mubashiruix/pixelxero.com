@@ -7,8 +7,8 @@ import svcConcrete from '../../../assets/images/industries/construction/svc-conc
 import svcFraming from '../../../assets/images/industries/construction/svc-framing.webp'
 import svcBuildOuts from '../../../assets/images/industries/construction/svc-build-outs.webp'
 import svcManagement from '../../../assets/images/industries/construction/svc-management.webp'
-import differenceBad from '../../../assets/images/industries/construction/difference-bad.webp'
-import differenceGood from '../../../assets/images/industries/construction/difference-good.webp'
+import differenceBad from '../../../assets/images/industries/construction/hero-estimating.svg'
+import differenceGood from '../../../assets/images/industries/construction/difference-house.svg'
 import seasonSpring from '../../../assets/images/industries/construction/season-spring.webp'
 import seasonSummer from '../../../assets/images/industries/construction/season-summer.webp'
 import seasonFall from '../../../assets/images/industries/construction/season-fall.webp'
@@ -52,11 +52,11 @@ const content = {
     badTitle: 'With a typical',
     badSubtitle: 'Contractor website',
     bad: ['Phone number hidden in the footer', 'One page for every trade', 'A generic “Contact us” box', 'Not on Google Maps', 'Slow on a phone', 'Missed bid requests', 'No pages for your towns'],
-    badImage: differenceBad, badAlt: 'A building under construction with a steel framework',
+    badImage: differenceBad, badAlt: 'A construction estimating website with a quote form',
     goodTitle: 'With a PixelXero',
     goodSubtitle: 'Construction website',
     good: ['Tap-to-call on every screen', 'A page for each trade', 'Bid request with a site visit slot', 'Google profile set up', 'Fast, mobile-first design', 'Request-a-bid bar on top', 'A page for every town'],
-    goodImage: differenceGood, goodAlt: 'Two construction workers reviewing plans on a tablet',
+    goodImage: differenceGood, goodAlt: 'A finished suburban house with a green lawn',
     youllGet: 'You’ll get this:',
   },
   services: {
