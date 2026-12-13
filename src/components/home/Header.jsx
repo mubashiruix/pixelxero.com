@@ -5,23 +5,31 @@ import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { industryMenu } from '../../lib/industries.js'
+import iconWrench from '../../assets/images/services/icon-wrench.svg'
+import iconPin from '../../assets/images/services/icon-pin.svg'
+import iconMail from '../../assets/images/services/icon-mail.svg'
 
 // The mega menu has three columns; split the industries evenly across them.
 const perColumn = Math.ceil(industryMenu.length / 3)
 
 const serviceMenu = [
-  { label: 'Website design', href: '/services/website-design' },
-  { label: 'Local SEO & AI search', href: '/services/local-seo' },
-  { label: 'Landing pages & CRO', href: '/services/landing-pages' },
+  { label: 'Website design & development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: iconWrench },
+  { label: 'Local SEO & AI search', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: iconPin },
+  { label: 'Landing pages & CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: iconMail },
+]
+
+const companyMenu = [
+  { label: 'About us', text: 'Who we are and how we work', href: '/about' },
+  { label: 'Our work', text: 'Sites we have built and the results', href: '/our-work' },
+  { label: 'Blog', text: 'Guides on websites, SEO and getting calls', href: '/blog' },
 ]
 
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', chevron: true, menu: 'services' },
   { label: 'Industries', href: '/industries', chevron: true, menu: 'industries' },
-  { label: 'Work', href: '/our-work' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Team', href: '/about', chevron: true },
+  { label: 'Company', href: '/about', chevron: true, menu: 'company' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -29,8 +37,10 @@ const navLinks = [
 // the contact page lights up "Contact"; everything else keeps "Home" as before.
 function getActiveLabel(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
-  if (path.startsWith('/industries/')) return 'Industries'
+  if (path.startsWith('/industries')) return 'Industries'
   if (path.startsWith('/services')) return 'Services'
+  if (path === '/pricing') return 'Pricing'
+  if (path === '/about' || path === '/our-work' || path.startsWith('/blog') || path.startsWith('/work/')) return 'Company'
   if (path === '/contact') return 'Contact'
   return 'Home'
 }
@@ -43,13 +53,14 @@ export default function Header() {
   const [mobileOpenMenu, setMobileOpenMenu] = useState(null)
   const industriesRef = useRef(null)
   const servicesRef = useRef(null)
-  const menuRefs = { industries: industriesRef, services: servicesRef }
+  const companyRef = useRef(null)
+  const menuRefs = { industries: industriesRef, services: servicesRef, company: companyRef }
   const activeLabel = getActiveLabel(window.location.pathname)
 
   useEffect(() => {
     if (!openMenu) return undefined
     const onPointerDown = (event) => {
-      const ref = openMenu === 'services' ? servicesRef : industriesRef
+      const ref = { industries: industriesRef, services: servicesRef, company: companyRef }[openMenu]
       if (ref.current && !ref.current.contains(event.target)) setOpenMenu(null)
     }
     const onKeyDown = (event) => {
@@ -79,7 +90,7 @@ export default function Header() {
               <li
                 key={link.label}
                 ref={link.menu ? menuRefs[link.menu] : undefined}
-                className={link.menu ? undefined : 'relative'}
+                className={!link.menu || link.menu === 'company' ? 'relative' : undefined}
               >
                 <div
                   className={`group relative flex h-[40px] items-center rounded-[12px] text-[15px] font-medium transition duration-300 ease-out hover:-translate-y-0.5 hover:text-white ${
@@ -117,24 +128,51 @@ export default function Header() {
                   />
                 </div>
                 {link.menu === 'services' && openMenu === 'services' && (
-                  <div className="absolute left-0 top-full w-[340px] pt-3">
-                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] p-2 shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
-                      <ul className="flex flex-col gap-[2px]">
+                  <div className="absolute inset-x-0 top-full pt-3">
+                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                      <ul className="grid grid-cols-3 gap-3 p-4">
                         {serviceMenu.map((item) => (
                           <li key={item.label}>
                             <a
                               href={item.href}
-                              className="group flex h-[44px] items-center justify-between rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                              className="group flex h-full items-start gap-4 rounded-[16px] p-4 transition duration-200 hover:bg-[rgba(255,255,255,0.08)]"
                             >
-                              {item.label}
-                              <span aria-hidden className="text-[#8fb0ff] opacity-0 transition duration-200 group-hover:opacity-100">→</span>
+                              <span className="flex size-[44px] shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#2457ff] to-[#25c4ff]">
+                                <img alt="" src={item.icon} className="size-[20px] brightness-0 invert" />
+                              </span>
+                              <span className="flex min-w-0 flex-col">
+                                <span className="text-[16px] font-semibold text-white">{item.label}</span>
+                                <span className="pt-1 text-[13.5px] leading-[20px] text-[rgba(255,255,255,0.7)]">{item.text}</span>
+                              </span>
                             </a>
                           </li>
                         ))}
                       </ul>
-                      <a href="/services" className="mt-1 flex h-[44px] items-center rounded-[12px] bg-[#2456ff] px-[14px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]">
-                        View all services
-                      </a>
+                      <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-8 py-4">
+                        <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Not sure what you need? Get a free website and SEO audit.</p>
+                        <a href="/services" className="flex h-[38px] items-center rounded-[10px] bg-[#2456ff] px-[16px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]">
+                          View all services
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {link.menu === 'company' && openMenu === 'company' && (
+                  <div className="absolute left-0 top-full w-[340px] pt-3">
+                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] p-2 shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                      <ul className="flex flex-col gap-[2px]">
+                        {companyMenu.map((item) => (
+                          <li key={item.label}>
+                            <a
+                              href={item.href}
+                              className="group flex flex-col rounded-[12px] px-[14px] py-[10px] transition duration-200 hover:bg-[rgba(255,255,255,0.1)]"
+                            >
+                              <span className="text-[15px] font-medium text-white">{item.label}</span>
+                              <span className="text-[13px] text-[rgba(255,255,255,0.65)]">{item.text}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 )}
@@ -228,7 +266,12 @@ export default function Header() {
                     </div>
                     {mobileOpenMenu === link.menu && (
                       <ul className="flex flex-col pl-4">
-                        {(link.menu === 'services' ? [...serviceMenu, { label: 'View all services', href: '/services' }] : industryMenu).map((item) => (
+                        {(link.menu === 'services'
+                          ? [...serviceMenu, { label: 'View all services', href: '/services' }]
+                          : link.menu === 'company'
+                            ? companyMenu
+                            : industryMenu
+                        ).map((item) => (
                           <li key={item.label}>
                             <a
                               href={item.href}
