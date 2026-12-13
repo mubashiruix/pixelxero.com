@@ -214,6 +214,8 @@ function Services({ c }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActive(index)}
+                onMouseEnter={() => { const img = new Image(); img.src = service.image }}
+                onFocus={() => { const img = new Image(); img.src = service.image }}
                 className={`inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[14px] font-medium transition duration-200 ${isActive ? 'bg-[#0b1430] text-white' : 'bg-white text-[#2b3550] ring-1 ring-[#dbe3f5] hover:-translate-y-0.5'}`}
               >
                 <img src={service.thumb || service.image} alt={service.alt} loading="lazy" decoding="async" className="size-[30px] rounded-full object-cover" />
