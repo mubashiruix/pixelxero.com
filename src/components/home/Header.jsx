@@ -9,6 +9,7 @@ import iconWrench from '../../assets/images/services/icon-wrench.svg'
 import iconPin from '../../assets/images/services/icon-pin.svg'
 import iconMail from '../../assets/images/services/icon-mail.svg'
 import iconClock from '../../assets/images/services/icon-clock.svg'
+import iconArrow from '../../assets/images/services/icon-arrow.svg'
 
 // The mega menu has three columns; split the industries evenly across them.
 const perColumn = Math.ceil(industryMenu.length / 3)
@@ -185,6 +186,7 @@ export default function Header() {
                                   className="group flex h-[44px] items-center justify-between rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
                                 >
                                   <span className="flex min-w-0 items-center gap-3">
+                                    <img alt="" src={iconArrow} className="size-[12px] shrink-0 brightness-0 invert opacity-0 -translate-x-1 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                                     {item.icon && (
                                       <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[10px] bg-white/10">
                                         <img alt="" src={item.icon} className="size-[16px] brightness-0 invert" />
@@ -192,7 +194,6 @@ export default function Header() {
                                     )}
                                     {item.label}
                                   </span>
-                                  <span aria-hidden className="text-[#8fb0ff] opacity-0 transition duration-200 group-hover:opacity-100">→</span>
                                 </a>
                               </li>
                             ))}
