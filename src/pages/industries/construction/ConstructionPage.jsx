@@ -1,5 +1,5 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
-import hero from '../../../assets/images/industries/construction/hero.webp'
+import hero from '../../../assets/images/industries/construction/hero-estimating.svg'
 import founder from '../../../assets/images/industries/construction/founder.webp'
 import svcCommercial from '../../../assets/images/industries/construction/svc-commercial.webp'
 import svcNewBuilds from '../../../assets/images/industries/construction/svc-new-builds.webp'
@@ -39,7 +39,7 @@ const content = {
       { icon: 'clock', title: 'Fast reply', text: 'Within 1 business day.' },
     ],
     photo: hero,
-    photoAlt: 'A carpenter framing a wooden structure on a construction site',
+    photoAlt: 'A construction estimating website that wins bids and protects the bottom line',
     searchTag: '“general contractor near me”',
     searchTagSub: 'Top of Google Maps',
     founderImage: founder,
