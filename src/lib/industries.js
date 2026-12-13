@@ -1,3 +1,18 @@
+import menuIcon0 from '../assets/images/figma/033ae.svg'
+import menuIcon1 from '../assets/images/figma/f73be.svg'
+import menuIcon2 from '../assets/images/figma/c6117.svg'
+import menuIcon3 from '../assets/images/figma/49dcf.svg'
+import menuIcon4 from '../assets/images/figma/7e073.svg'
+import menuIcon5 from '../assets/images/figma/978be.svg'
+import menuIcon6 from '../assets/images/figma/18b84.svg'
+import menuIcon7 from '../assets/images/figma/22b46.svg'
+import menuIcon8 from '../assets/images/figma/27e2f.svg'
+import menuIcon9 from '../assets/images/figma/6808e.svg'
+import menuIcon10 from '../assets/images/figma/d84b4.svg'
+import menuIcon11 from '../assets/images/figma/35a5a.svg'
+import menuIcon12 from '../assets/images/figma/c6422.svg'
+import menuIcon13 from '../assets/images/figma/70836.svg'
+import menuIcon14 from '../assets/images/figma/2a8ab.svg'
 import roofingHero from '../assets/images/industries/roofing/hero.webp'
 import roofingProblem1 from '../assets/images/industries/roofing/problem-1.webp'
 import roofingProblem2 from '../assets/images/industries/roofing/problem-2.webp'
@@ -131,21 +146,21 @@ const pageSlugs = new Set([...industries.map((item) => item.slug), ...customPage
 
 // Every industry on the home page. Industries without their own page link to the home Industries section.
 export const industryMenu = [
-  { label: 'Roofing', slug: 'roofing' },
-  { label: 'HVAC & heating', slug: 'hvac-heating' },
-  { label: 'Plumbing', slug: 'plumbing' },
-  { label: 'Dentists', slug: 'dentists' },
-  { label: 'Med spas', slug: 'med-spas' },
-  { label: 'Law firms', slug: 'law-firm' },
-  { label: 'Remodelers', slug: 'remodelers' },
-  { label: 'Senior & home care', slug: 'senior-home-care' },
-  { label: 'Construction', slug: 'construction' },
-  { label: 'Truck dispatch', slug: 'truck-dispatch' },
-  { label: 'Real estate', slug: 'real-estate' },
-  { label: 'Health care', slug: 'health-care' },
-  { label: 'Fitness', slug: 'fitness' },
-  { label: 'Food & restaurants', slug: 'food-restaurants' },
-  { label: 'Ecommerce', slug: 'ecommerce' },
+  { label: 'Roofing', slug: 'roofing', icon: menuIcon0 },
+  { label: 'HVAC & heating', slug: 'hvac-heating', icon: menuIcon1 },
+  { label: 'Plumbing', slug: 'plumbing', icon: menuIcon2 },
+  { label: 'Dentists', slug: 'dentists', icon: menuIcon3 },
+  { label: 'Med spas', slug: 'med-spas', icon: menuIcon4 },
+  { label: 'Law firms', slug: 'law-firm', icon: menuIcon5 },
+  { label: 'Remodelers', slug: 'remodelers', icon: menuIcon6 },
+  { label: 'Senior & home care', slug: 'senior-home-care', icon: menuIcon7 },
+  { label: 'Construction', slug: 'construction', icon: menuIcon8 },
+  { label: 'Truck dispatch', slug: 'truck-dispatch', icon: menuIcon9 },
+  { label: 'Real estate', slug: 'real-estate', icon: menuIcon10 },
+  { label: 'Health care', slug: 'health-care', icon: menuIcon11 },
+  { label: 'Fitness', slug: 'fitness', icon: menuIcon12 },
+  { label: 'Food & restaurants', slug: 'food-restaurants', icon: menuIcon13 },
+  { label: 'Ecommerce', slug: 'ecommerce', icon: menuIcon14 },
 ].map((item) => ({
   ...item,
   href: pageSlugs.has(item.slug) ? `/industries/${item.slug}` : '/#industries',

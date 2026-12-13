@@ -184,7 +184,14 @@ export default function Header() {
                                   href={item.href}
                                   className="group flex h-[44px] items-center justify-between rounded-[12px] px-[14px] text-[15px] font-medium text-[rgba(255,255,255,0.86)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
                                 >
-                                  {item.label}
+                                  <span className="flex min-w-0 items-center gap-3">
+                                    {item.icon && (
+                                      <span className="flex size-[30px] shrink-0 items-center justify-center rounded-[10px] bg-white/10">
+                                        <img alt="" src={item.icon} className="size-[16px] brightness-0 invert" />
+                                      </span>
+                                    )}
+                                    {item.label}
+                                  </span>
                                   <span aria-hidden className="text-[#8fb0ff] opacity-0 transition duration-200 group-hover:opacity-100">→</span>
                                 </a>
                               </li>
@@ -265,7 +272,14 @@ export default function Header() {
                               onClick={() => setMenuOpen(false)}
                               className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] text-[rgba(255,255,255,0.78)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
                             >
-                              {item.label}
+                              <span className="flex items-center gap-3">
+                                {item.icon && (
+                                  <span className="flex size-[28px] shrink-0 items-center justify-center rounded-[10px] bg-white/10">
+                                    <img alt="" src={item.icon} className="size-[15px] brightness-0 invert" />
+                                  </span>
+                                )}
+                                {item.label}
+                              </span>
                             </a>
                           </li>
                         ))}
