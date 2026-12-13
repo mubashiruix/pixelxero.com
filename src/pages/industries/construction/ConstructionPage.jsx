@@ -15,7 +15,7 @@ import seasonFall from '../../../assets/images/industries/construction/season-fa
 import seasonWinter from '../../../assets/images/industries/construction/season-winter.webp'
 import anatomyPanel from '../../../assets/images/industries/construction/svc-commercial.svg'
 import anatomyPhone from '../../../assets/images/industries/construction/anatomy-phone.webp'
-import townsMap from '../../../assets/images/industries/construction/towns-map.webp'
+import townsMap from '../../../assets/images/industries/roofing/house-brick.webp'
 import step1 from '../../../assets/images/industries/construction/step-1.webp'
 import step2 from '../../../assets/images/industries/construction/step-2.webp'
 import step3 from '../../../assets/images/industries/construction/step-3.webp'
@@ -129,7 +129,7 @@ const content = {
     title: 'A page for every',
     accent: 'town you serve.',
     text: 'People search “general contractor in [town]”. We build a real page for each town, in its own words. No copy and paste.',
-    mapImage: townsMap, mapAlt: 'A building under construction',
+    mapImage: townsMap, mapAlt: 'A brick house with a green lawn in a town you serve',
     pins: [
       { label: 'Georgetown', pos: 'left-[18%] top-[13%]' },
       { label: 'Round Rock', pos: 'left-[58%] top-[25%]' },
