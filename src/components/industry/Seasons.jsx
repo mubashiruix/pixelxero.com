@@ -131,12 +131,6 @@ function Seasons({ c }) {
               ))}
             </div>
           </div>
-          <button type="button" aria-label="Previous season" onClick={() => !settling && settleTo(1)} className="absolute top-1/2 -left-2 z-10 flex size-[48px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0b1a4a] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition hover:bg-[#2457ff] hover:text-white sm:-left-5">
-            <svg viewBox="0 0 24 24" className="size-[20px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button type="button" aria-label="Next season" onClick={() => !settling && settleTo(-1)} className="absolute top-1/2 -right-2 z-10 flex size-[48px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0b1a4a] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] transition hover:bg-[#2457ff] hover:text-white sm:-right-5">
-            <svg viewBox="0 0 24 24" className="size-[20px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
-          </button>
         </div>
 
         <div data-page-reveal className="mt-10 text-center">
