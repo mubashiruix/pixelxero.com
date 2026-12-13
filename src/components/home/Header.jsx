@@ -192,15 +192,6 @@ export default function Header() {
                           </ul>
                         ))}
                       </div>
-                      <div className="flex items-center justify-between border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-8 py-4">
-                        <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Not sure which fits? Get a free website audit.</p>
-                        <a
-                          href="/#industries"
-                          className="flex h-[38px] items-center rounded-[10px] bg-[#2456ff] px-[16px] text-[14px] font-semibold text-white transition duration-200 hover:bg-[#1d46e0]"
-                        >
-                          View all industries
-                        </a>
-                      </div>
                     </div>
                   </div>
                 )}
