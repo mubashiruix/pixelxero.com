@@ -13,7 +13,7 @@ import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
-import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
+import imgLocalSeo from '../../assets/images/figma/418f8.webp'
 
 const places = [
   {
