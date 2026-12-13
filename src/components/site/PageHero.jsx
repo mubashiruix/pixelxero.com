@@ -25,7 +25,7 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
           {(primary || secondary) && (
             <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
               {primary && (
-                <Button data-hero="cta-item" href={primary.href ?? '/contact#free-audit'} className="w-full sm:w-auto">
+                <Button arrow data-hero="cta-item" href={primary.href ?? '/contact#free-audit'} className="w-full sm:w-auto">
                   {primary.label}
                 </Button>
               )}

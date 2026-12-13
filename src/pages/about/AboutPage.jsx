@@ -12,7 +12,7 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
-import founder from '../../assets/images/industries/real-estate/founder.webp'
+import founder from '../../assets/images/figma/75395-navy.webp'
 
 const stats = [
   { value: '~4 wks', text: 'from start to live site' },

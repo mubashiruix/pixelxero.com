@@ -68,7 +68,7 @@ function Hero({ c }) {
 
           <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
             <div data-hero="photo" className="relative overflow-hidden rounded-[36px] bg-[#0b1430] p-2 shadow-[0_40px_80px_-30px_#000000aa] ring-1 ring-white/15">
-              <img src={h.photo} alt={h.photoAlt} className="aspect-[4/5] w-full rounded-[28px] object-cover object-[62%_50%]" />
+              <img fetchPriority="high" src={h.photo} alt={h.photoAlt} className="aspect-[4/5] w-full rounded-[28px] object-cover object-[62%_50%]" />
             </div>
             <div data-hero="card" className="absolute top-10 -left-3 flex items-center gap-2.5 rounded-[14px] bg-[#0f1d4a] px-3.5 py-2.5 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:-left-8">
               <span className="grid size-[24px] shrink-0 place-items-center rounded-full bg-[#2457ff] text-[12px] font-bold text-white">1</span>
