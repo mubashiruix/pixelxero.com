@@ -59,7 +59,7 @@ function Hero({ c }) {
             <p data-hero="copy" className="mt-6 max-w-[560px] text-[17px] leading-[28px] text-white/80">{h.body}</p>
             <div data-hero="copy" className="mt-8 flex flex-wrap gap-3">
               <Button href="/contact#free-audit">{h.cta} →</Button>
-              <a href="#seasons" className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/[0.08] px-7 text-[16px] font-semibold whitespace-nowrap text-white ring-1 ring-white/20 transition duration-200 hover:bg-white/[0.14]">{h.ctaSecondary}</a>
+              <Button href="#seasons" variant="light">{h.ctaSecondary}</Button>
             </div>
             <ul data-hero="copy" className="mt-9 grid gap-3 sm:grid-cols-3">
               {h.chips.map((chip) => <HeroChip key={chip.title} icon={chip.icon} title={chip.title} text={chip.text} />)}
@@ -138,7 +138,7 @@ function Difference({ c }) {
 function DifferenceCard({ tone, title, subtitle, items, image, alt, label }) {
   const good = tone === 'good'
   return (
-    <div className="relative mt-8">
+    <div data-page-reveal className="relative mt-8">
       <span aria-hidden className={`absolute top-[-26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full text-[22px] font-bold text-white ring-4 ring-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>
       <div data-clip-reveal className="relative overflow-hidden rounded-[32px] px-6 pt-16 pb-12 text-center text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:px-10">
         <img data-parallax src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
@@ -147,7 +147,7 @@ function DifferenceCard({ tone, title, subtitle, items, image, alt, label }) {
           <p className="text-[24px] leading-tight text-white/90">{title}</p>
           <p className="text-[24px] leading-tight font-semibold">{subtitle}</p>
           <p className="mt-5 font-serif text-[18px] italic text-white/80">{label}</p>
-          <ul className="mx-auto mt-5 flex max-w-[520px] flex-wrap justify-center gap-2.5">
+          <ul data-stagger className="mx-auto mt-5 flex max-w-[520px] flex-wrap justify-center gap-2.5">
             {items.map((item) => (
               <li key={item} className="inline-flex items-center gap-2 rounded-full bg-white/[0.12] px-3.5 py-2 text-[13.5px] text-white ring-1 ring-white/15">
                 <span aria-hidden className={`grid size-[17px] shrink-0 place-items-center rounded-full text-[10px] font-bold text-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>

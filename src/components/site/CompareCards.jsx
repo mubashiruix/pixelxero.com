@@ -30,7 +30,7 @@ export default function CompareSection({ heading, badTitle, badBold, goodTitle, 
           </h2>
         </div>
 
-        <div data-stagger className="mt-[72px] grid gap-8 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
+        <div className="mt-[72px] grid gap-8 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
           <CompareCard tone="bad" title={badTitle} bold={badBold} items={bad} photo={badPhoto} />
           <CompareCard tone="good" title={goodTitle} bold={goodBold} items={good} photo={goodPhoto} />
         </div>
@@ -45,8 +45,8 @@ function CompareCard({ tone, title, bold, items, photo }) {
     ? 'radial-gradient(ellipse at 50% 100%, rgba(36,87,255,0.6), rgba(36,87,255,0) 60%), linear-gradient(180deg, rgb(7,18,58) 0%, rgb(11,31,102) 100%)'
     : 'radial-gradient(ellipse at 50% 100%, rgba(229,72,77,0.5), rgba(229,72,77,0) 60%), linear-gradient(180deg, rgb(20,9,15) 0%, rgb(42,15,24) 100%)'
   return (
-    <div className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-2 text-white lg:pt-0 lg:pb-0`}>
-      <div className="cmp-bg" aria-hidden style={{ background }}>
+    <div data-page-reveal className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-2 text-white lg:pt-0 lg:pb-0`}>
+      <div data-clip-reveal className="cmp-bg" aria-hidden style={{ background }}>
         <img src={photo} alt="" loading="lazy" decoding="async" className="cmp-photo" />
       </div>
 
@@ -72,7 +72,7 @@ function CompareCard({ tone, title, bold, items, photo }) {
         </p>
       </div>
 
-      <ul className="cmp-chips relative lg:absolute">
+      <ul data-stagger className="cmp-chips relative lg:absolute">
         {items.map((item, index) => {
           const [place, rotate] = compareSlots[tone][index]
           return (

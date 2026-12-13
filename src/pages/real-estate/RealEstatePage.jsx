@@ -194,7 +194,7 @@ function Hero() {
               <Button data-hero="cta-item" href="/contact#free-audit" className="w-full sm:w-auto">
                 Free website &amp; SEO audit →
               </Button>
-              <Button data-hero="cta-item" href="/#pricing" variant="outline" className="w-full sm:w-auto">
+              <Button data-hero="cta-item" href="/#pricing" variant="light" className="w-full sm:w-auto">
                 See the year plan
               </Button>
             </div>

@@ -319,7 +319,7 @@ function CompareCard({ tone, title, bold, items }) {
   const isGood = tone === 'good'
   return (
     <div
-      data-reveal
+      data-page-reveal
       className={`relative rounded-[28px] px-6 pt-16 pb-10 text-white shadow-[0_40px_60px_-40px_rgba(11,26,74,0.6)] sm:px-10 ${
         isGood ? 'bg-gradient-to-br from-[#1f3fbf] to-[#0b1a4a]' : 'bg-gradient-to-br from-[#5b1d22] to-[#2a0d10]'
       }`}
@@ -336,7 +336,7 @@ function CompareCard({ tone, title, bold, items }) {
         {title} <span className="font-bold">{bold}</span>
       </h3>
       <p className="pt-5 text-center font-serif text-[18px] italic text-white/70">You’ll get this:</p>
-      <ul data-reveal-group className="mt-7 flex flex-wrap justify-center gap-2.5">
+      <ul data-stagger className="mt-7 flex flex-wrap justify-center gap-2.5">
         {items.map((item) => (
           <li
             key={item}

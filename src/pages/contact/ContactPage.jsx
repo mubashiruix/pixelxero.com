@@ -93,7 +93,7 @@ function Hero() {
               <Button data-hero="cta-item" href="#free-audit" className="w-full sm:w-auto">
                 Free website &amp; SEO audit <span aria-hidden>→</span>
               </Button>
-              <Button data-hero="cta-item" href="#channels" variant="outline" className="w-full sm:w-auto">
+              <Button data-hero="cta-item" href="#channels" variant="light" className="w-full sm:w-auto">
                 How it works
               </Button>
             </div>

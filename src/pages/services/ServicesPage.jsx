@@ -155,16 +155,12 @@ function HeroSection() {
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
-            <Button data-hero="cta-item" href="/contact#free-audit" className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
+            <Button data-hero="cta-item" href="/contact#free-audit" className="w-full sm:w-auto">
               Free website & SEO audit
             </Button>
-            <a
-              data-hero="cta-item"
-              href="#services"
-              className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-white/10 px-6 w-full sm:w-auto text-[16px] font-semibold text-white transition hover:bg-white/15"
-            >
+            <Button data-hero="cta-item" href="#services" variant="light" className="w-full sm:w-auto">
               See the services
-            </a>
+            </Button>
           </div>
 
           <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">

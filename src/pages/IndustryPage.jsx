@@ -68,7 +68,7 @@ function Hero({ industry }) {
             <p className="pt-5 text-[17px] leading-[28px] text-[#c7d2f5] sm:text-[18px] lg:max-w-[520px]">{industry.intro}</p>
             <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
               <Button href="/contact#free-audit" className="w-full sm:w-auto">Free website &amp; SEO audit</Button>
-              <Button href="#our-work" variant="light" className="w-full !bg-transparent !text-white ring-1 ring-white/40 sm:w-auto">
+              <Button href="#our-work" variant="light" className="w-full sm:w-auto">
                 See our work
               </Button>
             </div>

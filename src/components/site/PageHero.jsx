@@ -25,18 +25,14 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
           {(primary || secondary) && (
             <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
               {primary && (
-                <Button data-hero="cta-item" href={primary.href ?? '/contact#free-audit'} className="w-full shadow-[0px_14px_14px_-4px_rgba(36,87,255,0.8)] sm:w-auto">
+                <Button data-hero="cta-item" href={primary.href ?? '/contact#free-audit'} className="w-full sm:w-auto">
                   {primary.label}
                 </Button>
               )}
               {secondary && (
-                <a
-                  data-hero="cta-item"
-                  href={secondary.href}
-                  className="inline-flex h-[52px] w-full items-center justify-center rounded-[14px] bg-white/10 px-6 text-[16px] font-semibold text-white transition hover:bg-white/15 sm:w-auto"
-                >
+                <Button data-hero="cta-item" href={secondary.href} variant="light" className="w-full sm:w-auto">
                   {secondary.label}
-                </a>
+                </Button>
               )}
             </div>
           )}
