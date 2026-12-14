@@ -361,7 +361,7 @@ function Anatomy({ c }) {
 
   const p = a.phone
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] pt-[80px] pb-[40px] lg:pt-[96px] lg:pb-[48px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
@@ -488,7 +488,7 @@ function Towns({ c }) {
   }, [])
 
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] pt-[40px] pb-[80px] lg:pt-[48px] lg:pb-[96px]">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end" data-page-reveal>
           <div>
