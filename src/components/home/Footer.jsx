@@ -34,7 +34,12 @@ const company = [
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ]
-const socials = [imgSocial1, imgSocial2, imgSocial3, imgSocial4]
+const socials = [
+  { icon: imgSocial1, label: 'PixelXero on LinkedIn', href: 'https://www.linkedin.com/in/mubashiruix/' },
+  { icon: imgSocial2, label: 'Instagram' },
+  { icon: imgSocial3, label: 'PixelXero on WhatsApp', href: 'https://wa.me/923297536841' },
+  { icon: imgSocial4, label: 'PixelXero on Facebook', href: 'https://www.facebook.com/search/top?q=pixelxero' },
+]
 const legal = [
   { label: 'Privacy policy', href: '/privacy-policy' },
   { label: 'Terms of service', href: '/terms-of-service' },
@@ -89,11 +94,24 @@ export default function Footer() {
               Websites, local SEO and CRO for local service businesses. One in-house team, one plan, one fair price.
             </p>
             <div className="flex gap-[10px] pt-[22px]">
-              {socials.map((icon, index) => (
-                <div key={index} className={`flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] bg-white ${liftClass}`}>
-                  <img loading="lazy" decoding="async" alt="" src={icon} className="size-[20px]" />
-                </div>
-              ))}
+              {socials.map((social) =>
+                social.href ? (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className={`flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] bg-white ${liftClass}`}
+                  >
+                    <img loading="lazy" decoding="async" alt="" src={social.icon} className="size-[20px]" />
+                  </a>
+                ) : (
+                  <div key={social.label} className={`flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] bg-white ${liftClass}`}>
+                    <img loading="lazy" decoding="async" alt="" src={social.icon} className="size-[20px]" />
+                  </div>
+                ),
+              )}
             </div>
           </div>
 
@@ -111,7 +129,7 @@ export default function Footer() {
             <a data-link href="mailto:mubashir6332@gmail.com" className={`pt-[11px] ${linkClass}`}>
               mubashir6332@gmail.com
             </a>
-            <a data-link href="https://wa.me/923297536841" className={`pt-[11px] ${linkClass}`}>
+            <a data-link href="https://wa.me/923297536841" target="_blank" rel="noopener noreferrer" className={`pt-[11px] ${linkClass}`}>
               WhatsApp us
             </a>
           </div>
