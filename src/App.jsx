@@ -32,119 +32,147 @@ const LegalPage = lazy(() => import('./pages/legal/LegalPage.jsx'))
 
 const SITE = 'https://pixelxero.com'
 
-// Title, description and canonical URL for every page, so search engines see a different page for each route.
+// Focus keyword, SEO title (50-60 chars) and meta description (140-160 chars) for every page.
 const SEO = {
   '/': {
-    title: 'PixelXero | Websites & Local SEO for Local Businesses',
-    description: 'PixelXero builds websites and local SEO that help local businesses get more customers. Free website and SEO audit, fixed price, reply within 1 business day.',
+    focusKeyword: 'website design for local businesses',
+    title: 'Website Design & Local SEO for Local Businesses | PixelXero',
+    description: 'Get a fast website and local SEO that bring more calls. Websites from $599, fixed price in writing. Get your free website and SEO audit today.',
   },
   '/contact': {
-    title: 'Contact PixelXero | Free Website & SEO Audit',
-    description: 'Contact PixelXero for a free website and SEO audit. Reply within 1 business day.',
+    focusKeyword: 'free website audit',
+    title: 'Contact PixelXero for a Free Website & SEO Audit Today',
+    description: 'Contact PixelXero for a free website and SEO audit. Tell us about your business and we reply within 1 business day with clear next steps. Start today.',
   },
   '/services': {
+    focusKeyword: 'website and local SEO services',
     title: 'Website Design, Local SEO & CRO Services | PixelXero',
-    description: 'Websites, local SEO and landing pages from one team, for one fixed price. Live in about 4 weeks. Free website and SEO audit.',
+    description: 'Website design, local SEO and landing pages for local service businesses. One team, one fixed price, live in about 4 weeks. Get a free audit today.',
   },
   '/services/website-design': {
-    title: 'Website Design for Local Businesses | PixelXero',
-    description: 'Custom website design for local service businesses: clear pages, fast loading and your own domain. Live in about 4 weeks.',
+    focusKeyword: 'website design services',
+    title: 'Website Design Services for Local Service Businesses',
+    description: 'Custom website design services for local businesses: fast pages, clear services and easy calling. From $599 once. Get your free website audit today.',
   },
   '/services/local-seo': {
-    title: 'Local SEO & AI Search for Local Businesses | PixelXero',
-    description: 'Local SEO that puts your business on Google Maps, Google Search and AI answers. Free website and SEO audit.',
+    focusKeyword: 'local SEO services',
+    title: 'Local SEO Services to Rank Higher on Google Maps | PixelXero',
+    description: 'Local SEO services that put your business on Google Maps, Google Search and AI answers, so nearby customers call you first. Get a free audit today.',
   },
   '/services/landing-pages': {
-    title: 'Landing Pages & CRO for Local Businesses | PixelXero',
-    description: 'Landing pages that turn clicks into booked jobs. One offer, one button, short form. Free website and SEO audit.',
+    focusKeyword: 'landing page design',
+    title: 'Landing Page Design That Turns Clicks Into Calls Fast',
+    description: 'Landing page design that turns clicks into booked jobs. One clear offer, one button and a short form. See how we build pages that get more calls.',
   },
   '/about': {
-    title: 'About PixelXero | Websites & Local SEO for Local Businesses',
-    description: 'PixelXero is a small in-house team that builds websites and local SEO for service businesses. Fixed prices, plain words, reply within 1 business day.',
+    focusKeyword: 'web design agency for local businesses',
+    title: 'About PixelXero: Websites for Local Service Businesses',
+    description: 'Meet PixelXero, a small team building websites and local SEO for service businesses. Fixed prices, plain words and a reply within 1 business day.',
   },
   '/pricing': {
-    title: 'Pricing: Websites From $599 | PixelXero',
-    description: 'Websites from $599, paid once, and a Growth Plan from $199 a month. Fixed prices in writing and no long contracts.',
+    focusKeyword: 'website design cost',
+    title: 'Website Design Cost: Clear Pricing From $599 | PixelXero',
+    description: 'See clear website design cost: websites from $599 paid once, Growth Plan $199 a month, no long contracts. Fixed price in writing. Get a free audit.',
   },
   '/our-work': {
-    title: 'Our Work: Websites for Local & Service Businesses | PixelXero',
-    description: 'Recent websites, online stores and lead forms built by PixelXero for local and service businesses.',
+    focusKeyword: 'website design portfolio',
+    title: 'Our Work: Websites for Local Businesses | PixelXero',
+    description: 'See our website design portfolio for local and service businesses: clear pages, fast loading and simple forms that help visitors call. View the work.',
   },
   '/work/up-estimating': {
-    title: 'Case Study: Up Estimating Website Design | PixelXero',
-    description: 'How PixelXero built a construction estimating site around the quote, with a clear form, fixed turnaround and plan upload.',
+    focusKeyword: 'construction estimating website',
+    title: 'Up Estimating Website Design Case Study | PixelXero',
+    description: 'See how we built the Up Estimating website around a clear quote form, plan upload and fixed turnaround for construction estimating clients. Read more.',
   },
   '/industries/roofing': {
-    title: 'Roofing Website Design & Local SEO | PixelXero',
-    description: 'Roofing website design and local SEO that bring in more roofing calls. Free website and SEO audit.',
+    focusKeyword: 'roofing website design',
+    title: 'Roofing Website Design & Local SEO Services That Work',
+    description: 'Roofing website design and local SEO that bring more repair and replacement calls from Google. From $599. Get your free roofing website audit today.',
   },
   '/industries/real-estate': {
-    title: 'Real Estate Website Design & Local SEO | PixelXero',
-    description: 'Real estate website design and local SEO that help agents get more listings and buyer leads. Free website and SEO audit.',
+    focusKeyword: 'real estate website design',
+    title: 'Real Estate Website Design & Local SEO That Gets Leads',
+    description: 'Real estate website design and local SEO that help agents win more listings and buyer leads from Google. From $599. Get your free website audit now.',
   },
   '/industries/construction': {
-    title: 'Construction Website Design & Local SEO | PixelXero',
-    description: 'Construction website design and local SEO that help contractors win more bids. Free website and SEO audit.',
+    focusKeyword: 'construction website design',
+    title: 'Construction Website Design & Local SEO for Contractors',
+    description: 'Construction website design and local SEO that help contractors win more bids and calls from Google. From $599. Get your free website audit today.',
   },
   '/industries/dentists': {
-    title: 'Dental Website Design & Local SEO | PixelXero',
-    description: 'Dental website design and local SEO that fill your schedule with new patients. Free website and SEO audit.',
+    focusKeyword: 'dental website design',
+    title: 'Dental Website Design & Local SEO for More Patients',
+    description: 'Dental website design and local SEO that fill your schedule with new patients from Google searches. From $599. Get your free dental website audit.',
   },
   '/industries/law-firm': {
-    title: 'Law Firm Website Design & Local SEO | PixelXero',
-    description: 'Law firm website design and local SEO that bring in more clients. Free website and SEO audit.',
+    focusKeyword: 'law firm website design',
+    title: 'Law Firm Website Design & Local SEO for More Clients',
+    description: 'Law firm website design and local SEO that bring more client calls from Google Maps and search. From $599 once. Get your free website audit today.',
   },
   '/industries/plumbing': {
-    title: 'Plumber Website Design & Local SEO | PixelXero',
-    description: 'Plumber website design and local SEO that fill your schedule with homeowner calls. Free website and SEO audit.',
+    focusKeyword: 'plumbing website design',
+    title: 'Plumbing Website Design & Local SEO for More Calls',
+    description: 'Plumbing website design and local SEO that bring more emergency and repair calls from nearby homeowners. From $599. Get your free website audit now.',
   },
   '/industries/hvac-heating': {
-    title: 'HVAC Website Design & Local SEO | PixelXero',
-    description: 'HVAC website design and local SEO that fill your schedule with heating and cooling calls. Free website and SEO audit.',
+    focusKeyword: 'HVAC website design',
+    title: 'HVAC Website Design & Local SEO for More Booked Jobs',
+    description: 'HVAC website design and local SEO that fill your schedule with heating and cooling calls in every season. From $599. Get your free website audit.',
   },
   '/industries/remodelers': {
-    title: 'Remodeling Website Design & Local SEO | PixelXero',
-    description: 'Remodeler website design and local SEO that fill your project list with kitchen, bath and addition leads. Free website and SEO audit.',
+    focusKeyword: 'remodeling website design',
+    title: 'Remodeling Website Design & Local SEO for More Leads',
+    description: 'Remodeling website design and local SEO that bring more kitchen, bath and addition leads from Google. From $599 once. Get your free website audit.',
   },
   '/industries': {
-    title: 'Industries We Serve | PixelXero',
-    description: 'Websites and local SEO for roofers, plumbers, HVAC, dentists, law firms, remodelers, construction and real estate businesses. Free website and SEO audit.',
+    focusKeyword: 'websites for local service businesses',
+    title: 'Websites for Roofers, Plumbers, HVAC & More Trades',
+    description: 'Websites and local SEO for roofers, plumbers, HVAC, dentists, law firms, remodelers, construction and real estate. Pick your trade and see more.',
   },
   '/blog': {
-    title: 'Blog: Simple Advice to Get More Calls | PixelXero',
-    description: 'Plain, honest advice for local business owners on websites, Google Business Profile and local SEO. No jargon, just what brings in calls.',
+    focusKeyword: 'local SEO tips',
+    title: 'Simple Local SEO Tips to Get More Calls | PixelXero',
+    description: 'Simple local SEO tips for business owners: better websites, Google Business Profile and pages that bring calls. No jargon, just clear advice. Read now.',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy | PixelXero',
-    description: 'What PixelXero collects when you contact us, why we collect it, and what we never do with your details.',
+    focusKeyword: 'privacy policy',
+    title: 'Privacy Policy: How PixelXero Handles Your Details',
+    description: 'Read the PixelXero privacy policy: what we collect when you contact us, why we collect it, and what we never do with your details. Simple and clear.',
   },
   '/terms-of-service': {
-    title: 'Terms of Service | PixelXero',
-    description: 'Simple, fair terms for working with PixelXero. Websites from $599, Growth Plan $199 per month, no long contracts, you own your website.',
+    focusKeyword: 'terms of service',
+    title: 'Terms of Service: Simple Terms for PixelXero Clients',
+    description: 'Read simple terms for working with PixelXero: websites from $599, Growth Plan $199 a month, no long contracts, and you own your website and domain.',
   },
   '/blog/why-local-businesses-lose-calls-on-google': {
-    title: 'Why Local Businesses Lose Calls on Google | PixelXero',
-    description: 'Most lost calls come from three simple problems: map results, pages that do not answer the search, and hard to find phone numbers.',
+    focusKeyword: 'why businesses lose calls on Google',
+    title: 'Why Local Businesses Lose Calls on Google Every Day',
+    description: 'Learn why local businesses lose calls on Google: weak map results, pages that miss the search, and hidden phone numbers. Fix these three things first.',
   },
   '/blog/what-a-good-local-business-website-needs': {
-    title: 'What a Good Local Business Website Needs | PixelXero',
-    description: 'Six simple parts decide if a visitor calls you or leaves. Clear heading, real proof, and a page for every service.',
+    focusKeyword: 'what a business website needs',
+    title: 'What a Good Local Business Website Really Needs Today',
+    description: 'See what a good local business website needs: a clear heading, real proof, a page for every service and easy calling. Use this simple checklist today.',
   },
   '/blog/google-business-profile-basics': {
-    title: 'Google Business Profile Basics That Bring Calls | PixelXero',
-    description: 'Correct details, fresh reviews and real photos. The Google Business Profile basics that turn searches into calls.',
+    focusKeyword: 'Google Business Profile basics',
+    title: 'Google Business Profile Basics That Bring More Calls',
+    description: 'Learn Google Business Profile basics that bring calls: correct details, fresh reviews, real photos and clear services. Simple steps any owner can follow.',
   },
   '/blog/how-much-should-a-local-business-website-cost': {
-    title: 'How Much Should a Local Business Website Cost? | PixelXero',
-    description: 'What a local business website price should include, why fixed price in writing matters, and the monthly costs to watch.',
+    focusKeyword: 'how much does a website cost',
+    title: 'How Much Should a Local Business Website Cost Today?',
+    description: 'Find out how much a local business website should cost, what the price should include, and which monthly costs to watch before you sign anything at all.',
   },
   '/blog/dentist-website-bookings': {
-    title: 'How a Dentist Website Turns Searches into Bookings | PixelXero',
-    description: 'A page for every treatment, easy booking, and real photos of your team. How dentist websites turn searches into patients.',
+    focusKeyword: 'dentist website design',
+    title: 'How a Dentist Website Turns Searches Into Bookings',
+    description: 'See how dentist website design turns Google searches into booked patients: treatment pages, easy booking and real team photos. Read the simple guide.',
   },
   '/blog/hvac-website-seasonal-calls': {
-    title: 'HVAC Websites: Be Ready Before the Season Hits | PixelXero',
-    description: 'Heating and cooling calls come in waves. Rank before the season, make emergency calling easy, and win each town you serve.',
+    focusKeyword: 'HVAC website seasonal calls',
+    title: 'HVAC Websites: Be Ready Before the Busy Season Hits',
+    description: 'HVAC calls come in waves. Learn how to rank before the season, make emergency calling easy, and win work in every town you serve. Read the guide now.',
   },
 }
 
@@ -168,6 +196,10 @@ function applySeo(path) {
   document.head.querySelector('meta[property="og:description"]').setAttribute('content', meta.description)
   set('meta[property="og:url"]', 'property', 'og:url')
   document.head.querySelector('meta[property="og:url"]').setAttribute('content', url)
+  set('meta[name="twitter:title"]', 'name', 'twitter:title')
+  document.head.querySelector('meta[name="twitter:title"]').setAttribute('content', meta.title)
+  set('meta[name="twitter:description"]', 'name', 'twitter:description')
+  document.head.querySelector('meta[name="twitter:description"]').setAttribute('content', meta.description)
   set('link[rel="canonical"]', 'rel', 'canonical')
   document.head.querySelector('link[rel="canonical"]').setAttribute('href', url)
 }
