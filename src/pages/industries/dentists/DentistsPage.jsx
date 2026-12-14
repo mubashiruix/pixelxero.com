@@ -7,8 +7,8 @@ import svcInvisalign from '../../../assets/images/industries/dentists/svc-invisa
 import svcEmergency from '../../../assets/images/industries/dentists/svc-emergency.webp'
 import svcCosmetic from '../../../assets/images/industries/dentists/svc-cosmetic.webp'
 import svcFillings from '../../../assets/images/industries/dentists/svc-fillings.webp'
-import differenceBad from '../../../assets/images/industries/dentists/difference-bad.webp'
-import differenceGood from '../../../assets/images/industries/dentists/difference-good.webp'
+import differenceBad from '../../../assets/images/industries/dentists/difference-bad.svg'
+import differenceGood from '../../../assets/images/industries/dentists/difference-good.svg'
 import seasonSpring from '../../../assets/images/industries/dentists/season-spring.webp'
 import seasonSummer from '../../../assets/images/industries/dentists/season-summer.webp'
 import seasonFall from '../../../assets/images/industries/dentists/season-fall.webp'
@@ -52,11 +52,11 @@ const content = {
     badTitle: 'With a typical',
     badSubtitle: 'Dental website',
     bad: ['Phone number hidden in the footer', 'One page for every service', 'A generic “Contact us” box', 'Not on Google Maps', 'Slow on a phone', 'No online booking', 'No pages for your towns'],
-    badImage: differenceBad, badAlt: 'A dental treatment room with chairs and equipment',
+    badImage: differenceBad, badAlt: 'A modern dental clinic treatment room',
     goodTitle: 'With a PixelXero',
     goodSubtitle: 'Dental website',
     good: ['Tap-to-call on every screen', 'A page for each service', 'Book online with a time slot', 'Google profile set up', 'Fast, mobile-first design', 'Emergency bar on top', 'A page for every town'],
-    goodImage: differenceGood, goodAlt: 'A bright dental office with an orange treatment chair',
+    goodImage: differenceGood, goodAlt: 'A dental professional treating a patient',
     youllGet: 'You’ll get this:',
   },
   services: {
