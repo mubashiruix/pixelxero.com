@@ -260,7 +260,7 @@ function Services({ c }) {
           <div data-svc-card className={`mt-4 rounded-[16px] bg-[#0f1d4a] p-4 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)] md:absolute md:right-6 md:bottom-6 md:mt-0 ${s.newCall.wide ? 'md:w-[340px]' : 'md:w-[260px]'}`}>
             <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.8px] text-white/60 uppercase"><span aria-hidden className="size-[7px] rounded-full bg-[#22c55e]" />{s.newCall.kicker}</p>
             <p className="mt-1 text-[14px] font-semibold">{s.newCall.title}</p>
-            <span className="mt-3 inline-flex h-[32px] items-center gap-1.5 rounded-[9px] bg-[#22c55e] px-3.5 text-[12.5px] font-semibold text-white">{s.newCall.phoneIcon && <span aria-hidden className="text-[11px]">☎</span>}{s.newCall.cta}</span>
+            <a href="/contact" className="mt-3 inline-flex h-[32px] items-center gap-1.5 rounded-[9px] bg-[#22c55e] px-3.5 text-[12.5px] font-semibold text-white">{s.newCall.phoneIcon && <span aria-hidden className="text-[11px]">☎</span>}{s.newCall.cta}</a>
           </div>
 
           <div data-svc-card className="mt-4 flex items-center gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.5)] md:absolute md:bottom-6 md:left-6 md:mt-0">
