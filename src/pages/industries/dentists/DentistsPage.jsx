@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/dentists/hero.webp'
-import founder from '../../../assets/images/industries/dentists/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcCleanings from '../../../assets/images/industries/dentists/svc-cleanings.webp'
 import svcImplants from '../../../assets/images/industries/dentists/svc-implants.webp'
 import svcInvisalign from '../../../assets/images/industries/dentists/svc-invisalign.webp'

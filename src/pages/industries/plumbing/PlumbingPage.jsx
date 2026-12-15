@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/plumbing/hero.webp'
-import founder from '../../../assets/images/industries/plumbing/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcDrainClean from '../../../assets/images/industries/plumbing/svc-drain-clean.webp'
 import svcHeaters from '../../../assets/images/industries/plumbing/svc-heaters.webp'
 import svcRepiping from '../../../assets/images/industries/plumbing/svc-repiping.webp'

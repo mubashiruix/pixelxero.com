@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/law-firm/hero.webp'
-import founder from '../../../assets/images/industries/law-firm/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcInjury from '../../../assets/images/industries/law-firm/svc-injury.webp'
 import svcFamilyLaw from '../../../assets/images/industries/law-firm/svc-family-law.webp'
 import svcCriminal from '../../../assets/images/industries/law-firm/svc-criminal.webp'

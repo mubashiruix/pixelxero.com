@@ -18,7 +18,7 @@ import proBuyers from '../../assets/images/industries/real-estate/pro-buyers.web
 import proSale from '../../assets/images/industries/real-estate/pro-sale.webp'
 import proValuation from '../../assets/images/industries/real-estate/pro-valuation.webp'
 import proMoving from '../../assets/images/industries/real-estate/pro-moving.webp'
-import founder from '../../assets/images/industries/real-estate/founder.webp'
+import founder from '../../assets/images/team/mubashir-hussain.svg'
 import Pricing from '../../components/home/Pricing.jsx'
 import Seasons from '../../components/industry/Seasons.jsx'
 

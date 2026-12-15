@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/remodelers/hero.webp'
-import founder from '../../../assets/images/industries/remodelers/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcKitchens from '../../../assets/images/industries/remodelers/svc-kitchens.webp'
 import svcBathrooms from '../../../assets/images/industries/remodelers/svc-bathrooms.webp'
 import svcBasements from '../../../assets/images/industries/remodelers/svc-basements.webp'

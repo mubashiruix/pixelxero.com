@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/construction/hero-estimating.svg'
-import founder from '../../../assets/images/industries/construction/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcCommercial from '../../../assets/images/industries/construction/svc-commercial.svg'
 import svcNewBuilds from '../../../assets/images/industries/construction/svc-new-builds.webp'
 import svcConcrete from '../../../assets/images/industries/construction/svc-concrete.webp'

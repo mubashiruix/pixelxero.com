@@ -1,7 +1,7 @@
 import SubmitSuccess from '../../components/ui/SubmitSuccess'
 import { useState } from 'react'
 import brickHouse from '../../assets/images/industries/roofing/house-brick.webp'
-import founder from '../../assets/images/industries/roofing/founder-cutout.webp'
+import founder from '../../assets/images/team/mubashir-hussain.svg'
 import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
 import imgLocation from '../../assets/images/figma/0397d.svg'

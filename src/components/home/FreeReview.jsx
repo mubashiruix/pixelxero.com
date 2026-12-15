@@ -1,7 +1,7 @@
 import SubmitSuccess from '../ui/SubmitSuccess'
 import { useState } from 'react'
 import imgBackground from '../../assets/images/figma/418f8.webp'
-import imgMubashir from '../../assets/images/figma/75395-navy.webp'
+import imgMubashir from '../../assets/images/team/mubashir-hussain.svg'
 import imgEmail from '../../assets/images/figma/9c408.svg'
 import imgWhatsApp from '../../assets/images/figma/233c0.svg'
 import imgLocation from '../../assets/images/figma/0397d.svg'

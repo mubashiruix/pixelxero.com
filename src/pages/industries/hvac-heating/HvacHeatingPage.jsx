@@ -1,6 +1,6 @@
 import IndustryLanding from '../../../components/industry/IndustryLanding.jsx'
 import hero from '../../../assets/images/industries/hvac-heating/hero.webp'
-import founder from '../../../assets/images/industries/hvac-heating/founder.webp'
+import founder from '../../../assets/images/team/mubashir-hussain.svg'
 import svcAcRepair from '../../../assets/images/industries/hvac-heating/svc-ac-repair.webp'
 import svcHeating from '../../../assets/images/industries/hvac-heating/svc-heating.webp'
 import svcNewSystems from '../../../assets/images/industries/hvac-heating/svc-new-systems.webp'
