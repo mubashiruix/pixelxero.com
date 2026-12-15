@@ -6,7 +6,6 @@ import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
 import Reviews from '../../components/home/Reviews.jsx'
 import Faq from '../../components/home/Faq.jsx'
-import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
@@ -48,18 +47,6 @@ const steps = [
   { label: 'Week 4', chipTitle: 'Live', chipText: 'New call just now', icon: 'live', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: imgStepGoLive, alt: 'Team in an office as a new website goes live', position: 'object-[68%_50%]' },
 ]
 
-const auditCopy = {
-  title: 'Get a fixed price for your website.',
-  text: 'Tell us about your business and what you need first. We reply within 1 business day with a clear, fixed-price plan.',
-  checks: [
-    'A fixed price for your website, in writing',
-    'What the Growth Plan would add for your town',
-    'A simple plan with no long contract',
-  ],
-}
-
-const emptyLead = { name: '', phone: '', website: '', email: '' }
-
 function Mark({ value, delay = 0 }) {
   if (value === '✓') {
     return <span aria-label="Included" className="compare-check inline-flex items-center justify-center text-[16px] font-bold text-[#2457ff]" style={{ transitionDelay: `${delay}s` }}>✓</span>
@@ -73,7 +60,6 @@ function Mark({ value, delay = 0 }) {
 export default function PricingPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
-  const [lead, setLead] = useState(emptyLead)
   const includedRef = useRef(null)
   const [includedInView, setIncludedInView] = useState(false)
   useEffect(() => {
@@ -110,8 +96,6 @@ export default function PricingPage() {
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
-
   return (
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
@@ -379,10 +363,6 @@ export default function PricingPage() {
       <div id="faq">
         <Faq items={serviceFaqs} />
       </div>
-      <div id="free-audit">
-        <AuditCta lead={lead} updateLead={updateLead} copy={auditCopy} />
-      </div>
-
       <Footer />
     </div>
   )
