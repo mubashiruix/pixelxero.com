@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
@@ -103,7 +102,7 @@ export default function Header() {
                   <a
                     href={link.href}
                     aria-current={link.label === activeLabel ? 'page' : undefined}
-                    className="flex h-full items-center pl-[14px] pr-[2px]"
+                    className={`flex h-full items-center pl-[14px] ${link.menu ? 'pr-[4px]' : 'pr-[14px]'}`}
                   >
                     {link.label}
                   </a>
@@ -114,7 +113,7 @@ export default function Header() {
                       aria-haspopup="true"
                       aria-expanded={openMenu === link.menu}
                       aria-label={`${openMenu === link.menu ? 'Close' : 'Open'} ${link.label} menu`}
-                      className="flex h-full items-center pr-[12px] pl-[4px]"
+                      className="flex h-full items-center pr-[14px]"
                     >
                       <img
                         alt=""
@@ -123,7 +122,7 @@ export default function Header() {
                       />
                     </button>
                   ) : (
-                    link.chevron && <img alt="" src={imgIcon5} className="mr-[12px] ml-[4px] size-[14px]" />
+                    link.chevron && <img alt="" src={imgIcon5} className="mr-[14px] size-[14px]" />
                   )}
                   <span
                     aria-hidden
