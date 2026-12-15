@@ -119,14 +119,14 @@ export default function Footer() {
           <FooterColumn title="Industries" links={industries} />
           <FooterColumn title="Company" links={company} />
 
-          <div data-reveal className="flex flex-col items-start">
+          <div data-reveal className="flex min-w-0 flex-col items-start">
             <p className="text-[17px] font-semibold text-white">Contact</p>
             <p data-link className="pt-4 text-[17px] leading-[26px] text-[rgba(255,255,255,0.62)]">
               1309 Coffeen Ave, Ste 1200
               <br />
               Sheridan, WY 82801, USA
             </p>
-            <a data-link href="mailto:mubashir6332@gmail.com" className={`pt-[11px] ${linkClass}`}>
+            <a data-link href="mailto:mubashir6332@gmail.com" className={`max-w-full break-all pt-[11px] ${linkClass}`}>
               mubashir6332@gmail.com
             </a>
             <a data-link href="https://wa.me/923297536841" target="_blank" rel="noopener noreferrer" className={`pt-[11px] ${linkClass}`}>
