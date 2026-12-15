@@ -12,6 +12,7 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
+import CompareSection from '../../components/site/CompareCards.jsx'
 import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
 import imgRehan from '../../assets/images/figma/1e987.webp'
 import imgMudassir from '../../assets/images/figma/0d21d.webp'
@@ -335,40 +336,15 @@ export default function AboutPage() {
 
       <HowItWorks />
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>Compare your options</Eyebrow>
-            <SectionTitle className="pt-4 max-w-[900px]">
-              A faceless agency, or <span className="text-[#2457ff]">a team you can name?</span>
-            </SectionTitle>
-          </div>
-          <div data-stagger className="mt-14 grid gap-6 md:grid-cols-2">
-            <div className="rounded-[26px] bg-gradient-to-br from-[#5b1d22] to-[#2a0d10] p-8 text-white">
-              <p className="text-[24px] font-light">With a typical <span className="font-bold">agency</span></p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {typicalAgency.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[15.5px] text-white/85">
-                    <span aria-hidden className="flex size-[20px] items-center justify-center rounded-full bg-[#dc2626] text-[11px]">✕</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-[26px] bg-gradient-to-br from-[#1f3fbf] to-[#0b1a4a] p-8 text-white">
-              <p className="text-[24px] font-light">With PixelXero <span className="font-bold">a small team</span></p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {withUs.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[15.5px] text-white/90">
-                    <span aria-hidden className="flex size-[20px] items-center justify-center rounded-full bg-[#22c55e] text-[11px]">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CompareSection
+        heading={<>A faceless agency, or <span className="text-[#2457ff]">a team you can name?</span></>}
+        badTitle="With a typical"
+        badBold="agency"
+        goodTitle="With PixelXero"
+        goodBold="a small team"
+        bad={typicalAgency}
+        good={withUs}
+      />
 
       <IndustryGrid />
       <Reviews />
