@@ -8,7 +8,7 @@ import Reviews from '../../components/home/Reviews.jsx'
 import Faq from '../../components/home/Faq.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
-import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
+import { Eyebrow } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import StepsSection from '../../components/site/StepsSection.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
@@ -26,15 +26,6 @@ const team = [
   { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', text: 'Builds your site and handles the technical SEO behind it.', linkedin: 'https://www.linkedin.com/in/mudassarwebdeveloper/' },
   { photo: imgDaniel, name: 'Daniel Brooks', role: 'SEO & Content Lead', text: 'Writes your page copy and plans the local SEO for every town.' },
   { photo: imgJessica, name: 'Jessica Miller', role: 'Client Success Manager', text: 'Your day-to-day contact. Keeps the project on time and answers your questions.' },
-]
-
-const promises = [
-  { title: 'Fixed prices', text: 'One price, in writing, before we start.' },
-  { title: 'One team', text: 'Design, writing and SEO under one roof.' },
-  { title: 'You own it', text: 'Your site, your domain, your content.' },
-  { title: 'Fast replies', text: 'A real answer within 1 business day.' },
-  { title: 'No long contracts', text: 'Stop the monthly plan any month.' },
-  { title: 'Plain words', text: 'We explain things simply. No jargon, no tricks.' },
 ]
 
 const typicalAgency = ['You never meet the people', 'Work is passed to freelancers', 'Long contracts, hidden fees', 'Reports full of jargon', 'Replies take days', 'You do not own your site', 'Prices change after you sign']
@@ -309,25 +300,6 @@ export default function AboutPage() {
                   </div>
                   <p className="pt-3 text-[13.5px] leading-[20px] text-white/65">{member.text}</p>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>How we work</Eyebrow>
-            <SectionTitle className="pt-4">
-              Six promises <span className="text-[#2457ff]">we keep on every project.</span>
-            </SectionTitle>
-          </div>
-          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {promises.map((item) => (
-              <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
-                <p className="text-[19px] font-bold">{item.title}</p>
-                <p className="pt-2 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</p>
               </li>
             ))}
           </ul>
