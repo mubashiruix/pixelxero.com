@@ -12,6 +12,7 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
+import heroDesk from '../../assets/images/pricing/hero-desk.svg'
 
 const included = [
   { title: 'A page for every service and town', text: 'Each one written for real searches.' },
@@ -70,27 +71,55 @@ export default function PricingPage() {
       <Header />
 
       <PageHero
-        eyebrow={<span className="font-semibold text-white">Pricing</span>}
+        eyebrow={<><span>Home</span><span aria-hidden className="text-[#5cd3ff]">→</span><span className="font-semibold text-white">Pricing</span></>}
         title="Simple Pricing."
         accent="No Long Contracts."
-        text="One fixed price for your website, in writing, before we start. Add the Growth Plan when you are ready."
+        text="One fixed price for your website, in writing, before we start. Add the Growth Plan only when you want us to help you grow."
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'What is included', href: '#included' }}
         aside={
-          <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {[
-              ['From $599', 'One-time, fixed price.'],
-              ['Live in 4 weeks', 'About 2 hours of your time.'],
-              ['You own it', 'Site and domain, in your name.'],
-            ].map(([title, text]) => (
-              <div key={title} className="flex flex-col rounded-[20px] bg-white/[0.07] px-6 py-5 ring-1 ring-inset ring-white/10">
-                <span className="text-[22px] font-semibold">{title}</span>
-                <span className="pt-1 text-[14px] text-white/70">{text}</span>
-              </div>
-            ))}
+          <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
+            <img src={heroDesk} alt="Designer working at a computer" fetchPriority="high" className="h-[540px] w-full rounded-[28px] object-cover object-[78%_50%] sm:h-[600px] lg:h-[640px]" />
+            <div data-hero="card" className="absolute left-3 top-10 w-[min(300px,80%)] rounded-[20px] bg-white p-5 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)] sm:-left-8 sm:top-16">
+              <p className="text-[11px] font-bold tracking-[1.6px] text-[#5a6378]">WEBSITE</p>
+              <p className="pt-1 text-[40px] font-bold leading-none tracking-[-1px]">$599<span className="pl-1 text-[14px] font-medium tracking-normal text-[#5a6378]">one-time</span></p>
+              <ul className="flex flex-col gap-2 pt-4 text-[13.5px] font-medium">
+                {['Custom, mobile-first design', 'Copywriting included', 'Domain and hosting free, year one', 'Live in about 4 weeks'].map((item) => (
+                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white">✓</span>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div data-hero="card" className="absolute bottom-8 right-3 w-[min(300px,80%)] rounded-[20px] bg-[#0b1a4a]/95 p-5 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/10 sm:right-0 lg:-right-2">
+              <p className="text-[11px] font-bold tracking-[1.6px] text-white/60">GROWTH PLAN</p>
+              <p className="pt-1 text-[40px] font-bold leading-none tracking-[-1px]">$199<span className="pl-1 text-[14px] font-medium tracking-normal text-white/60">/ month</span></p>
+              <ul className="flex flex-col gap-2 pt-4 text-[13.5px] font-medium">
+                {['Local SEO for every town', 'Landing pages when needed', 'Care and monthly report'].map((item) => (
+                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white">✓</span>{item}</li>
+                ))}
+              </ul>
+              <p className="pt-3 text-[12.5px] text-white/60">Monthly. Stop any month.</p>
+            </div>
           </div>
         }
-      />
+      >
+        <div className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
+          {[
+            ['From $599', 'One-time, fixed price.', 'M4 20V10M10 20V4M16 20v-7M22 20H2'],
+            ['Live in 4 weeks', 'About 2 hours of your time.', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2'],
+            ['You own it', 'Site and domain, in your name.', 'M20.6 13.4 11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8ZM7.5 7.5h.01'],
+          ].map(([title, text, path]) => (
+            <div key={title} data-hero="chip" className="flex items-center gap-3 rounded-[16px] bg-white/[0.07] px-4 py-3.5 ring-1 ring-inset ring-white/10">
+              <span aria-hidden className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#3c6cff] to-[#2457ff]">
+                <svg viewBox="0 0 24 24" className="size-[19px]" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[14.5px] font-semibold leading-tight">{title}</span>
+                <span className="pt-0.5 text-[12px] leading-[15px] text-white/65">{text}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </PageHero>
 
       <Pricing />
 
