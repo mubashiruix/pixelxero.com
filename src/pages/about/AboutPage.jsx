@@ -63,6 +63,9 @@ const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 export default function AboutPage() {
   const pageRef = useRef(null)
+  const heroRef = useRef(null)
+  const onHeroMove = (e) => { const el = heroRef.current; if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 1024) return; const r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)) }
+  const onHeroLeave = () => { const el = heroRef.current; if (el) { el.style.setProperty('--mx', '0'); el.style.setProperty('--my', '0') } }
   usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
@@ -72,23 +75,44 @@ export default function AboutPage() {
       <Header />
 
       <style>{`
-        .about-hero-card{animation:about-hero-in .9s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-wrap [data-hero="title"]{animation:about-line-in 1s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-wrap [data-hero="title"] span{background-size:220% 100%;animation:about-shimmer 4.5s ease-in-out infinite}
+        .about-hero-wrap [data-hero="copy"]{animation:about-line-in 1s .15s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-wrap [data-hero="crumb"]{animation:about-line-in .8s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-wrap [data-hero="cta-item"]{position:relative;overflow:hidden;animation:about-line-in .9s .28s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-wrap [data-hero="cta-item"]::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+        .about-hero-wrap [data-hero="cta-item"]:hover::after{transform:translateX(130%)}
+        @keyframes about-line-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+        @keyframes about-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .about-hero-stage{--mx:0;--my:0;perspective:1200px}
+        .about-hero-parallax{transform:translate3d(calc(var(--mx)*var(--depth,10px)),calc(var(--my)*var(--depth,10px)),0) rotateY(calc(var(--mx)*5deg)) rotateX(calc(var(--my)*-5deg));transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform}
+        .about-hero-card{animation:about-hero-in 1.05s cubic-bezier(.22,1,.36,1) both}
         .about-hero-float{animation:about-hero-float 6s ease-in-out infinite}
         .about-hero-float-slow{animation:about-hero-float 7.5s ease-in-out -2s infinite}
         .about-hero-float-fast{animation:about-hero-float 5.2s ease-in-out -1s infinite}
-        @keyframes about-hero-in{from{opacity:0;transform:translateY(46px) scale(.94)}to{opacity:1;transform:none}}
-        @keyframes about-hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-        .about-hero-photo{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+        @keyframes about-hero-in{from{opacity:0;transform:translateY(56px) scale(.92) rotate(2deg)}to{opacity:1;transform:none}}
+        @keyframes about-hero-float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-13px) rotate(.4deg)}}
+        .about-hero-photo{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease}
+        .about-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none;z-index:2}
         .about-hero-card:hover{z-index:30}
-        .about-hero-card:hover .about-hero-photo{transform:rotate(0deg) translateY(-8px) scale(1.04);box-shadow:0 34px 64px -22px rgba(37,196,255,.55),0 0 0 1px rgba(143,176,255,.5)}
-        .about-hero-card:hover .about-hero-img{transform:scale(1.07)}
-        .about-hero-img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-        .about-hero-team{animation:about-hero-in .9s .55s cubic-bezier(.22,1,.36,1) both;transition:transform .4s ease,box-shadow .4s ease}
-        .about-hero-team:hover{transform:translateY(-6px);box-shadow:0 30px 54px -20px rgba(37,196,255,.5)}
+        .about-hero-card:hover .about-hero-photo{transform:rotate(0deg) translateY(-10px) scale(1.045);box-shadow:0 38px 70px -22px rgba(37,196,255,.6),0 0 0 1px rgba(143,176,255,.55)}
+        .about-hero-card:hover .about-hero-photo::after{transform:translateX(130%)}
+        .about-hero-card:hover .about-hero-img{transform:scale(1.08)}
+        .about-hero-img{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+        .about-hero-team{animation:about-hero-in .95s .6s cubic-bezier(.22,1,.36,1) both;transition:transform .4s ease,box-shadow .4s ease}
+        .about-hero-team:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 32px 58px -20px rgba(37,196,255,.55)}
+        .about-hero-avatar{animation:about-pop .6s cubic-bezier(.34,1.56,.64,1) both}
+        @keyframes about-pop{from{opacity:0;transform:scale(.3) translateY(10px)}to{opacity:1;transform:none}}
         .about-hero-glow{animation:about-hero-drift 11s ease-in-out infinite alternate}
-        @keyframes about-hero-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-46px,30px,0) scale(1.16)}}
-        @media (prefers-reduced-motion: reduce){.about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow{animation:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
+        .about-hero-glow-2{animation:about-hero-drift 14s ease-in-out infinite alternate-reverse}
+        @keyframes about-hero-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-48px,32px,0) scale(1.18)}}
+        .about-hero-dot{position:absolute;border-radius:9999px;background:#7dd7ff;box-shadow:0 0 12px 2px rgba(92,211,255,.75);animation:about-twinkle 3.4s ease-in-out infinite;pointer-events:none}
+        @keyframes about-twinkle{0%,100%{opacity:.15;transform:translateY(0) scale(.7)}50%{opacity:.95;transform:translateY(-16px) scale(1.15)}}
+        .about-chip{animation:about-line-in .85s cubic-bezier(.22,1,.36,1) both}
+        .about-chip-icon{animation:about-pop .65s cubic-bezier(.34,1.56,.64,1) both}
+        @media (prefers-reduced-motion: reduce){.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
       `}</style>
+      <div className="about-hero-wrap">
       <PageHero
         eyebrow={<><span>Home</span><span aria-hidden className="text-[#5cd3ff]">→</span><span className="font-semibold text-white">About us</span></>}
         title="A Small Team That"
@@ -97,16 +121,19 @@ export default function AboutPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'Meet the team', href: '#team' }}
         aside={
-          <div className="relative mx-auto h-[540px] w-full max-w-[580px] sm:h-[600px] lg:ml-auto lg:h-[640px]">
-            <div aria-hidden className="about-hero-glow pointer-events-none absolute right-[8%] top-[16%] size-[380px] rounded-full bg-[radial-gradient(closest-side,rgba(37,196,255,0.35),rgba(37,196,255,0))]" />
+          <div ref={heroRef} onMouseMove={onHeroMove} onMouseLeave={onHeroLeave} className="about-hero-stage relative mx-auto h-[560px] w-full max-w-[560px] sm:h-[620px] lg:ml-auto lg:h-[660px]">
+            <div aria-hidden className="about-hero-glow pointer-events-none absolute right-[6%] top-[12%] size-[400px] rounded-full bg-[radial-gradient(closest-side,rgba(37,196,255,0.38),rgba(37,196,255,0))]" />
+            <div aria-hidden className="about-hero-glow-2 pointer-events-none absolute bottom-[4%] left-[2%] size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),rgba(36,87,255,0))]" />
+            {[['8%','6%',5,'0s'],['52%','3%',4,'.7s'],['94%','38%',5,'1.2s'],['46%','52%',4,'.4s'],['6%','72%',4,'1.6s'],['88%','88%',5,'.9s'],['38%','94%',4,'2s']].map(([left,top,size,delay],i)=>(<span key={i} aria-hidden className="about-hero-dot" style={{left,top,width:size,height:size,animationDelay:delay}} />))}
             {[
-              { photo: imgMubashir, name: 'Mubashir Hussain', role: 'Founder & CEO', wrap: 'left-[4%] top-0 w-[47%] z-10', tilt: '-rotate-[3deg]', float: 'about-hero-float', delay: '0s', cutout: true },
-              { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', wrap: 'right-0 top-[9%] w-[44%]', tilt: 'rotate-[3deg]', float: 'about-hero-float-slow', delay: '.15s' },
-              { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', wrap: 'bottom-0 left-[16%] w-[47%] z-20', tilt: '-rotate-[2deg]', float: 'about-hero-float-fast', delay: '.3s' },
+              { photo: imgMubashir, name: 'Mubashir Hussain', role: 'Founder & CEO', wrap: 'left-[1%] top-0 w-[42%] z-10', tilt: '-rotate-[3deg]', float: 'about-hero-float', delay: '.1s', depth: '16px', cutout: true },
+              { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', wrap: 'right-0 top-[8%] w-[42%]', tilt: 'rotate-[3deg]', float: 'about-hero-float-slow', delay: '.25s', depth: '24px' },
+              { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', wrap: 'bottom-0 left-[13%] w-[43%] z-20', tilt: '-rotate-[2deg]', float: 'about-hero-float-fast', delay: '.4s', depth: '12px' },
             ].map((person) => (
               <div key={person.name} className={`about-hero-card absolute ${person.wrap}`} style={{ animationDelay: person.delay }}>
+                <div className="about-hero-parallax" style={{ '--depth': person.depth }}>
                 <div className={person.float}>
-                  <figure className={`about-hero-photo relative aspect-[3/3.9] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#5cd3ff] via-[#2457ff] to-[#12257a] shadow-[0_28px_54px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/20 ${person.tilt}`}>
+                  <figure className={`about-hero-photo relative aspect-[3/4.15] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#5cd3ff] via-[#2457ff] to-[#12257a] shadow-[0_28px_54px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/20 ${person.tilt}`}>
                     <img src={person.photo} alt={`${person.name}, ${person.role} at PixelXero`} fetchPriority="high" className={`about-hero-img absolute inset-0 h-full w-full ${person.cutout ? 'object-cover object-top' : 'object-cover object-top'}`} />
                     <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06102e]/85 via-[#06102e]/35 to-transparent px-5 pb-4 pt-12">
                       <p className="text-[16px] font-semibold leading-tight text-white">{person.name}</p>
@@ -114,13 +141,14 @@ export default function AboutPage() {
                     </figcaption>
                   </figure>
                 </div>
+                </div>
               </div>
             ))}
-            <div className="about-hero-team absolute bottom-[6%] right-0 z-30 w-[min(230px,46%)] rounded-[20px] bg-white p-4 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)]">
+            <div className="about-hero-team absolute bottom-[11%] right-0 z-30 w-[min(228px,44%)] rounded-[20px] bg-white p-4 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)]">
               <p className="text-[10.5px] font-bold tracking-[1.6px] text-[#5a6378]">THE WHOLE TEAM</p>
               <div className="flex pt-2.5">
                 {[imgMubashir, imgRehan, imgMudassir, imgDaniel, imgJessica].map((photo, index) => (
-                  <img key={index} src={photo} alt="" loading="lazy" className={`size-[38px] rounded-full object-cover object-top ring-2 ring-white ${index > 0 ? '-ml-2.5' : ''}`} />
+                  <img key={index} src={photo} alt="" loading="lazy" className={`about-hero-avatar size-[38px] rounded-full object-cover object-top ring-2 ring-white ${index > 0 ? '-ml-2.5' : ''}`} style={{ animationDelay: `${0.85 + index * 0.12}s` }} />
                 ))}
               </div>
               <p className="pt-2.5 text-[14.5px] font-semibold">5 people, all in-house</p>
@@ -133,9 +161,9 @@ export default function AboutPage() {
             ['From $599', 'One-time, fixed price.', 'M4 20V10M10 20V4M16 20v-7M22 20H2'],
             ['Live in 4 weeks', 'About 2 hours of your time.', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2'],
             ['You own it', 'Site and domain, in your name.', 'M20.6 13.4 11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8ZM7.5 7.5h.01'],
-          ].map(([title, text, path]) => (
-            <div key={title} data-hero="chip" className="flex items-center gap-3 rounded-[16px] bg-white/[0.07] px-4 py-3.5 ring-1 ring-inset ring-white/10 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.12]">
-              <span aria-hidden className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#3c6cff] to-[#2457ff]">
+          ].map(([title, text, path], chipIndex) => (
+            <div key={title} data-hero="chip" style={{ animationDelay: `${0.45 + chipIndex * 0.14}s` }} className="about-chip flex items-center gap-3 rounded-[16px] bg-white/[0.07] px-4 py-3.5 ring-1 ring-inset ring-white/10 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.12]">
+              <span aria-hidden style={{ animationDelay: `${0.6 + chipIndex * 0.14}s` }} className="about-chip-icon flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#3c6cff] to-[#2457ff] shadow-[0_10px_22px_-8px_rgba(36,87,255,.8)]">
                 <svg viewBox="0 0 24 24" className="size-[19px]" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
               </span>
               <span className="flex min-w-0 flex-col">
@@ -146,6 +174,7 @@ export default function AboutPage() {
           ))}
         </div>
       </PageHero>
+      </div>
 
       <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
