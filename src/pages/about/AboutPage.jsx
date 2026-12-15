@@ -1,5 +1,5 @@
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -12,7 +12,6 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
-import founder from '../../assets/images/figma/75395-navy.webp'
 import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
 import imgRehan from '../../assets/images/figma/1e987.webp'
 import imgMudassir from '../../assets/images/figma/0d21d.webp'
@@ -60,6 +59,32 @@ const auditCopy = {
 }
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
+
+
+function CountUp({ to, prefix = '', suffix = '' }) {
+  const ref = useRef(null)
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(to); return undefined }
+    let raf
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      io.disconnect()
+      const start = performance.now()
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / 1400)
+        setValue(Math.round(to * (1 - Math.pow(1 - t, 3))))
+        if (t < 1) raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); cancelAnimationFrame(raf) }
+  }, [to])
+  return <span ref={ref}>{prefix}{value}{suffix}</span>
+}
 
 export default function AboutPage() {
   const pageRef = useRef(null)
@@ -110,7 +135,17 @@ export default function AboutPage() {
         @keyframes about-twinkle{0%,100%{opacity:.15;transform:translateY(0) scale(.7)}50%{opacity:.95;transform:translateY(-16px) scale(1.15)}}
         .about-chip{animation:about-line-in .85s cubic-bezier(.22,1,.36,1) both}
         .about-chip-icon{animation:about-pop .65s cubic-bezier(.34,1.56,.64,1) both}
-        @media (prefers-reduced-motion: reduce){.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
+
+        .about-story-photo{animation:about-hero-float 7s ease-in-out infinite;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease}
+        .about-story-photo:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 44px 80px -28px rgba(36,87,255,.65)}
+        .about-story-photo:hover .about-story-img{transform:scale(1.06)}
+        .about-story-img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+        .about-story-glow{animation:about-hero-drift 12s ease-in-out infinite alternate}
+        .about-stat{transition:transform .35s ease,background .35s ease}
+        .about-stat:hover{transform:translateY(-5px)}
+        .about-stat:hover .about-stat-num{color:#2457ff}
+        .about-stat-num{transition:color .35s ease}
+        @media (prefers-reduced-motion: reduce){.about-story-photo,.about-story-glow{animation:none!important}.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
       `}</style>
       <div className="about-hero-wrap">
       <PageHero
@@ -176,27 +211,45 @@ export default function AboutPage() {
       </PageHero>
       </div>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
-        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
-          <div>
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="pt-4 text-[32px] leading-[1.15] font-semibold tracking-[-0.8px] text-[#0b1430] sm:text-[42px]">
-              Local business owners deserve a website that <span className="text-[#2457ff]">works.</span>
-            </h2>
-            <p className="pt-6 text-[17px] leading-[28px] text-[#5a6378]">
-              PixelXero started with a simple idea: small service businesses deserve the same quality of website as big companies, at a price they can understand.
-            </p>
-            <p className="pt-4 text-[17px] leading-[28px] text-[#5a6378]">
-              We keep our prices fixed, our words plain and our promises short. You know who is working on your site, and what it costs, before you start.
-            </p>
+      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-b from-[#f4f7ff] via-white to-[#eef6ff] py-[64px] sm:py-[80px] lg:py-[96px]">
+        <div aria-hidden className="about-story-glow pointer-events-none absolute -left-24 top-10 size-[340px] rounded-full bg-[radial-gradient(closest-side,rgba(92,211,255,0.28),rgba(92,211,255,0))]" />
+        <div aria-hidden className="about-story-glow pointer-events-none absolute -right-20 bottom-24 size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.18),rgba(36,87,255,0))]" />
+        <Container className="relative">
+          <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16">
+            <figure data-clip-reveal className="about-story-photo group relative mx-auto aspect-[4/4.4] w-full max-w-[520px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#5cd3ff] via-[#2457ff] to-[#12257a] shadow-[0_36px_70px_-30px_rgba(18,37,122,0.65)] sm:aspect-[4/3.9] lg:mx-0">
+              <img src={imgMubashir} alt="Mubashir Hussain, founder and CEO of PixelXero" loading="lazy" decoding="async" className="about-story-img absolute inset-0 h-full w-full object-cover object-top" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/35 via-transparent to-white/10" />
+            </figure>
+            <div data-stagger className="min-w-0">
+              <Eyebrow>Our story</Eyebrow>
+              <h2 className="pt-4 text-[28px] font-semibold leading-[1.18] tracking-[-0.7px] text-[#0b1430] sm:text-[36px] lg:text-[40px]">
+                &ldquo;Local business owners deserve a website that works as hard as they do.&rdquo;
+              </h2>
+              <p className="pt-6 text-[16px] leading-[27px] text-[#5a6378] sm:text-[17px] sm:leading-[28px]">
+                PixelXero started with a simple idea: small service businesses should not need a big agency budget to look good and get found. So we built a small team that does the whole job, from design and writing to local SEO.
+              </p>
+              <p className="pt-4 text-[16px] leading-[27px] text-[#5a6378] sm:text-[17px] sm:leading-[28px]">
+                We keep our prices fixed, our words plain and our contracts short. You own your website. You stay in charge.
+              </p>
+              <div className="pt-7">
+                <p className="text-[16px] font-bold text-[#0b1430]">Mubashir Hussain</p>
+                <p className="pt-0.5 text-[13.5px] text-[#5a6378]">Founder &amp; CEO, PixelXero</p>
+              </div>
+            </div>
           </div>
-          <figure className="overflow-hidden rounded-[26px] bg-[#f4f7ff] shadow-[0_24px_44px_-30px_rgba(11,26,74,0.4)]">
-            <img src={founder} alt="Mubashir Hussain, founder and CEO of PixelXero" loading="lazy" decoding="async" className="h-[380px] w-full object-cover object-top" />
-            <figcaption className="px-6 py-5">
-              <p className="text-[17px] font-semibold">Mubashir Hussain</p>
-              <p className="text-[14px] text-[#5a6378]">Founder & CEO, PixelXero</p>
-            </figcaption>
-          </figure>
+          <dl data-stagger className="mt-14 grid grid-cols-2 border-t border-[#0b1a4a]/10 sm:mt-16 lg:grid-cols-4">
+            {[
+              { num: <CountUp to={5} />, label: 'people, all in-house' },
+              { num: <CountUp to={8} />, label: 'industries we focus on' },
+              { num: <><CountUp to={4} prefix="~" /> <span className="text-[#2457ff]">wks</span></>, label: 'from start to live site' },
+              { num: <><CountUp to={1} /> <span className="text-[#2457ff]">day</span></>, label: 'to get a real reply' },
+            ].map((stat, i) => (
+              <div key={stat.label} className={`about-stat flex flex-col px-4 py-7 sm:px-6 sm:py-8 ${i % 2 === 1 ? 'border-l border-[#0b1a4a]/10' : ''} ${i >= 2 ? 'border-t border-[#0b1a4a]/10 lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l lg:border-[#0b1a4a]/10' : ''}`}>
+                <dt className="order-2 pt-1.5 text-[13.5px] leading-snug text-[#5a6378]">{stat.label}</dt>
+                <dd className="about-stat-num order-1 text-[38px] font-bold leading-none tracking-[-1px] text-[#0b1430] sm:text-[46px]">{stat.num}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
