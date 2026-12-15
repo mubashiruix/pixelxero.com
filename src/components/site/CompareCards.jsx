@@ -30,7 +30,7 @@ export default function CompareSection({ heading, badTitle, badBold, goodTitle, 
           </h2>
         </div>
 
-        <div className="mt-[72px] grid gap-8 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
+        <div className="mt-[72px] grid gap-8 min-w-0 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
           <CompareCard tone="bad" title={badTitle} bold={badBold} items={bad} photo={badPhoto} />
           <CompareCard tone="good" title={goodTitle} bold={goodBold} items={good} photo={goodPhoto} />
         </div>
@@ -45,14 +45,14 @@ function CompareCard({ tone, title, bold, items, photo }) {
     ? 'radial-gradient(ellipse at 50% 100%, rgba(36,87,255,0.6), rgba(36,87,255,0) 60%), linear-gradient(180deg, rgb(7,18,58) 0%, rgb(11,31,102) 100%)'
     : 'radial-gradient(ellipse at 50% 100%, rgba(229,72,77,0.5), rgba(229,72,77,0) 60%), linear-gradient(180deg, rgb(20,9,15) 0%, rgb(42,15,24) 100%)'
   return (
-    <div data-page-reveal className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-2 text-white lg:pt-0 lg:pb-0`}>
+    <div data-page-reveal className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-2 text-white min-[1440px]:pt-0 min-[1440px]:pb-0`}>
       <div data-clip-reveal className="cmp-bg" aria-hidden style={{ background }}>
         <img src={photo} alt="" loading="lazy" decoding="async" className="cmp-photo" />
       </div>
 
       <span
         aria-hidden
-        className={`absolute left-1/2 top-[-32px] z-10 flex size-[64px] -translate-x-1/2 items-center justify-center rounded-[32px] shadow-[0_0_0_8px_#f4f7ff,0_20px_30px_-10px_rgba(6,16,46,0.5)] lg:left-[290px] lg:translate-x-0 ${
+        className={`absolute left-1/2 top-[-32px] z-10 flex size-[64px] -translate-x-1/2 items-center justify-center rounded-[32px] shadow-[0_0_0_8px_#f4f7ff,0_20px_30px_-10px_rgba(6,16,46,0.5)] min-[1440px]:left-[290px] min-[1440px]:translate-x-0 ${
           isGood ? 'bg-gradient-to-b from-[#22c55e] to-[#15803d]' : 'bg-gradient-to-b from-[#c0343a] to-[#7e1d26]'
         }`}
       >
@@ -63,16 +63,16 @@ function CompareCard({ tone, title, bold, items, photo }) {
         )}
       </span>
 
-      <div className="relative px-6 pt-[52px] text-center lg:px-0 lg:pt-[78px]">
+      <div className="relative px-5 pt-[52px] text-center min-[1440px]:px-0 min-[1440px]:pt-[78px]">
         <h3 className="text-[28px] leading-[1.15] font-light sm:text-[34px] sm:leading-[38px]">
           {title} <span className="block font-bold sm:inline">{bold}</span>
         </h3>
-        <p className="pt-5 font-serif text-[20px] italic text-white/75 lg:pt-[18px] lg:text-[22px]" style={{ fontFamily: 'Georgia, serif' }}>
+        <p className="pt-5 font-serif text-[20px] italic text-white/75 min-[1440px]:pt-[18px] min-[1440px]:text-[22px]" style={{ fontFamily: 'Georgia, serif' }}>
           You’ll get this:
         </p>
       </div>
 
-      <ul data-stagger className="cmp-chips relative lg:absolute">
+      <ul data-stagger className="cmp-chips relative min-[1440px]:absolute">
         {items.map((item, index) => {
           const [place, rotate] = compareSlots[tone][index]
           return (

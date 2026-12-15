@@ -40,7 +40,7 @@ export default function Pricing() {
         <div className="mt-[52px] flex flex-col items-stretch justify-center gap-[22px] lg:flex-row">
           <div
             data-reveal
-            className="relative flex flex-col rounded-[24px] p-[30px] lg:w-[494px] lg:shrink-0"
+            className="relative flex flex-col rounded-[24px] p-6 min-[420px]:p-[30px] lg:w-[494px] lg:shrink-0"
             style={{
               backgroundImage: 'linear-gradient(164.99879159516303deg, rgb(18, 37, 122) 7.735%, rgb(11, 26, 74) 92.265%)',
             }}
@@ -68,7 +68,7 @@ export default function Pricing() {
             </Button>
           </div>
 
-          <div data-reveal className="relative flex flex-col rounded-[24px] bg-[#eaefff] p-[30px] lg:w-[494px] lg:shrink-0">
+          <div data-reveal className="relative flex flex-col rounded-[24px] bg-[#eaefff] p-6 min-[420px]:p-[30px] lg:w-[494px] lg:shrink-0">
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.1)]" />
             <div className="flex items-center justify-between">
               <p className="text-[21px] font-semibold text-[#0b1430]">Growth Plan</p>
@@ -110,9 +110,9 @@ export default function Pricing() {
 function PriceLine({ prefix, price, suffix, light = false }) {
   const muted = light ? 'text-white' : 'text-[#0b1430]'
   return (
-    <div className="flex items-end gap-2 pt-5">
+    <div className="flex flex-wrap items-end gap-x-2 gap-y-1 pt-5">
       {prefix && <span className={`pb-[10px] text-[15px] opacity-70 ${muted}`}>{prefix}</span>}
-      <span className={`text-[58px] leading-none font-bold tracking-[-2.32px] whitespace-nowrap ${muted}`}>{price}</span>
+      <span className={`text-[42px] min-[360px]:text-[52px] min-[480px]:text-[58px] leading-none font-bold tracking-[-2.32px] whitespace-nowrap ${muted}`}>{price}</span>
       <span className={`pb-[10px] text-[15px] whitespace-nowrap opacity-70 ${muted}`}>{suffix}</span>
     </div>
   )

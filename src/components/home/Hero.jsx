@@ -53,7 +53,7 @@ export default function HeroSection() {
       <Container className="relative pt-[102px]">
 
         <div className="mt-[58px] flex flex-col items-center text-center">
-          <div className="relative inline-flex h-[40px] items-center gap-3 rounded-full pr-4 pl-[6px]">
+          <div className="relative inline-flex min-h-[40px] max-w-full items-center gap-3 rounded-[22px] py-2 pr-4 pl-[6px] sm:rounded-full sm:py-0">
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-[rgba(255,255,255,0.07)]" />
             <div className="relative flex items-start">
               <div className="relative flex size-[28px] items-center justify-center rounded-[14px] border-2 border-[#0f1e52] bg-[#2457ff]">
@@ -66,7 +66,7 @@ export default function HeroSection() {
                 <img alt="" src={imgIcon1} className="size-[13px]" />
               </div>
             </div>
-            <p className="relative text-[14px] font-medium text-[rgba(255,255,255,0.86)]">
+            <p className="relative text-left text-[13px] leading-snug font-medium text-[rgba(255,255,255,0.86)] sm:text-[14px]">
               Trusted by contractors, clinics and local service businesses
             </p>
           </div>

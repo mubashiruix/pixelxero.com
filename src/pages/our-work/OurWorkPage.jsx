@@ -154,7 +154,7 @@ export default function OurWorkPage() {
               </SectionTitle>
               <p className="pt-4 text-[18px] leading-[28.8px] text-[#5a6378]">Each one starts from the business, not a template.</p>
             </div>
-            <div role="tablist" aria-label="Filter projects" className="-mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-2">
               {filters.map((filter) => (
                 <button
                   key={filter}

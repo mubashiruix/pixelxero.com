@@ -725,7 +725,7 @@ function Towns() {
               <p className="mt-1 text-[14.5px] text-[#5a6378]">We set up your Google profile so you show up near the top.</p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 min-[1240px]:grid-cols-2">
               <div data-page-reveal className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#2457ff] via-[#1b3fd0] to-[#0b1a4a] p-6 shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99]">
                 <div className="rounded-[20px] bg-white/95 p-4">
                   <p className="text-[11px] font-bold tracking-[0.88px] text-[#5a6378] uppercase">Pages</p>
@@ -744,7 +744,7 @@ function Towns() {
                     ['/relocation/', 'georgetown'],
                   ].map(([path, town]) => (
                     <li key={path} className="flex items-center justify-between rounded-[12px] bg-[#f4f7ff] px-3 py-3">
-                      <span>{path}<strong className="text-[#2457ff]">{town}</strong></span>
+                      <span className="min-w-0 break-all">{path}<strong className="text-[#2457ff]">{town}</strong></span>
                       <Icon name="check" className="size-[12px] text-[#22c55e]" />
                     </li>
                   ))}

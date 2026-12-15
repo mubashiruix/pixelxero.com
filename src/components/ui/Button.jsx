@@ -5,7 +5,7 @@
 export const liftClass =
   'transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0px_14px_26px_-10px_rgba(11,26,74,0.5)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457ff]'
 
-const base = `group relative isolate inline-flex h-[52px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[14px] px-[28px] text-[16px] font-semibold whitespace-nowrap ${liftClass}`
+const base = `group relative isolate inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[14px] px-4 py-2 text-[14px] min-[360px]:px-6 min-[360px]:text-[15px] sm:px-[28px] sm:text-[16px] font-semibold whitespace-nowrap ${liftClass}`
 
 const variants = {
   primary: { base: 'bg-[#2457ff] text-white', fill: 'bg-white', text: 'group-hover:text-[#2457ff]' },

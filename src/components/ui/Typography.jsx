@@ -4,7 +4,7 @@ export function Eyebrow({ children, centered = false }) {
   return (
     <div className={`flex items-center gap-[10px] ${centered ? 'justify-center' : ''}`}>
       <span aria-hidden className="h-[2px] w-[18px] shrink-0 rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
-      <p className="text-[13px] font-semibold tracking-[1.04px] whitespace-nowrap text-[#2457ff] uppercase">{children}</p>
+      <p className="text-[13px] font-semibold tracking-[1.04px] text-[#2457ff] uppercase">{children}</p>
     </div>
   )
 }
