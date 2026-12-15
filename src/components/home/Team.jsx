@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
 import imgRehan from '../../assets/images/figma/1e987.webp'
-import imgMudassir from '../../assets/images/figma/0d21d.webp'
+import imgMudassir from '../../assets/images/team/mudassir-hussain.svg'
 import imgDaniel from '../../assets/images/figma/7e55b.webp'
 import imgJessica from '../../assets/images/figma/3fdb4.webp'
 import imgLinkedIn from '../../assets/images/figma/263bf.svg'
