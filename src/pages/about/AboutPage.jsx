@@ -13,12 +13,11 @@ import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import founder from '../../assets/images/figma/75395-navy.webp'
-
-const stats = [
-  { value: '~4 wks', text: 'from start to live site' },
-  { value: '1 day', text: 'to get a real reply' },
-  { value: '8', text: 'industries we focus on' },
-]
+import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
+import imgRehan from '../../assets/images/figma/1e987.webp'
+import imgMudassir from '../../assets/images/figma/0d21d.webp'
+import imgDaniel from '../../assets/images/figma/7e55b.webp'
+import imgJessica from '../../assets/images/figma/3fdb4.webp'
 
 const team = [
   { name: 'Mubashir Hussain', role: 'Founder & CEO', text: 'Leads PixelXero and the UI/UX and conversion work.', initials: 'MH' },
@@ -72,24 +71,81 @@ export default function AboutPage() {
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
+      <style>{`
+        .about-hero-card{animation:about-hero-in .9s cubic-bezier(.22,1,.36,1) both}
+        .about-hero-float{animation:about-hero-float 6s ease-in-out infinite}
+        .about-hero-float-slow{animation:about-hero-float 7.5s ease-in-out -2s infinite}
+        .about-hero-float-fast{animation:about-hero-float 5.2s ease-in-out -1s infinite}
+        @keyframes about-hero-in{from{opacity:0;transform:translateY(46px) scale(.94)}to{opacity:1;transform:none}}
+        @keyframes about-hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        .about-hero-photo{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+        .about-hero-card:hover{z-index:30}
+        .about-hero-card:hover .about-hero-photo{transform:rotate(0deg) translateY(-8px) scale(1.04);box-shadow:0 34px 64px -22px rgba(37,196,255,.55),0 0 0 1px rgba(143,176,255,.5)}
+        .about-hero-card:hover .about-hero-img{transform:scale(1.07)}
+        .about-hero-img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+        .about-hero-team{animation:about-hero-in .9s .55s cubic-bezier(.22,1,.36,1) both;transition:transform .4s ease,box-shadow .4s ease}
+        .about-hero-team:hover{transform:translateY(-6px);box-shadow:0 30px 54px -20px rgba(37,196,255,.5)}
+        .about-hero-glow{animation:about-hero-drift 11s ease-in-out infinite alternate}
+        @keyframes about-hero-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-46px,30px,0) scale(1.16)}}
+        @media (prefers-reduced-motion: reduce){.about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow{animation:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
+      `}</style>
       <PageHero
-        eyebrow={<span className="font-semibold text-white">About us</span>}
-        title="A small team that"
+        eyebrow={<><span>Home</span><span aria-hidden className="text-[#5cd3ff]">→</span><span className="font-semibold text-white">About us</span></>}
+        title="A Small Team That"
         accent="Answers the Phone"
-        text="PixelXero builds websites and local SEO for service businesses. A small in-house team, fixed prices and plain words."
+        text="PixelXero builds websites and local SEO for service businesses. One in-house team, one plan and one fair price."
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'Meet the team', href: '#team' }}
         aside={
-          <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {stats.map((item) => (
-              <div key={item.text} className="flex items-center gap-5 rounded-[20px] bg-white/[0.07] px-6 py-5 ring-1 ring-inset ring-white/10">
-                <span className="min-w-[110px] text-[34px] font-semibold tracking-[-0.5px] text-[#8fb0ff]">{item.value}</span>
-                <span className="text-[15px] text-white/75">{item.text}</span>
+          <div className="relative mx-auto h-[540px] w-full max-w-[580px] sm:h-[600px] lg:ml-auto lg:h-[640px]">
+            <div aria-hidden className="about-hero-glow pointer-events-none absolute right-[8%] top-[16%] size-[380px] rounded-full bg-[radial-gradient(closest-side,rgba(37,196,255,0.35),rgba(37,196,255,0))]" />
+            {[
+              { photo: imgMubashir, name: 'Mubashir Hussain', role: 'Founder & CEO', wrap: 'left-[4%] top-0 w-[47%] z-10', tilt: '-rotate-[3deg]', float: 'about-hero-float', delay: '0s', cutout: true },
+              { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', wrap: 'right-0 top-[9%] w-[44%]', tilt: 'rotate-[3deg]', float: 'about-hero-float-slow', delay: '.15s' },
+              { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', wrap: 'bottom-0 left-[16%] w-[47%] z-20', tilt: '-rotate-[2deg]', float: 'about-hero-float-fast', delay: '.3s' },
+            ].map((person) => (
+              <div key={person.name} className={`about-hero-card absolute ${person.wrap}`} style={{ animationDelay: person.delay }}>
+                <div className={person.float}>
+                  <figure className={`about-hero-photo relative aspect-[3/3.9] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#5cd3ff] via-[#2457ff] to-[#12257a] shadow-[0_28px_54px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/20 ${person.tilt}`}>
+                    <img src={person.photo} alt={`${person.name}, ${person.role} at PixelXero`} fetchPriority="high" className={`about-hero-img absolute inset-0 h-full w-full ${person.cutout ? 'object-cover object-top' : 'object-cover object-top'}`} />
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06102e]/85 via-[#06102e]/35 to-transparent px-5 pb-4 pt-12">
+                      <p className="text-[16px] font-semibold leading-tight text-white">{person.name}</p>
+                      <p className="pt-0.5 text-[12.5px] text-white/75">{person.role}</p>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             ))}
+            <div className="about-hero-team absolute bottom-[6%] right-0 z-30 w-[min(230px,46%)] rounded-[20px] bg-white p-4 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)]">
+              <p className="text-[10.5px] font-bold tracking-[1.6px] text-[#5a6378]">THE WHOLE TEAM</p>
+              <div className="flex pt-2.5">
+                {[imgMubashir, imgRehan, imgMudassir, imgDaniel, imgJessica].map((photo, index) => (
+                  <img key={index} src={photo} alt="" loading="lazy" className={`size-[38px] rounded-full object-cover object-top ring-2 ring-white ${index > 0 ? '-ml-2.5' : ''}`} />
+                ))}
+              </div>
+              <p className="pt-2.5 text-[14.5px] font-semibold">5 people, all in-house</p>
+            </div>
           </div>
         }
-      />
+      >
+        <div className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
+          {[
+            ['From $599', 'One-time, fixed price.', 'M4 20V10M10 20V4M16 20v-7M22 20H2'],
+            ['Live in 4 weeks', 'About 2 hours of your time.', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2'],
+            ['You own it', 'Site and domain, in your name.', 'M20.6 13.4 11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8ZM7.5 7.5h.01'],
+          ].map(([title, text, path]) => (
+            <div key={title} data-hero="chip" className="flex items-center gap-3 rounded-[16px] bg-white/[0.07] px-4 py-3.5 ring-1 ring-inset ring-white/10 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.12]">
+              <span aria-hidden className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#3c6cff] to-[#2457ff]">
+                <svg viewBox="0 0 24 24" className="size-[19px]" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[14.5px] font-semibold leading-tight">{title}</span>
+                <span className="pt-0.5 text-[12px] leading-[15px] text-white/65">{text}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </PageHero>
 
       <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
