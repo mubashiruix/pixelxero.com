@@ -10,7 +10,7 @@ import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
-import HowItWorks from '../../components/site/HowItWorks.jsx'
+import StepsSection from '../../components/site/StepsSection.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
 import imgMubashir from '../../assets/images/figma/75395-cutout.webp'
@@ -334,8 +334,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <HowItWorks />
-
       <CompareSection
         heading={<>A faceless agency, or <span className="text-[#2457ff]">a team you can name?</span></>}
         badTitle="With a typical"
@@ -345,6 +343,8 @@ export default function AboutPage() {
         bad={typicalAgency}
         good={withUs}
       />
+
+      <StepsSection />
 
       <IndustryGrid />
       <Reviews />
