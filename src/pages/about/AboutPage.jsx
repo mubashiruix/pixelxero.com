@@ -17,13 +17,14 @@ import imgRehan from '../../assets/images/figma/1e987.webp'
 import imgMudassir from '../../assets/images/figma/0d21d.webp'
 import imgDaniel from '../../assets/images/figma/7e55b.webp'
 import imgJessica from '../../assets/images/figma/3fdb4.webp'
+import imgLinkedIn from '../../assets/images/figma/263bf.svg'
 
 const team = [
-  { name: 'Mubashir Hussain', role: 'Founder & CEO', text: 'Leads PixelXero and the UI/UX and conversion work.', initials: 'MH' },
-  { name: 'Rehan Bhatti', role: 'Art Director', text: 'Sets the look of every site: layout, type, colour and detail.', initials: 'RB' },
-  { name: 'Mudassir Hussain', role: 'Web Developer & SEO', text: 'Builds your site and handles the technical SEO behind it.', initials: 'MH' },
-  { name: 'Daniel Brooks', role: 'SEO & Content Lead', text: 'Writes your page copy and plans the local SEO for each town.', initials: 'DB' },
-  { name: 'Jessica Miller', role: 'Client Success Manager', text: 'Your day-to-day contact. Keeps the project on time and on budget.', initials: 'JM' },
+  { photo: imgMubashir, name: 'Mubashir Hussain', role: 'Founder & CEO', text: 'Leads PixelXero and the UI/UX and conversion work. Reviews every site and reads every audit request.', linkedin: 'https://www.linkedin.com/in/mubashiruix/' },
+  { photo: imgRehan, name: 'Rehan Bhatti', role: 'Art Director', text: 'Sets the look of every site: layout, type, colour and imagery.', linkedin: 'https://www.linkedin.com/in/rehanchanofficial/' },
+  { photo: imgMudassir, name: 'Mudassir Hussain', role: 'Web Developer & SEO', text: 'Builds your site and handles the technical SEO behind it.', linkedin: 'https://www.linkedin.com/in/mudassarwebdeveloper/' },
+  { photo: imgDaniel, name: 'Daniel Brooks', role: 'SEO & Content Lead', text: 'Writes your page copy and plans the local SEO for every town.' },
+  { photo: imgJessica, name: 'Jessica Miller', role: 'Client Success Manager', text: 'Your day-to-day contact. Keeps the project on time and answers your questions.' },
 ]
 
 const promises = [
@@ -145,7 +146,18 @@ export default function AboutPage() {
         .about-stat:hover{transform:translateY(-5px)}
         .about-stat:hover .about-stat-num{color:#2457ff}
         .about-stat-num{transition:color .35s ease}
-        @media (prefers-reduced-motion: reduce){.about-story-photo,.about-story-glow{animation:none!important}.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
+        .about-team-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+        .about-team-card:hover{transform:translateY(-10px);box-shadow:0 36px 64px -24px rgba(37,196,255,.55),0 0 0 1px rgba(143,176,255,.5)}
+        .about-team-photo{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+        .about-team-card:hover .about-team-photo{transform:scale(1.07)}
+        .about-team-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.26) 48%,transparent 62%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none;z-index:2}
+        .about-team-card:hover .about-team-shine::after{transform:translateX(130%)}
+        .about-team-linkedin{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
+        .about-team-card:hover .about-team-linkedin{transform:scale(1.14) rotate(-4deg)}
+        .about-team-linkedin:hover{transform:scale(1.22) rotate(0deg)!important;box-shadow:0 10px 24px -8px rgba(10,102,194,.9)}
+        .about-team-glow{animation:about-hero-drift 12s ease-in-out infinite alternate}
+        .about-team-title span{background-size:220% 100%;animation:about-shimmer 4.5s ease-in-out infinite}
+        @media (prefers-reduced-motion: reduce){.about-team-card,.about-team-photo,.about-team-linkedin{transition:none!important}.about-team-glow,.about-team-title span{animation:none!important}.about-story-photo,.about-story-glow{animation:none!important}.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
       `}</style>
       <div className="about-hero-wrap">
       <PageHero
@@ -253,26 +265,49 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section data-page-reveal id="team" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-start">
-            <Eyebrow>The team</Eyebrow>
-            <SectionTitle className="pt-4">
-              The people <span className="text-[#2457ff]">behind your site.</span>
-            </SectionTitle>
-            <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
+      <section data-page-reveal id="team" className="relative overflow-hidden bg-[radial-gradient(1100px_560px_at_18%_-10%,#1d46e0_0%,transparent_55%),linear-gradient(160deg,#12257a_0%,#0b1a4a_46%,#06102e_100%)] py-[72px] sm:py-[88px] lg:py-[104px]">
+        <div aria-hidden className="about-team-glow pointer-events-none absolute -right-28 top-0 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(92,211,255,0.30),rgba(92,211,255,0))]" />
+        <div aria-hidden className="about-team-glow pointer-events-none absolute -left-24 bottom-0 size-[360px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.35),rgba(36,87,255,0))]" />
+        <Container className="relative">
+          <div className="flex flex-col items-center text-center">
+            <div className="flex items-center gap-[10px]">
+              <span aria-hidden className="h-[2px] w-[18px] shrink-0 rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
+              <p className="text-[13px] font-semibold tracking-[1.04px] whitespace-nowrap text-[#8fb0ff] uppercase">The team</p>
+            </div>
+            <h2 className="about-team-title pt-4 text-[32px] leading-[1.12] font-semibold tracking-[-0.9px] text-white sm:text-[42px] lg:text-[48px] lg:leading-[1.08] lg:tracking-[-1.2px]">
+              The people <span className="bg-gradient-to-r from-[#7fa6ff] via-[#5cd3ff] to-[#7fa6ff] bg-clip-text text-transparent">behind your site.</span>
+            </h2>
+            <p className="max-w-[640px] pt-4 text-[16px] leading-[26px] text-white/70 sm:text-[18px] sm:leading-[28.8px]">
               A small in-house team. You talk to the same people from start to finish.
             </p>
           </div>
-          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ul data-stagger className="mx-auto mt-12 grid max-w-[420px] gap-5 min-[560px]:max-w-none min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {team.map((member) => (
-              <li key={member.name} className="flex flex-col rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_20px_40px_-30px_rgba(11,26,74,0.35)]">
-                <span aria-hidden className="flex size-[56px] items-center justify-center rounded-[16px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[18px] font-bold text-white">
-                  {member.initials}
-                </span>
-                <p className="pt-5 text-[18px] font-bold">{member.name}</p>
-                <p className="pt-1 text-[13px] font-semibold text-[#2457ff]">{member.role}</p>
-                <p className="pt-3 text-[14.5px] leading-[22px] text-[#5a6378]">{member.text}</p>
+              <li key={member.name} className="about-team-card group flex min-w-0 flex-col overflow-hidden rounded-[22px] bg-[#0d1f4d] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.65),0_0_0_1px_rgba(143,176,255,0.16)]">
+                <div className="about-team-shine relative aspect-[4/4.35] shrink-0 overflow-hidden bg-gradient-to-br from-[#5cd3ff] via-[#2457ff] to-[#12257a]">
+                  <img src={member.photo} alt={`${member.name}, ${member.role} at PixelXero`} loading="lazy" decoding="async" className="about-team-photo absolute inset-0 h-full w-full object-cover object-top" />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0d1f4d]/55 to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[17px] leading-snug font-bold text-white">{member.name}</p>
+                      <p className="pt-1 text-[12.5px] font-semibold text-[#5cd3ff]">{member.role}</p>
+                    </div>
+                    {member.linkedin ? (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} on LinkedIn`}
+                        className="about-team-linkedin shrink-0 rounded-[8px]"
+                      >
+                        <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px]" />
+                      </a>
+                    ) : null}
+                  </div>
+                  <p className="pt-3 text-[13.5px] leading-[20px] text-white/65">{member.text}</p>
+                </div>
               </li>
             ))}
           </ul>
