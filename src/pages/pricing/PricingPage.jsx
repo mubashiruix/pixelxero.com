@@ -1,5 +1,5 @@
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -64,6 +64,18 @@ export default function PricingPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
   const [lead, setLead] = useState(emptyLead)
+  const includedRef = useRef(null)
+  const [includedInView, setIncludedInView] = useState(false)
+  useEffect(() => {
+    const el = includedRef.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setIncludedInView(true); return undefined }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setIncludedInView(true); io.disconnect() }
+    }, { threshold: 0.18 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
@@ -123,24 +135,48 @@ export default function PricingPage() {
 
       <Pricing />
 
-      <section data-page-reveal id="included" className="bg-white py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-center text-center">
-            <Eyebrow centered>What is included</Eyebrow>
-            <SectionTitle className="pt-4">
-              Everything in the <span className="text-[#2457ff]">$599 website.</span>
-            </SectionTitle>
-            <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
+      <section ref={includedRef} id="included" className={`included-section relative overflow-hidden py-[80px] text-white lg:py-[96px] ${includedInView ? 'is-inview' : ''}`}>
+        <style>{`
+          .included-section{background:radial-gradient(900px 520px at 12% -10%,rgba(36,87,255,.45),transparent 60%),radial-gradient(800px 500px at 95% 110%,rgba(37,196,255,.22),transparent 60%),linear-gradient(135deg,#12257a 0%,#0b1a4a 45%,#06102e 100%)}
+          .included-glow{position:absolute;border-radius:9999px;filter:blur(70px);pointer-events:none;animation:included-drift 11s ease-in-out infinite alternate}
+          @keyframes included-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(50px,26px,0) scale(1.14)}}
+          .included-head{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+          .included-section.is-inview .included-head{opacity:1;transform:none}
+          .included-accent{background:linear-gradient(90deg,#7fa6ff,#5cd3ff,#7fa6ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:included-shimmer 4.5s linear infinite}
+          @keyframes included-shimmer{to{background-position:200% center}}
+          .included-row{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),background-color .35s ease,box-shadow .35s ease}
+          .included-section.is-inview .included-row{opacity:1;transform:none}
+          .included-row:hover{transform:translateX(6px);background:rgba(255,255,255,.05);box-shadow:0 18px 40px -28px rgba(37,196,255,.65)}
+          .included-line{transform:scaleX(0);transform-origin:left center;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+          .included-section.is-inview .included-line{transform:scaleX(1)}
+          .included-check{transform:scale(.4);opacity:0;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s ease,box-shadow .35s ease}
+          .included-section.is-inview .included-check{transform:scale(1);opacity:1}
+          .included-row:hover .included-check{transform:scale(1.14) rotate(-6deg);box-shadow:0 0 0 7px rgba(34,197,94,.18),0 10px 24px -10px rgba(34,197,94,.9)}
+          @media (prefers-reduced-motion: reduce){.included-section *,.included-section *::before,.included-section *::after{animation:none!important;transition:none!important}.included-head,.included-row,.included-check{opacity:1;transform:none}.included-line{transform:scaleX(1)}}
+        `}</style>
+        <span aria-hidden className="included-glow left-[-120px] top-[-80px] size-[340px] bg-[#2457ff]/35" />
+        <span aria-hidden className="included-glow bottom-[-140px] right-[-80px] size-[380px] bg-[#25c4ff]/20" style={{ animationDelay: '-5s' }} />
+        <Container className="relative">
+          <div className="included-head flex flex-col items-center text-center">
+            <div className="flex items-center justify-center gap-[10px]">
+              <span aria-hidden className="h-[2px] w-[18px] rounded-[2px] bg-gradient-to-r from-[#7fa6ff] to-[#5cd3ff]" />
+              <p className="text-[13px] font-semibold uppercase tracking-[1.04px] text-[#7fa6ff]">What is included</p>
+            </div>
+            <h2 className="pt-4 text-[36px] font-semibold leading-[1.1] tracking-[-1px] sm:text-[44px] lg:text-[48px] lg:leading-[1.08] lg:tracking-[-1.2px]">
+              Everything in the <span className="included-accent">$599 website.</span>
+            </h2>
+            <p className="max-w-[640px] pt-4 text-[18px] leading-[28.8px] text-white/70">
               No add-ons to unlock the basics. This is what you get.
             </p>
           </div>
-          <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2">
-            {included.map((item) => (
-              <li key={item.title} className="flex gap-4 rounded-[20px] bg-[#f4f7ff] p-5">
-                <span aria-hidden className="mt-0.5 flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#2457ff] text-[13px] font-bold text-white">✓</span>
+          <ul className="mt-12 grid gap-x-14 sm:grid-cols-2 lg:gap-x-20">
+            {included.map((item, i) => (
+              <li key={item.title} className="included-row group relative flex gap-4 rounded-[16px] px-3 py-6" style={{ transitionDelay: `${0.12 + i * 0.09}s` }}>
+                <span aria-hidden className="included-line absolute inset-x-3 top-0 h-px bg-white/15" style={{ transitionDelay: `${0.2 + i * 0.09}s` }} />
+                <span aria-hidden className="included-check mt-0.5 flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[13px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(34,197,94,0.9)]" style={{ transitionDelay: `${0.28 + i * 0.09}s` }}>✓</span>
                 <span className="flex flex-col">
                   <span className="text-[17px] font-bold">{item.title}</span>
-                  <span className="pt-1 text-[15px] leading-[22px] text-[#5a6378]">{item.text}</span>
+                  <span className="pt-1 text-[15px] leading-[22px] text-white/65">{item.text}</span>
                 </span>
               </li>
             ))}
