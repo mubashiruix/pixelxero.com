@@ -5,11 +5,11 @@ import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
 import Reviews from '../../components/home/Reviews.jsx'
-import Faq from '../../components/home/Faq.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
-import { serviceFaqs } from '../../components/site/serviceFaqs.js'
+import imgWhatsApp from '../../assets/images/figma/371ea.svg'
+import imgEmail from '../../assets/images/figma/562d5.svg'
 import heroDesk from '../../assets/images/pricing/hero-desk.svg'
 import imgStepFreeCheck from '../../assets/images/services/step-free-check.webp'
 import imgStepFixedPrice from '../../assets/images/services/step-fixed-price.webp'
@@ -46,6 +46,119 @@ const steps = [
   { label: 'Weeks 1 to 3', chipTitle: 'Progress', chipText: 'Pages built: 6 of 9', icon: 'bar', title: 'We build it', text: 'We design, write and build your site. You approve every page.', image: imgStepBuild, alt: 'Custom air filters website being built', position: 'object-[58%_50%]' },
   { label: 'Week 4', chipTitle: 'Live', chipText: 'New call just now', icon: 'live', title: 'Go live', text: 'Your site goes live and starts bringing calls. We keep it running.', image: imgStepGoLive, alt: 'Team in an office as a new website goes live', position: 'object-[68%_50%]' },
 ]
+
+const pricingFaqs = [
+  {
+    question: 'How much does a website cost?',
+    answer: 'Websites start at $599, one-time, with the domain and hosting free for the first year. You get one fixed price in writing before we start.',
+  },
+  {
+    question: 'What does the Growth Plan include?',
+    answer: 'The Growth Plan is $199 a month. It includes local SEO for every town you serve, landing pages when you need them, care, backups and edits, and a monthly report. The first month is free with a new website.',
+  },
+  {
+    question: 'Is the Growth Plan required?',
+    answer: 'No. The website is yours, and it works on its own. Add the Growth Plan only when you want us to help you grow.',
+  },
+  {
+    question: 'Is there a setup fee?',
+    answer: 'No. There is no setup fee on top. The fixed price we agree in writing is the price you pay for the website.',
+  },
+  {
+    question: 'Can I stop the Growth Plan?',
+    answer: 'Yes. The Growth Plan is monthly, with no long contract. You can stop it any month, and the work already done stays yours.',
+  },
+  {
+    question: 'What happens after the first year of hosting?',
+    answer: 'Your domain and hosting renew at the normal cost after the first free year. The site and domain are in your name, so they stay yours either way.',
+  },
+]
+
+function PricingFaq() {
+  const faqRef = useRef(null)
+  const [faqInView, setFaqInView] = useState(false)
+  const [openIndex, setOpenIndex] = useState(0)
+  useEffect(() => {
+    const el = faqRef.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setFaqInView(true); return undefined }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setFaqInView(true); io.disconnect() }
+    }, { threshold: 0.12 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <section ref={faqRef} className={`pricing-faq relative overflow-hidden py-[80px] lg:py-[96px] ${faqInView ? 'is-inview' : ''}`}>
+      <style>{`
+        .pricing-faq{background:radial-gradient(900px 520px at 8% -10%,rgba(36,87,255,.13),transparent 60%),radial-gradient(800px 500px at 100% 115%,rgba(37,196,255,.15),transparent 60%),linear-gradient(180deg,#eef3ff 0%,#f4f7ff 55%,#eaf6ff 100%)}
+        .pricing-faq-left{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+        .pricing-faq.is-inview .pricing-faq-left{opacity:1;transform:none}
+        .pricing-faq-accent{background:linear-gradient(90deg,#2457ff,#25c4ff,#2457ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pricing-faq-shimmer 4.5s linear infinite}
+        @keyframes pricing-faq-shimmer{to{background-position:200% center}}
+        .pricing-faq-card{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+        .pricing-faq.is-inview .pricing-faq-card{opacity:1;transform:none}
+        .pricing-faq-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(36,87,255,.65),0 0 0 1px rgba(36,87,255,.16)}
+        .pricing-faq-plus{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background-color .3s ease,color .3s ease}
+        .pricing-faq-card:hover .pricing-faq-plus{transform:scale(1.12)}
+        .pricing-faq-plus.is-open{transform:rotate(45deg)}
+        .pricing-faq-card:hover .pricing-faq-plus.is-open{transform:rotate(45deg) scale(1.12)}
+        .pricing-faq-answer{display:grid;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+        .pricing-faq-contact{transition:transform .35s ease,box-shadow .35s ease}
+        .pricing-faq-contact:hover{transform:translateY(-4px);box-shadow:0 30px 56px -34px rgba(36,87,255,.7)}
+        .pricing-faq-btn{transition:transform .3s ease,background-color .3s ease}
+        .pricing-faq-btn:hover{transform:translateY(-2px);background:#e3eaff}
+        @media (prefers-reduced-motion: reduce){.pricing-faq *{animation:none!important;transition:none!important}.pricing-faq-left,.pricing-faq-card{opacity:1;transform:none}}
+      `}</style>
+      <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:justify-between lg:gap-[72px]">
+        <div className="pricing-faq-left flex flex-col items-start">
+          <Eyebrow>FAQ</Eyebrow>
+          <SectionTitle className="max-w-[430px] pt-4">
+            Questions owners <span className="pricing-faq-accent">ask us.</span>
+          </SectionTitle>
+          <p className="pt-4 text-[18px] leading-[28.8px] text-[#5a6378]">Straight answers, no jargon.</p>
+          <div className="pricing-faq-contact mt-10 w-full rounded-[24px] bg-white p-[26px] shadow-[0px_5px_20px_rgba(11,26,74,0.15)]">
+            <p className="text-[18px] font-semibold text-[#0b1430]">Still have a question?</p>
+            <p className="pt-1 text-[15px] text-[#5a6378]">Talk to the team, not a sales rep.</p>
+            <div className="flex gap-[10px] pt-[18px]">
+              <a href="https://wa.me/923297536841" target="_blank" rel="noopener noreferrer" className="pricing-faq-btn flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+                <img loading="lazy" decoding="async" alt="" src={imgWhatsApp} className="size-[18px]" />
+                <span className="whitespace-nowrap text-[15px] font-semibold text-[#0b1430]">WhatsApp us</span>
+              </a>
+              <a href="mailto:mubashir6332@gmail.com" className="pricing-faq-btn flex h-[48px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#eff2ff]">
+                <img loading="lazy" decoding="async" alt="" src={imgEmail} className="size-[18px]" />
+                <span className="whitespace-nowrap text-[15px] font-semibold text-[#0b1430]">Email us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-5">
+          {pricingFaqs.map((faq, index) => {
+            const open = openIndex === index
+            return (
+              <div key={faq.question} className="pricing-faq-card rounded-[20px] bg-white shadow-[0_10px_34px_-18px_rgba(11,26,74,0.35)]" style={{ transitionDelay: `${0.12 + index * 0.1}s` }}>
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(open ? null : index)}
+                  aria-expanded={open}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-[22px] py-[20px] text-left sm:px-[26px] sm:py-[22px]"
+                >
+                  <span className="text-[17px] font-semibold text-[#0b1430] sm:text-[18.5px]">{faq.question}</span>
+                  <span aria-hidden className={`pricing-faq-plus flex size-[34px] shrink-0 items-center justify-center rounded-full text-[20px] font-medium leading-none ${open ? 'is-open bg-[#2457ff] text-white' : 'bg-[#f4f7ff] text-[#2457ff]'} `}>+</span>
+                </button>
+                <div aria-hidden={!open} className="pricing-faq-answer" style={{ gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0 }}>
+                  <div className="overflow-hidden">
+                    <p className="px-[22px] pb-[22px] text-[16px] leading-[26.4px] text-[#5a6378] sm:px-[26px]">{faq.answer}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </Container>
+    </section>
+  )
+}
 
 function Mark({ value, delay = 0 }) {
   if (value === '✓') {
@@ -361,7 +474,7 @@ export default function PricingPage() {
 
       <Reviews />
       <div id="faq">
-        <Faq items={serviceFaqs} />
+        <PricingFaq />
       </div>
       <Footer />
     </div>
