@@ -27,8 +27,8 @@ const included = [
 
 // Each row: [feature, Website value, Growth Plan value]. '✓' means included, '—' means not in that plan.
 const compare = [
-  ['Custom website', '✓', '—'],
-  ['Domain and hosting', 'Free, year one', '—'],
+  ['Custom website', '✓', '✓'],
+  ['Domain and hosting', 'Free, year one', '✓'],
   ['Google Business Profile', '—', '✓'],
   ['Local SEO for every town', '—', '✓'],
   ['AI search optimization', '—', '✓'],
@@ -50,14 +50,14 @@ const auditCopy = {
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
-function Mark({ value }) {
+function Mark({ value, delay = 0 }) {
   if (value === '✓') {
-    return <span aria-label="Included" className="inline-flex size-[22px] items-center justify-center rounded-full bg-[#22c55e] text-[12px] font-bold text-white">✓</span>
+    return <span aria-label="Included" className="compare-check inline-flex items-center justify-center text-[16px] font-bold text-[#2457ff]" style={{ transitionDelay: `${delay}s` }}>✓</span>
   }
   if (value === '—') {
-    return <span aria-label="Not included" className="text-[#9aa3b8]">—</span>
+    return <span aria-label="Not included" />
   }
-  return <span className="text-[15px] font-medium text-[#0b1430]">{value}</span>
+  return <span className="text-[13.5px] font-medium text-[#5a6378] sm:text-[14.5px]">{value}</span>
 }
 
 export default function PricingPage() {
@@ -73,6 +73,18 @@ export default function PricingPage() {
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setIncludedInView(true); io.disconnect() }
     }, { threshold: 0.18 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const compareRef = useRef(null)
+  const [compareInView, setCompareInView] = useState(false)
+  useEffect(() => {
+    const el = compareRef.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setCompareInView(true); return undefined }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setCompareInView(true); io.disconnect() }
+    }, { threshold: 0.15 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -184,26 +196,56 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-center text-center">
+      <section ref={compareRef} className={`compare-section relative overflow-hidden py-[80px] lg:py-[96px] ${compareInView ? 'is-inview' : ''}`}>
+        <style>{`
+          .compare-section{background:radial-gradient(900px 520px at 8% -10%,rgba(36,87,255,.14),transparent 60%),radial-gradient(800px 500px at 100% 115%,rgba(37,196,255,.16),transparent 60%),linear-gradient(180deg,#eef3ff 0%,#f4f7ff 55%,#eaf6ff 100%)}
+          .compare-head{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+          .compare-section.is-inview .compare-head{opacity:1;transform:none}
+          .compare-card{opacity:0;transform:translateY(44px) scale(.985);transition:opacity .9s ease .15s,transform .9s cubic-bezier(.22,1,.36,1) .15s}
+          .compare-section.is-inview .compare-card{opacity:1;transform:none}
+          .compare-row{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1),background-color .3s ease}
+          .compare-section.is-inview .compare-row{opacity:1;transform:none}
+          .compare-row:hover{background:#f4f8ff}
+          .compare-row:hover .compare-feature{transform:translateX(5px);color:#2457ff}
+          .compare-feature{transition:transform .3s ease,color .3s ease}
+          .compare-check{transform:scale(.3);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s ease}
+          .compare-section.is-inview .compare-check{transform:scale(1);opacity:1}
+          .compare-row:hover .compare-check{transform:scale(1.35) rotate(-8deg);text-shadow:0 6px 16px rgba(36,87,255,.55)}
+          .compare-glow{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none;animation:compare-drift 12s ease-in-out infinite alternate}
+          @keyframes compare-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,30px,0) scale(1.18)}}
+          .compare-accent{background:linear-gradient(90deg,#2457ff,#25c4ff,#2457ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:compare-shimmer 4.5s linear infinite}
+          @keyframes compare-shimmer{to{background-position:200% center}}
+          .compare-growth{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(219,230,255,.95),rgba(238,243,255,.9))}
+          .compare-growth::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:compare-shine 5.5s ease-in-out infinite}
+          @keyframes compare-shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+          .compare-price{display:inline-block;opacity:0;transform:translateY(14px) scale(.92);transition:opacity .7s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+          .compare-section.is-inview .compare-price{opacity:1;transform:none}
+          .compare-card{box-shadow:0 0 0 1px rgba(11,26,74,.06),0 34px 70px -42px rgba(36,87,255,.55)}
+          .compare-row{position:relative}
+          .compare-row:hover{box-shadow:inset 4px 0 0 #2457ff,0 14px 30px -24px rgba(36,87,255,.65);z-index:1}
+          @media (prefers-reduced-motion: reduce){.compare-section *{animation:none!important;transition:none!important}.compare-head,.compare-card,.compare-row,.compare-check{opacity:1;transform:none}}
+        `}</style>
+        <span aria-hidden className="compare-glow left-[-100px] top-[-60px] size-[320px] bg-[#2457ff]/25" />
+        <span aria-hidden className="compare-glow bottom-[-120px] right-[-60px] size-[360px] bg-[#25c4ff]/25" style={{ animationDelay: '-6s' }} />
+        <Container className="relative">
+          <div className="compare-head flex flex-col items-center text-center">
             <Eyebrow centered>Compare plans</Eyebrow>
             <SectionTitle className="pt-4">
-              Start with the website. <span className="text-[#2457ff]">Grow when you are ready.</span>
+              Start with the website. <span className="compare-accent">Grow when you are ready.</span>
             </SectionTitle>
           </div>
-          <div className="mt-12 overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
-            <div className="grid grid-cols-[1.4fr_1fr_1fr] border-b border-[#e6ecfb] bg-[#eef3ff] px-5 py-4 text-[14px] font-bold sm:px-8">
-              <span>Feature</span>
-              <span className="text-center">Website · $599</span>
-              <span className="text-center">Growth Plan · $199/mo</span>
+          <div className="compare-card mt-12 overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_30px_60px_-40px_rgba(11,26,74,0.45)]">
+            <div className="grid grid-cols-[1.25fr_0.9fr_1.05fr] items-center border-b border-[#e6ecfb] bg-[#eef3ff] text-[13px] font-bold sm:grid-cols-[1.4fr_1fr_1fr] sm:text-[14.5px]">
+              <span className="px-4 py-4 sm:px-8" />
+              <span className="px-2 py-4 text-center">Website · <span className="compare-price" style={{ transitionDelay: '0.35s' }}>$599</span></span>
+              <span className="compare-growth px-2 py-4 text-center">Growth Plan · <span className="compare-price" style={{ transitionDelay: '0.5s' }}>$199/mo</span></span>
             </div>
             <ul>
-              {compare.map(([feature, website, growth]) => (
-                <li key={feature} className="grid grid-cols-[1.4fr_1fr_1fr] items-center border-b border-[#eef2fb] px-5 py-4 last:border-b-0 sm:px-8">
-                  <span className="pr-3 text-[15px] font-medium text-[#0b1430]">{feature}</span>
-                  <span className="flex justify-center text-center"><Mark value={website} /></span>
-                  <span className="flex justify-center text-center"><Mark value={growth} /></span>
+              {compare.map(([feature, website, growth], i) => (
+                <li key={feature} className="compare-row grid grid-cols-[1.25fr_0.9fr_1.05fr] items-stretch border-b border-[#eef2fb] last:border-b-0 sm:grid-cols-[1.4fr_1fr_1fr]" style={{ transitionDelay: `${0.3 + i * 0.08}s` }}>
+                  <span className="compare-feature flex items-center px-4 py-4 pr-2 text-[13.5px] font-semibold text-[#0b1430] sm:px-8 sm:text-[15px]">{feature}</span>
+                  <span className="flex items-center justify-center px-2 py-4 text-center"><Mark value={website} delay={0.45 + i * 0.08} /></span>
+                  <span className="compare-growth flex items-center justify-center px-2 py-4 text-center"><Mark value={growth} delay={0.55 + i * 0.08} /></span>
                 </li>
               ))}
             </ul>
