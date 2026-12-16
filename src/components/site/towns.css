@@ -79,3 +79,20 @@
     animation: none;
   }
 }
+
+/* Local SEO: three places cards */
+.plc-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.plc-card:hover{transform:translateY(-8px);box-shadow:0 34px 60px -28px rgba(36,87,255,.45),0 0 0 1px rgba(36,87,255,.18)}
+.plc-inner{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.plc-card:hover .plc-inner{transform:translateY(-5px)}
+.plc-card:hover .plc-inner2{transform:translateY(-2px)}
+.plc-img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.plc-card:hover .plc-img{transform:scale(1.07)}
+.plc-bubble{animation:plc-pop 3.6s ease-in-out infinite;transform-origin:bottom right}
+@keyframes plc-pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.02)}}
+.plc-dot{animation:plc-blink 1.2s ease-in-out infinite}
+.plc-dot:nth-child(2){animation-delay:.18s}.plc-dot:nth-child(3){animation-delay:.36s}
+@keyframes plc-blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.plc-shimmer{background:linear-gradient(90deg,#2457ff,#5cd3ff,#2457ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:plc-shine 3.5s linear infinite}
+@keyframes plc-shine{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.plc-bubble,.plc-dot,.plc-shimmer{animation:none}.plc-card,.plc-inner,.plc-img{transition:none}}

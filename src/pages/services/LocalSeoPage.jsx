@@ -21,15 +21,15 @@ import '../../components/site/towns.css'
 const places = [
   {
     title: 'Google Maps',
-    text: 'The map pack is where most local calls start. We set up and keep your profile correct so you show up there.',
+    text: 'The map pack is where most local calls start. We set up your profile and build the signals Google trusts.',
   },
   {
     title: 'Google Search',
-    text: 'Service pages and town pages written for real searches, so you rank for the work you actually want.',
+    text: 'Service pages and town pages written for real searches, so each one can rank on its own.',
   },
   {
     title: 'AI answers',
-    text: 'More people ask AI for local picks. We write your pages and profile so AI tools can recommend your business.',
+    text: 'More people ask AI for local picks. We write your site so these tools can read it and name you.',
   },
 ]
 
@@ -276,21 +276,63 @@ export default function LocalSeoPage() {
         </ul>
       </PageHero>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-gradient-to-b from-[#e8efff] via-[#f4f7ff] to-white py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Where customers find you</Eyebrow>
             <SectionTitle className="pt-4">
-              Three places people look. <span className="text-[#2457ff]">We cover all three.</span>
+              Three places people look. <span className="plc-shimmer">We cover all three.</span>
             </SectionTitle>
+            <p className="max-w-[760px] pt-4 text-[17px] leading-[27px] text-[#5a6378]">
+              One search can show your business in a map, a result list and an AI answer. Each needs different work.
+            </p>
           </div>
           <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
-            {places.map((item) => (
-              <li key={item.title} className="rounded-[26px] bg-white p-7 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
-                <p className="text-[22px] font-bold">{item.title}</p>
-                <p className="pt-3 text-[15.5px] leading-[24px] text-[#5a6378]">{item.text}</p>
-              </li>
-            ))}
+            <li className="plc-card overflow-hidden rounded-[26px] bg-white p-3 pb-0 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
+              <div className="relative h-[238px] overflow-hidden rounded-[20px]">
+                <img src={imgLocalSeo} alt="Aerial view of houses in the area you serve" width="1000" height="667" loading="lazy" decoding="async" className="plc-img block size-full object-cover" />
+                <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold tracking-[0.8px] text-[#2457ff] uppercase shadow">Google Maps</span>
+                <div className="plc-inner absolute right-3 bottom-3 left-3 rounded-[16px] bg-white p-3.5 shadow-[0_18px_36px_-18px_rgba(6,16,46,0.55)]">
+                  <div className="flex items-center gap-2.5 rounded-[10px] bg-[#eef3ff] px-2.5 py-2">
+                    <span className="flex size-[24px] shrink-0 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[12px] font-bold text-white">1</span>
+                    <span className="flex flex-col"><span className="text-[14px] leading-[17px] font-bold">Your Business</span><span className="text-[11.5px] text-[#5a6378]">Open now · Call</span></span>
+                  </div>
+                  <div className="flex items-center gap-2.5 px-2.5 pt-2">
+                    <span className="flex size-[24px] shrink-0 items-center justify-center rounded-[7px] bg-[#eef1f7] text-[12px] font-bold text-[#5a6378]">2</span>
+                    <span className="flex flex-col"><span className="text-[14px] leading-[17px] font-bold">Another Plumber</span><span className="text-[11.5px] text-[#5a6378]">Open 24 hours</span></span>
+                  </div>
+                </div>
+              </div>
+              <div className="px-4 pt-5 pb-6"><p className="text-[22px] font-bold">{places[0].title}</p><p className="pt-2 text-[15.5px] leading-[24px] text-[#5a6378]">{places[0].text}</p></div>
+            </li>
+            <li className="plc-card overflow-hidden rounded-[26px] bg-white p-3 pb-0 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
+              <div className="relative min-h-[238px] overflow-hidden rounded-[20px] bg-[#eef3ff] p-4 pb-5 lg:h-[238px]">
+                <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.8px] text-[#2457ff] uppercase shadow-sm">Google Search</span>
+                <div className="plc-inner mt-3.5 rounded-[14px] bg-white p-3.5 shadow-[0_14px_30px_-18px_rgba(6,16,46,0.4)]">
+                  <p className="text-[11px] text-[#6b7690]">yourbusiness.com › plumber</p>
+                  <p className="pt-0.5 text-[15px] leading-[19px] font-semibold text-[#1a56db]">Plumber in Your Town | Same-Day Service</p>
+                  <p className="pt-1 text-[12px] leading-[17px] text-[#5a6378]">Fast, clear help for leaks, drains and water heaters. Call for a free quote.</p>
+                </div>
+                <div className="plc-inner plc-inner2 mt-3 rounded-[14px] bg-white/80 p-3.5">
+                  <p className="text-[11px] text-[#6b7690]">another-site.com</p>
+                  <p className="pt-0.5 text-[15px] leading-[19px] font-semibold text-[#1a56db]">Plumbing services</p>
+                  <p className="pt-1 text-[12px] leading-[17px] text-[#5a6378]">We offer a wide range of plumbing services for your home.</p>
+                </div>
+              </div>
+              <div className="px-4 pt-5 pb-6"><p className="text-[22px] font-bold">{places[1].title}</p><p className="pt-2 text-[15.5px] leading-[24px] text-[#5a6378]">{places[1].text}</p></div>
+            </li>
+            <li className="plc-card overflow-hidden rounded-[26px] bg-white p-3 pb-0 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)]">
+              <div className="relative min-h-[238px] overflow-hidden rounded-[20px] bg-gradient-to-br from-[#eef3ff] to-[#dbe6ff] p-4 pb-9 lg:h-[238px]">
+                <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.8px] text-[#2457ff] uppercase shadow-sm">AI Answers</span>
+                <div className="plc-bubble ml-auto mt-3.5 w-fit max-w-[92%] rounded-[16px] rounded-br-[5px] bg-[#2457ff] px-3.5 py-2.5 text-[13px] font-semibold text-white shadow-[0_14px_28px_-14px_rgba(36,87,255,0.8)]">Who is a good plumber near me?</div>
+                <div className="plc-inner mt-3 max-w-[94%] rounded-[16px] rounded-bl-[5px] bg-white p-3.5 shadow-[0_14px_30px_-18px_rgba(6,16,46,0.4)]">
+                  <p className="text-[13px] leading-[19px] text-[#33405e]"><strong className="text-[#0b1430]">Your Business</strong> serves your town. Drain cleaning, water heaters and same-day repairs.</p>
+                  <span className="mt-2.5 inline-block rounded-full bg-[#eef3ff] px-2.5 py-1 text-[11px] font-semibold text-[#2457ff]">Source: yourbusiness.com</span>
+                </div>
+                <div aria-hidden className="absolute bottom-3.5 left-4 flex gap-1"><span className="plc-dot size-[6px] rounded-full bg-[#2457ff]" /><span className="plc-dot size-[6px] rounded-full bg-[#2457ff]" /><span className="plc-dot size-[6px] rounded-full bg-[#2457ff]" /></div>
+              </div>
+              <div className="px-4 pt-5 pb-6"><p className="text-[22px] font-bold">{places[2].title}</p><p className="pt-2 text-[15.5px] leading-[24px] text-[#5a6378]">{places[2].text}</p></div>
+            </li>
           </ul>
         </Container>
       </section>
