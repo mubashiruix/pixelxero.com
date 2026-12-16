@@ -150,7 +150,7 @@ function HeroAside() {
   }, [])
 
   return (
-    <div className="relative h-[520px] sm:h-[560px] lg:h-[640px]">
+    <div className="relative h-[498px] sm:h-[556px] lg:h-[574px]">
       <figure ref={photoRef} data-hero="photo" className="absolute top-0 right-0 h-[350px] w-[90%] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:h-[420px] lg:h-[475px] lg:w-[84%] lg:rounded-[28px]">
         <img
           src={imgLocalSeo}
@@ -208,7 +208,7 @@ function HeroAside() {
         </span>
       </div>
 
-      <div data-hero="chip" className="ls-float-slow absolute bottom-0 left-[6%] flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md lg:left-[20%]">
+      <div data-hero="chip" className="ls-float-slow absolute top-[448px] left-[6%] sm:top-[506px] lg:top-[524px] flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md lg:left-[20%]">
         <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-[#2457ff] text-[13px] font-bold text-white">✓</span>
         <span className="flex flex-col">
           <span className="text-[13.5px] leading-[17px] font-semibold text-white">Business Profile</span>
@@ -283,7 +283,7 @@ export default function LocalSeoPage() {
         secondary={{ label: 'See how it works', href: '#how' }}
         secondaryVariant="dark"
         aside={<HeroAside />}
-        leftClassName="lg:h-[640px] lg:justify-center"
+        leftClassName="lg:h-[574px] lg:justify-center"
       >
         <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 min-[560px]:grid-cols-3">
           {[
