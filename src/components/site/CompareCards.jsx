@@ -52,7 +52,7 @@ function CompareCard({ tone, title, bold, items, photo }) {
 
       <span
         aria-hidden
-        className={`absolute left-1/2 top-[-32px] z-10 flex size-[64px] -translate-x-1/2 items-center justify-center rounded-[32px] shadow-[0_0_0_8px_#f4f7ff,0_20px_30px_-10px_rgba(6,16,46,0.5)] min-[1440px]:left-[290px] min-[1440px]:translate-x-0 ${
+        className={`absolute left-1/2 top-[-32px] z-10 flex size-[64px] -translate-x-1/2 items-center justify-center rounded-[32px] shadow-[0_0_0_8px_#f4f7ff,0_12px_20px_-10px_rgba(6,16,46,0.28)] min-[1440px]:left-[290px] min-[1440px]:translate-x-0 ${
           isGood ? 'bg-gradient-to-b from-[#22c55e] to-[#15803d]' : 'bg-gradient-to-b from-[#c0343a] to-[#7e1d26]'
         }`}
       >

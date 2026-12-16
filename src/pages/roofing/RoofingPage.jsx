@@ -184,7 +184,7 @@ function DifferenceCard({ tone, title, subtitle, items, image }) {
   return (
     <div data-page-reveal className="relative mt-8">
     <span aria-hidden className={`absolute top-[-26px] left-1/2 z-10 grid size-[52px] -translate-x-1/2 place-items-center rounded-full text-[22px] font-bold text-white ring-4 ring-white ${good ? 'bg-[#22c55e]' : 'bg-[#dc2626]'}`}>{good ? '✓' : '✕'}</span>
-    <div data-clip-reveal className="relative overflow-hidden rounded-[32px] px-6 pt-16 pb-12 text-center text-white shadow-[0px_22px_34px_-18px_#06102e66] sm:px-10">
+    <div data-clip-reveal className="relative overflow-hidden rounded-[32px] px-6 pt-16 pb-12 text-center text-white shadow-[0px_18px_36px_-24px_rgba(6,16,46,0.28)] sm:px-10">
       <img data-parallax src={image} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full scale-110 object-cover" />
       <div aria-hidden className={`absolute inset-0 ${good ? 'bg-[linear-gradient(180deg,rgba(36,87,255,0.78),rgba(6,16,46,0.9))]' : 'bg-[linear-gradient(180deg,rgba(200,40,40,0.8),rgba(6,16,46,0.9))]'}`} />
       <div className="relative">
