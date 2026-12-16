@@ -21,6 +21,7 @@ import founder from '../../assets/images/team/mubashir-hussain.svg'
 import buildFour from '../../assets/images/industries/roofing/build-4.webp'
 import Pricing from '../../components/home/Pricing.jsx'
 import Seasons from '../../components/industry/Seasons.jsx'
+import TownsSection from '../../components/site/TownsSection.jsx'
 
 const services = [
   { label: 'Repair', image: roofWorker, page: '/roof-repair', headline: 'Leaks and damage, fixed fast.', googleTitle: 'Roof Repair in Plano | Call Us Today', progress: 0.2, points: ['Emergency bar with your number on top', 'Hours and service area shown', 'Clear price before we start', 'Real reviews from your customers', 'Own page for Google to find'] },
@@ -70,7 +71,38 @@ export default function RoofingPage() {
         <Services />
         <Seasons c={{ seasons: seasonsContent }} />
         <Anatomy />
-        <Towns />
+        <TownsSection
+          t={{
+            eyebrow: 'Local SEO',
+            title: 'A page for every',
+            accent: 'town you serve.',
+            text: 'People search \u201croof repair in [town]\u201d. We build a real page for each town, with its own words. No copy and paste.',
+            mapImage: houseGrey,
+            mapAlt: 'A grey house with a roof in one of your towns',
+            pins: [
+              { label: 'McKinney', pos: 'left-[18%] top-[13%]' },
+              { label: 'Frisco', pos: 'left-[58%] top-[25%]' },
+              { label: 'Your Roofing Co.', pos: 'left-[46%] top-[44%]', you: true },
+              { label: 'Irving', pos: 'left-[10%] top-[45%]' },
+              { label: 'Garland', pos: 'left-[60%] top-[58%]' },
+              { label: 'Plano', pos: 'left-[14%] top-[70%]' },
+            ],
+            mapTitle: 'Your towns, on the map',
+            mapText: 'Every town you serve gets its own page and shows up in local search.',
+            googleQuery: 'Google Maps \u00b7 roof repair near me',
+            brand: 'Your Roofing Co.',
+            brandStatus: 'Open now \u00b7 Call us',
+            other: 'Another Roofing Co.',
+            otherRating: '4.2',
+            cardOneTitle: 'Be the first call',
+            cardOneText: 'We set up your Google profile so you show up near the top.',
+            pagesLabel: 'Pages',
+            pagesCount: '4 services \u00d7 6 towns',
+            pagesTitle: 'Own words for every town',
+            urls: [['/roof-repair/', 'plano'], ['/roof-repair/', 'frisco'], ['/roof-replacement/', 'irving'], ['/gutter-installation/', 'garland']],
+            urlsTitle: 'Real URLs',
+          }}
+        />
         <Steps />
         <Reviews />
         <Pricing />
@@ -507,141 +539,6 @@ function AnatomyCallout({ n, title, text, tag }) {
         <span className="mt-2.5 inline-flex rounded-full bg-[#22d3ee]/15 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.8px] text-[#67e8f9] uppercase">{tag}</span>
       </div>
     </div>
-  )
-}
-
-function Towns() {
-  const mapRef = useRef(null)
-  const [links, setLinks] = useState({ hub: null, spokes: [] })
-  const pins = [
-    { label: 'McKinney', pos: 'left-[18%] top-[13%]' },
-    { label: 'Frisco', pos: 'left-[58%] top-[25%]' },
-    { label: 'Your Roofing Co.', pos: 'left-[46%] top-[44%]', you: true },
-    { label: 'Irving', pos: 'left-[10%] top-[45%]' },
-    { label: 'Garland', pos: 'left-[60%] top-[58%]' },
-    { label: 'Plano', pos: 'left-[14%] top-[70%]' },
-  ]
-  const urls = [
-    ['/roof-repair/', 'plano'],
-    ['/roof-repair/', 'frisco'],
-    ['/roof-replacement/', 'irving'],
-    ['/gutter-installation/', 'garland'],
-  ]
-
-  // Each town pin is linked to the agency's own pin. Positions are measured inside the map so the lines follow the pins.
-  useLayoutEffect(() => {
-    const map = mapRef.current
-    if (!map) return undefined
-    const measure = () => {
-      const base = map.getBoundingClientRect()
-      const hub = map.querySelector('[data-town="brand"]')
-      if (!hub) return
-      const h = hub.getBoundingClientRect()
-      const spokes = [...map.querySelectorAll('[data-town]:not([data-town="brand"])')].map((el) => {
-        const r = el.getBoundingClientRect()
-        return { name: el.dataset.town, x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top }
-      })
-      setLinks({ hub: { x: h.left + h.width / 2 - base.left, y: h.top + h.height / 2 - base.top }, spokes })
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(map)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end" data-page-reveal>
-          <div>
-            <p className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
-              <span aria-hidden className="h-[2px] w-[16px] rounded-full bg-[#2457ff]" />
-              Local SEO
-            </p>
-            <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-1px] text-[#0b1430] sm:text-[40px]">
-              A page for every <span className="text-[#2457ff]">town you serve.</span>
-            </h2>
-          </div>
-          <p className="text-[15px] leading-[24px] text-[#5a6378] lg:max-w-[440px] lg:justify-self-end">People search “roof repair in [town]”. We build a real page for each town, with its own words. No copy and paste.</p>
-        </div>
-
-        <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div ref={mapRef} data-clip-reveal className="relative min-h-[360px] overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(6,16,46,0.5)] lg:min-h-0">
-            <img src={houseGrey} alt="A grey house with a roof in one of your towns" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/90 via-[#06102e]/25 to-transparent" />
-            {links.hub && (
-              <svg aria-hidden className="pointer-events-none absolute inset-0 hidden size-full overflow-visible sm:block">
-                {links.spokes.map((spoke, index) => (
-                  <line key={spoke.name} x1={spoke.x} y1={spoke.y} x2={links.hub.x} y2={links.hub.y} className="towns-link" style={{ animationDelay: `${index * 0.15}s, 0s` }} />
-                ))}
-              </svg>
-            )}
-            {pins.map((pin) => (
-              <span
-                key={pin.label}
-                data-town={pin.you ? 'brand' : pin.label}
-                className={`absolute ${pin.pos} hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-[0_10px_20px_-8px_rgba(0,0,0,0.5)] sm:inline-flex ${pin.you ? 'towns-ring bg-[#2457ff] text-white' : 'bg-white text-[#0b1430]'}`}
-              >
-                <svg viewBox="0 0 24 24" className={`size-[12px] ${pin.you ? 'text-white' : 'text-[#2457ff]'}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-                {pin.label}
-              </span>
-            ))}
-            <div className="absolute inset-x-6 bottom-6">
-              <span className="text-[10px] font-semibold tracking-[1px] text-white/70 uppercase">Local SEO</span>
-              <p className="mt-1 text-[24px] leading-tight font-semibold text-white sm:text-[28px]">Your towns, on the map</p>
-              <p className="mt-2 max-w-[420px] text-[13.5px] text-white/75">Every town you serve gets its own page and shows up in local search.</p>
-            </div>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div data-clip-reveal className="rounded-[28px] bg-[linear-gradient(180deg,#eef4ff,#dfe9ff)] p-5 sm:col-span-2 sm:p-6">
-              <div className="rounded-[18px] bg-white p-4 shadow-[0_20px_40px_-20px_rgba(6,16,46,0.35)]">
-                <p className="text-[10px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">Google Maps · roof repair near me</p>
-                <div className="mt-3 flex items-center gap-3 rounded-[12px] bg-[#e6f0ff] px-3 py-2.5">
-                  <span className="grid size-[24px] shrink-0 place-items-center rounded-full bg-[#2457ff] text-[12px] font-bold text-white">1</span>
-                  <div>
-                    <p className="text-[13.5px] font-semibold text-[#0b1430]">Your Roofing Co.</p>
-                    <p className="text-[11.5px] text-[#0e7a43]">Open now · Call us</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center gap-3 rounded-[12px] px-3 py-2.5">
-                  <span className="grid size-[24px] shrink-0 place-items-center rounded-full bg-[#e5e7eb] text-[12px] font-bold text-[#5a6378]">2</span>
-                  <div>
-                    <p className="text-[13.5px] font-semibold text-[#0b1430]">Another Roofing Co.</p>
-                    <p className="text-[11.5px] text-[#5a6378]"><span className="text-[#f5b301]">★</span> 4.2</p>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-5 text-[20px] font-semibold text-[#0b1430]">Be the first call</p>
-              <p className="mt-1 text-[13.5px] text-[#5a6378]">We set up your Google profile so you show up near the top.</p>
-            </div>
-
-            <div data-clip-reveal className="flex min-h-[200px] flex-col justify-between rounded-[28px] bg-[linear-gradient(160deg,#2457ff,#0b1a4a)] p-5 text-white sm:p-6">
-              <div className="rounded-[16px] bg-white/95 p-4 text-[#0b1430]">
-                <p className="text-[10px] font-semibold tracking-[0.8px] text-[#5a6378] uppercase">Pages</p>
-                <p className="mt-1 text-[15px] font-semibold">4 services × 6 towns</p>
-                <div className="mt-3 h-[5px] overflow-hidden rounded-full bg-[#e4eaf7]">
-                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[#25c4ff] to-[#2457ff]" />
-                </div>
-              </div>
-              <p className="mt-6 text-[20px] leading-tight font-semibold">Own words for every town</p>
-            </div>
-
-            <div data-clip-reveal className="flex min-h-[200px] flex-col justify-between rounded-[28px] bg-white p-5 shadow-[0_20px_40px_-25px_rgba(6,16,46,0.35)] sm:p-6">
-              <ul className="space-y-3">
-                {urls.map(([base, town]) => (
-                  <li key={`${base}${town}`} className="flex items-center justify-between gap-2 text-[13px] text-[#2b3550]">
-                    <span className="font-mono">{base}<span className="text-[#2457ff]">{town}</span></span>
-                    <span aria-hidden className="grid size-[16px] shrink-0 place-items-center rounded-full bg-[#e4f7ec] text-[9px] font-bold text-[#0e7a43]">✓</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-[20px] font-semibold text-[#0b1430]">Real URLs</p>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
   )
 }
 

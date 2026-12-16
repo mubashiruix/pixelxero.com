@@ -6,7 +6,7 @@ import Container from '../ui/Container.jsx'
  * Hero used by the service, About, Pricing and work pages. Same dark panel and
  * type scale as the home hero. `aside` is the page's own visual (mockup or card).
  */
-export default function PageHero({ eyebrow, title, accent, text, primary, secondary, aside, leftClassName = '', children }) {
+export default function PageHero({ eyebrow, title, accent, text, primary, secondary, aside, leftClassName = '', secondaryVariant = 'light', children }) {
   return (
     <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[120px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[190px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
@@ -30,7 +30,7 @@ export default function PageHero({ eyebrow, title, accent, text, primary, second
                 </Button>
               )}
               {secondary && (
-                <Button data-hero="cta-item" href={secondary.href} variant="light" className="w-full sm:w-auto">
+                <Button data-hero="cta-item" href={secondary.href} variant={secondaryVariant} className="w-full sm:w-auto">
                   {secondary.label}
                 </Button>
               )}

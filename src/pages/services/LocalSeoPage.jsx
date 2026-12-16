@@ -14,6 +14,9 @@ import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgLocalSeo from '../../assets/images/figma/418f8.webp'
+import TownsSection from '../../components/site/TownsSection.jsx'
+import houseBrick from '../../assets/images/industries/roofing/house-brick.webp'
+import '../../components/site/towns.css'
 
 const places = [
   {
@@ -108,17 +111,18 @@ function HeroAside() {
         <img
           src={imgLocalSeo}
           alt="Aerial view of a neighbourhood of houses, the area a local business serves"
-          width="800"
-          height="534"
+          width="1000"
+          height="667"
+          fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="block size-full object-cover"
+          className="towns-img block size-full object-cover"
         />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/45 via-transparent to-transparent" />
-        <MapPin label="Plumber Pro" className="top-[6%] left-[5%]" />
-        <MapPin label="Quick Drain" className="top-[13%] right-[4%]" />
-        <MapPin label="Your Business" active className="top-[29%] left-[36%]" />
-        <MapPin label="City Plumbing" className="top-[45%] right-[5%]" />
+        <MapPin label="Plumber Pro" className="ls-float top-[6%] left-[5%]" />
+        <MapPin label="Quick Drain" className="ls-float-slow top-[13%] right-[4%]" />
+        <MapPin label="Your Business" active className="ls-float top-[29%] left-[36%]" />
+        <MapPin label="City Plumbing" className="ls-float-slow top-[45%] right-[5%]" />
       </figure>
 
       <div className="absolute top-[205px] left-0 w-[84%] max-w-[440px] rounded-[20px] bg-white p-4 text-[#0b1430] shadow-[0_30px_60px_-25px_rgba(0,0,0,0.65)] sm:top-[255px] sm:p-5 lg:top-[262px] lg:w-[68%]">
@@ -143,7 +147,7 @@ function HeroAside() {
         </ul>
       </div>
 
-      <div data-hero="chip" className="absolute top-[345px] right-0 flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md sm:top-[405px] lg:top-[402px] lg:right-[3%]">
+      <div data-hero="chip" className="ls-float absolute top-[345px] right-0 flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md sm:top-[405px] lg:top-[402px] lg:right-[3%]">
         <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-[#22c55e] text-white">
           <HeroIcon name="phone" className="size-[16px]" />
         </span>
@@ -153,7 +157,7 @@ function HeroAside() {
         </span>
       </div>
 
-      <div data-hero="chip" className="absolute bottom-0 left-[6%] flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md lg:left-[20%]">
+      <div data-hero="chip" className="ls-float-slow absolute bottom-0 left-[6%] flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0a1846]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md lg:left-[20%]">
         <span aria-hidden className="flex size-[30px] shrink-0 items-center justify-center rounded-[9px] bg-[#2457ff] text-[13px] font-bold text-white">✓</span>
         <span className="flex flex-col">
           <span className="text-[13.5px] leading-[17px] font-semibold text-white">Business Profile</span>
@@ -209,8 +213,9 @@ export default function LocalSeoPage() {
         title="Local SEO That Puts You"
         accent="On Google Maps and AI Answers"
         text="When someone searches “plumber near me”, we make sure your business shows up, looks trusted and gets the call. Google Maps, Google Search and AI answers."
-        primary={{ label: 'Free website & SEO audit →' }}
+        primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See how it works', href: '#how' }}
+        secondaryVariant="dark"
         aside={<HeroAside />}
         leftClassName="lg:h-[640px] lg:justify-center"
       >
@@ -220,7 +225,7 @@ export default function LocalSeoPage() {
             ['clock', 'Live in 4 weeks', 'About 2 hours of your time.'],
             ['tag', 'You own it', 'Site and domain, in your name.'],
           ].map(([icon, title, text]) => (
-            <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5">
+            <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.1]">
               <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
                 <HeroIcon name={icon} className="size-[20px]" />
               </span>
@@ -274,6 +279,39 @@ export default function LocalSeoPage() {
           <MapCard />
         </Container>
       </section>
+
+      <TownsSection
+        t={{
+          eyebrow: 'Local SEO',
+          title: 'A page for every',
+          accent: 'town you serve.',
+          text: 'People search \u201cplumber in [town]\u201d. We build a real page for each town, with its own words. No copy and paste.',
+          mapImage: houseBrick,
+          mapAlt: 'A brick house in one of the towns you serve',
+          pins: [
+            { label: 'McKinney', pos: 'left-[18%] top-[13%]' },
+            { label: 'Frisco', pos: 'left-[58%] top-[25%]' },
+            { label: 'Your Business', pos: 'left-[46%] top-[44%]', you: true },
+            { label: 'Irving', pos: 'left-[10%] top-[45%]' },
+            { label: 'Garland', pos: 'left-[60%] top-[58%]' },
+            { label: 'Plano', pos: 'left-[14%] top-[70%]' },
+          ],
+          mapTitle: 'Your towns, on the map',
+          mapText: 'Every town you serve gets its own page and shows up in local search.',
+          googleQuery: 'Google Maps \u00b7 plumber near me',
+          brand: 'Your Business',
+          brandStatus: 'Open now \u00b7 Call us',
+          other: 'Another Plumber',
+          otherRating: '4.2',
+          cardOneTitle: 'Be the first call',
+          cardOneText: 'We set up your Google profile so you show up near the top.',
+          pagesLabel: 'Pages',
+          pagesCount: '4 services \u00d7 6 towns',
+          pagesTitle: 'Own words for every town',
+          urls: [['/plumber/', 'plano'], ['/plumber/', 'frisco'], ['/drain-cleaning/', 'irving'], ['/water-heater/', 'garland']],
+          urlsTitle: 'Real URLs',
+        }}
+      />
 
       <div id="how">
         <HowItWorks />

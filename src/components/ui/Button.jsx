@@ -10,6 +10,7 @@ const base = `group relative isolate inline-flex min-h-[52px] shrink-0 items-cen
 const variants = {
   primary: { base: 'bg-[#2457ff] text-white', fill: 'bg-white', text: 'group-hover:text-[#2457ff]' },
   light: { base: 'bg-white text-[#0b1a4a]', fill: 'bg-[#2457ff]', text: 'group-hover:text-white' },
+  dark: { base: 'bg-white/[0.08] text-white ring-1 ring-white/10 backdrop-blur-md', fill: 'bg-white', text: 'group-hover:text-[#0b1a4a]' },
   outline: { base: 'border border-solid border-[rgba(0,0,0,0.18)] bg-white text-[#2457ff]', fill: 'bg-[#2457ff]', text: 'group-hover:text-white' },
 }
 

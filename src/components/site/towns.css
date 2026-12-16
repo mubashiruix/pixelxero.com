@@ -1,0 +1,77 @@
+/* Towns map animation — one copy for Roofing, industry pages and Local SEO. */
+.towns-link {
+  stroke: #5cd3ff;
+  stroke-width: 2.2;
+  stroke-dasharray: 6 6;
+  opacity: 1;
+  animation: towns-in 0.6s ease both, towns-flow 1.2s linear infinite;
+}
+@keyframes towns-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes towns-flow {
+  to { stroke-dashoffset: -12; }
+}
+.towns-pin {
+  animation: towns-pin-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes towns-pin-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.towns-ring {
+  animation: towns-pin-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both, towns-ring 2.2s ease-out 1s infinite;
+}
+@keyframes towns-ring {
+  0% { box-shadow: 0 0 0 0 rgba(47, 99, 255, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(47, 99, 255, 0); }
+}
+.towns-img {
+  animation: towns-zoom 18s ease-in-out infinite alternate;
+}
+@keyframes towns-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+.towns-progress {
+  width: 100%;
+  transform-origin: left center;
+  animation: towns-progress 1.6s ease-out both;
+}
+@keyframes towns-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.towns-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.towns-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 50px -28px rgba(6, 16, 46, 0.45);
+}
+
+/* Local SEO hero floating pins and pills */
+.ls-float {
+  animation: ls-float 5s ease-in-out infinite;
+}
+.ls-float-slow {
+  animation: ls-float 7s ease-in-out infinite;
+}
+@keyframes ls-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .towns-link,
+  .towns-pin,
+  .towns-ring,
+  .towns-img,
+  .towns-progress,
+  .ls-float,
+  .ls-float-slow {
+    transition: none;
+    animation: none;
+  }
+}
