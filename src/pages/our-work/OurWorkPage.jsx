@@ -144,7 +144,7 @@ export default function OurWorkPage() {
         }
       />
 
-      <section data-page-reveal id="projects" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal id="projects" className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-col items-start">
@@ -180,7 +180,7 @@ export default function OurWorkPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <Eyebrow>Featured case study</Eyebrow>

@@ -22,7 +22,7 @@ const industries = [
 
 export default function IndustryGrid() {
   return (
-    <section id="industries" className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+    <section id="industries" className="relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
       <style>{`
         .industry-grid-title span{background-size:220% 100%;animation:industry-shimmer 4.5s ease-in-out infinite}

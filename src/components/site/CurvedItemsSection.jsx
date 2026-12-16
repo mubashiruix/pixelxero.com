@@ -22,7 +22,7 @@ function Tile({ icon, tilt }) {
 
 export default function CurvedItemsSection({ eyebrow, heading, text, left, right }) {
   return (
-    <section data-page-reveal className="relative overflow-hidden bg-[#f4f6fb] py-[80px] lg:py-[96px]">
+    <section data-page-reveal className="relative overflow-hidden bg-[#f4f6fb] py-[64px] md:py-[80px] lg:py-[96px]">
       <div aria-hidden data-fun="arch" className="absolute top-0 left-0 hidden h-[760px] w-[29.2%] rounded-tr-[360px] bg-gradient-to-b from-[#cfe0f8] to-[#cfe0f8]/0 lg:block" />
       <div aria-hidden data-fun="arch" className="absolute top-0 right-0 hidden h-[760px] w-[29.2%] rounded-tl-[360px] bg-gradient-to-b from-[#cfe0f8] to-[#cfe0f8]/0 lg:block" />
       <Container className="relative">

@@ -251,7 +251,7 @@ function HeroChip({ title, text, icon }) {
 
 function Difference() {
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>The difference</Eyebrow>
@@ -331,7 +331,7 @@ function Services() {
     return () => ctx.revert()
   }, [active, current])
   return (
-    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[80px] lg:py-[96px]">
+    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -523,7 +523,7 @@ function Anatomy() {
   }, [flows])
 
   return (
-    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e6f4ff] py-[80px] lg:py-[96px]">
+    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e6f4ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>Anatomy of the page</Eyebrow>
@@ -649,7 +649,7 @@ function Towns() {
   }, [])
 
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -776,7 +776,7 @@ function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">

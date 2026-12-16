@@ -86,7 +86,7 @@ function Seasons({ c }) {
   const offset = -step + dx + snap * step
 
   return (
-    <section id="seasons" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+    <section id="seasons" className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">

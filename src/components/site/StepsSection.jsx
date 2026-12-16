@@ -27,7 +27,7 @@ export default function StepsSection() {
     return () => io.disconnect()
   }, [])
   return (
-      <section ref={stepsRef} className={`steps-section relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px] ${stepsInView ? 'is-inview' : ''}`}>
+      <section ref={stepsRef} className={`steps-section relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px] ${stepsInView ? 'is-inview' : ''}`}>
         <style>{`
           .steps-section{background:radial-gradient(900px 540px at 8% -10%,rgba(36,87,255,.5),transparent 60%),radial-gradient(820px 520px at 100% 112%,rgba(37,196,255,.24),transparent 60%),linear-gradient(135deg,#12257a 0%,#0b1a4a 48%,#06102e 100%)}
           .steps-glow{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none;animation:steps-drift 12s ease-in-out infinite alternate}

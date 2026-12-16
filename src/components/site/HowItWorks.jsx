@@ -12,7 +12,7 @@ const steps = [
 /** The four-step timeline shared by the service pages. */
 export default function HowItWorks() {
   return (
-    <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+    <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>How it works</Eyebrow>

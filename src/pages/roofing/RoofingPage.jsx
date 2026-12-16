@@ -116,7 +116,7 @@ export default function RoofingPage() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[80px] lg:pt-[140px] lg:pb-[96px]">
+    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[64px] md:pb-[80px] lg:pt-[140px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(36,87,255,0.35),transparent_55%)]" />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16">
@@ -194,7 +194,7 @@ function Difference() {
   const typical = ['Phone number hidden in the footer', 'One page for every service', 'A generic “Contact us” box', 'Not on Google Maps', 'Slow on a phone', 'Missed emergency calls', 'No pages for your towns']
   const ours = ['Tap-to-call on every screen', 'A page for each service', 'Service request with a time slot', 'Google profile set up', 'Fast, mobile-first design', 'Emergency bar on top', 'A page for every town']
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">The difference</p>
@@ -263,7 +263,7 @@ function Services() {
   }, [active, current])
 
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end" data-page-reveal>
           <div>
@@ -440,7 +440,7 @@ function Anatomy() {
   }, [flows])
 
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
@@ -558,7 +558,7 @@ function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">

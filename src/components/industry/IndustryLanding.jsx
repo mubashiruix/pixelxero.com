@@ -31,7 +31,7 @@ export default function IndustryLanding({ content }) {
         <Services c={content} />
         <Seasons c={content} />
         <Anatomy c={content} />
-        <TownsSection t={content.towns} sectionClassName="bg-[#f4f7ff] pt-[40px] pb-[80px] lg:pt-[48px] lg:pb-[96px]" />
+        <TownsSection t={content.towns} sectionClassName="bg-[#f4f7ff] pt-[32px] pb-[64px] md:pt-[40px] md:pb-[80px] lg:pt-[48px] lg:pb-[96px]" />
         <Steps c={content} />
         <Reviews />
         <Pricing />
@@ -46,7 +46,7 @@ export default function IndustryLanding({ content }) {
 function Hero({ c }) {
   const h = c.hero
   return (
-    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[80px] lg:pt-[140px] lg:pb-[96px]">
+    <section className="relative overflow-hidden bg-[#06102e] pt-[120px] pb-[64px] md:pb-[80px] lg:pt-[140px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgba(36,87,255,0.35),transparent_55%)]" />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16">
@@ -119,7 +119,7 @@ function HeroChip({ icon, title, text }) {
 function Difference({ c }) {
   const d = c.difference
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">{d.eyebrow}</p>
@@ -190,7 +190,7 @@ function Services({ c }) {
   }, [active, current])
 
   return (
-    <section className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end" data-page-reveal>
           <div>
@@ -362,7 +362,7 @@ function Anatomy({ c }) {
 
   const p = a.phone
   return (
-    <section className="bg-[#f4f7ff] pt-[80px] pb-[40px] lg:pt-[96px] lg:pb-[48px]">
+    <section className="bg-[#f4f7ff] pt-[64px] pb-[32px] md:pt-[80px] md:pb-[40px] lg:pt-[96px] lg:pb-[48px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
@@ -480,7 +480,7 @@ function Steps({ c }) {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">

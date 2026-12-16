@@ -299,7 +299,7 @@ export default function WebsiteDesignPage() {
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
-      <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[118px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[176px] lg:pb-[96px]">
+      <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[118px] pb-[64px] text-white sm:rounded-b-[56px] md:pb-[80px] lg:pt-[176px] lg:pb-[96px]">
         <style>{`
           @keyframes wd-line-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
           @keyframes wd-fade-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
@@ -372,11 +372,11 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] pt-[56px]">
+      <section data-page-reveal className="bg-[#f4f7ff] pt-[48px] md:pt-[64px] lg:pt-[80px]">
         <LogoMarquee label={<>Websites we<br />have built</>} logos={logos} />
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Anatomy of a website</Eyebrow>
@@ -463,7 +463,7 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
         <Container className="relative">
           <div className="flex flex-col items-center text-center">
@@ -505,7 +505,7 @@ export default function WebsiteDesignPage() {
         good={compareGood}
       />
 
-<section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+<section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
         <Container className="relative">
           <div className="flex flex-col items-center text-center">

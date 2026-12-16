@@ -236,7 +236,7 @@ export default function AboutPage() {
       </PageHero>
       </div>
 
-      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-b from-[#f4f7ff] via-white to-[#eef6ff] py-[64px] sm:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-b from-[#f4f7ff] via-white to-[#eef6ff] py-[64px] md:py-[80px] lg:py-[96px]">
         <div aria-hidden className="about-story-glow pointer-events-none absolute -left-24 top-10 size-[340px] rounded-full bg-[radial-gradient(closest-side,rgba(92,211,255,0.28),rgba(92,211,255,0))]" />
         <div aria-hidden className="about-story-glow pointer-events-none absolute -right-20 bottom-24 size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.18),rgba(36,87,255,0))]" />
         <Container className="relative">
@@ -278,7 +278,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section data-page-reveal id="team" className="relative overflow-hidden bg-[radial-gradient(1100px_560px_at_18%_-10%,#1d46e0_0%,transparent_55%),linear-gradient(160deg,#12257a_0%,#0b1a4a_46%,#06102e_100%)] py-[72px] sm:py-[88px] lg:py-[104px]">
+      <section data-page-reveal id="team" className="relative overflow-hidden bg-[radial-gradient(1100px_560px_at_18%_-10%,#1d46e0_0%,transparent_55%),linear-gradient(160deg,#12257a_0%,#0b1a4a_46%,#06102e_100%)] py-[64px] md:py-[80px] lg:py-[96px]">
         <div aria-hidden className="about-team-glow pointer-events-none absolute -right-28 top-0 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(92,211,255,0.30),rgba(92,211,255,0))]" />
         <div aria-hidden className="about-team-glow pointer-events-none absolute -left-24 bottom-0 size-[360px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.35),rgba(36,87,255,0))]" />
         <Container className="relative">

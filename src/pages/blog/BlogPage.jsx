@@ -175,7 +175,7 @@ export default function BlogPage() {
         }
       />
 
-      <section data-page-reveal id="posts" className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal id="posts" className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <Eyebrow>Latest posts</Eyebrow>
           <SectionTitle className="pt-4">
@@ -235,7 +235,7 @@ export function BlogPostPage({ slug }) {
         aside={<img data-clip-reveal src={post.image} alt="" className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
       />
 
-      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div data-stagger className="grid max-w-[860px] gap-10">
             {post.sections.map((section) => (

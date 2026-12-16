@@ -143,7 +143,7 @@ function SectionHead({ eyebrow, title, intro, light = false }) {
 function Problems({ industry }) {
   const { problems } = industry
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <SectionHead eyebrow={problems.eyebrow} title={problems.title} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -167,7 +167,7 @@ function Problems({ industry }) {
 function Build({ industry }) {
   const { build } = industry
   return (
-    <section className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
+    <section className="bg-[#f6f8fc] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <SectionHead eyebrow={build.eyebrow} title={build.title} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -191,7 +191,7 @@ function Build({ industry }) {
 function Work({ industry }) {
   const { work } = industry
   return (
-    <section id="our-work" className="bg-white py-[80px] lg:py-[96px]">
+    <section id="our-work" className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div data-page-reveal className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] lg:aspect-auto lg:h-[440px]">
@@ -223,7 +223,7 @@ function Work({ industry }) {
 function Steps({ industry }) {
   const { steps } = industry
   return (
-    <section className="bg-[#0b1a4a] py-[80px] lg:py-[96px]">
+    <section className="bg-[#0b1a4a] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <SectionHead eyebrow={steps.eyebrow} title={steps.title} intro={steps.intro} light />
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -244,7 +244,7 @@ function Steps({ industry }) {
 function Pricing({ industry }) {
   const { pricing } = industry
   return (
-    <section id="pricing" className="bg-[#f6f8fc] py-[80px] lg:py-[96px]">
+    <section id="pricing" className="bg-[#f6f8fc] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow centered>{pricing.eyebrow}</Eyebrow>
@@ -290,7 +290,7 @@ function Pricing({ industry }) {
 function Faq({ industry }) {
   const { faq } = industry
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow centered>{faq.eyebrow}</Eyebrow>
@@ -337,7 +337,7 @@ function Audit({ industry }) {
   }
 
   return (
-    <section id="free-audit" className="relative overflow-hidden bg-[#0b1a4a] py-[80px] lg:py-[96px]">
+    <section id="free-audit" className="relative overflow-hidden bg-[#0b1a4a] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="mx-auto flex max-w-[760px] flex-col items-center text-center">
           <h2 className="text-[34px] leading-[1.1] font-semibold tracking-[-1px] text-white sm:text-[44px] lg:text-[48px]">{audit.title}</h2>

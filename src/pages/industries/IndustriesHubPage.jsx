@@ -68,7 +68,7 @@ export default function IndustriesHubPage() {
         <IndustryGrid />
       </div>
 
-      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <Eyebrow>How it works for your trade</Eyebrow>
           <SectionTitle className="pt-4 max-w-[720px]">

@@ -101,7 +101,7 @@ export default function LegalPage({ kind }) {
         secondary={{ label: 'Contact us', href: '/contact' }}
       />
 
-      <section data-page-reveal className="bg-white py-[72px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <p className="text-[14px] font-medium text-[#5a6378]">Last updated: December 11, 2026</p>
           <div data-stagger className="mt-8 grid max-w-[860px] gap-10">

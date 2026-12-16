@@ -147,7 +147,7 @@ function Hero() {
 
 function Channels() {
   return (
-    <section id="channels" className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section id="channels" className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>Get in touch</Eyebrow>
@@ -197,7 +197,7 @@ function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="steps" className="relative overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} id="steps" className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
       <div data-parallax aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">
@@ -247,7 +247,7 @@ function Steps() {
 function Faq() {
   const [openIndex, setOpenIndex] = useState(0)
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] lg:justify-between lg:gap-[72px]">
         <div data-page-reveal className="flex flex-col items-start">
           <Eyebrow>FAQ</Eyebrow>
@@ -326,7 +326,7 @@ function Audit() {
   }
 
   return (
-    <section id="free-audit" className="relative scroll-mt-24 overflow-hidden bg-[#06102e] py-[80px] lg:py-[96px]">
+    <section id="free-audit" className="relative scroll-mt-24 overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:gap-16">
           <div data-page-reveal className="min-w-0">

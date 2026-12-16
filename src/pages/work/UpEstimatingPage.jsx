@@ -95,7 +95,7 @@ export default function UpEstimatingPage() {
         }
       />
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <dl className="grid grid-cols-2 gap-4 self-start">
             {overview.map(([label, value]) => (
@@ -120,7 +120,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Branding</Eyebrow>
@@ -143,7 +143,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Goals</Eyebrow>
@@ -186,7 +186,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>Research</Eyebrow>
@@ -210,7 +210,7 @@ export default function UpEstimatingPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Process</Eyebrow>

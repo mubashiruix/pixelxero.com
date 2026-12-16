@@ -21,7 +21,7 @@ const compareSlots = {
  */
 export default function CompareSection({ heading, badTitle, badBold, goodTitle, goodBold, bad, good, badPhoto = compareSeparate, goodPhoto = compareOneTeam }) {
   return (
-    <section data-page-reveal className="bg-[#f4f7ff] py-[80px] lg:py-[96px]">
+    <section data-page-reveal className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>Compare your options</Eyebrow>

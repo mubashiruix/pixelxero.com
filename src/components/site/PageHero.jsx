@@ -8,7 +8,7 @@ import Container from '../ui/Container.jsx'
  */
 export default function PageHero({ eyebrow, title, accent, text, primary, secondary, aside, leftClassName = '', secondaryVariant = 'light', children }) {
   return (
-    <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[120px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[190px] lg:pb-[96px]">
+    <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[120px] pb-[64px] text-white sm:rounded-b-[56px] md:pb-[80px] lg:pt-[190px] lg:pb-[96px]">
       <div aria-hidden className="pointer-events-none absolute -left-[260px] top-[200px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
       <Container className="relative grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
         <div className={`flex min-w-0 flex-col items-start ${leftClassName}`}>

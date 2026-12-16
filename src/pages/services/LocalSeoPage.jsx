@@ -304,7 +304,7 @@ export default function LocalSeoPage() {
         </ul>
       </PageHero>
 
-      <section data-page-reveal className="bg-gradient-to-b from-[#e8efff] via-[#f4f7ff] to-white py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-gradient-to-b from-[#e8efff] via-[#f4f7ff] to-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Where customers find you</Eyebrow>
@@ -365,7 +365,7 @@ export default function LocalSeoPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-br from-[#0a1c5c] via-[#06102e] to-[#040b24] py-[80px] text-white lg:py-[96px]">
+      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-br from-[#0a1c5c] via-[#06102e] to-[#040b24] py-[64px] text-white md:py-[80px] lg:py-[96px]">
         <span aria-hidden className="gbp-glow pointer-events-none absolute -top-32 left-1/3 size-[420px] rounded-full bg-[#2457ff]/25 blur-[120px]" />
         <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,430px)_1fr] lg:gap-16">
           <ProfileCard />
