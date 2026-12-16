@@ -36,12 +36,12 @@ import imgStepGoLive from '../../assets/images/services/step-go-live.webp'
 
 // Pin positions are percentages of the 1312px stage (x) and pixels (y), from the Figma frame.
 const anatomy = [
-  { no: '01', side: 'right', top: 42, pin: [59.83, 72], title: 'Simple menu', text: 'Four or five links. No maze.' },
-  { no: '02', side: 'left', top: 80, pin: [23.09, 119], title: 'Proof near the top', text: 'A trust line where people look first.' },
-  { no: '03', side: 'left', top: 196, pin: [23.32, 199], title: 'A clear headline', text: 'Says what you do and who it is for.' },
-  { no: '04', side: 'right', top: 240, pin: [76.68, 265], title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
-  { no: '05', side: 'left', top: 362, pin: [24.54, 378], title: 'One main button', text: 'One clear next step, always easy to see.' },
-  { no: '06', side: 'right', top: 420, pin: [47.71, 444], title: 'Real photos', text: 'Your work and your team. Not stock.' },
+  { no: '01', side: 'right', top: 18, pin: [59.83, 72], title: 'Simple menu', text: 'Four or five links. No maze.' },
+  { no: '02', side: 'left', top: 16, pin: [23.09, 119], title: 'Proof near the top', text: 'A trust line where people look first.' },
+  { no: '03', side: 'left', top: 192, pin: [23.32, 199], title: 'A clear headline', text: 'Says what you do and who it is for.' },
+  { no: '04', side: 'right', top: 216, pin: [76.68, 265], title: 'Short form', text: 'Name, phone, one question. Nothing more.' },
+  { no: '05', side: 'left', top: 364, pin: [24.54, 378], title: 'One main button', text: 'One clear next step, always easy to see.' },
+  { no: '06', side: 'right', top: 398, pin: [47.71, 444], title: 'Real photos', text: 'Your work and your team. Not stock.' },
 ]
 
 const logos = [
@@ -263,17 +263,24 @@ function HeroAside() {
   )
 }
 
-function AnatomyLabel({ item }) {
+function AnatomyLabel({ item, index, active, onActive }) {
   const right = item.side === 'right'
   return (
     <div
-      data-fun={right ? 'label-right' : 'label-left'}
-      className={`absolute flex w-[18.29%] min-w-[200px] flex-col ${right ? 'left-[81.71%] items-start text-left' : 'left-0 items-end text-right'}`}
-      style={{ top: item.top }}
+      tabIndex={0}
+      onMouseEnter={() => onActive(item.no)}
+      onMouseLeave={() => onActive(null)}
+      onFocus={() => onActive(item.no)}
+      onBlur={() => onActive(null)}
+      className={`anat-label absolute w-[18.29%] min-w-[200px] cursor-default rounded-[18px] p-4 outline-none transition duration-300 ${right ? 'left-[81.71%]' : 'left-0'} ${active ? '-translate-y-1 bg-white shadow-[0_18px_36px_-18px_rgba(36,87,255,0.45),0_0_0_1px_rgba(36,87,255,0.35)]' : 'bg-white/55 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]'}`}
+      style={{ top: item.top, animationDelay: `${index * 0.12}s` }}
     >
-      <span className="inline-flex items-center rounded-full bg-[#2457ff]/12 px-3.5 py-1.5 font-mono text-[16px] font-bold text-[#1d4ed8]">{item.no}</span>
-      <span className="pt-1.5 text-[20px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
-      <span className="pt-1 text-[14.5px] leading-[21px] text-[#5a6378]">{item.text}</span>
+      {/* Short tick pointing toward the mockup — no long crossing lines */}
+      <span aria-hidden className={`absolute top-1/2 h-[2px] w-[26px] -translate-y-1/2 rounded-full transition duration-300 ${right ? '-left-[30px]' : '-right-[30px]'} ${active ? 'bg-[#2457ff]' : 'bg-[#b9c9ee]'}`} />
+      <span aria-hidden className={`absolute top-1/2 size-[7px] -translate-y-1/2 rounded-full transition duration-300 ${right ? '-left-[34px]' : '-right-[34px]'} ${active ? 'bg-[#2457ff]' : 'bg-[#b9c9ee]'}`} />
+      <span className={`inline-flex size-[34px] items-center justify-center rounded-full font-mono text-[13px] font-bold transition duration-300 ${active ? 'scale-110 bg-[#2457ff] text-white' : 'bg-[#2457ff]/12 text-[#1d4ed8]'}`}>{item.no}</span>
+      <span className="block pt-2.5 text-[19px] font-bold tracking-[-0.2px] text-[#0b1430]">{item.title}</span>
+      <span className="block pt-1 text-[14px] leading-[20px] text-[#5a6378]">{item.text}</span>
     </div>
   )
 }
@@ -293,6 +300,7 @@ export default function WebsiteDesignPage() {
   usePageAnimations(pageRef)
   useFunMotion(pageRef)
   const [lead, setLead] = useState(emptyLead)
+  const [activeAnatomy, setActiveAnatomy] = useState(null)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
@@ -400,41 +408,47 @@ export default function WebsiteDesignPage() {
               <img src={imgAnatomy} alt="Example local service business website built by PixelXero, with the six parts marked" width="1300" height="805" loading="lazy" decoding="async" className="block h-[470px] w-full object-cover object-top" />
             </figure>
 
-            {/* Curved connectors from each label to its pin; a bright segment flows along each one. */}
-            <svg aria-hidden viewBox="0 0 100 540" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
-              <defs>
-                <linearGradient id="anat-line" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stopColor="#2457ff" />
-                  <stop offset="1" stopColor="#25c4ff" />
-                </linearGradient>
-              </defs>
-              {anatomy.map((item, index) => {
+            {/* One clean dashed connector, shown only for the hovered callout */}
+            <style>{`
+              @keyframes anat-label-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+              @keyframes anat-pin-in{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+              @keyframes anat-dash{to{stroke-dashoffset:-14}}
+              .anat-label{animation:anat-label-in .7s cubic-bezier(.22,1,.36,1) both}
+              .anat-pin{animation:anat-pin-in .55s cubic-bezier(.22,1.4,.36,1) both}
+              .anat-link{stroke-dasharray:5 5;animation:anat-dash .7s linear infinite}
+              @media (prefers-reduced-motion:reduce){.anat-label,.anat-pin,.anat-link{animation:none}}
+            `}</style>
+            <svg aria-hidden viewBox="0 0 100 540" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible">
+              {anatomy.filter((item) => item.no === activeAnatomy).map((item) => {
                 const [x1, y1] = item.pin
-                const x0 = item.side === 'right' ? 80.03 : 19.97
-                const y0 = item.top + 34
-                const dx = x1 - x0
-                const wave = index % 2 ? 26 : -26
-                const d = `M ${x0} ${y0} C ${x0 + dx * 0.4} ${y0 + wave}, ${x0 + dx * 0.6} ${y1 - wave}, ${x1} ${y1}`
-                return (
-                  <g key={item.no}>
-                    <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                    <path d={d} fill="none" stroke="#1d4ed8" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                    <path d={d} pathLength="1" fill="none" stroke="#06102e" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="anat-flow" />
-                  </g>
-                )
+                const x0 = item.side === 'right' ? 79.2 : 20.8
+                const y0 = item.top + 62
+                return <path key={item.no} d={`M ${x0} ${y0} L ${x1} ${y1}`} fill="none" stroke="#2457ff" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="anat-link" />
               })}
             </svg>
 
-            {anatomy.map((item) => {
+            {anatomy.map((item, index) => {
               const [x, y] = item.pin
+              const active = item.no === activeAnatomy
               return (
-                <span key={item.no} data-fun="pop" aria-hidden className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: y }}>
-                  <span className="anat-ring absolute inset-0 rounded-full bg-[#2457ff]/40" />
-                  <span className="relative block size-[14px] rounded-full bg-[#2457ff] shadow-[0_0_0_3px_#fff,0_0_18px_rgba(36,87,255,0.6)]" />
-                </span>
+                <button
+                  key={item.no}
+                  type="button"
+                  aria-label={`${item.no} ${item.title}`}
+                  onMouseEnter={() => setActiveAnatomy(item.no)}
+                  onMouseLeave={() => setActiveAnatomy(null)}
+                  onFocus={() => setActiveAnatomy(item.no)}
+                  onBlur={() => setActiveAnatomy(null)}
+                  className="anat-pin absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+                  style={{ left: `${x}%`, top: y, animationDelay: `${0.15 + index * 0.12}s` }}
+                >
+                  <span className={`flex items-center justify-center rounded-full font-mono font-bold text-white transition duration-300 ${active ? 'size-[38px] bg-[#06102e] text-[13px] shadow-[0_0_0_4px_#fff,0_10px_24px_rgba(36,87,255,0.55)]' : 'size-[28px] bg-[#2457ff] text-[11px] shadow-[0_0_0_3px_#fff,0_6px_16px_rgba(36,87,255,0.45)]'}`}>{item.no}</span>
+                </button>
               )
             })}
-            {anatomy.map((item) => <AnatomyLabel key={`label-${item.no}`} item={item} />)}
+            {anatomy.map((item, index) => (
+              <AnatomyLabel key={`label-${item.no}`} item={item} index={index} active={item.no === activeAnatomy} onActive={setActiveAnatomy} />
+            ))}
           </div>
 
           {/* Tablet and phone: list of the six parts */}
@@ -444,8 +458,8 @@ export default function WebsiteDesignPage() {
             </figure>
             <ol data-stagger className="mt-8 grid gap-5 sm:grid-cols-2">
               {anatomy.map((item) => (
-                <li key={item.no} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
-                  <span className="font-mono text-[14px] font-bold text-[#2457ff]">{item.no}</span>
+                <li key={item.no} className="flex gap-4 rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-18px_rgba(36,87,255,0.45)]">
+                  <span className="flex size-[36px] shrink-0 items-center justify-center rounded-full bg-[#2457ff] font-mono text-[13px] font-bold text-white">{item.no}</span>
                   <span className="flex flex-col">
                     <span className="text-[17px] font-bold">{item.title}</span>
                     <span className="pt-1 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</span>
