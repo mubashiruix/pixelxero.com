@@ -1,6 +1,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
+import useFunMotion from '../../lib/useFunMotion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -13,6 +14,13 @@ import PageHero from '../../components/site/PageHero.jsx'
 import StepsSection from '../../components/site/StepsSection.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
+import CurvedItemsSection from '../../components/site/CurvedItemsSection.jsx'
+import iconPencil from '../../assets/images/services/icon-pencil.svg'
+import iconCalendar from '../../assets/images/services/icon-calendar.svg'
+import iconPin from '../../assets/images/services/icon-pin.svg'
+import iconCheck from '../../assets/images/services/icon-check.svg'
+import iconMail from '../../assets/images/services/icon-mail.svg'
+import iconClock from '../../assets/images/services/icon-clock.svg'
 import imgMubashir from '../../assets/images/team/mubashir-hussain.svg'
 import imgRehan from '../../assets/images/team/rehan-bhatti.svg'
 import imgMudassir from '../../assets/images/team/mudassir-hussain.svg'
@@ -30,6 +38,18 @@ const team = [
 
 const typicalAgency = ['You never meet the people', 'Work is passed to freelancers', 'Long contracts, hidden fees', 'Reports full of jargon', 'Replies take days', 'You do not own your site', 'Prices change after you sign']
 const withUs = ['You know every name', 'Design and SEO in one team', 'Fixed price, short contract', 'Plain words, plain reports', 'A real answer in 1 business day', 'You own site and domain', 'One fair price in writing']
+
+const promiseLeft = [
+  { title: 'Plain words', text: 'We explain things simply. No jargon, no tricks.', icon: iconPencil },
+  { title: 'Fixed prices', text: 'One price, in writing, before we start.', icon: iconCalendar },
+  { title: 'One team', text: 'Design, writing and SEO under one roof.', icon: iconPin },
+]
+
+const promiseRight = [
+  { title: 'You own it', text: 'Your site, your domain, your content.', icon: iconCheck },
+  { title: 'Fast replies', text: 'A real answer within 1 business day.', icon: iconMail, indent: true },
+  { title: 'No long contracts', text: 'Stop the monthly plan any month.', icon: iconClock },
+]
 
 const aboutFaqs = [
   { question: 'Where is PixelXero based?', answer: 'Our office is in Sheridan, Wyoming, USA. We work with local businesses across the country.' },
@@ -85,6 +105,7 @@ export default function AboutPage() {
   const onHeroMove = (e) => { const el = heroRef.current; if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 1024) return; const r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)) }
   const onHeroLeave = () => { const el = heroRef.current; if (el) { el.style.setProperty('--mx', '0'); el.style.setProperty('--my', '0') } }
   usePageAnimations(pageRef)
+  useFunMotion(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
@@ -150,17 +171,7 @@ export default function AboutPage() {
         .about-team-glow{animation:about-hero-drift 12s ease-in-out infinite alternate}
         .about-team-title span{background-size:220% 100%;animation:about-shimmer 4.5s ease-in-out infinite}
 
-        .about-promises-title span{background-size:220% 100%;animation:about-shimmer 4.5s ease-in-out infinite}
-        .about-promise{transition:transform .45s cubic-bezier(.22,1,.36,1)}
-        .about-promise:hover{transform:translateY(-5px)}
-        .about-promise-icon{transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease,background .4s ease}
-        .about-promise:hover .about-promise-icon{transform:scale(1.14) rotate(-6deg);background:linear-gradient(145deg,#3c6cff,#2457ff);box-shadow:0 18px 34px -12px rgba(36,87,255,.75)}
-        .about-promise:hover .about-promise-icon svg{stroke:#fff}
-        .about-promise-icon svg{transition:stroke .3s ease}
-        .about-promises-shape{animation:about-hero-drift 14s ease-in-out infinite alternate}
-        .about-promises-shape-2{animation:about-hero-drift 16s ease-in-out infinite alternate-reverse}
-        @media (prefers-reduced-motion: reduce){.about-promises-title span,.about-promises-shape,.about-promises-shape-2{animation:none!important}.about-promise,.about-promise-icon{transition:none!important}.about-team-card,.about-team-photo,.about-team-linkedin{transition:none!important}.about-team-glow,.about-team-title span{animation:none!important}.about-story-photo,.about-story-glow{animation:none!important}.about-hero-wrap *, .about-hero-card,.about-hero-float,.about-hero-float-slow,.about-hero-float-fast,.about-hero-team,.about-hero-glow,.about-hero-glow-2,.about-hero-dot,.about-hero-avatar,.about-chip,.about-chip-icon{animation:none!important}.about-hero-parallax{transform:none!important}.about-hero-photo,.about-hero-img,.about-hero-team{transition:none!important}}
-      `}</style>
+        @media (prefers-reduced-motion: reduce){      `}</style>
       <div className="about-hero-wrap">
       <PageHero
         eyebrow={<><span>Home</span><span aria-hidden className="text-[#5cd3ff]">→</span><span className="font-semibold text-white">About us</span></>}
@@ -317,84 +328,13 @@ export default function AboutPage() {
       </section>
 
 
-      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-b from-[#f7faff] via-[#eef4ff] to-[#f7faff] py-[72px] sm:py-[88px] lg:py-[110px]">
-        <div aria-hidden className="about-promises-shape pointer-events-none absolute -left-[22%] top-[-30%] h-[130%] w-[52%] rounded-[50%] bg-gradient-to-br from-[#cfe0ff]/80 via-[#dbe9ff]/60 to-transparent" />
-        <div aria-hidden className="about-promises-shape-2 pointer-events-none absolute -right-[22%] top-[-30%] h-[130%] w-[52%] rounded-[50%] bg-gradient-to-bl from-[#cfe0ff]/80 via-[#dbe9ff]/60 to-transparent" />
-        <Container className="relative">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8 xl:gap-12">
-            <div data-stagger className="order-2 flex flex-col gap-9 sm:gap-11 lg:order-1">
-              <div className="about-promise flex items-center justify-end gap-4 text-right max-lg:justify-start max-lg:text-left">
-                <div className="min-w-0 max-lg:order-2">
-                  <p className="text-[17px] font-bold text-[#0b1430]">Plain words</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">We explain things simply. No jargon, no tricks.</p>
-                </div>
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 -rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff] max-lg:order-1">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
-                </span>
-              </div>
-              <div className="about-promise flex items-center justify-end gap-4 text-right max-lg:justify-start max-lg:text-left">
-                <div className="min-w-0 max-lg:order-2">
-                  <p className="text-[17px] font-bold text-[#0b1430]">Fixed prices</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">One price, in writing, before we start.</p>
-                </div>
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 -rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff] max-lg:order-1">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /></svg>
-                </span>
-              </div>
-              <div className="about-promise flex items-center justify-end gap-4 text-right max-lg:justify-start max-lg:text-left">
-                <div className="min-w-0 max-lg:order-2">
-                  <p className="text-[17px] font-bold text-[#0b1430]">One team</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">Design, writing and SEO under one roof.</p>
-                </div>
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 -rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff] max-lg:order-1">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0ZM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg>
-                </span>
-              </div>
-            </div>
-            <div className="order-1 flex flex-col items-center px-1 text-center lg:order-2">
-              <div className="flex items-center gap-[10px]">
-                <span aria-hidden className="h-[2px] w-[18px] shrink-0 rounded-[2px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff]" />
-                <p className="text-[13px] font-semibold tracking-[1.04px] whitespace-nowrap text-[#2457ff] uppercase">How we work</p>
-              </div>
-              <h2 className="about-promises-title pt-4 text-[34px] leading-[1.12] font-semibold tracking-[-0.9px] text-[#0b1430] sm:text-[44px] lg:text-[48px]">
-                What you can <span className="bg-gradient-to-r from-[#2457ff] via-[#25c4ff] to-[#2457ff] bg-clip-text text-transparent">count on.</span>
-              </h2>
-              <p className="max-w-[460px] pt-4 text-[16px] leading-[26px] text-[#5a6378] sm:text-[17px]">
-                Six promises we keep on every project, big or small.
-              </p>
-            </div>
-            <div data-stagger className="order-3 flex flex-col gap-9 sm:gap-11">
-              <div className="about-promise flex items-center gap-4">
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff]">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[17px] font-bold text-[#0b1430]">You own it</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">Your site, your domain, your content.</p>
-                </div>
-              </div>
-              <div className="about-promise flex items-center gap-4">
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff]">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm18 3-10 6L2 9" /></svg>
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[17px] font-bold text-[#0b1430]">Fast replies</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">A real answer within 1 business day.</p>
-                </div>
-              </div>
-              <div className="about-promise flex items-center gap-4">
-                <span aria-hidden className="about-promise-icon flex size-[62px] shrink-0 rotate-[5deg] items-center justify-center rounded-[18px] bg-white shadow-[0_18px_36px_-16px_rgba(36,87,255,.45)] ring-1 ring-[#dbe6ff]">
-                  <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#2457ff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l3 2" /></svg>
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[17px] font-bold text-[#0b1430]">No long contracts</p>
-                  <p className="pt-1 text-[13.5px] leading-[19px] text-[#5a6378]">Stop the monthly plan any month.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CurvedItemsSection
+        eyebrow="How we work"
+        heading={<>What you can <span className="text-shimmer">count on.</span></>}
+        text="Six promises we keep on every project, big or small."
+        left={promiseLeft}
+        right={promiseRight}
+      />
 
       <CompareSection
         heading={<>A faceless agency, or <span className="text-[#2457ff]">a team you can name?</span></>}
