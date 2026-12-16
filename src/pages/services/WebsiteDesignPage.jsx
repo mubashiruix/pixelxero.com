@@ -9,7 +9,7 @@ import Faq from '../../components/home/Faq.jsx'
 import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
-import PageHero from '../../components/site/PageHero.jsx'
+import Button from '../../components/ui/Button.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
 import LogoMarquee from '../../components/site/LogoMarquee.jsx'
@@ -216,38 +216,46 @@ function HeroIcon({ name, className = 'size-[18px]' }) {
 
 function HeroAside() {
   const mocks = [
-    { image: imgHeroTour, label: 'arviatours.com', className: 'left-[70px] top-0' },
-    { image: imgHeroMembership, label: 'ellamason.com', className: 'left-0 top-[190px]' },
-    { image: imgWebDesign, label: 'customfiltersdirect.com', className: 'left-[150px] top-[380px]' },
+    { image: imgHeroTour, label: 'arviatours.com', className: 'right-0 top-0 z-10', delay: '0.15s', float: 'wd-mock-a' },
+    { image: imgHeroMembership, label: 'ellamason.com', className: 'left-0 top-[27%] z-20', delay: '0.3s', float: 'wd-mock-b' },
+    { image: imgWebDesign, label: 'customfiltersdirect.com', className: 'right-[2%] top-[54%] z-30', delay: '0.45s', float: 'wd-mock-c' },
   ]
   const chips = [
-    { title: 'Mobile-first', text: 'Designed for the phone first', icon: 'check', tone: 'bg-[#22c55e]', className: 'left-[-30px] top-[10px]' },
-    { title: 'Tap-to-call', text: 'On every screen', icon: 'phone', tone: 'bg-[#2457ff]', className: 'right-[-10px] top-[300px]' },
-    { title: 'Live in 4 weeks', text: 'Fixed price, in writing', icon: 'calendar', tone: 'bg-[#f59e0b]', className: 'left-[60px] bottom-[-10px]' },
+    { title: 'Mobile-first', text: 'Designed for the phone first', icon: 'check', tone: 'bg-[#22c55e]', className: 'left-0 top-[3%] z-40', delay: '0.65s' },
+    { title: 'Tap-to-call', text: 'On every screen', icon: 'phone', tone: 'bg-[#2457ff]', className: 'right-0 top-[44%] z-40', delay: '0.8s' },
+    { title: 'Live in 4 weeks', text: 'Fixed price, in writing', icon: 'calendar', tone: 'bg-[#f59e0b]', className: 'left-[3%] bottom-0 z-40', delay: '0.95s' },
   ]
   return (
-    <div className="relative hidden h-[560px] lg:block">
+    <div className="relative mx-auto aspect-[4/4.6] w-full max-w-[620px] sm:aspect-[560/620] lg:max-w-none">
       {mocks.map((mock) => (
-        <figure key={mock.label} data-float className={`absolute w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)] ${mock.className}`}>
-          <div aria-hidden className="flex h-[30px] items-center gap-2 bg-[#eef1f7] px-3">
-            <span className="flex gap-1.5">
-              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
-              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
-              <span className="size-[7px] rounded-full bg-[#c9cfdc]" />
-            </span>
-            <span className="ml-2 flex h-[18px] flex-1 items-center rounded-full bg-white px-2.5 text-[10px] text-[#6b7690]">{mock.label}</span>
-          </div>
-          <img src={mock.image} alt="" aria-hidden width="1200" height="750" loading="eager" decoding="async" className="block h-auto w-full" />
+        <figure
+          key={mock.label}
+          className={`${mock.float} absolute w-[70%] sm:w-[68%] overflow-hidden rounded-[12px] bg-white shadow-[0_30px_55px_-24px_rgba(0,0,0,0.65)] ring-1 ring-white/20 transition-shadow duration-500 hover:shadow-[0_38px_70px_-22px_rgba(37,196,255,0.45)] sm:rounded-[14px] ${mock.className}`}
+          style={{ '--d': mock.delay }}
+        >
+            <div aria-hidden className="flex h-[24px] items-center gap-2 bg-[#eef1f7] px-3 sm:h-[30px]">
+              <span className="flex gap-1.5">
+                <span className="size-[6px] rounded-full bg-[#c9cfdc] sm:size-[7px]" />
+                <span className="size-[6px] rounded-full bg-[#c9cfdc] sm:size-[7px]" />
+                <span className="size-[6px] rounded-full bg-[#c9cfdc] sm:size-[7px]" />
+              </span>
+              <span className="ml-1 flex h-[15px] min-w-0 flex-1 items-center truncate rounded-full bg-white px-2.5 text-[9px] text-[#6b7690] sm:ml-2 sm:h-[18px] sm:text-[10px]">{mock.label}</span>
+            </div>
+          <img src={mock.image} alt={`${mock.label} website designed by PixelXero`} width="1200" height="750" loading="eager" fetchPriority="high" decoding="async" className="block aspect-[1200/750] w-full object-cover object-top" />
         </figure>
       ))}
       {chips.map((chip) => (
-        <div key={chip.title} data-hero="chip" className={`absolute flex items-center gap-2.5 rounded-[14px] border border-white/10 bg-[#0c1a4a]/90 px-3.5 py-2.5 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md ${chip.className}`}>
-          <span aria-hidden className={`flex size-[30px] shrink-0 items-center justify-center rounded-[9px] text-white ${chip.tone}`}>
-            {chip.icon === 'check' ? <span className="text-[13px] font-bold">✓</span> : <HeroIcon name={chip.icon} className="size-[16px]" />}
+        <div
+          key={chip.title}
+          className={`wd-pill absolute flex items-center gap-2 rounded-[12px] border border-white/10 bg-[#0c1a4a]/90 px-2.5 py-2 shadow-[0_24px_40px_0_rgba(0,0,0,0.5)] backdrop-blur-md sm:gap-2.5 sm:rounded-[14px] sm:px-3.5 sm:py-2.5 ${chip.className}`}
+          style={{ animationDelay: chip.delay }}
+        >
+          <span aria-hidden className={`flex size-[24px] shrink-0 items-center justify-center rounded-[7px] text-white sm:size-[30px] sm:rounded-[9px] ${chip.tone}`}>
+            {chip.icon === 'check' ? <span className="text-[11px] font-bold sm:text-[13px]">✓</span> : <HeroIcon name={chip.icon} className="size-[13px] sm:size-[16px]" />}
           </span>
-          <span className="flex flex-col">
-            <span className="text-[13.5px] font-semibold text-white">{chip.title}</span>
-            <span className="text-[11px] text-white/65">{chip.text}</span>
+          <span className="flex flex-col whitespace-nowrap">
+            <span className="text-[11.5px] leading-[15px] font-semibold text-white sm:text-[13.5px] sm:leading-[18px]">{chip.title}</span>
+            <span className="hidden text-[11px] leading-[15px] text-white/65 min-[420px]:block">{chip.text}</span>
           </span>
         </div>
       ))}
@@ -291,40 +299,78 @@ export default function WebsiteDesignPage() {
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
-      <PageHero
-        eyebrow={
-          <>
-            <a href="/services" className="hover:text-white">Services</a>
-            <span aria-hidden>→</span>
-            <span className="font-semibold text-white">Website Design</span>
-          </>
-        }
-        title="Website Design for Local Businesses That"
-        accent="Turns Visitors Into Calls"
-        text="We design and build fast, clear websites for local service businesses. Every page has one job: get the visitor to call you or send a request."
-        primary={{ label: 'Free website & SEO audit' }}
-        secondary={{ label: 'See our work', href: '/our-work' }}
-        aside={<HeroAside />}
-        leftClassName="lg:h-[650px] lg:justify-center"
-      >
-        <ul data-stagger className="grid w-full grid-cols-1 gap-3 pt-8 sm:grid-cols-3">
-          {[
-            ['chart', 'From $599', 'One-time, fixed price.'],
-            ['clock', 'Live in 4 weeks', 'About 2 hours of your time.'],
-            ['tag', 'You own it', 'Site and domain, in your name.'],
-          ].map(([icon, title, text]) => (
-            <li key={title} className="flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5">
-              <span data-fun="pop" aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
-                <HeroIcon name={icon} className="size-[20px]" />
-              </span>
-              <span className="flex flex-col">
-                <span className="text-[15px] font-semibold">{title}</span>
-                <span className="text-[12.5px] leading-[17px] text-white/60">{text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      <section className="relative overflow-hidden rounded-b-[36px] bg-[#06102e] pt-[118px] pb-[64px] text-white sm:rounded-b-[56px] lg:pt-[176px] lg:pb-[96px]">
+        <style>{`
+          @keyframes wd-line-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes wd-fade-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+          @keyframes wd-mock-in{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+          @keyframes wd-pill-in{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+          @keyframes wd-float-a{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+          @keyframes wd-float-b{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+          @keyframes wd-float-c{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+          @keyframes wd-glow-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(46px,-30px) scale(1.12)}}
+          @keyframes wd-shimmer{to{background-position:200% center}}
+          @keyframes wd-dot-twinkle{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+          .wd-line{display:block;animation:wd-line-in .95s cubic-bezier(.22,1,.36,1) both}
+          .wd-fade{animation:wd-fade-in .9s cubic-bezier(.22,1,.36,1) both}
+          .wd-mock-a{animation:wd-mock-in 1.05s cubic-bezier(.22,1,.36,1) var(--d,0s) both,wd-float-a 6.5s ease-in-out 1.5s infinite}
+          .wd-mock-b{animation:wd-mock-in 1.05s cubic-bezier(.22,1,.36,1) var(--d,0s) both,wd-float-b 7.5s ease-in-out 1.7s infinite}
+          .wd-mock-c{animation:wd-mock-in 1.05s cubic-bezier(.22,1,.36,1) var(--d,0s) both,wd-float-c 7s ease-in-out 1.9s infinite}
+          .wd-mock-a:hover,.wd-mock-b:hover,.wd-mock-c:hover{z-index:35}
+          .wd-pill{animation:wd-pill-in .8s cubic-bezier(.22,1,.36,1) both}
+          .wd-glow{animation:wd-glow-drift 11s ease-in-out infinite}
+          .wd-dot{animation:wd-dot-twinkle 3.4s ease-in-out infinite}
+          .wd-accent{display:block;background:linear-gradient(100deg,#8fb0ff,#5cd3ff 45%,#8fb0ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wd-line-in .95s cubic-bezier(.22,1,.36,1) both,wd-shimmer 4.5s linear infinite}
+          @media (prefers-reduced-motion:reduce){.wd-line,.wd-fade,.wd-mock-a,.wd-mock-b,.wd-mock-c,.wd-pill,.wd-glow,.wd-dot,.wd-accent{animation:none}}
+        `}</style>
+        <div aria-hidden className="wd-glow pointer-events-none absolute -left-[260px] top-[160px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.5),rgba(36,87,255,0))]" />
+        <div aria-hidden className="wd-glow pointer-events-none absolute -right-[200px] top-[-120px] size-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(37,196,255,0.32),rgba(37,196,255,0))]" style={{ animationDelay: '-5s' }} />
+        {[[6, 22], [44, 12], [58, 82], [92, 30], [36, 90]].map(([left, top], i) => (
+          <span key={i} aria-hidden className="wd-dot pointer-events-none absolute size-[5px] rounded-full bg-[#8fb0ff]" style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${i * 0.55}s` }} />
+        ))}
+        <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
+          <div className="flex min-w-0 flex-col items-start">
+            <nav data-hero="crumb" aria-label="Breadcrumb" className="inline-flex h-[36px] items-center gap-2 rounded-full bg-white/10 px-[14px] text-[13.5px] font-medium whitespace-nowrap text-white/75">
+              <a href="/services" className="hover:text-white">Services</a>
+              <span aria-hidden>→</span>
+              <span className="font-semibold text-white">Website Design</span>
+            </nav>
+            <h1 data-hero="title" className="pt-6 text-[clamp(29px,9vw,54px)] leading-[1.13] font-semibold tracking-[-1.4px] lg:tracking-[-1.9px]">
+              <span className="wd-line" style={{ animationDelay: '0.1s' }}>Website Design for</span>
+              <span className="wd-line" style={{ animationDelay: '0.22s' }}>Local Businesses That</span>
+              <span className="wd-accent" style={{ animationDelay: '0.34s,0s' }}>Turns Visitors Into</span>
+              <span className="wd-accent" style={{ animationDelay: '0.46s,0s' }}>Calls</span>
+            </h1>
+            <p className="wd-fade max-w-[600px] pt-5 text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]" style={{ animationDelay: '0.55s' }}>
+              We design and build fast, clear websites for local service businesses. Every page has one job: get the visitor to call you or send a request.
+            </p>
+            <div className="wd-fade flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row" style={{ animationDelay: '0.68s' }}>
+              <Button arrow href="/contact#free-audit" className="w-full sm:w-auto">Free website &amp; SEO audit</Button>
+              <a href="/our-work" className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-[14px] bg-white/10 px-6 text-[15px] font-semibold whitespace-nowrap text-white ring-1 ring-inset ring-white/15 transition duration-300 hover:-translate-y-0.5 hover:bg-white/20 sm:px-[28px] sm:text-[16px]">See our work</a>
+            </div>
+            <ul className="grid w-full grid-cols-1 gap-3 pt-8 min-[560px]:grid-cols-3">
+              {[
+                ['chart', 'From $599', 'One-time, fixed price.'],
+                ['clock', 'Live in 4 weeks', 'About 2 hours of your time.'],
+                ['tag', 'You own it', 'Site and domain, in your name.'],
+              ].map(([icon, title, text], i) => (
+                <li key={title} className="wd-fade flex items-center gap-3 rounded-[14px] border border-white/[0.06] bg-white/[0.06] px-3.5 py-3.5 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.1]" style={{ animationDelay: `${0.8 + i * 0.12}s` }}>
+                  <span aria-hidden className="flex size-[40px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f7bff] to-[#2457ff] text-white">
+                    <HeroIcon name={icon} className="size-[20px]" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-[15px] font-semibold whitespace-nowrap">{title}</span>
+                    <span className="text-[12.5px] leading-[17px] text-white/60">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative min-w-0">
+            <HeroAside />
+          </div>
+        </Container>
+      </section>
 
       <section data-page-reveal className="bg-[#f4f7ff] pt-[56px]">
         <LogoMarquee label={<>Websites we<br />have built</>} logos={logos} />
