@@ -11,6 +11,7 @@ import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import HowItWorks from '../../components/site/HowItWorks.jsx'
+import CompareSection from '../../components/site/CompareCards.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgLocalSeo from '../../assets/images/figma/418f8.webp'
@@ -382,6 +383,31 @@ export default function LocalSeoPage() {
         </Container>
       </section>
 
+      <CompareSection
+        heading={<>Local SEO is not a list of tricks. <span className="plc-shimmer">It is steady work that shows.</span></>}
+        badTitle="With a typical"
+        badBold="SEO package"
+        goodTitle="With PixelXero"
+        goodBold="local SEO"
+        bad={[
+          'Keyword lists nobody reads',
+          'Monthly PDF with no next step',
+          'Same page for every town',
+          'Business Profile left half empty',
+          'No plan for AI search',
+          'Long contracts, unclear work',
+          'Rankings promised, calls ignored',
+        ]}
+        good={[
+          'Pages built for real searches',
+          'Plain report: calls, ranking, next step',
+          'A real page for each town',
+          'Business Profile fully set up',
+          'Content AI tools can quote',
+          'Month to month, stop any time',
+          'Focus on calls, not vanity',
+        ]}
+      />
 
       <div id="how">
         <HowItWorks />

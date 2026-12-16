@@ -1,5 +1,6 @@
 import Container from '../ui/Container.jsx'
 import { Eyebrow } from '../ui/Typography.jsx'
+import './how-it-works.css'
 
 const steps = [
   { label: 'Day 1 to 2', title: 'Audit ready', note: '3 things to fix', text: 'We look at your website and Google listing, and tell you the three biggest things to fix.' },
@@ -11,19 +12,19 @@ const steps = [
 /** The four-step timeline shared by the service pages. */
 export default function HowItWorks() {
   return (
-    <section className="bg-white py-[80px] lg:py-[96px]">
+    <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>How it works</Eyebrow>
           <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] text-[#0b1430] sm:text-[46px]">
-            Four steps. <span className="text-[#2457ff]">You stay on the job.</span>
+            Four steps. <span className="hiw-shimmer">You stay on the job.</span>
           </h2>
         </div>
 
-        <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ol data-stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="relative flex flex-col rounded-[24px] bg-[#f4f7ff] p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
-              <span className="flex size-[40px] items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[16px] font-bold text-white">
+            <li key={step.title} className="hiw-card group relative flex flex-col rounded-[24px] bg-[#f4f7ff] p-6 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
+              <span className="hiw-num flex size-[40px] items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[16px] font-bold text-white" style={{ animationDelay: `${index * 0.15}s` }}>
                 {index + 1}
               </span>
               <p className="pt-5 text-[12px] font-bold tracking-[0.8px] text-[#2457ff] uppercase">{step.label}</p>
