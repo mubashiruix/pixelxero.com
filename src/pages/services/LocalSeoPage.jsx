@@ -16,6 +16,9 @@ import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgLocalSeo from '../../assets/images/figma/418f8.webp'
 import TownsSection from '../../components/site/TownsSection.jsx'
 import houseBrick from '../../assets/images/industries/roofing/house-brick.webp'
+import imgPlumbing from '../../assets/images/industries/grid/plumbing.webp'
+import imgRoofing from '../../assets/images/industries/grid/roofing.webp'
+import imgHvac from '../../assets/images/industries/grid/hvac.webp'
 import '../../components/site/towns.css'
 
 const places = [
@@ -34,14 +37,14 @@ const places = [
 ]
 
 const profileItems = [
-  'Right main category',
-  'Services and areas',
-  'Hours and holiday hours',
-  'Photos of your work',
-  'Review link and replies',
-  'Posts and offers',
-  'Questions answered',
-  'Links that track calls',
+  { title: 'Right main category', text: 'Google knows exactly what you do.' },
+  { title: 'Services and areas', text: 'Every service and town, listed clearly.' },
+  { title: 'Hours and holiday hours', text: 'Always correct, always open when it says.' },
+  { title: 'Photos of your work', text: 'Real jobs, real team, added regularly.' },
+  { title: 'Review link and replies', text: 'Easy to ask, quick to answer.' },
+  { title: 'Posts and offers', text: 'Fresh updates so the profile stays alive.' },
+  { title: 'Questions answered', text: 'The common ones, answered before they ask.' },
+  { title: 'Links that track calls', text: 'See what the profile brings you.' },
 ]
 
 const monthly = [
@@ -207,25 +210,39 @@ function HeroAside() {
 }
 
 
-function MapCard() {
+function ProfileCard() {
   return (
-    <div className="rounded-[22px] bg-white p-5 text-[#0b1430] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
-      <p className="text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Google Maps · plumber near me</p>
-      <div className="flex items-center gap-3 pt-3">
-        <span className="flex size-[38px] items-center justify-center rounded-[12px] bg-gradient-to-br from-[#4f7bff] to-[#1d46e0] text-[16px] font-bold text-white">1</span>
-        <div>
-          <p className="text-[17px] font-bold">Your Business</p>
-          <p className="text-[13px] text-[#475069]">Plumber · Open now</p>
+    <div className="gbp-card overflow-hidden rounded-[24px] bg-white text-[#0b1430] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.75)]">
+      <div className="h-[168px] overflow-hidden sm:h-[190px]">
+        <img src={imgPlumbing} alt="A plumber at work, the cover photo on your Google profile" width="1000" height="667" loading="lazy" decoding="async" className="gbp-photo block size-full object-cover" />
+      </div>
+      <div className="p-5 sm:p-6">
+        <p className="text-[24px] leading-[28px] font-bold">Your Business</p>
+        <p className="pt-1 text-[14px] text-[#5a6378]">Plumber · Open now</p>
+        <div data-stagger className="grid grid-cols-4 gap-2 pt-4">
+          {['Call', 'Directions', 'Website', 'Save'].map((label) => (
+            <span key={label} className="gbp-btn rounded-full bg-[#eef3ff] px-1 py-2.5 text-center text-[12.5px] font-semibold text-[#2457ff] sm:text-[13.5px]">
+              {label}
+            </span>
+          ))}
+        </div>
+        <p className="pt-5 text-[14px] leading-[22px] text-[#475069]">
+          Mon–Fri 8am–6pm · Sat 9am–2pm
+          <br />
+          Serving Your Town and nearby
+        </p>
+        <div data-stagger className="grid grid-cols-3 gap-2 pt-4">
+          {[
+            [imgRoofing, 'Roofing work photo on your Google profile'],
+            [imgHvac, 'Heating and cooling work photo on your Google profile'],
+            [imgPlumbing, 'Plumbing work photo on your Google profile'],
+          ].map(([src, alt]) => (
+            <span key={alt} className="block h-[64px] overflow-hidden rounded-[12px] sm:h-[72px]">
+              <img src={src} alt={alt} width="1000" height="667" loading="lazy" decoding="async" className="gbp-thumb block size-full object-cover" />
+            </span>
+          ))}
         </div>
       </div>
-      <div data-stagger className="mt-4 grid grid-cols-3 gap-2">
-        {['Call', 'Directions', 'Website'].map((label) => (
-          <span key={label} className="rounded-[10px] bg-[#eef3ff] py-2 text-center text-[13px] font-semibold text-[#1a56db]">
-            {label}
-          </span>
-        ))}
-      </div>
-      <p className="pt-4 text-[13px] text-[#475069]">Mon–Fri 8am–6pm · Sat 9am–2pm · Serving your town and nearby areas</p>
     </div>
   )
 }
@@ -337,26 +354,33 @@ export default function LocalSeoPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#06102e] py-[80px] text-white lg:py-[96px]">
-        <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <section data-page-reveal className="relative overflow-hidden bg-gradient-to-br from-[#0a1c5c] via-[#06102e] to-[#040b24] py-[80px] text-white lg:py-[96px]">
+        <span aria-hidden className="gbp-glow pointer-events-none absolute -top-32 left-1/3 size-[420px] rounded-full bg-[#2457ff]/25 blur-[120px]" />
+        <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,430px)_1fr] lg:gap-16">
+          <ProfileCard />
           <div>
             <Eyebrow>Google Business Profile</Eyebrow>
             <h2 className="pt-4 text-[36px] leading-[1.1] font-semibold tracking-[-1px] sm:text-[46px]">
-              Your profile, <span className="text-[#8fb0ff]">fully set up.</span>
+              Your profile, <span className="plc-shimmer">fully set up.</span>
             </h2>
-            <p className="pt-4 text-[17px] leading-[28px] text-white/75">
-              Most people see your profile before your website. We make sure it is complete, accurate and kept up to date.
+            <p className="max-w-[560px] pt-4 text-[17px] leading-[28px] text-white/75">
+              Most people see your profile before your website. We fill every field and keep it current.
             </p>
-            <ul data-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
-              {profileItems.map((item) => (
-                <li key={item} className="flex items-center gap-3 rounded-[14px] bg-white/[0.07] px-4 py-3 text-[15px] font-medium">
-                  <span aria-hidden className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[11px] text-white">✓</span>
-                  {item}
+            <ul data-stagger className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+              {profileItems.map((item, index) => (
+                <li key={item.title} className="gbp-item relative">
+                  {index >= 2 && <span aria-hidden data-reveal-line className="absolute -top-3.5 right-0 left-0 block h-px bg-white/12" />}
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden className="gbp-check mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[12px] font-bold text-white" style={{ animationDelay: `${index * 0.12}s` }}>✓</span>
+                    <span className="flex flex-col">
+                      <span className="text-[16.5px] leading-[22px] font-semibold">{item.title}</span>
+                      <span className="pt-1 text-[14px] leading-[20px] text-white/60">{item.text}</span>
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-          <MapCard />
         </Container>
       </section>
 

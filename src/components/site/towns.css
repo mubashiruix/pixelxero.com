@@ -96,3 +96,21 @@
 .plc-shimmer{background:linear-gradient(90deg,#2457ff,#5cd3ff,#2457ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:plc-shine 3.5s linear infinite}
 @keyframes plc-shine{to{background-position:200% 0}}
 @media (prefers-reduced-motion:reduce){.plc-bubble,.plc-dot,.plc-shimmer{animation:none}.plc-card,.plc-inner,.plc-img{transition:none}}
+
+/* Local SEO: Google Business Profile section */
+.gbp-card{animation:ls-float 7s ease-in-out infinite;transition:box-shadow .45s}
+.gbp-card:hover{box-shadow:0 50px 90px -40px rgba(36,87,255,.65)}
+.gbp-photo{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gbp-card:hover .gbp-photo{transform:scale(1.07)}
+.gbp-btn{transition:transform .3s,background .3s,color .3s}
+.gbp-btn:hover{transform:translateY(-2px);background:#2457ff;color:#fff}
+.gbp-thumb{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.gbp-card:hover .gbp-thumb{transform:scale(1.1)}
+.gbp-item{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.gbp-item:hover{transform:translateX(5px)}
+.gbp-check{animation:gbp-pop .55s cubic-bezier(.34,1.56,.64,1) both;transition:transform .3s,box-shadow .3s}
+.gbp-item:hover .gbp-check{transform:scale(1.18) rotate(-8deg);box-shadow:0 0 0 6px rgba(34,197,94,.18)}
+@keyframes gbp-pop{from{transform:scale(0)}to{transform:scale(1)}}
+.gbp-glow{animation:gbp-drift 9s ease-in-out infinite alternate}
+@keyframes gbp-drift{from{transform:translate(0,0)}to{transform:translate(70px,36px)}}
+@media (prefers-reduced-motion:reduce){.gbp-card,.gbp-check,.gbp-glow{animation:none}.gbp-photo,.gbp-btn,.gbp-thumb,.gbp-item,.gbp-check{transition:none}}
