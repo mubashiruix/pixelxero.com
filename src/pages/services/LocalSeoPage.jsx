@@ -1,6 +1,7 @@
 
 import { useState, useRef, useLayoutEffect } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
+import useFunMotion from '../../lib/useFunMotion.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
@@ -11,6 +12,13 @@ import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import StepsSection from '../../components/site/StepsSection.jsx'
+import CurvedItemsSection from '../../components/site/CurvedItemsSection.jsx'
+import iconPencil from '../../assets/images/services/icon-pencil.svg'
+import iconPin from '../../assets/images/services/icon-pin.svg'
+import iconCalendar from '../../assets/images/services/icon-calendar.svg'
+import iconMail from '../../assets/images/services/icon-mail.svg'
+import iconCheck from '../../assets/images/services/icon-check.svg'
+import iconWrench from '../../assets/images/services/icon-wrench.svg'
 import CompareSection from '../../components/site/CompareCards.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
@@ -46,13 +54,16 @@ const profileItems = [
   { title: 'Links that track calls', text: 'See what the profile brings you.' },
 ]
 
-const monthly = [
-  { title: 'Plain monthly report', text: 'Calls, map position and what we did. No jargon.' },
-  { title: 'Map ranking checks', text: 'Where you show in the towns you serve.' },
-  { title: 'Business Profile updates', text: 'Fresh photos, posts and hours kept current.' },
-  { title: 'Review requests', text: 'A simple way to ask happy customers for a review.' },
-  { title: 'Listings kept clean', text: 'Same name, address and phone everywhere.' },
-  { title: 'Fixes and next steps', text: 'One clear list of what we do next.' },
+const monthlyLeft = [
+  { title: 'Plain monthly report', text: 'Calls, map position and what we did. No jargon.', icon: iconPencil },
+  { title: 'Map ranking checks', text: 'Where you show in the towns you serve.', icon: iconPin },
+  { title: 'Business Profile updates', text: 'Fresh photos, posts and hours kept current.', icon: iconCalendar },
+]
+
+const monthlyRight = [
+  { title: 'Review requests', text: 'A simple way to ask happy customers for a review.', icon: iconMail },
+  { title: 'Listings kept clean', text: 'Same name, address and phone everywhere.', icon: iconCheck, indent: true },
+  { title: 'Fixes and next steps', text: 'One clear list of what we do next.', icon: iconWrench },
 ]
 
 const auditCopy = {
@@ -249,6 +260,7 @@ function ProfileCard() {
 export default function LocalSeoPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
+  useFunMotion(pageRef)
   const [lead, setLead] = useState(emptyLead)
   const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
@@ -413,27 +425,13 @@ export default function LocalSeoPage() {
         <StepsSection />
       </div>
 
-      <section data-page-reveal className="bg-white py-[80px] lg:py-[96px]">
-        <Container>
-          <div className="flex flex-col items-start">
-            <Eyebrow>Every month</Eyebrow>
-            <SectionTitle className="pt-4">
-              What you get <span className="text-[#2457ff]">after launch.</span>
-            </SectionTitle>
-            <p className="pt-4 max-w-[640px] text-[18px] leading-[28.8px] text-[#5a6378]">
-              Local SEO is ongoing work. Here is what lands in your inbox every month.
-            </p>
-          </div>
-          <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {monthly.map((item) => (
-              <li key={item.title} className="rounded-[22px] bg-[#f4f7ff] p-6">
-                <p className="text-[18px] font-bold">{item.title}</p>
-                <p className="pt-2 text-[15px] leading-[23px] text-[#5a6378]">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <CurvedItemsSection
+        eyebrow="Every month"
+        heading={<>What you get <span className="text-shimmer">after launch.</span></>}
+        text="Local SEO is ongoing work. Here is what lands in your hands each month, in plain words."
+        left={monthlyLeft}
+        right={monthlyRight}
+      />
 
       <IndustryGrid />
       <Reviews />
