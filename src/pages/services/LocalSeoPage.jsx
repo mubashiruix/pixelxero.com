@@ -1,5 +1,5 @@
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 import usePageAnimations from '../../lib/usePageAnimations.js'
 import Header from '../../components/home/Header.jsx'
 import Footer from '../../components/home/Footer.jsx'
@@ -84,6 +84,7 @@ function MapPin({ label, className, active = false }) {
   return (
     <span
       data-hero="chip"
+      data-hero-pin={active ? 'brand' : label}
       className={`absolute flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1.5 text-[11px] font-semibold whitespace-nowrap shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] sm:text-[12.5px] ${
         active ? 'bg-[#2457ff] text-white' : 'bg-white text-[#0b1430]'
       } ${className}`}
@@ -105,9 +106,39 @@ const mapRows = [
 ]
 
 function HeroAside() {
+  const photoRef = useRef(null)
+  const [links, setLinks] = useState({ hub: null, spokes: [] })
+
+  // Dashed lines from each competitor pin to the blue Your Business pin,
+  // same style as the towns section. Measured inside the photo so the
+  // lines follow the pins at every width.
+  useLayoutEffect(() => {
+    const photo = photoRef.current
+    if (!photo) return undefined
+    const measure = () => {
+      const base = photo.getBoundingClientRect()
+      const hub = photo.querySelector('[data-hero-pin="brand"]')
+      if (!hub) return
+      const h = hub.getBoundingClientRect()
+      const spokes = [...photo.querySelectorAll('[data-hero-pin]:not([data-hero-pin="brand"])')].map((el) => {
+        const r = el.getBoundingClientRect()
+        return { name: el.dataset.heroPin, x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top }
+      })
+      setLinks({ hub: { x: h.left + h.width / 2 - base.left, y: h.top + h.height / 2 - base.top }, spokes })
+    }
+    measure()
+    const settle = setTimeout(measure, 1100)
+    const observer = new ResizeObserver(measure)
+    observer.observe(photo)
+    return () => {
+      clearTimeout(settle)
+      observer.disconnect()
+    }
+  }, [])
+
   return (
     <div className="relative h-[520px] sm:h-[560px] lg:h-[640px]">
-      <figure data-hero="photo" className="absolute top-0 right-0 h-[350px] w-[90%] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:h-[420px] lg:h-[475px] lg:w-[84%] lg:rounded-[28px]">
+      <figure ref={photoRef} data-hero="photo" className="absolute top-0 right-0 h-[350px] w-[90%] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:h-[420px] lg:h-[475px] lg:w-[84%] lg:rounded-[28px]">
         <img
           src={imgLocalSeo}
           alt="Aerial view of a neighbourhood of houses, the area a local business serves"
@@ -119,9 +150,16 @@ function HeroAside() {
           className="towns-img block size-full object-cover"
         />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06102e]/45 via-transparent to-transparent" />
+        {links.hub && (
+          <svg aria-hidden className="pointer-events-none absolute inset-0 hidden size-full overflow-visible sm:block">
+            {links.spokes.map((spoke, index) => (
+              <line key={spoke.name} x1={spoke.x} y1={spoke.y} x2={links.hub.x} y2={links.hub.y} className="towns-link" style={{ animationDelay: `${index * 0.15}s, 0s` }} />
+            ))}
+          </svg>
+        )}
         <MapPin label="Plumber Pro" className="ls-float top-[6%] left-[5%]" />
         <MapPin label="Quick Drain" className="ls-float-slow top-[13%] right-[4%]" />
-        <MapPin label="Your Business" active className="ls-float top-[29%] left-[36%]" />
+        <MapPin label="Your Business" active className="ls-hub top-[29%] left-[36%]" />
         <MapPin label="City Plumbing" className="ls-float-slow top-[45%] right-[5%]" />
       </figure>
 

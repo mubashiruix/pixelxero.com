@@ -58,6 +58,9 @@
 .ls-float-slow {
   animation: ls-float 7s ease-in-out infinite;
 }
+.ls-hub {
+  animation: ls-float 5s ease-in-out infinite, towns-ring 2.2s ease-out 1s infinite;
+}
 @keyframes ls-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
@@ -70,7 +73,8 @@
   .towns-img,
   .towns-progress,
   .ls-float,
-  .ls-float-slow {
+  .ls-float-slow,
+  .ls-hub {
     transition: none;
     animation: none;
   }
