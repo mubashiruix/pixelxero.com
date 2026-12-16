@@ -7,7 +7,6 @@ import Footer from '../../components/home/Footer.jsx'
 import Pricing from '../../components/home/Pricing.jsx'
 import Reviews from '../../components/home/Reviews.jsx'
 import Faq from '../../components/home/Faq.jsx'
-import AuditCta from '../../components/home/AuditCta.jsx'
 import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
@@ -65,18 +64,6 @@ const monthlyRight = [
   { title: 'Listings kept clean', text: 'Same name, address and phone everywhere.', icon: iconCheck, indent: true },
   { title: 'Fixes and next steps', text: 'One clear list of what we do next.', icon: iconWrench },
 ]
-
-const auditCopy = {
-  title: 'Find out where you are missing local calls.',
-  text: 'Send us your Google listing and your website. We check your map position and search visibility, then send you a clear plan.',
-  checks: [
-    'Your current spot on Google Maps in the towns you serve',
-    'What your top 3 competitors do better on their profile',
-    'A simple plan with one fixed price',
-  ],
-}
-
-const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 const heroIcons = {
   chart: <path d="M3 21h18M6 17v-5M11 17V7M16 17v-8" />,
@@ -261,8 +248,6 @@ export default function LocalSeoPage() {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
   useFunMotion(pageRef)
-  const [lead, setLead] = useState(emptyLead)
-  const updateLead = (key, value) => setLead((current) => ({ ...current, [key]: value }))
 
   return (
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
@@ -439,10 +424,6 @@ export default function LocalSeoPage() {
       <div id="faq">
         <Faq items={serviceFaqs} />
       </div>
-      <div id="free-audit">
-        <AuditCta lead={lead} updateLead={updateLead} copy={auditCopy} />
-      </div>
-
       <Footer />
     </div>
   )
