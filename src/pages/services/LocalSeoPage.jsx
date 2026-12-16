@@ -14,8 +14,6 @@ import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgLocalSeo from '../../assets/images/figma/418f8.webp'
-import TownsSection from '../../components/site/TownsSection.jsx'
-import houseBrick from '../../assets/images/industries/roofing/house-brick.webp'
 import imgPlumbing from '../../assets/images/industries/grid/plumbing.webp'
 import imgRoofing from '../../assets/images/industries/grid/roofing.webp'
 import imgHvac from '../../assets/images/industries/grid/hvac.webp'
@@ -384,38 +382,6 @@ export default function LocalSeoPage() {
         </Container>
       </section>
 
-      <TownsSection
-        t={{
-          eyebrow: 'Local SEO',
-          title: 'A page for every',
-          accent: 'town you serve.',
-          text: 'People search \u201cplumber in [town]\u201d. We build a real page for each town, with its own words. No copy and paste.',
-          mapImage: houseBrick,
-          mapAlt: 'A brick house in one of the towns you serve',
-          pins: [
-            { label: 'McKinney', pos: 'left-[18%] top-[13%]' },
-            { label: 'Frisco', pos: 'left-[58%] top-[25%]' },
-            { label: 'Your Business', pos: 'left-[46%] top-[44%]', you: true },
-            { label: 'Irving', pos: 'left-[10%] top-[45%]' },
-            { label: 'Garland', pos: 'left-[60%] top-[58%]' },
-            { label: 'Plano', pos: 'left-[14%] top-[70%]' },
-          ],
-          mapTitle: 'Your towns, on the map',
-          mapText: 'Every town you serve gets its own page and shows up in local search.',
-          googleQuery: 'Google Maps \u00b7 plumber near me',
-          brand: 'Your Business',
-          brandStatus: 'Open now \u00b7 Call us',
-          other: 'Another Plumber',
-          otherRating: '4.2',
-          cardOneTitle: 'Be the first call',
-          cardOneText: 'We set up your Google profile so you show up near the top.',
-          pagesLabel: 'Pages',
-          pagesCount: '4 services \u00d7 6 towns',
-          pagesTitle: 'Own words for every town',
-          urls: [['/plumber/', 'plano'], ['/plumber/', 'frisco'], ['/drain-cleaning/', 'irving'], ['/water-heater/', 'garland']],
-          urlsTitle: 'Real URLs',
-        }}
-      />
 
       <div id="how">
         <HowItWorks />
