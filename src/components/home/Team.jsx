@@ -11,6 +11,7 @@ import { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { Pill, SectionTitle } from '../ui/Typography.jsx'
 import useIsPhone from '../../lib/useIsPhone.js'
+import './team.css'
 
 const people = [
   { photo: imgMubashir, cutout: true, name: 'Mubashir Hussain', role: 'Founder & CEO', linkedin: 'https://www.linkedin.com/in/mubashiruix/' },
@@ -44,6 +45,13 @@ export default function Team() {
   const isPhone = useIsPhone()
   const count = people.length
   const go = (next) => setActive(((next % count) + count) % count)
+  const tilt = (e) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 7}deg`)
+    e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`)
+  }
+  const untilt = (e) => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg') }
 
   // Phones show one card, so it takes the first (photo-above) layout.
   const renderCard = (person, index) => {
@@ -51,16 +59,21 @@ export default function Team() {
     return (
       <div
         key={person.name}
-        data-reveal
-        className={`group relative flex rounded-[24px] bg-white p-[10px] pb-5 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-[#0b1a4a] hover:drop-shadow-[0px_14px_26px_rgba(11,26,74,0.35)] ${layout.span}`}
+        onMouseMove={tilt}
+        onMouseLeave={untilt}
+        className={`team-card group relative flex h-full rounded-[24px] bg-white p-[10px] pb-5 drop-shadow-[0px_6px_15px_rgba(11,26,74,0.15)] hover:bg-[#0b1a4a] ${index === 0 ? 'team-founder' : ''} ${layout.span}`}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0px_0px_0px_0px_rgba(11,20,48,0.09)]" />
         <div
-          className={`relative aspect-[228/262] shrink-0 overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${
+          className={`team-photo relative aspect-[228/262] shrink-0 overflow-hidden rounded-[16px] [transform:translateZ(0)] transition-colors duration-300 ${
             person.cutout ? 'bg-[#ebf1ff]' : 'bg-[#dce6ff]'
           } ${layout.photo}`}
         >
-          <img loading="lazy" decoding="async" alt="" src={person.photo} className="absolute inset-0 size-full object-cover" />
+          <img loading="lazy" decoding="async" alt={person.name} src={person.photo} className="absolute inset-0 size-full object-cover" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(11,26,74,0.45)] to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+          {index === 0 && (
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-[#2457ff] px-2.5 py-1 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_16px_rgba(36,87,255,0.5)]">FOUNDER</span>
+          )}
         </div>
 
         <div className={`flex min-w-0 items-start justify-between gap-2 ${layout.text}`}>
@@ -68,7 +81,7 @@ export default function Team() {
             <p className="text-[16px] leading-[21px] font-bold text-[#0b1430] transition duration-300 group-hover:text-white sm:text-[17px]">
               {person.name}
             </p>
-            <p className="pt-[4px] text-[13.5px] leading-[19px] text-[#5a6378] transition duration-300 group-hover:text-[rgba(255,255,255,0.75)]">
+            <p className="mt-[7px] inline-flex rounded-full bg-[#eef3ff] px-2.5 py-1 text-[12px] font-semibold leading-[16px] text-[#2457ff] transition duration-300 group-hover:bg-[rgba(255,255,255,0.14)] group-hover:text-[#9fd8ff]">
               {person.role}
             </p>
           </div>
@@ -78,31 +91,32 @@ export default function Team() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${person.name} on LinkedIn`}
-              className="shrink-0 rounded-[8px] transition duration-300 ease-out hover:scale-110 group-hover:shadow-[0_0_0_2px_rgba(255,255,255,0.9)]"
+              className="team-linkedin shrink-0 rounded-[8px] group-hover:shadow-[0_0_0_2px_rgba(255,255,255,0.9)]"
             >
               <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px]" />
             </a>
-          ) : (
-            <img loading="lazy" decoding="async" alt="" src={imgLinkedIn} className="size-[30px] shrink-0" />
-          )}
+          ) : null}
         </div>
       </div>
     )
   }
 
   return (
-    <section id="team" className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+    <section id="team" className="team-section py-[64px] md:py-[80px] lg:py-[96px]">
+      <span aria-hidden className="team-glow team-glow-a" /><span aria-hidden className="team-glow team-glow-b" />
+      {['12%|18%','86%|14%','8%|78%','92%|72%','50%|8%'].map((pos,i)=>{const [l,t]=pos.split('|');return <span key={i} aria-hidden className="team-dot" style={{left:l,top:t,animationDelay:`${i*0.6}s`}} />})}
       <Container>
         <div className="flex flex-col items-center text-center">
           <Pill>Our team</Pill>
           <SectionTitle className="pt-[18px]">
-            Meet the people <span className="text-[#2457ff]">who build your website.</span>
+            Meet the people <span className="team-shimmer">who build your website.</span>
           </SectionTitle>
+          <p data-reveal className="max-w-[560px] pt-4 text-[16px] leading-[26px] text-[#5a6378]">A small in-house team. You talk to the same people from start to finish.</p>
         </div>
 
         {isPhone ? (
           <div className="mt-[44px] flex flex-col items-center gap-5">
-            <div className="w-full max-w-[320px]">{renderCard(people[active], active)}</div>
+            <div key={active} className="team-phone-card w-full max-w-[320px]">{renderCard(people[active], active)}</div>
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -112,9 +126,12 @@ export default function Team() {
               >
                 <img alt="" src={imgPrev} className="size-[18px]" />
               </button>
-              <p className="min-w-[64px] text-center text-[13px] font-semibold tabular-nums tracking-[0.5px] text-[#5a6378]">
-                {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-              </p>
+              <div className="flex items-center gap-2 px-1">
+                {people.map((person, i) => (
+                  <button key={person.name} type="button" onClick={() => setActive(i)} aria-label={`Show ${person.name}`} aria-current={i === active}
+                    className={`team-dot-btn h-[9px] rounded-full ${i === active ? 'w-[26px] bg-[#2457ff]' : 'w-[9px] bg-[#c7d4f5]'}`} />
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => go(active + 1)}
@@ -126,7 +143,7 @@ export default function Team() {
             </div>
           </div>
         ) : (
-          <div className="mt-[44px] grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6 xl:grid-cols-5 xl:gap-[18px]">
+          <div data-stagger className="mt-[44px] grid grid-cols-2 items-stretch gap-3 sm:gap-4 md:grid-cols-6 xl:grid-cols-5 xl:gap-[18px]">
             {people.map((person, index) => renderCard(person, index))}
           </div>
         )}
