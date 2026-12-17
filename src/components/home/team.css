@@ -9,10 +9,20 @@
 .team-shimmer { background: linear-gradient(90deg,#2457ff,#5cd3ff,#2457ff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: team-shimmer 4s linear infinite; }
 @keyframes team-shimmer { to { background-position: 200% 0; } }
 
-.team-card { --rx: 0deg; --ry: 0deg; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease, background-color .3s ease, box-shadow .35s ease; will-change: transform; }
+.team-card { --rx: 0deg; --ry: 0deg; overflow: hidden; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s ease, background-color .3s ease, box-shadow .35s ease; will-change: transform; }
 .team-card:hover, .team-card:focus-within { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px); box-shadow: 0 24px 44px rgba(36,87,255,.28); }
-.team-card::after { content:""; position:absolute; inset:0; border-radius:24px; pointer-events:none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 48%, transparent 62%); transform: translateX(-120%); transition: transform .8s ease; }
-.team-card:hover::after { transform: translateX(120%); }
+/* Shine: one full pass across the card on hover. Keyframe animation (not a
+   transition) so it always runs to the far edge and fades out there — it
+   never reverses or parks in the centre on the face. Hover-out removes the
+   animation and the base state below is fully off-card and invisible. */
+.team-card::after { content:""; position:absolute; inset:0; border-radius:24px; pointer-events:none; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%); opacity: 0; transform: translateX(-160%); }
+.team-card:hover::after, .team-card:focus-within::after { animation: team-shine .85s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes team-shine {
+  0% { transform: translateX(-160%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(160%); opacity: 0; }
+}
 .team-photo img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .team-card:hover .team-photo img { transform: scale(1.07); }
 .team-founder { box-shadow: 0 0 0 2px rgba(36,87,255,.55), 0 14px 30px rgba(36,87,255,.22); }
@@ -28,5 +38,5 @@
   .team-glow, .team-dot, .team-shimmer, .team-phone-card { animation: none !important; }
   .team-card, .team-photo img, .team-linkedin { transition: none !important; }
   .team-card:hover { transform: none; }
-  .team-card::after { display: none; }
+  .team-card::after { display: none; animation: none !important; }
 }
