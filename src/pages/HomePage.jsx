@@ -49,8 +49,9 @@ function revealSection(section) {
   if (headings.length) {
     gsap.from(headings, {
       autoAlpha: 0,
-      y: 30,
-      duration: 0.9,
+      y: 42,
+      duration: 1,
+      stagger: 0.12,
       ease: 'power3.out',
       clearProps: 'transform,opacity,visibility',
       scrollTrigger: { trigger: section, start: 'top 85%', once: true },

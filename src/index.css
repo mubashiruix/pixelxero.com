@@ -277,3 +277,169 @@
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Sitewide animation layer (every page, homepage included).          */
+/* Transforms and opacity only, so layout never moves and the        */
+/* existing GSAP reveals keep working underneath.                     */
+/* ------------------------------------------------------------------ */
+
+/* Scroll progress bar pinned to the very top of the window. */
+.px-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 90;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #2457ff, #25c4ff);
+  pointer-events: none;
+}
+
+/* Heading accent words (gradient text) shimmer slowly, everywhere. */
+[class*="bg-clip-text"] {
+  background-size: 200% auto;
+  animation: text-shimmer 5s linear infinite;
+}
+
+/* Navy sections: two soft blue glows drift behind the content. */
+section[class*="bg-[#06102e]"]:not([class*="bg-gradient"]),
+section[class*="bg-[#0b1a4a]"]:not([class*="bg-gradient"]),
+section[class*="bg-[#0b1430]"]:not([class*="bg-gradient"]),
+footer[class*="bg-[#06102e]"]:not([class*="bg-gradient"]) {
+  background-image:
+    radial-gradient(560px 320px at 12% 0%, rgba(36, 87, 255, 0.34), transparent 65%),
+    radial-gradient(520px 300px at 88% 100%, rgba(37, 196, 255, 0.22), transparent 65%);
+  background-size: 140% 140%, 140% 140%;
+  animation: px-glow-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes px-glow-drift {
+  from { background-position: 0% 0%, 100% 100%; }
+  to { background-position: 55% 35%, 45% 65%; }
+}
+
+/* Cards lift with a soft blue glow on hover. Only rounded cards that
+   already carry a shadow, so pills, inputs and badges stay still. */
+section :is(a, article, div)[class*="rounded-"][class*="bg-white"][class*="shadow"],
+section :is(a, article, div)[class*="rounded-"][class*="bg-[#0"][class*="shadow"] {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+@media (hover: hover) {
+  section :is(a, article, div)[class*="rounded-"][class*="bg-white"][class*="shadow"]:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 28px 50px -18px rgba(36, 87, 255, 0.35), 0 10px 24px -12px rgba(6, 16, 46, 0.18);
+  }
+  section :is(a, article, div)[class*="rounded-"][class*="bg-[#0"][class*="shadow"]:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 28px 54px -18px rgba(37, 196, 255, 0.45), 0 12px 26px -12px rgba(6, 16, 46, 0.5);
+  }
+}
+
+/* Photos inside clipped frames zoom gently when their card is hovered. */
+section :is(a, div)[class*="overflow-hidden"] > img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+@media (hover: hover) {
+  section :is(a, div)[class*="overflow-hidden"]:hover > img {
+    transform: scale(1.06);
+    filter: saturate(1.08);
+  }
+}
+
+/* Primary buttons: lift, arrow slides, and a glass shine sweeps fully
+   across and off the edge. It never parks in the middle. */
+:is(a, button)[class*="bg-[#2457ff]"],
+:is(a, button)[class*="from-[#3c6cff]"],
+:is(a, button)[class*="from-[#4f7bff]"] {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+:is(a, button)[class*="bg-[#2457ff]"]::after,
+:is(a, button)[class*="from-[#3c6cff]"]::after,
+:is(a, button)[class*="from-[#4f7bff]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.45) 50%, transparent 62%);
+  transform: translateX(-170%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  :is(a, button)[class*="bg-[#2457ff]"]:hover,
+  :is(a, button)[class*="from-[#3c6cff]"]:hover,
+  :is(a, button)[class*="from-[#4f7bff]"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 16px 32px -12px rgba(36, 87, 255, 0.65);
+  }
+  :is(a, button)[class*="bg-[#2457ff]"]:hover::after,
+  :is(a, button)[class*="from-[#3c6cff]"]:hover::after,
+  :is(a, button)[class*="from-[#4f7bff]"]:hover::after {
+    animation: px-shine-pass 0.85s ease-out forwards;
+  }
+  :is(a, button):hover > svg:last-child {
+    transform: translateX(3px);
+  }
+}
+
+:is(a, button) > svg:last-child {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes px-shine-pass {
+  0% { transform: translateX(-170%); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(170%); opacity: 0; }
+}
+
+/* Tickers run a little livelier; hovering still pauses them. */
+.industry-track { animation-duration: 42s; }
+.marquee-track { animation-duration: 30s; }
+
+/* Keyboard focus gets a clear, animated ring on every page. */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #25c4ff;
+  outline-offset: 3px;
+  transition: outline-offset 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-progress { display: none; }
+  [class*="bg-clip-text"],
+  section[class*="bg-[#06102e]"],
+  section[class*="bg-[#0b1a4a]"],
+  section[class*="bg-[#0b1430]"],
+  footer[class*="bg-[#06102e]"] {
+    animation: none;
+  }
+  section :is(a, article, div)[class*="rounded-"][class*="shadow"],
+  section :is(a, div)[class*="overflow-hidden"] > img,
+  :is(a, button)[class*="bg-[#2457ff]"],
+  :is(a, button)[class*="from-[#3c6cff]"],
+  :is(a, button)[class*="from-[#4f7bff]"],
+  :is(a, button) > svg:last-child {
+    transition: none;
+  }
+  section :is(a, article, div)[class*="rounded-"][class*="shadow"]:hover,
+  section :is(a, div)[class*="overflow-hidden"]:hover > img,
+  :is(a, button)[class*="bg-[#2457ff]"]:hover,
+  :is(a, button)[class*="from-[#3c6cff]"]:hover,
+  :is(a, button)[class*="from-[#4f7bff]"]:hover,
+  :is(a, button):hover > svg:last-child {
+    transform: none;
+  }
+  :is(a, button)[class*="bg-[#2457ff]"]::after,
+  :is(a, button)[class*="from-[#3c6cff]"]::after,
+  :is(a, button)[class*="from-[#4f7bff]"]::after {
+    display: none;
+  }
+}

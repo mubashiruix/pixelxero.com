@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import { findIndustry } from './lib/industries.js'
 import { SEO, SITE } from './lib/seo-data.js'
@@ -65,13 +65,94 @@ function applySeo(path) {
     .setAttribute('content', meta.noindex ? 'noindex, nofollow' : 'index, follow')
 }
 
+// Sitewide life: a scroll progress bar, and big stat numbers count up
+// the first time they scroll into view. Text always lands back on the
+// exact original value, and reduced-motion visitors see no movement.
+function useSiteMotion(progressRef) {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        ticking = false
+        const bar = progressRef.current
+        if (!bar) return
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    const countUp = (el) => {
+      const original = el.textContent.trim()
+      const match = original.match(/^(\D*?)([\d,]*\.?\d+)(.*)$/)
+      if (!match) return
+      const target = parseFloat(match[2].replace(/,/g, ''))
+      if (!target || target > 100000) return
+      const decimals = (match[2].split('.')[1] || '').length
+      const grouped = match[2].includes(',')
+      const start = performance.now()
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / 1400)
+        const eased = 1 - Math.pow(1 - p, 3)
+        let value = (target * eased).toFixed(decimals)
+        if (grouped) value = Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals })
+        el.textContent = `${match[1]}${value}${match[3]}`
+        if (p < 1) requestAnimationFrame(tick)
+        else el.textContent = original
+      }
+      requestAnimationFrame(tick)
+    }
+
+    const seen = new WeakSet()
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target)
+          countUp(entry.target)
+        }
+      }),
+      { threshold: 0.4 },
+    )
+    const scan = () => {
+      document.querySelectorAll('section span, section p, section div, section h2, section h3').forEach((el) => {
+        if (seen.has(el) || el.children.length > 0 || el.closest('header, footer, nav, form')) return
+        const text = el.textContent.trim()
+        if (!/^[$~]?\d[\d,.]*\s*(%|\+|x|k|wks?|days?)?$/i.test(text)) return
+        if (parseFloat(getComputedStyle(el).fontSize) < 20) return
+        seen.add(el)
+        observer.observe(el)
+      })
+    }
+    scan()
+    // Lazy sections mount after first paint, so keep scanning briefly.
+    const watcher = new MutationObserver(scan)
+    watcher.observe(document.body, { childList: true, subtree: true })
+    const stopWatching = setTimeout(() => watcher.disconnect(), 8000)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer.disconnect()
+      watcher.disconnect()
+      clearTimeout(stopWatching)
+    }
+  }, [progressRef])
+}
+
 // Industry pages live at /industries/<slug>; everything else is the home page.
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '') || '/'
+  const progressRef = useRef(null)
 
   useEffect(() => {
     applySeo(path)
   }, [path])
+
+  useSiteMotion(progressRef)
 
   let page = <HomePage />
   if (path === '/industries/real-estate') page = <RealEstatePage />
@@ -106,5 +187,10 @@ export default function App() {
     const industry = findIndustry(window.location.pathname)
     page = industry ? <IndustryPage industry={industry} /> : <NotFoundPage />
   }
-  return <Suspense fallback={null}>{page}</Suspense>
+  return (
+    <>
+      <div ref={progressRef} className="px-progress" aria-hidden="true" />
+      <Suspense fallback={null}>{page}</Suspense>
+    </>
+  )
 }

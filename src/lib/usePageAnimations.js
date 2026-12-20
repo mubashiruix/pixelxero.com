@@ -34,9 +34,9 @@ export default function usePageAnimations(rootRef) {
       hero.fromTo('[data-hero="photo"]', { clipPath: 'inset(0% 0% 100% 0% round 34px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.2)
 
       const rise = (element, trigger = element, start = 'top 88%') =>
-        gsap.from(element, { autoAlpha: 0, y: 40, duration: 0.9, ease: 'power3.out', clearProps: CLEAR, scrollTrigger: { trigger, start, once: true } })
+        gsap.from(element, { autoAlpha: 0, y: 56, duration: 1, ease: 'power3.out', clearProps: CLEAR, scrollTrigger: { trigger, start, once: true } })
       const step = (items, trigger) =>
-        gsap.from(items, { autoAlpha: 0, y: 16, scale: 0.96, duration: 0.6, stagger: 0.07, ease: 'power3.out', clearProps: CLEAR, scrollTrigger: { trigger, start: 'top 90%', once: true } })
+        gsap.from(items, { autoAlpha: 0, y: 34, scale: 0.94, duration: 0.75, stagger: 0.09, ease: 'back.out(1.4)', clearProps: CLEAR, scrollTrigger: { trigger, start: 'top 90%', once: true } })
       const wipe = (element) =>
         gsap.from(element, { clipPath: 'inset(0% 0% 100% 0% round 32px)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: element, start: 'top 85%', once: true } })
       const drift = (element) =>
