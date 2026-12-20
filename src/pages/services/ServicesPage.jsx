@@ -76,7 +76,7 @@ const auditCopy = {
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
 // The services page shows three of the client reviews, as in the Figma design.
-const serviceReviews = ['Maria Gonzalez', 'Carlos Martinez', 'Amanda Brooks'].map((name) => allReviews.find((review) => review.name === name))
+const serviceReviews = allReviews.slice(0, 3)
 
 export default function ServicesPage() {
   const pageRef = useRef(null)

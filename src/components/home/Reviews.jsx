@@ -1,8 +1,4 @@
 import { useEffect, useState } from 'react'
-import imgGoogleLogo from '../../assets/images/figma/43cac.svg'
-import imgStarGoogle from '../../assets/images/figma/93da1.svg'
-import imgTrustpilotLogo from '../../assets/images/figma/7612a.svg'
-import imgStarTrustpilot from '../../assets/images/figma/47366.svg'
 import imgPrevArrow from '../../assets/images/figma/73ede.svg'
 import imgNextArrow from '../../assets/images/figma/0de5d.svg'
 import { reviews } from './reviewsData.js'
@@ -31,36 +27,32 @@ export default function Reviews({ items = reviews }) {
   return (
     <section className="relative overflow-hidden bg-[#f4f6fb] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container className="flex flex-col items-center text-center">
-        <Pill>Reviews</Pill>
+        <Pill>Our work, our promise</Pill>
         <SectionTitle className="pt-[18px]">
-          Local business owners <span className="text-[#2457ff]">love working with us.</span>
+          See the work. <span className="text-[#2457ff]">Judge us by it.</span>
         </SectionTitle>
         <p className="max-w-[560px] pt-[14px] text-[18px] leading-[28.8px] text-[#5a6378]">
-          See what our clients say about their experience
+          Real projects you can open right now, and exactly
           <br />
-          and the results they got.
+          what working with us looks like.
         </p>
 
         <div className="mt-[26px] flex w-full max-w-full flex-nowrap items-stretch justify-start gap-[10px] overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-[14px] sm:overflow-visible">
           <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
-            <img loading="lazy" decoding="async" alt="" src={imgGoogleLogo} className="size-[28px]" />
             <div className="flex flex-col items-start">
               <div className="flex items-center gap-2">
-                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">5.0</p>
-                <Stars src={imgStarGoogle} size={14} />
+                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">$599</p>
               </div>
-              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">on Google</p>
+              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">one-time website, fixed price</p>
             </div>
           </div>
 
           <div className="flex items-center gap-[14px] rounded-[16px] bg-white py-3 pr-[22px] pl-4 shadow-[inset_0px_0px_0px_1px_rgba(11,20,48,0.09)]">
-            <img loading="lazy" decoding="async" alt="" src={imgTrustpilotLogo} className="size-[28px] shrink-0 object-contain" />
             <div className="flex flex-col items-start">
               <div className="flex items-center gap-2">
-                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">4.9</p>
-                <Stars src={imgStarTrustpilot} size={16} />
+                <p className="text-[26px] leading-[31.2px] font-bold text-[#0b1430]">Mockup first</p>
               </div>
-              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">on Trustpilot</p>
+              <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">pay only if you like it</p>
             </div>
           </div>
         </div>
@@ -82,7 +74,7 @@ export default function Reviews({ items = reviews }) {
         <button
           type="button"
           onClick={() => setActive((active - 1 + items.length) % items.length)}
-          aria-label="Previous review"
+          aria-label="Previous card"
           className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_-_254px)]`}
         >
           <img loading="lazy" decoding="async" alt="" src={imgPrevArrow} className="size-[18px]" />
@@ -90,7 +82,7 @@ export default function Reviews({ items = reviews }) {
         <button
           type="button"
           onClick={() => setActive((active + 1) % items.length)}
-          aria-label="Next review"
+          aria-label="Next card"
           className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_+_214px)]`}
         >
           <img loading="lazy" decoding="async" alt="" src={imgNextArrow} className="size-[18px]" />
@@ -153,15 +145,15 @@ function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect
             <p className="text-[19px] font-semibold whitespace-nowrap text-white">{review.name}</p>
             <p className="text-[13px] whitespace-nowrap text-white/70">{review.role}</p>
           </div>
-          <div className="absolute top-[18px] right-[18px] flex size-[40px] items-center justify-center rounded-[12px] bg-white">
-            <img loading="lazy" decoding="async" alt="" src={imgGoogleLogo} className="size-[20px]" />
-          </div>
           <div className="absolute right-6 bottom-7 left-6 text-white">
-            <p className="text-[18px] leading-[26px] font-medium">&ldquo;{review.quote}&rdquo;</p>
-            <div className="mt-4 flex items-center justify-between">
-              <p className="text-[15px] tracking-[3px] text-[#fbbf24]">★★★★★</p>
-              <p className="text-[12px] text-white/70">{review.date}</p>
-            </div>
+            <p className="text-[18px] leading-[26px] font-medium">{review.quote}</p>
+            <a
+              href={review.href}
+              {...(review.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-white underline decoration-[#8fb0ff] decoration-2 underline-offset-4"
+            >
+              {review.linkLabel}
+            </a>
           </div>
         </div>
       ) : (
@@ -179,10 +171,9 @@ function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect
               <p className="text-[12.5px] whitespace-nowrap text-[#5a6378]">{review.role}</p>
             </div>
           </div>
-          <p className="mt-[18px] text-[15px] leading-[24px] text-[#5a6378]">&ldquo;{review.quote}&rdquo;</p>
-          <div className="absolute right-[22px] bottom-[22px] left-[22px] flex items-center justify-between">
-            <p className="text-[13px] tracking-[2px] text-[#25c47a]">★★★★★</p>
-            <p className="text-[12px] text-[#8a93a8]">{review.date}</p>
+          <p className="mt-[18px] text-[15px] leading-[24px] text-[#5a6378]">{review.quote}</p>
+          <div className="absolute right-[22px] bottom-[22px] left-[22px]">
+            <p className="text-[13px] font-semibold text-[#2457ff]">{review.linkLabel}</p>
           </div>
         </div>
       )}
@@ -190,15 +181,6 @@ function ReviewCard({ review, position, spread, centerWidth, sideScale, onSelect
   )
 }
 
-function Stars({ src, size }) {
-  return (
-    <div className="flex gap-px">
-      {Array.from({ length: 5 }, (_, index) => (
-        <img key={index} alt="" src={src} style={{ width: size, height: size }} />
-      ))}
-    </div>
-  )
-}
 
 // A colour pair picked from the name, so each person without a photo gets their own avatar colours.
 function avatarStyle(name) {

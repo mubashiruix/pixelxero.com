@@ -65,7 +65,7 @@ export default function FreeReview({ lead, updateLead }) {
           <div className="flex w-full flex-col gap-3 pt-[30px]">
             <ContactRow icon={imgEmail} label="Email us" value="mubashir6332@gmail.com" href="mailto:mubashir6332@gmail.com" />
             <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+92 329 7536841" href="https://wa.me/923297536841" />
-            <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
+            <ContactRow icon={imgLocation} label="Service area" value="Serving local businesses across the US and UK" />
           </div>
 
           <div className="relative mt-[30px] flex w-full items-center gap-[14px] rounded-[20px] p-4">
@@ -137,7 +137,7 @@ export default function FreeReview({ lead, updateLead }) {
                   type="tel"
                   value={lead.phone}
                   onChange={(event) => updateLead('phone', event.target.value)}
-                  placeholder="+92 329 7536841"
+                  placeholder="Your phone number"
                   autoComplete="tel"
                   inputMode="tel"
                 />

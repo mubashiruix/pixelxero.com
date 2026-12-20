@@ -1,16 +1,59 @@
-import imgRajPatel from '../../assets/images/figma/ca58f.png'
-import imgSarah from '../../assets/images/figma/de5e9.webp'
-import imgAmanda from '../../assets/images/figma/8c8d0.png'
-import imgCarlos from '../../assets/images/figma/reviewer-carlos-martinez.webp'
-import imgDavid from '../../assets/images/figma/reviewer-david-lewis.webp'
-import imgMaria from '../../assets/images/figma/reviewer-maria-gonzalez.webp'
+import imgWebDesign from '../../assets/images/services/svc-web-design.webp'
+import imgLanding from '../../assets/images/services/svc-landing.webp'
+import imgLocalSeo from '../../assets/images/services/svc-local-seo.webp'
+import imgTour from '../../assets/images/services/svc-hero-tour.webp'
+import imgMembership from '../../assets/images/services/svc-hero-membership.webp'
+import imgFixedPrice from '../../assets/images/services/step-fixed-price.webp'
 
-// Client reviews shown in the review carousel. Pages can pass a subset.
+// Honest proof cards: real work anyone can open, and what working with
+// PixelXero looks like. No client reviews are shown until real ones exist.
 export const reviews = [
-  { name: 'Carlos Martinez', role: 'Owner, Martinez HVAC', quote: 'Fast replies and good advice. We now show up on Google Maps when people search for us.', date: '09/15/2026', photo: imgCarlos },
-  { name: 'Amanda Brooks', role: 'Owner, Brooks Landscaping', quote: 'Good team. They explained everything in simple words and finished on time.', date: '09/02/2026', photo: imgAmanda },
-  { name: 'Raj Patel', role: 'Owner, Patel Roofing', quote: 'Our old site never got calls. Now the website brings in most of our new jobs. Very easy to work with.', date: '11/04/2026', photo: imgRajPatel },
-  { name: 'Sarah Rodriguez', role: 'Manager, Bayshore Dental', quote: 'They wrote it, built it and set up Google for us. All I had to do was approve the pages.', date: '10/21/2026', photo: imgSarah },
-  { name: 'David Lewis', role: 'Owner, Lewis Remodeling', quote: 'People actually fill in the quote form now. Leads come in with photos, which saves us a lot of time.', date: '10/09/2026', photo: imgDavid },
-  { name: 'Maria Gonzalez', role: 'Owner, Gonzalez Plumbing', quote: 'Clear price from the start and no pushy sales talk. Our calls went up in the first month.', date: '09/09/2026', photo: imgMaria },
+  {
+    name: 'Mockup first',
+    role: 'See your new homepage before you pay',
+    quote: 'We design your new homepage first. You only pay if you like it. That is how every project starts.',
+    href: '/contact#free-audit',
+    linkLabel: 'Get a free audit',
+    photo: imgWebDesign,
+  },
+  {
+    name: 'XYZ Estimating',
+    role: 'Brand and website case study',
+    quote: 'A full brand and website case study on Behance, with the live design you can click through.',
+    href: 'https://www.behance.net/gallery/260115353/XYZ-Estimating-Brand-Website-Case-Study-by-Mubashir',
+    linkLabel: 'Open the case study',
+    photo: imgLanding,
+  },
+  {
+    name: 'AI Coach',
+    role: 'App design case study',
+    quote: 'Nineteen screens of app design work on Behance, with links to the live app and the design file.',
+    href: 'https://www.behance.net/gallery/260230885',
+    linkLabel: 'Open the case study',
+    photo: imgMembership,
+  },
+  {
+    name: 'Palmer Estimating',
+    role: 'Live estimating website',
+    quote: 'A live estimating services website that asks for a sample quote right up front. Open it and judge for yourself.',
+    href: 'https://palmerestimating.com',
+    linkLabel: 'Visit the live site',
+    photo: imgLocalSeo,
+  },
+  {
+    name: 'Up Estimating',
+    role: 'Designed and developed by Mubashir',
+    quote: 'A construction estimating site built around a free quote and a plan upload. The live build is open to view.',
+    href: 'https://up-estimating-16.vercel.app/',
+    linkLabel: 'Visit the live build',
+    photo: imgTour,
+  },
+  {
+    name: 'One fixed price',
+    role: '$599 website, $199 a month Growth',
+    quote: 'Clear price from the start and no pushy sales talk. The full pricing is on one page, in plain words.',
+    href: '/pricing',
+    linkLabel: 'See pricing',
+    photo: imgFixedPrice,
+  },
 ]

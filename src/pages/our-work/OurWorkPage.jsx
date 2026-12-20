@@ -62,6 +62,7 @@ const projects = [
   {
     name: 'Palmer Estimating',
     url: 'palmerestimating.com',
+    href: 'https://palmerestimating.com',
     text: 'Estimating services site that asks for a sample quote up front.',
     tags: ['Website', 'Lead form'],
     image: null,
@@ -104,7 +105,7 @@ function ProjectCard({ project }) {
   )
   const className = 'group flex flex-col rounded-[24px] bg-white p-4 shadow-[0_0_0_1px_rgba(11,26,74,0.06),0_24px_44px_-34px_rgba(11,26,74,0.35)] transition duration-300 hover:-translate-y-1'
   return project.href ? (
-    <a href={project.href} className={className}>{body}</a>
+    <a href={project.href} {...(project.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={className}>{body}</a>
   ) : (
     <article className={className}>{body}</article>
   )

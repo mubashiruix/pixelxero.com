@@ -55,7 +55,7 @@ export default function QuickCheck({ lead, updateLead }) {
             type="tel"
             value={lead.phone}
             onChange={(event) => updateLead('phone', event.target.value)}
-            placeholder="+92 329 7536841"
+            placeholder="Your phone number"
             autoComplete="tel"
             inputMode="tel"
           />

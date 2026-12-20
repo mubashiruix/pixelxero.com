@@ -37,7 +37,7 @@ const privacy = {
     },
     {
       heading: 'Contact us',
-      body: 'Email mubashir6332@gmail.com or write to PixelXero, 1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA.',
+      body: 'Email mubashir6332@gmail.com or contact PixelXero through the form on this website.',
     },
   ],
 }
@@ -78,7 +78,7 @@ const terms = {
     },
     {
       heading: 'Contact us',
-      body: 'Questions about these terms? Email mubashir6332@gmail.com or write to PixelXero, 1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA.',
+      body: 'Questions about these terms? Email mubashir6332@gmail.com or contact PixelXero through the form on this website.',
     },
   ],
 }

@@ -22,7 +22,7 @@ import imgFaqEmail from '../../assets/images/figma/562d5.svg'
 const channels = [
   { icon: imgEmail, label: 'Email', value: 'mubashir6332@gmail.com', note: 'Send us a note. We reply within 1 business day.', href: 'mailto:mubashir6332@gmail.com' },
   { icon: imgWhatsApp, label: 'WhatsApp', value: '+92 329 7536841', note: 'Quick question? Message us.', href: 'https://wa.me/923297536841' },
-  { icon: imgLocation, label: 'Our office', value: '1309 Coffeen Ave, Ste 1200 Sheridan, WY 82801', note: 'Visit by appointment.' },
+  { icon: imgLocation, label: 'Service area', value: 'Serving local businesses across the US and UK', note: 'Remote team, working across time zones.' },
 ]
 
 const steps = [
@@ -353,7 +353,7 @@ function Audit() {
               </li>
               <li className="flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
                 <img src={imgLocation} alt="" aria-hidden className="size-[40px] rounded-[12px] bg-white p-2" />
-                <div><p className="text-[12.5px] text-white/60">Our office</p><p className="text-[16.5px] font-semibold break-words text-white">1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA</p></div>
+                <div><p className="text-[12.5px] text-white/60">Service area</p><p className="text-[16.5px] font-semibold break-words text-white">Serving local businesses across the US and UK</p></div>
               </li>
             </ul>
           </div>
@@ -373,7 +373,7 @@ function Audit() {
                   <FormField label="Your name" name="name" value={lead.name} onChange={update('name')} placeholder="John Carter" autoComplete="name" required />
                   <FormField label="Business name" name="business" value={lead.business} onChange={update('business')} placeholder="Carter Plumbing" />
                   <FormField label="Website" name="website" value={lead.website} onChange={update('website')} placeholder="carterplumbing.com" inputMode="url" required />
-                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="+92 329 7536841" autoComplete="tel" inputMode="tel" />
+                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="Your phone number" autoComplete="tel" inputMode="tel" />
                 </div>
                 <div className="mt-3 grid gap-3">
                   <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="john@carterplumbing.com" autoComplete="email" required />

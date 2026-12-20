@@ -52,7 +52,7 @@ const promiseRight = [
 ]
 
 const aboutFaqs = [
-  { question: 'Where is PixelXero based?', answer: 'Our office is in Sheridan, Wyoming, USA. We work with local businesses across the country.' },
+  { question: 'Where is PixelXero based?', answer: 'We are a remote team serving local businesses across the US and UK. Everything happens online, so distance never slows your project down.' },
   { question: 'Do you outsource the work?', answer: 'No. Design, writing and SEO are done by our in-house team.' },
   { question: 'Who will I talk to?', answer: 'You talk to the same people from start to finish. Jessica is your day-to-day contact and Mubashir reads every request.' },
   { question: 'How much does a website cost?', answer: 'A website starts at $599, paid once. The Growth Plan is $199 a month and is optional.' },

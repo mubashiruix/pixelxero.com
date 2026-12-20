@@ -3,9 +3,7 @@ import { useLayoutEffect, useRef } from 'react'
 import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion.js'
 import imgSocial1 from '../../assets/images/figma/493d2.svg'
-import imgSocial2 from '../../assets/images/figma/5a2a8.svg'
 import imgSocial3 from '../../assets/images/figma/b9d8d.svg'
-import imgSocial4 from '../../assets/images/figma/ac2f7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
@@ -36,9 +34,7 @@ const company = [
 ]
 const socials = [
   { icon: imgSocial1, label: 'PixelXero on LinkedIn', href: 'https://www.linkedin.com/in/mubashiruix/' },
-  { icon: imgSocial2, label: 'Instagram' },
   { icon: imgSocial3, label: 'PixelXero on WhatsApp', href: 'https://wa.me/923297536841' },
-  { icon: imgSocial4, label: 'PixelXero on Facebook', href: 'https://www.facebook.com/search/top?q=pixelxero' },
 ]
 const legal = [
   { label: 'Privacy policy', href: '/privacy-policy' },
@@ -122,9 +118,9 @@ export default function Footer() {
           <div data-reveal className="flex min-w-0 flex-col items-start">
             <p className="text-[17px] font-semibold text-white">Contact</p>
             <p data-link className="pt-4 text-[17px] leading-[26px] text-[rgba(255,255,255,0.62)]">
-              1309 Coffeen Ave, Ste 1200
+              Serving local businesses
               <br />
-              Sheridan, WY 82801, USA
+              across the US and UK
             </p>
             <a data-link href="mailto:mubashir6332@gmail.com" className={`max-w-full break-all pt-[11px] ${linkClass}`}>
               mubashir6332@gmail.com

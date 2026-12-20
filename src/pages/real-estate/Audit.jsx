@@ -56,7 +56,7 @@ export default function Audit() {
             <ul className="mt-8 space-y-3">
               <ContactRow icon={imgEmail} label="Email us" value="mubashir6332@gmail.com" href="mailto:mubashir6332@gmail.com" />
               <ContactRow icon={imgWhatsApp} label="WhatsApp" value="+92 329 7536841" href="https://wa.me/923297536841" />
-              <ContactRow icon={imgLocation} label="Our office" value="1309 Coffeen Ave, Ste 1200, Sheridan, WY 82801, USA" />
+              <ContactRow icon={imgLocation} label="Service area" value="Serving local businesses across the US and UK" />
             </ul>
             <div className="mt-3 flex items-center gap-4 rounded-[18px] bg-white/10 px-4 py-3">
               <img loading="lazy" decoding="async" src={founder} alt="Mubashir Hussain" className="size-[48px] shrink-0 rounded-[14px] object-cover" />
@@ -82,7 +82,7 @@ export default function Audit() {
                   <FormField label="Your name" name="name" value={lead.name} onChange={update('name')} placeholder="John Carter" autoComplete="name" required />
                   <FormField label="Business name" name="business" value={lead.business} onChange={update('business')} placeholder="Bluebonnet Realty Team" />
                   <FormField label="Website" name="website" value={lead.website} onChange={update('website')} placeholder="bluebonnetrealty.com" inputMode="url" required />
-                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="+92 329 7536841" autoComplete="tel" inputMode="tel" />
+                  <FormField label="Phone / WhatsApp" name="phone" type="tel" value={lead.phone} onChange={update('phone')} placeholder="Your phone number" autoComplete="tel" inputMode="tel" />
                 </div>
                 <div className="mt-3 grid gap-3">
                   <FormField label="Email" name="email" type="email" value={lead.email} onChange={update('email')} placeholder="sarah@bluebonnetrealty.com" autoComplete="email" required />
