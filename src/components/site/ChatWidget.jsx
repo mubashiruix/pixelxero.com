@@ -132,6 +132,24 @@ const GREETING = {
   text: 'Hi, I am the PixelXero assistant. I can help with pricing, services and how it works, or take your details for a free website and SEO audit.',
 }
 
+// Custom chat mark: rounded speech bubble with a spark, used on the
+// floating button and the panel header avatar.
+function ChatMark({ size = 24 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.5 11.2c0 4.1-3.8 7.4-8.5 7.4-1.3 0-2.6-.25-3.7-.72L3.5 19.6l1.05-3.9C3.9 14.4 3.5 12.9 3.5 11.2 3.5 7.1 7.3 3.8 12 3.8s8.5 3.3 8.5 7.4Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12 6.9l.95 2.35L15.3 10.2l-2.35.95L12 13.5l-.95-2.35L8.7 10.2l2.35-.95L12 6.9Z"
+        fill="#2457ff"
+      />
+      <circle cx="16.6" cy="7.4" r="1.05" fill="#5cd3ff" />
+    </svg>
+  )
+}
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false)
   const [seen, setSeen] = useState(false)
@@ -234,10 +252,23 @@ export default function ChatWidget() {
     <div className="px-chat">
       <style>{`
         .px-chat{position:fixed;right:18px;bottom:18px;z-index:90;font-family:'Figtree',ui-sans-serif,system-ui,sans-serif}
-        .px-chat-btn{position:relative;display:flex;align-items:center;gap:9px;height:58px;padding:0 20px 0 17px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:600 15px 'Figtree',sans-serif;background:linear-gradient(135deg,#3c6cff,#2457ff 55%,#173a9e);box-shadow:0 14px 34px rgba(23,58,158,.38);transition:transform .25s ease,box-shadow .25s ease}
-        .px-chat-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,58,158,.45)}
-        .px-chat-btn:focus-visible{outline:3px solid rgba(92,211,255,.8);outline-offset:2px}
-        .px-chat-dot{position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid #fff}
+        .px-chat-btn{position:relative;display:flex;align-items:center;gap:12px;height:64px;padding:0 22px 0 8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;cursor:pointer;color:#fff;font-family:'Figtree',sans-serif;background:linear-gradient(120deg,#0b1a4a 0%,#2457ff 58%,#1d9bf0 115%);box-shadow:0 18px 42px rgba(11,26,74,.42),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+        .px-chat-btn::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+        .px-chat-btn:hover{transform:translateY(-3px);box-shadow:0 24px 52px rgba(11,26,74,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+        .px-chat-btn:hover::before{animation:px-chat-shine .85s ease}
+        @keyframes px-chat-shine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+        .px-chat-btn:focus-visible{outline:3px solid rgba(92,211,255,.85);outline-offset:3px}
+        .px-chat-orb{position:relative;display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(6,16,46,.35)}
+        .px-chat-orb::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(92,211,255,.55);animation:px-chat-pulse 2.6s ease-out infinite;pointer-events:none}
+        @keyframes px-chat-pulse{0%{transform:scale(.82);opacity:.9}70%,100%{transform:scale(1.18);opacity:0}}
+        .px-chat-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+        .px-chat-label strong{font-size:15.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+        .px-chat-label small{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap}
+        .px-chat-arrow{transition:transform .3s ease}
+        .px-chat-btn:hover .px-chat-arrow{transform:translateX(3px)}
+        .px-chat-dot{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;box-shadow:0 0 0 3px rgba(34,197,94,.3);z-index:1}
+        .px-chat-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#5cd3ff,#2457ff 65%,#173a9e);border:1.5px solid rgba(255,255,255,.5);box-shadow:0 10px 24px rgba(36,87,255,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+        .px-chat-avatar::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(92,211,255,.45);animation:px-chat-pulse 2.6s ease-out infinite;pointer-events:none}
         .px-chat-panel{position:absolute;right:0;bottom:72px;width:384px;max-width:calc(100vw - 24px);height:min(600px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#f6f8fc;box-shadow:0 30px 70px rgba(6,16,46,.35);border:1px solid rgba(11,20,48,.08);transform-origin:bottom right;animation:px-chat-in .32s cubic-bezier(.22,1.2,.36,1)}
         @keyframes px-chat-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
         .px-chat-msg{animation:px-chat-msg .3s ease both}
@@ -246,20 +277,23 @@ export default function ChatWidget() {
         .px-chat-typing span:nth-child(2){animation-delay:.18s}.px-chat-typing span:nth-child(3){animation-delay:.36s;margin-right:0}
         @keyframes px-chat-blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
         .px-chat-chip{transition:all .2s ease}.px-chat-chip:hover{background:#2457ff;color:#fff;border-color:#2457ff;transform:translateY(-1px)}
-        @media (max-width:640px){.px-chat{right:12px;bottom:12px}.px-chat-btn{height:54px;padding:0 17px 0 15px}.px-chat-panel{position:fixed;right:12px;left:12px;bottom:76px;width:auto;max-width:none;height:min(620px,calc(100dvh - 96px))}}
-        @media (prefers-reduced-motion:reduce){.px-chat-panel,.px-chat-msg,.px-chat-typing span{animation:none}.px-chat-btn,.px-chat-chip{transition:none}}
+        @media (max-width:640px){.px-chat{right:12px;bottom:12px}.px-chat-btn{height:58px;width:58px;padding:5px;justify-content:center}.px-chat-orb{width:46px;height:46px}.px-chat-label,.px-chat-arrow{display:none}.px-chat-panel{position:fixed;right:12px;left:12px;bottom:76px;width:auto;max-width:none;height:min(620px,calc(100dvh - 96px))}}
+        @media (prefers-reduced-motion:reduce){.px-chat-panel,.px-chat-msg,.px-chat-typing span,.px-chat-orb::after,.px-chat-avatar::after,.px-chat-btn:hover::before{animation:none}.px-chat-btn,.px-chat-chip,.px-chat-arrow{transition:none}}
       `}</style>
 
       {open && (
         <section className="px-chat-panel" role="dialog" aria-label="PixelXero chat assistant">
           <header className="flex items-center gap-3 bg-[linear-gradient(135deg,#12257a,#06102e)] px-5 py-4 text-white">
-            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5cd3ff,#2457ff)] text-[18px] font-bold" aria-hidden="true">
-              P
+            <span className="px-chat-avatar" aria-hidden="true">
+              <ChatMark size={24} />
               <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-[#0b1a4a] bg-[#22c55e]" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[16px] leading-tight font-semibold">PixelXero Assistant</span>
-              <span className="block text-[12.5px] text-white/70">Online. Replies in seconds.</span>
+              <span className="flex items-center gap-1.5 text-[12.5px] text-white/75">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true" />
+                Online, replies in seconds
+              </span>
             </span>
             <button
               type="button"
@@ -389,13 +423,21 @@ export default function ChatWidget() {
         aria-expanded={open}
         aria-label={open ? 'Close chat' : 'Open chat, ask PixelXero a question'}
       >
-        {open ? (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-        ) : (
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z" fill="currentColor" /><circle cx="8.2" cy="11.5" r="1.25" fill="#2457ff" /><circle cx="12.5" cy="11.5" r="1.25" fill="#2457ff" /><circle cx="16.8" cy="11.5" r="1.25" fill="#2457ff" /></svg>
+        <span className="px-chat-orb" aria-hidden="true">
+          {open ? (
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+          ) : (
+            <ChatMark size={25} />
+          )}
+          {!seen && !open && <span className="px-chat-dot" />}
+        </span>
+        <span className="px-chat-label">
+          <strong>{open ? 'Close chat' : 'Ask us anything'}</strong>
+          <small>{open ? 'Tap to minimise' : 'We reply in seconds'}</small>
+        </span>
+        {!open && (
+          <svg className="px-chat-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         )}
-        <span className="hidden sm:inline">{open ? 'Close' : 'Chat with us'}</span>
-        {!seen && !open && <span className="px-chat-dot" aria-hidden="true" />}
       </button>
     </div>
   )
