@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitLead } from '../../lib/leads.js'
+import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
 
 // PixelXero assistant: a small rule-based helper that answers common
 // questions from real site facts and can take a free-audit request
@@ -132,21 +133,16 @@ const GREETING = {
   text: 'Hi, I am the PixelXero assistant. I can help with pricing, services and how it works, or take your details for a free website and SEO audit.',
 }
 
-// Custom chat mark: rounded speech bubble with a spark, used on the
-// floating button and the panel header avatar.
+// PixelXero logo mark: the real site logo (icon cropped from the
+// wordmark asset), used on the floating button and panel header.
 function ChatMark({ size = 24 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M20.5 11.2c0 4.1-3.8 7.4-8.5 7.4-1.3 0-2.6-.25-3.7-.72L3.5 19.6l1.05-3.9C3.9 14.4 3.5 12.9 3.5 11.2 3.5 7.1 7.3 3.8 12 3.8s8.5 3.3 8.5 7.4Z"
-        fill="currentColor"
-      />
-      <path
-        d="M12 6.9l.95 2.35L15.3 10.2l-2.35.95L12 13.5l-.95-2.35L8.7 10.2l2.35-.95L12 6.9Z"
-        fill="#2457ff"
-      />
-      <circle cx="16.6" cy="7.4" r="1.05" fill="#5cd3ff" />
-    </svg>
+    <span
+      aria-hidden="true"
+      style={{ display:'block', width:size, height:size, overflow:'hidden', borderRadius:'50%', flexShrink:0 }}
+    >
+      <img src={imgLogo} alt="" style={{ height:'100%', width:'auto', maxWidth:'none', display:'block' }} />
+    </span>
   )
 }
 
@@ -258,7 +254,7 @@ export default function ChatWidget() {
         .px-chat-btn:hover::before{animation:px-chat-shine .85s ease}
         @keyframes px-chat-shine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
         .px-chat-btn:focus-visible{outline:3px solid rgba(92,211,255,.85);outline-offset:3px}
-        .px-chat-orb{position:relative;display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(6,16,46,.35)}
+        .px-chat-orb{position:relative;display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e8efff);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(6,16,46,.35)}
         .px-chat-orb::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(92,211,255,.55);animation:px-chat-pulse 2.6s ease-out infinite;pointer-events:none}
         @keyframes px-chat-pulse{0%{transform:scale(.82);opacity:.9}70%,100%{transform:scale(1.18);opacity:0}}
         .px-chat-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
@@ -267,7 +263,7 @@ export default function ChatWidget() {
         .px-chat-arrow{transition:transform .3s ease}
         .px-chat-btn:hover .px-chat-arrow{transform:translateX(3px)}
         .px-chat-dot{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;box-shadow:0 0 0 3px rgba(34,197,94,.3);z-index:1}
-        .px-chat-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#5cd3ff,#2457ff 65%,#173a9e);border:1.5px solid rgba(255,255,255,.5);box-shadow:0 10px 24px rgba(36,87,255,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+        .px-chat-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e8efff);border:1.5px solid rgba(255,255,255,.5);box-shadow:0 10px 24px rgba(36,87,255,.45),inset 0 1px 0 rgba(255,255,255,.55)}
         .px-chat-avatar::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(92,211,255,.45);animation:px-chat-pulse 2.6s ease-out infinite;pointer-events:none}
         .px-chat-panel{position:absolute;right:0;bottom:72px;width:384px;max-width:calc(100vw - 24px);height:min(600px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#f6f8fc;box-shadow:0 30px 70px rgba(6,16,46,.35);border:1px solid rgba(11,20,48,.08);transform-origin:bottom right;animation:px-chat-in .32s cubic-bezier(.22,1.2,.36,1)}
         @keyframes px-chat-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
@@ -285,7 +281,7 @@ export default function ChatWidget() {
         <section className="px-chat-panel" role="dialog" aria-label="PixelXero chat assistant">
           <header className="flex items-center gap-3 bg-[linear-gradient(135deg,#12257a,#06102e)] px-5 py-4 text-white">
             <span className="px-chat-avatar" aria-hidden="true">
-              <ChatMark size={24} />
+              <ChatMark size={40} />
               <span className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-[#0b1a4a] bg-[#22c55e]" />
             </span>
             <span className="min-w-0 flex-1">
@@ -427,7 +423,7 @@ export default function ChatWidget() {
           {open ? (
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
           ) : (
-            <ChatMark size={25} />
+            <ChatMark size={42} />
           )}
           {!seen && !open && <span className="px-chat-dot" />}
         </span>
