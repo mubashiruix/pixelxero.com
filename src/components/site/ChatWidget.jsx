@@ -248,18 +248,18 @@ export default function ChatWidget() {
     <div className="px-chat">
       <style>{`
         .px-chat{position:fixed;right:18px;bottom:18px;z-index:90;font-family:'Figtree',ui-sans-serif,system-ui,sans-serif}
-        .px-chat-btn{position:relative;display:flex;align-items:center;gap:12px;height:64px;padding:0 22px 0 8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;cursor:pointer;color:#fff;font-family:'Figtree',sans-serif;background:linear-gradient(120deg,#0b1a4a 0%,#2457ff 58%,#1d9bf0 115%);box-shadow:0 18px 42px rgba(11,26,74,.42),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+        .px-chat-btn{position:relative;display:flex;align-items:center;gap:9px;height:52px;padding:0 16px 0 6px;border:1px solid rgba(255,255,255,.28);border-radius:999px;cursor:pointer;color:#fff;font-family:'Figtree',sans-serif;background:linear-gradient(120deg,#0b1a4a 0%,#2457ff 58%,#1d9bf0 115%);box-shadow:0 18px 42px rgba(11,26,74,.42),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
         .px-chat-btn::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
         .px-chat-btn:hover{transform:translateY(-3px);box-shadow:0 24px 52px rgba(11,26,74,.5),inset 0 1px 0 rgba(255,255,255,.4)}
         .px-chat-btn:hover::before{animation:px-chat-shine .85s ease}
         @keyframes px-chat-shine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
         .px-chat-btn:focus-visible{outline:3px solid rgba(92,211,255,.85);outline-offset:3px}
-        .px-chat-orb{position:relative;display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e8efff);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(6,16,46,.35)}
+        .px-chat-orb{position:relative;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,#ffffff,#e8efff);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(6,16,46,.35)}
         .px-chat-orb::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(92,211,255,.55);animation:px-chat-pulse 2.6s ease-out infinite;pointer-events:none}
         @keyframes px-chat-pulse{0%{transform:scale(.82);opacity:.9}70%,100%{transform:scale(1.18);opacity:0}}
         .px-chat-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
-        .px-chat-label strong{font-size:15.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
-        .px-chat-label small{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap}
+        .px-chat-label strong{font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+        .px-chat-label small{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap}
         .px-chat-arrow{transition:transform .3s ease}
         .px-chat-btn:hover .px-chat-arrow{transform:translateX(3px)}
         .px-chat-dot{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;box-shadow:0 0 0 3px rgba(34,197,94,.3);z-index:1}
@@ -273,7 +273,7 @@ export default function ChatWidget() {
         .px-chat-typing span:nth-child(2){animation-delay:.18s}.px-chat-typing span:nth-child(3){animation-delay:.36s;margin-right:0}
         @keyframes px-chat-blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
         .px-chat-chip{transition:all .2s ease}.px-chat-chip:hover{background:#2457ff;color:#fff;border-color:#2457ff;transform:translateY(-1px)}
-        @media (max-width:640px){.px-chat{right:12px;bottom:12px}.px-chat-btn{height:58px;width:58px;padding:5px;justify-content:center}.px-chat-orb{width:46px;height:46px}.px-chat-label,.px-chat-arrow{display:none}.px-chat-panel{position:fixed;right:12px;left:12px;bottom:76px;width:auto;max-width:none;height:min(620px,calc(100dvh - 96px))}}
+        @media (max-width:640px){.px-chat{right:12px;bottom:12px}.px-chat-btn{height:50px;width:50px;padding:4px;justify-content:center}.px-chat-orb{width:42px;height:42px}.px-chat-label,.px-chat-arrow{display:none}.px-chat-panel{position:fixed;right:12px;left:12px;bottom:68px;width:auto;max-width:none;height:min(620px,calc(100dvh - 96px))}}
         @media (prefers-reduced-motion:reduce){.px-chat-panel,.px-chat-msg,.px-chat-typing span,.px-chat-orb::after,.px-chat-avatar::after,.px-chat-btn:hover::before{animation:none}.px-chat-btn,.px-chat-chip,.px-chat-arrow{transition:none}}
       `}</style>
 
@@ -423,7 +423,7 @@ export default function ChatWidget() {
           {open ? (
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
           ) : (
-            <ChatMark size={42} />
+            <ChatMark size={36} />
           )}
           {!seen && !open && <span className="px-chat-dot" />}
         </span>
