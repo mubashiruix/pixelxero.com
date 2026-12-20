@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import HomePage from './pages/HomePage.jsx'
 import { findIndustry } from './lib/industries.js'
+import ChatWidget from './components/site/ChatWidget.jsx'
 import { SEO, SITE } from './lib/seo-data.js'
 
 // Only the page being visited is downloaded: the home page does not load industry code, and vice versa.
@@ -191,6 +192,7 @@ export default function App() {
     <>
       <div ref={progressRef} className="px-progress" aria-hidden="true" />
       <Suspense fallback={null}>{page}</Suspense>
+      <ChatWidget />
     </>
   )
 }
