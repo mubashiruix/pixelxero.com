@@ -56,7 +56,7 @@ export default function IndustriesHubPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'See your industry', href: '#industries' }}
         aside={
-          <img data-clip-reveal
+          <img data-clip-reveal fetchPriority="high" decoding="async"
             src={imgRoofing}
             alt="Roofing crew at work, one of the local trades PixelXero builds websites for"
             className="aspect-[4/3] w-full rounded-[28px] object-cover"
@@ -68,7 +68,7 @@ export default function IndustriesHubPage() {
         <IndustryGrid />
       </div>
 
-      <section data-page-reveal className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <Eyebrow>How it works for your trade</Eyebrow>
           <SectionTitle className="pt-4 max-w-[720px]">

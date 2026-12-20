@@ -349,7 +349,7 @@ export default function BlogPage() {
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'Read the latest', href: '#posts' }}
         aside={
-          <img data-clip-reveal
+          <img data-clip-reveal fetchPriority="high" decoding="async"
             src={posts[0].image}
             alt="Local trade business at work"
             className="aspect-[4/3] w-full rounded-[28px] object-cover"
@@ -357,7 +357,7 @@ export default function BlogPage() {
         }
       />
 
-      <section data-page-reveal id="posts" className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
+      <section data-page-reveal id="posts" className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <Eyebrow>Latest posts</Eyebrow>
           <SectionTitle className="pt-4">
@@ -414,10 +414,10 @@ export function BlogPostPage({ slug }) {
         text={post.text}
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'All posts', href: '/blog' }}
-        aside={<img data-clip-reveal src={post.image} alt={post.title} className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
+        aside={<img data-clip-reveal loading="lazy" decoding="async" src={post.image} alt={post.title} className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
       />
 
-      <section data-page-reveal className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
+      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
         <Container>
           <div data-stagger className="grid max-w-[860px] gap-10">
             {post.sections.map((section) => (

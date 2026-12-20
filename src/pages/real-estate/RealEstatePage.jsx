@@ -207,7 +207,7 @@ function Hero() {
 
           <div className="relative mx-auto w-full max-w-[470px]">
             <div data-hero="photo" className="relative h-[520px] overflow-hidden rounded-[34px] shadow-[0px_50px_90px_-40px_#000000cc] ring-8 ring-[rgba(255,255,255,0.06)] sm:h-[640px]">
-              <img src={proBuyers} alt="A realtor reviewing paperwork with a young couple" className="absolute inset-0 size-full object-cover" />
+              <img loading="lazy" decoding="async" src={proBuyers} alt="A realtor reviewing paperwork with a young couple" className="absolute inset-0 size-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-55% to-[rgba(6,16,46,0.55)]" />
             </div>
             <div data-hero="google" className="absolute -top-2 left-[-18px] flex items-center gap-3 rounded-[20px] bg-[rgba(10,24,70,0.72)] px-[14px] py-[12px] shadow-[0px_30px_50px_0px_rgba(0,0,0,0.6)] backdrop-blur-md sm:-left-[120px] sm:top-[60px]">
@@ -251,7 +251,7 @@ function HeroChip({ title, text, icon }) {
 
 function Difference() {
   return (
-    <section className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>The difference</Eyebrow>
@@ -331,7 +331,7 @@ function Services() {
     return () => ctx.revert()
   }, [active, current])
   return (
-    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[48px] md:py-[56px] lg:py-[64px]">
+    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e8f3ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -523,7 +523,7 @@ function Anatomy() {
   }, [flows])
 
   return (
-    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e6f4ff] py-[48px] md:py-[56px] lg:py-[64px]">
+    <section className="bg-gradient-to-b from-[#f4f7ff] to-[#e6f4ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col items-center text-center">
           <Eyebrow>Anatomy of the page</Eyebrow>
@@ -532,7 +532,7 @@ function Anatomy() {
           </h2>
         </div>
         <div ref={panelRef} className="relative mt-14 overflow-hidden rounded-[30px] bg-[#06102e] px-4 py-10 shadow-[0px_60px_90px_-50px_#06102ecc] sm:px-8 lg:rounded-[44px] lg:px-12 lg:py-14">
-          <img data-parallax src={brickHouse} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
+          <img data-parallax loading="lazy" decoding="async" src={brickHouse} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-[6px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.4)] to-[rgba(6,16,46,0.85)]" />
           <div data-stagger className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex flex-col gap-5">
@@ -649,7 +649,7 @@ function Towns() {
   }, [])
 
   return (
-    <section className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
+    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
       <Container>
         <div data-page-reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -776,7 +776,7 @@ function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[48px] md:py-[56px] lg:py-[64px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
       <div aria-hidden className="pointer-events-none absolute -top-32 left-[-120px] size-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(36,87,255,0.45),transparent)]" />
       <Container className="relative">
         <div data-page-reveal className="flex flex-col items-center text-center">
