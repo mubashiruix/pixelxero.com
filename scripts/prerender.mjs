@@ -173,6 +173,12 @@ function render(template, route, meta) {
     /<meta property="og:description" content="[^"]*" \/>/,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
   )
+  // Drop shell copies of tags headFor provides, so no route carries duplicates.
+  html = html
+    .replace(/\s*<link rel="canonical"[^>]*\/>/g, '')
+    .replace(/\s*<meta name="robots"[^>]*\/>/g, '')
+    .replace(/\s*<meta property="og:(type|site_name|url|image)"[^>]*\/>/g, '')
+    .replace(/\s*<meta name="twitter:[^"]*"[^>]*\/>/g, '')
   html = html.replace('</head>', `    ${headFor(route, meta)}\n  </head>`)
   return html
 }
