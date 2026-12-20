@@ -36,8 +36,9 @@ export default function StepsSection() {
           .steps-section.is-inview .steps-head{opacity:1;transform:none}
           .steps-accent{background:linear-gradient(90deg,#7fa6ff,#5cd3ff,#7fa6ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:steps-shimmer 4.5s linear infinite}
           @keyframes steps-shimmer{to{background-position:200% center}}
-          .steps-rail{transform:scaleX(0);transform-origin:left center;transition:transform 1.5s cubic-bezier(.22,1,.36,1) .35s;background-image:radial-gradient(circle at 2px 50%,#25c4ff 2px,rgba(37,196,255,0) 2.6px);background-size:15px 100%;background-repeat:repeat-x;animation:steps-dots 1.1s linear infinite}
-          @keyframes steps-dots{from{background-position:0 0}to{background-position:15px 0}}
+          .steps-rail{transform:scaleX(0);transform-origin:left center;transition:transform 1.5s cubic-bezier(.22,1,.36,1) .35s;background-image:radial-gradient(circle at 2px 50%,#25c4ff 2px,rgba(37,196,255,0) 2.6px);background-size:15px 100%;background-repeat:repeat-x}
+          .steps-rail-dot{position:absolute;top:20px;left:12.04%;width:11px;height:11px;border-radius:9999px;background:#5cd3ff;box-shadow:0 0 0 5px rgba(92,211,255,.25),0 0 18px rgba(92,211,255,.9);opacity:0;animation:steps-dot-travel 3.6s ease-in-out 1.9s infinite}
+          @keyframes steps-dot-travel{0%{left:12.04%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(87.96% - 11px);opacity:0}}
           .steps-section.is-inview .steps-rail{transform:scaleX(1)}
           .steps-number{opacity:0;transform:scale(.35);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
           .steps-section.is-inview .steps-number{opacity:1;transform:scale(1)}
@@ -56,7 +57,7 @@ export default function StepsSection() {
           @keyframes steps-pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.45);opacity:0}}
           .steps-bottom{opacity:0;transform:translateY(24px);transition:opacity .8s ease 1.05s,transform .8s cubic-bezier(.22,1,.36,1) 1.05s}
           .steps-section.is-inview .steps-bottom{opacity:1;transform:none}
-          @media (prefers-reduced-motion: reduce){.steps-section *{animation:none!important;transition:none!important}.steps-head,.steps-number,.steps-card,.steps-pill,.steps-bottom{opacity:1;transform:none}.steps-rail{transform:scaleX(1)}.steps-progress{width:66.666%}}
+          @media (prefers-reduced-motion: reduce){.steps-section *{animation:none!important;transition:none!important}.steps-head,.steps-number,.steps-card,.steps-pill,.steps-bottom{opacity:1;transform:none}.steps-rail{transform:scaleX(1)}.steps-rail-dot{display:none}.steps-progress{width:66.666%}}
         `}</style>
         <span aria-hidden className="steps-glow left-[-120px] top-[-90px] size-[360px] bg-[#2457ff]/35" />
         <span aria-hidden className="steps-glow bottom-[-150px] right-[-80px] size-[400px] bg-[#25c4ff]/20" style={{ animationDelay: '-6s' }} />
@@ -73,6 +74,7 @@ export default function StepsSection() {
 
           <div className="relative mt-14 lg:mt-[76px]">
             <div aria-hidden className="steps-rail absolute left-[12.04%] right-[12.04%] top-[23px] hidden h-[5px] lg:block" />
+            <span aria-hidden className="steps-rail-dot z-[5] hidden lg:block" />
             <ul aria-hidden className="absolute inset-x-0 top-0 hidden grid-cols-4 gap-4 lg:grid">
               {steps.map((step, index) => (
                 <li key={step.title} className="flex justify-center">
