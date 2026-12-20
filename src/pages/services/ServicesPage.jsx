@@ -183,16 +183,16 @@ function HeroSection() {
           </ul>
         </div>
 
-        <div ref={visualRef} className="relative hidden h-[560px] lg:block">
-          <figure data-anim="mock" className="absolute left-[70px] top-0 w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+        <div ref={visualRef} className="relative hidden h-[580px] lg:block">
+          <figure data-anim="mock" className="absolute left-[90px] top-0 w-[420px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">arviatours.com</figcaption>
             <img src={imgHeroTour} alt="Example tour booking website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
-          <figure data-anim="mock" className="absolute left-0 top-[200px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+          <figure data-anim="mock" className="absolute left-0 top-[145px] w-[420px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">ellamason.com</figcaption>
             <img src={imgHeroMembership} alt="Example membership website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
-          <figure data-anim="mock" className="absolute left-[150px] top-[380px] w-[470px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
+          <figure data-anim="mock" className="absolute left-[170px] top-[288px] w-[420px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_44px_-30px_rgba(0,0,0,0.55)]">
             <figcaption className="flex h-[30px] items-center bg-[#edf1fa] px-3 text-[10px] text-[#6b7690]">customfiltersdirect.com</figcaption>
             <img src={imgHeroStore} alt="Example online store website built by PixelXero" width="1200" height="750" loading="lazy" decoding="async" className="block h-auto w-full" />
           </figure>
