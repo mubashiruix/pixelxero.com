@@ -16,8 +16,8 @@ export const SEO = {
   },
   '/services': {
     focusKeyword: 'website and local SEO services',
-    title: 'Website Design, Local SEO & CRO Services | PixelXero',
-    description: 'Website design, local SEO and landing pages for local service businesses. One team, one fixed price, live in about 4 weeks. Get a free audit today.',
+    title: 'Website Design, Local SEO & More Services | PixelXero',
+    description: 'Website design, local SEO, e-commerce, maintenance, branding, AI automation and UI/UX for local businesses. One team, fixed price. Get a free audit.',
   },
   '/services/website-design': {
     focusKeyword: 'website design services',
@@ -33,6 +33,31 @@ export const SEO = {
     focusKeyword: 'landing page design',
     title: 'Landing Page Design That Turns Clicks Into Calls Fast',
     description: 'Landing page design that turns clicks into booked jobs. One clear offer, one button and a short form. See how we build pages that get more calls.',
+  },
+  '/services/ecommerce-development': {
+    focusKeyword: 'e-commerce development services',
+    title: 'E-commerce Development Services for Small Businesses',
+    description: 'E-commerce development for small businesses: clear product pages, secure payments and a short checkout. Fixed price in writing. Get a free store check.',
+  },
+  '/services/website-maintenance': {
+    focusKeyword: 'website maintenance services',
+    title: 'Website Maintenance Services That Keep Your Site Safe',
+    description: 'Website maintenance services: updates, backups, security checks and small edits done for you. Month to month, no long contract. Get a free site check.',
+  },
+  '/services/branding-graphic-design': {
+    focusKeyword: 'branding and graphic design services',
+    title: 'Branding and Graphic Design Services That Build Trust',
+    description: 'Branding and graphic design for local businesses: logo, colours, cards and social kit that make you look established. Fixed price. Get a free brand check.',
+  },
+  '/services/ai-automation': {
+    focusKeyword: 'AI automation services',
+    title: 'AI Automation Services for Small Businesses | PixelXero',
+    description: 'AI automation for small businesses: instant lead replies, review requests and follow-ups that save hours every week. Fixed price. Get a free workflow check.',
+  },
+  '/services/ui-ux-design': {
+    focusKeyword: 'UI/UX design services',
+    title: 'UI/UX Design Services for Websites and Apps | PixelXero',
+    description: 'UI/UX design services for websites, dashboards and apps. Clean Figma screens people understand at a glance. Fixed price in writing. Get a free screen review.',
   },
   '/about': {
     focusKeyword: 'web design agency for local businesses',

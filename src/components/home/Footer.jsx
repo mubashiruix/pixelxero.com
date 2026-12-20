@@ -8,10 +8,14 @@ import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 
 const services = [
-  { label: 'Website design', href: '/services/website-design' },
-  { label: 'Local SEO & AI search', href: '/services/local-seo' },
-  { label: 'Landing pages & CRO', href: '/services/landing-pages' },
-  { label: 'Website care & hosting', href: '/services' },
+  { label: 'Website Design and Development', href: '/services/website-design' },
+  { label: 'Local SEO Services', href: '/services/local-seo' },
+  { label: 'Landing Pages and CRO', href: '/services/landing-pages' },
+  { label: 'E-commerce Development', href: '/services/ecommerce-development' },
+  { label: 'Website Maintenance', href: '/services/website-maintenance' },
+  { label: 'Branding and Graphic Design', href: '/services/branding-graphic-design' },
+  { label: 'AI Automation', href: '/services/ai-automation' },
+  { label: 'UI/UX Design', href: '/services/ui-ux-design' },
 ]
 const industries = [
   { label: 'Roofing', href: '/industries/roofing' },

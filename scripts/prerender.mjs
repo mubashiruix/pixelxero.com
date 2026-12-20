@@ -63,6 +63,11 @@ const SERVICES = {
   '/services/website-design': 'Website Design for Local Service Businesses',
   '/services/local-seo': 'Local SEO Services',
   '/services/landing-pages': 'Landing Page Design',
+  '/services/ecommerce-development': 'E-commerce Development',
+  '/services/website-maintenance': 'Website Maintenance',
+  '/services/branding-graphic-design': 'Branding and Graphic Design',
+  '/services/ai-automation': 'AI Automation',
+  '/services/ui-ux-design': 'UI/UX Design',
 }
 
 function schemaFor(route, meta) {

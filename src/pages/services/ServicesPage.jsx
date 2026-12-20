@@ -20,6 +20,11 @@ import imgLanding from '../../assets/images/services/svc-landing.webp'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
 import imgHeroMembership from '../../assets/images/services/svc-hero-membership.webp'
 import imgHeroStore from '../../assets/images/services/svc-web-design.webp'
+import imgEcommerce from '../../assets/images/services/svc-ecommerce.svg'
+import imgMaintenance from '../../assets/images/services/svc-maintenance.svg'
+import imgBranding from '../../assets/images/services/svc-branding-sketch.svg'
+import imgAi from '../../assets/images/services/svc-ai-automation.svg'
+import imgUiUx from '../../assets/images/services/svc-ui-ux.svg'
 import CompareSection from '../../components/site/CompareCards.jsx'
 
 const heroStats = [
@@ -146,12 +151,12 @@ function HeroSection() {
           </nav>
 
           <h1 data-hero="title" className="pt-6 text-[40px] leading-[1.08] font-semibold tracking-[-1.2px] sm:text-[50px] lg:text-[54px] lg:leading-[56px] lg:tracking-[-1.9px]">
-            Website, Local SEO and Landing Pages.
+            Website, SEO, Branding and More.
             <span className="block bg-gradient-to-r from-[#8fb0ff] to-[#5cd3ff] bg-clip-text text-transparent">One Team. One Plan.</span>
           </h1>
 
           <p data-hero="copy" className="pt-5 max-w-[600px] text-[17px] leading-[28px] text-white/80 sm:text-[19px] sm:leading-[29.5px]">
-            Everything a local service business needs to get found, trusted and called. Built by one in-house team, for one fair price.
+            Everything a local business needs to get found, trusted and called, from website and SEO to branding and AI automation. One in-house team, one fair price.
           </p>
 
           <div className="flex w-full flex-col gap-3 pt-8 sm:w-auto sm:flex-row">
@@ -227,7 +232,7 @@ function ServicesGrid() {
               Everything you need <span className="text-[#2457ff]">to get the call.</span>
             </SectionTitle>
           </div>
-          <p className="max-w-[480px] text-[18px] leading-[28.8px] text-[#5a6378]">Start with one, or use all three. They are built to work together.</p>
+          <p className="max-w-[480px] text-[18px] leading-[28.8px] text-[#5a6378]">Start with one, or combine them. They are built to work together.</p>
         </div>
 
         <div data-stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[300px_300px] lg:gap-4">
@@ -235,7 +240,7 @@ function ServicesGrid() {
             className="md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[420px]"
             image={imgWebDesign}
             alt="Custom website built for a local business, with clear service pages"
-            badge="Website design"
+            badge="Website Design and Development"
             extra={
               <div className="absolute top-6 left-6 rounded-[16px] bg-white px-4 py-3 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.5)]">
                 <span className="block text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">From $599 · one-time</span>
@@ -251,7 +256,7 @@ function ServicesGrid() {
             className="md:col-span-2 lg:col-span-2"
             image={imgLocalSeo}
             alt="Aerial view of suburban houses, the kind of local area our local SEO targets"
-            badge="Local SEO & AI search"
+            badge="Local SEO Services"
             title="Show up where people search"
             text="Google Maps, Google Search and AI answers."
             href="/services/local-seo"
@@ -261,12 +266,17 @@ function ServicesGrid() {
             className="lg:col-span-1"
             image={imgLanding}
             alt="Landing page example with a clear call to action"
-            badge="Landing pages & CRO"
+            badge="Landing Pages and CRO"
             title="Turn clicks into calls"
             href="/services/landing-pages"
             small
           />
           <CareCard />
+          <ServiceCard className="min-h-[300px] md:col-span-1 lg:col-span-1" image={imgEcommerce} alt="Customer paying for an online order with a card at a laptop" badge="E-commerce Development" title="A store people buy from" text="Clear products, secure payments, short checkout." href="/services/ecommerce-development" small />
+          <ServiceCard className="min-h-[300px] md:col-span-1 lg:col-span-1" image={imgMaintenance} alt="Laptop with website code open, ready for updates and checks" badge="Website Maintenance" title="Updated, backed up, secure" text="Care handled month after month." href="/services/website-maintenance" small />
+          <ServiceCard className="min-h-[300px] md:col-span-1 lg:col-span-1" image={imgBranding} alt="Designer sketching logo and layout ideas in a notebook" badge="Branding and Graphic Design" title="Look established everywhere" text="Logo, colours and design that build trust." href="/services/branding-graphic-design" small />
+          <ServiceCard className="min-h-[300px] md:col-span-1 lg:col-span-1" image={imgAi} alt="Business owner using an AI assistant on a laptop" badge="AI Automation" title="Replies in seconds" text="Follow-ups and review requests on autopilot." href="/services/ai-automation" small />
+          <ServiceCard className="min-h-[300px] md:col-span-2 lg:col-span-2" image={imgUiUx} alt="Designer working on website wireframes beside a laptop" badge="UI/UX Design" title="Screens people understand at a glance" text="Websites, dashboards and apps designed in Figma." href="/services/ui-ux-design" />
         </div>
       </Container>
     </section>
@@ -307,19 +317,19 @@ function MapsCard() {
 function CareCard() {
   return (
     <a
-      href="/contact#free-audit"
+      href="/services/website-maintenance"
       className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[30px] bg-gradient-to-br from-[#2457ff] via-[#1b3fd0] to-[#0b1a4a] p-6 text-white shadow-[0_40px_60px_-44px_rgba(11,26,74,0.6)] transition duration-300 hover:-translate-y-1"
     >
       <div aria-hidden className="absolute -left-[16px] -top-[120px] size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(143,176,255,0.5),rgba(143,176,255,0))]" />
       <div className="relative inline-flex w-fit items-center gap-3 rounded-[16px] bg-white px-4 py-3 text-[#0b1430] shadow-[0_24px_50px_0_rgba(6,16,46,0.5)]">
         <span className="flex size-[30px] items-center justify-center rounded-[15px] bg-[#22c55e] text-white">✓</span>
         <span className="flex flex-col">
-          <span className="text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Care & hosting</span>
+          <span className="text-[11px] font-bold tracking-[0.8px] text-[#6b7690] uppercase">Website Maintenance</span>
           <span className="text-[15px] font-bold">Updated and secure</span>
         </span>
       </div>
       <div className="relative">
-        <h3 className="text-[26px] leading-[30px] font-semibold">Website care</h3>
+        <h3 className="text-[26px] leading-[30px] font-semibold">Website Maintenance</h3>
         <p className="pt-1.5 text-[14.5px] text-white/80">Hosting, backups, edits.</p>
       </div>
     </a>

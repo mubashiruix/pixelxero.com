@@ -19,6 +19,7 @@ const ServicesPage = lazy(() => import('./pages/services/ServicesPage.jsx'))
 const WebsiteDesignPage = lazy(() => import('./pages/services/WebsiteDesignPage.jsx'))
 const LocalSeoPage = lazy(() => import('./pages/services/LocalSeoPage.jsx'))
 const LandingPagesPage = lazy(() => import('./pages/services/LandingPagesPage.jsx'))
+const NewServicePage = lazy(() => import('./pages/services/NewServicePage.jsx'))
 const AboutPage = lazy(() => import('./pages/about/AboutPage.jsx'))
 const PricingPage = lazy(() => import('./pages/pricing/PricingPage.jsx'))
 const OurWorkPage = lazy(() => import('./pages/our-work/OurWorkPage.jsx'))
@@ -79,6 +80,11 @@ export default function App() {
   else if (path === '/services/website-design') page = <WebsiteDesignPage />
   else if (path === '/services/local-seo') page = <LocalSeoPage />
   else if (path === '/services/landing-pages') page = <LandingPagesPage />
+  else if (path === '/services/ecommerce-development') page = <NewServicePage page="ecommerce" />
+  else if (path === '/services/website-maintenance') page = <NewServicePage page="maintenance" />
+  else if (path === '/services/branding-graphic-design') page = <NewServicePage page="branding" />
+  else if (path === '/services/ai-automation') page = <NewServicePage page="ai" />
+  else if (path === '/services/ui-ux-design') page = <NewServicePage page="uiux" />
   else if (path === '/about') page = <AboutPage />
   else if (path === '/pricing') page = <PricingPage />
   else if (path === '/our-work') page = <OurWorkPage />

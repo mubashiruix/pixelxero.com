@@ -14,10 +14,14 @@ import iconArrow from '../../assets/images/services/icon-arrow.svg'
 const perColumn = Math.ceil(industryMenu.length / 3)
 
 const serviceMenu = [
-  { label: 'Website design & development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: iconWrench },
-  { label: 'Local SEO & AI search', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: iconPin },
-  { label: 'Landing pages & CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: iconMail },
-  { label: 'Website care & hosting', text: 'Updates, backups and fixes, handled for you', href: '/services', icon: iconClock },
+  { label: 'Website Design and Development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: iconWrench },
+  { label: 'Local SEO Services', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: iconPin },
+  { label: 'Landing Pages and CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: iconMail },
+  { label: 'E-commerce Development', text: 'Online stores with a checkout people finish', href: '/services/ecommerce-development', icon: iconClock },
+  { label: 'Website Maintenance', text: 'Updates, backups and fixes, handled for you', href: '/services/website-maintenance', icon: iconWrench },
+  { label: 'Branding and Graphic Design', text: 'Logo and look that make you look established', href: '/services/branding-graphic-design', icon: iconPin },
+  { label: 'AI Automation', text: 'Instant replies and follow-ups that save hours', href: '/services/ai-automation', icon: iconMail },
+  { label: 'UI/UX Design', text: 'Clean screens people understand at a glance', href: '/services/ui-ux-design', icon: iconClock },
 ]
 
 const companyMenu = [
