@@ -4,24 +4,40 @@ import imgIcon5 from '../../assets/images/figma/0c3d7.svg'
 import Button, { liftClass } from '../ui/Button.jsx'
 import Container from '../ui/Container.jsx'
 import { industryMenu } from '../../lib/industries.js'
-import iconWrench from '../../assets/images/services/icon-wrench.svg'
-import iconPin from '../../assets/images/services/icon-pin.svg'
-import iconMail from '../../assets/images/services/icon-mail.svg'
-import iconClock from '../../assets/images/services/icon-clock.svg'
 import iconArrow from '../../assets/images/services/icon-arrow.svg'
+
+// Unique inline icon per service (stroke style matches the site icon set).
+const serviceIcons = {
+  monitor: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4M9.5 8.5 7 11l2.5 2.5M14.5 8.5 17 11l-2.5 2.5" /></>,
+  pin: <><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" /><circle cx="12" cy="10" r="2.6" /></>,
+  target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /></>,
+  bag: <><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z" /><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7" /></>,
+  shield: <><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z" /><path d="m9 11.6 2.2 2.2L15.4 9.6" /></>,
+  palette: <><path d="M12 21a9 9 0 1 1 9-9c0 2-1.6 3-3.4 3H15a2.4 2.4 0 0 0-1.8 4c.4.5.2 2-1.2 2Z" /><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" /><circle cx="12" cy="7.5" r="1.1" fill="currentColor" /><circle cx="16.5" cy="10.5" r="1.1" fill="currentColor" /></>,
+  bot: <><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 8V4.5M8.5 13.5h.01M15.5 13.5h.01M9.5 16.5h5" /><circle cx="12" cy="4" r="1" fill="currentColor" /></>,
+  layout: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M9 9v11" /></>,
+}
+
+function ServiceIcon({ name, className = 'size-[22px]' }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {serviceIcons[name]}
+    </svg>
+  )
+}
 
 // The mega menu has three columns; split the industries evenly across them.
 const perColumn = Math.ceil(industryMenu.length / 3)
 
 const serviceMenu = [
-  { label: 'Website Design and Development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: iconWrench },
-  { label: 'Local SEO Services', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: iconPin },
-  { label: 'Landing Pages and CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: iconMail },
-  { label: 'E-commerce Development', text: 'Online stores with a checkout people finish', href: '/services/ecommerce-development', icon: iconClock },
-  { label: 'Website Maintenance', text: 'Updates, backups and fixes, handled for you', href: '/services/website-maintenance', icon: iconWrench },
-  { label: 'Branding and Graphic Design', text: 'Logo and look that make you look established', href: '/services/branding-graphic-design', icon: iconPin },
-  { label: 'AI Automation', text: 'Instant replies and follow-ups that save hours', href: '/services/ai-automation', icon: iconMail },
-  { label: 'UI/UX Design', text: 'Clean screens people understand at a glance', href: '/services/ui-ux-design', icon: iconClock },
+  { label: 'Website Design and Development', text: 'Fast, mobile-first sites built to get the inquiry', href: '/services/website-design', icon: 'monitor' },
+  { label: 'Local SEO Services', text: 'Get into the Google map pack in every town you serve', href: '/services/local-seo', icon: 'pin' },
+  { label: 'Landing Pages and CRO', text: 'One page, one offer, one job: get the inquiry', href: '/services/landing-pages', icon: 'target' },
+  { label: 'E-commerce Development', text: 'Online stores with a checkout people finish', href: '/services/ecommerce-development', icon: 'bag' },
+  { label: 'Website Maintenance', text: 'Updates, backups and fixes, handled for you', href: '/services/website-maintenance', icon: 'shield' },
+  { label: 'Branding and Graphic Design', text: 'Logo and look that make you look established', href: '/services/branding-graphic-design', icon: 'palette' },
+  { label: 'AI Automation', text: 'Instant replies and follow-ups that save hours', href: '/services/ai-automation', icon: 'bot' },
+  { label: 'UI/UX Design', text: 'Clean screens people understand at a glance', href: '/services/ui-ux-design', icon: 'layout' },
 ]
 
 const companyMenu = [
@@ -135,25 +151,33 @@ export default function Header() {
                 </div>
                 {link.menu === 'services' && openMenu === 'services' && (
                   <div className="absolute inset-x-0 top-full pt-3">
-                    <div className="overflow-hidden rounded-[20px] bg-[#0b1a4a] shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[rgba(255,255,255,0.14)]">
-                      <ul className="grid grid-cols-4 gap-3 p-4">
+                    <div className="overflow-hidden rounded-[22px] bg-[#0b1a4a] shadow-[0px_34px_70px_-22px_rgba(0,0,0,0.65)] ring-1 ring-[rgba(255,255,255,0.14)]">
+                      <ul className="grid grid-cols-4 gap-2 p-3">
                         {serviceMenu.map((item) => (
                           <li key={item.label}>
                             <a
                               href={item.href}
-                              className="group flex h-full items-start gap-4 rounded-[16px] p-4 transition duration-200 hover:bg-[rgba(255,255,255,0.08)]"
+                              className="group relative flex h-full min-h-[158px] flex-col rounded-[16px] p-[18px] ring-1 ring-transparent transition duration-200 hover:-translate-y-0.5 hover:bg-[rgba(255,255,255,0.07)] hover:ring-[rgba(255,255,255,0.12)] focus-visible:bg-[rgba(255,255,255,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cd3ff]"
                             >
-                              <span className="flex size-[44px] shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#2457ff] to-[#25c4ff]">
-                                <img alt="" src={item.icon} className="size-[20px] brightness-0 invert" />
+                              <span className="flex items-start justify-between">
+                                <span className="flex size-[44px] items-center justify-center rounded-[13px] bg-gradient-to-br from-[#2457ff] to-[#25c4ff] text-white shadow-[0_10px_22px_-10px_rgba(36,87,255,0.9)] transition duration-200 group-hover:scale-105">
+                                  <ServiceIcon name={item.icon} />
+                                </span>
+                                <svg viewBox="0 0 24 24" aria-hidden className="size-[16px] -translate-x-1 translate-y-1 text-[#8fb0ff] opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
                               </span>
-                              <span className="flex min-w-0 flex-col">
-                                <span className="text-[16px] font-semibold text-white">{item.label}</span>
-                                <span className="pt-1 text-[13.5px] leading-[20px] text-[rgba(255,255,255,0.7)]">{item.text}</span>
-                              </span>
+                              <span className="pt-4 text-[15.5px] leading-[21px] font-semibold text-white">{item.label}</span>
+                              <span className="pt-1.5 text-[13px] leading-[19px] text-[rgba(255,255,255,0.66)]">{item.text}</span>
                             </a>
                           </li>
                         ))}
                       </ul>
+                      <div className="flex items-center justify-between gap-4 border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-6 py-3.5">
+                        <p className="text-[13.5px] text-[rgba(255,255,255,0.7)]">Not sure which one you need? Start with a free website &amp; SEO audit.</p>
+                        <a href="/services" className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[rgba(255,255,255,0.08)] px-4 py-2 text-[13.5px] font-semibold text-white ring-1 ring-[rgba(255,255,255,0.14)] transition duration-200 hover:bg-[#2457ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cd3ff]">
+                          View all services
+                          <svg viewBox="0 0 24 24" aria-hidden className="size-[15px] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -274,16 +298,26 @@ export default function Header() {
                             <a
                               href={item.href}
                               onClick={() => setMenuOpen(false)}
-                              className="flex h-[42px] items-center rounded-[12px] px-[14px] text-[15px] text-[rgba(255,255,255,0.78)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white"
+                              className="group flex min-h-[52px] items-center justify-between gap-3 rounded-[12px] px-[12px] py-2 text-[15px] text-[rgba(255,255,255,0.82)] transition duration-200 hover:bg-[rgba(255,255,255,0.1)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cd3ff]"
                             >
-                              <span className="flex items-center gap-3">
-                                {item.icon && (
+                              <span className="flex min-w-0 items-center gap-3">
+                                {item.icon && link.menu === 'services' ? (
+                                  <span className="flex size-[36px] shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#2457ff] to-[#25c4ff] text-white">
+                                    <ServiceIcon name={item.icon} className="size-[18px]" />
+                                  </span>
+                                ) : item.icon ? (
                                   <span className="flex size-[28px] shrink-0 items-center justify-center rounded-[10px] bg-white/10">
                                     <img alt="" src={item.icon} className="size-[15px] brightness-0 invert" />
                                   </span>
-                                )}
-                                {item.label}
+                                ) : null}
+                                <span className="flex min-w-0 flex-col">
+                                  <span className="font-medium text-white">{item.label}</span>
+                                  {link.menu === 'services' && item.text && (
+                                    <span className="truncate text-[12.5px] text-[rgba(255,255,255,0.6)]">{item.text}</span>
+                                  )}
+                                </span>
                               </span>
+                              <svg viewBox="0 0 24 24" aria-hidden className="size-[15px] shrink-0 text-[rgba(255,255,255,0.45)] transition duration-200 group-hover:translate-x-0.5 group-hover:text-white" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
                             </a>
                           </li>
                         ))}
