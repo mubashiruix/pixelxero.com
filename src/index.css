@@ -135,7 +135,7 @@
 }
 
 .step-line-pulse {
-  animation: step-pulse 7s ease-in-out 2.4s infinite both;
+  animation: step-pulse 9s ease-in-out 2.4s infinite both;
 }
 
 /* Phone version of the connector: the same dashes and travelling dot, running top to bottom. */
@@ -144,7 +144,7 @@
 }
 
 .step-line-pulse-v {
-  animation: step-pulse-v 7s ease-in-out 2.4s infinite both;
+  animation: step-pulse-v 9s ease-in-out 2.4s infinite both;
 }
 
 .step-float {
