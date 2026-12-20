@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { submitLead } from '../../lib/leads.js'
-import imgLogo from '../../assets/images/figma/pixelxero-logo.svg'
+// Exact favicon mark (public/favicon.png, linked in index.html)
+const imgLogo = '/favicon.png'
 
 // PixelXero assistant: a small rule-based helper that answers common
 // questions from real site facts and can take a free-audit request
@@ -133,15 +134,15 @@ const GREETING = {
   text: 'Hi, I am the PixelXero assistant. I can help with pricing, services and how it works, or take your details for a free website and SEO audit.',
 }
 
-// PixelXero logo mark: the real site logo (icon cropped from the
-// wordmark asset), used on the floating button and panel header.
+// PixelXero favicon mark: the exact logo used as the site favicon
+// (public/favicon.png), on the floating button and panel header.
 function ChatMark({ size = 24 }) {
   return (
     <span
       aria-hidden="true"
       style={{ display:'block', width:size, height:size, overflow:'hidden', borderRadius:'50%', flexShrink:0 }}
     >
-      <img src={imgLogo} alt="" style={{ height:'100%', width:'auto', maxWidth:'none', display:'block' }} />
+      <img src={imgLogo} alt="" style={{ height:'100%', width:'100%', objectFit:'cover', display:'block' }} />
     </span>
   )
 }
