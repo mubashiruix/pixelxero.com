@@ -79,7 +79,7 @@ function PricingFaq() {
     return () => io.disconnect()
   }, [])
   return (
-    <section ref={faqRef} className={`pricing-faq relative overflow-hidden py-[64px] md:py-[80px] lg:py-[96px] ${faqInView ? 'is-inview' : ''}`}>
+    <section ref={faqRef} className={`pricing-faq relative overflow-hidden py-[48px] md:py-[56px] lg:py-[64px] ${faqInView ? 'is-inview' : ''}`}>
       <style>{`
         .pricing-faq{background:radial-gradient(900px 520px at 8% -10%,rgba(36,87,255,.13),transparent 60%),radial-gradient(800px 500px at 100% 115%,rgba(37,196,255,.15),transparent 60%),linear-gradient(180deg,#eef3ff 0%,#f4f7ff 55%,#eaf6ff 100%)}
         .pricing-faq-left{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
@@ -300,7 +300,7 @@ export default function PricingPage() {
 
       <Pricing />
 
-      <section ref={includedRef} id="included" className={`included-section relative overflow-hidden py-[64px] text-white md:py-[80px] lg:py-[96px] ${includedInView ? 'is-inview' : ''}`}>
+      <section ref={includedRef} id="included" className={`included-section relative overflow-hidden py-[48px] text-white md:py-[56px] lg:py-[64px] ${includedInView ? 'is-inview' : ''}`}>
         <style>{`
           .included-section{background:radial-gradient(900px 520px at 12% -10%,rgba(36,87,255,.45),transparent 60%),radial-gradient(800px 500px at 95% 110%,rgba(37,196,255,.22),transparent 60%),linear-gradient(135deg,#12257a 0%,#0b1a4a 45%,#06102e 100%)}
           .included-glow{position:absolute;border-radius:9999px;filter:blur(70px);pointer-events:none;animation:included-drift 11s ease-in-out infinite alternate}
@@ -349,7 +349,7 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section ref={compareRef} className={`compare-section relative overflow-hidden py-[64px] md:py-[80px] lg:py-[96px] ${compareInView ? 'is-inview' : ''}`}>
+      <section ref={compareRef} className={`compare-section relative overflow-hidden py-[48px] md:py-[56px] lg:py-[64px] ${compareInView ? 'is-inview' : ''}`}>
         <style>{`
           .compare-section{background:radial-gradient(900px 520px at 8% -10%,rgba(36,87,255,.14),transparent 60%),radial-gradient(800px 500px at 100% 115%,rgba(37,196,255,.16),transparent 60%),linear-gradient(180deg,#eef3ff 0%,#f4f7ff 55%,#eaf6ff 100%)}
           .compare-head{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}

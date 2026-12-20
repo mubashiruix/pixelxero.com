@@ -47,7 +47,7 @@ export default function Steps() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-white py-[48px] md:py-[56px] lg:py-[64px]">
       <div aria-hidden className="pointer-events-none absolute inset-0" style={glow} />
 
       <Container className="relative">

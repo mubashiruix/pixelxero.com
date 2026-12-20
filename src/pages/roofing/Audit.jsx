@@ -37,7 +37,7 @@ export default function Audit() {
   }
 
   return (
-    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
+    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[48px] md:py-[56px] lg:py-[64px]">
       <img loading="lazy" decoding="async" src={brickHouse} alt="" aria-hidden className="absolute inset-0 size-full object-cover opacity-25" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#06102e] via-[rgba(6,16,46,0.85)] to-[rgba(6,16,46,0.6)]" />
       <Container className="relative">

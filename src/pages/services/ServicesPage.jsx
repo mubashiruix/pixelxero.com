@@ -223,7 +223,7 @@ function HeroSection() {
 
 function ServicesGrid() {
   return (
-    <section data-page-reveal id="services" className="bg-gradient-to-b from-[#f4f7ff] to-[#eaf0ff] py-[64px] md:py-[80px] lg:py-[96px]">
+    <section data-page-reveal id="services" className="bg-gradient-to-b from-[#f4f7ff] to-[#eaf0ff] py-[48px] md:py-[56px] lg:py-[64px]">
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col items-start">
@@ -338,7 +338,7 @@ function CareCard() {
 
 function HowTheyWork() {
   return (
-    <section data-page-reveal className="relative overflow-hidden py-[64px] text-white md:py-[80px] lg:py-[96px]" style={{ background: 'radial-gradient(ellipse 70% 80% at 0% 0%, rgba(36,87,255,0.55), rgba(36,87,255,0) 70%), linear-gradient(160deg, #06102e 35%, #0a2a4a 100%)' }}>
+    <section data-page-reveal className="relative overflow-hidden py-[48px] text-white md:py-[56px] lg:py-[64px]" style={{ background: 'radial-gradient(ellipse 70% 80% at 0% 0%, rgba(36,87,255,0.55), rgba(36,87,255,0) 70%), linear-gradient(160deg, #06102e 35%, #0a2a4a 100%)' }}>
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>How they work together</Eyebrow>

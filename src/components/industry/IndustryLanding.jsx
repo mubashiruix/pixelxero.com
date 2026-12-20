@@ -31,7 +31,7 @@ export default function IndustryLanding({ content }) {
         <Services c={content} />
         <Seasons c={content} />
         <Anatomy c={content} />
-        <TownsSection t={content.towns} sectionClassName="bg-[#f4f7ff] pt-[32px] pb-[64px] md:pt-[40px] md:pb-[80px] lg:pt-[48px] lg:pb-[96px]" />
+        <TownsSection t={content.towns} sectionClassName="bg-[#f4f7ff] pt-[24px] pb-[48px] md:pt-[28px] md:pb-[56px] lg:pt-[32px] lg:pb-[64px]" />
         <Steps c={content} />
         <Reviews />
         <Pricing />
@@ -119,7 +119,7 @@ function HeroChip({ icon, title, text }) {
 function Difference({ c }) {
   const d = c.difference
   return (
-    <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+    <section className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="text-[13px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">{d.eyebrow}</p>
@@ -190,7 +190,7 @@ function Services({ c }) {
   }, [active, current])
 
   return (
-    <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
+    <section className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end" data-page-reveal>
           <div>
@@ -362,7 +362,7 @@ function Anatomy({ c }) {
 
   const p = a.phone
   return (
-    <section className="bg-[#f4f7ff] pt-[64px] pb-[32px] md:pt-[80px] md:pb-[40px] lg:pt-[96px] lg:pb-[48px]">
+    <section className="bg-[#f4f7ff] pt-[48px] pb-[24px] md:pt-[56px] md:pb-[28px] lg:pt-[64px] lg:pb-[32px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#2457ff] uppercase">
@@ -480,7 +480,7 @@ function Steps({ c }) {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[64px] md:py-[80px] lg:py-[96px]">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#06102e,#0a1d56)] py-[48px] md:py-[56px] lg:py-[64px]">
       <Container>
         <div className="text-center" data-page-reveal>
           <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[1.17px] text-[#8fb0ff] uppercase">

@@ -174,7 +174,7 @@ export default function Industries() {
   const visiblePills = showAll ? orderedPills : orderedPills.slice(0, featuredCount)
 
   return (
-    <section id="industries" className="relative bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+    <section id="industries" className="relative bg-white py-[48px] md:py-[56px] lg:py-[64px]">
       <Container>
         <div className="flex flex-col items-center text-center">
           <Eyebrow centered>Who we help</Eyebrow>

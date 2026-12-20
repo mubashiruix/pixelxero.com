@@ -102,7 +102,7 @@ export default function Team() {
   }
 
   return (
-    <section id="team" className="team-section py-[64px] md:py-[80px] lg:py-[96px]">
+    <section id="team" className="team-section py-[48px] md:py-[56px] lg:py-[64px]">
       <span aria-hidden className="team-glow team-glow-a" /><span aria-hidden className="team-glow team-glow-b" />
       {['12%|18%','86%|14%','8%|78%','92%|72%','50%|8%'].map((pos,i)=>{const [l,t]=pos.split('|');return <span key={i} aria-hidden className="team-dot" style={{left:l,top:t,animationDelay:`${i*0.6}s`}} />})}
       <Container>

@@ -372,11 +372,11 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] pt-[48px] md:pt-[64px] lg:pt-[80px]">
+      <section data-page-reveal className="bg-[#f4f7ff] pt-[40px] md:pt-[48px] lg:pt-[56px]">
         <LogoMarquee label={<>Websites we<br />have built</>} logos={logos} />
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
         <Container>
           <div className="flex flex-col items-center text-center">
             <Eyebrow centered>Anatomy of a website</Eyebrow>
@@ -463,7 +463,7 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[48px] text-white md:py-[56px] lg:py-[64px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
         <Container className="relative">
           <div className="flex flex-col items-center text-center">
@@ -505,7 +505,7 @@ export default function WebsiteDesignPage() {
         good={compareGood}
       />
 
-<section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
+<section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[48px] text-white md:py-[56px] lg:py-[64px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,87,255,0.45),rgba(36,87,255,0)_55%),radial-gradient(ellipse_at_100%_100%,rgba(37,196,255,0.2),rgba(37,196,255,0)_50%)]" />
         <Container className="relative">
           <div className="flex flex-col items-center text-center">

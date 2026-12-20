@@ -135,7 +135,7 @@ export default function LandingPagesPage() {
         }
       />
 
-      <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
+      <section className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
         <Container>
           <div data-reveal className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-[20px] bg-white px-6 py-5 shadow-[0_0_0_1px_rgba(11,26,74,0.06)]">
             <span className="text-[12px] font-bold tracking-[1px] text-[#6b7690] uppercase">Websites we have built</span>
@@ -196,7 +196,7 @@ export default function LandingPagesPage() {
         </Container>
       </section>
 
-      <section id="funnel" className="relative overflow-hidden bg-gradient-to-b from-[#0b1f6b] via-[#06102e] to-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px]">
+      <section id="funnel" className="relative overflow-hidden bg-gradient-to-b from-[#0b1f6b] via-[#06102e] to-[#06102e] py-[48px] text-white md:py-[56px] lg:py-[64px]">
         <Container>
           <div data-reveal className="flex flex-col items-center text-center">
             <Eyebrow centered>From click to booked job</Eyebrow>
@@ -228,7 +228,7 @@ export default function LandingPagesPage() {
 
       <HowItWorks />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef3ff] via-[#f4f7ff] to-[#e0f4ff] py-[64px] md:py-[80px] lg:py-[96px]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef3ff] via-[#f4f7ff] to-[#e0f4ff] py-[48px] md:py-[56px] lg:py-[64px]">
         <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div data-reveal-group className="flex justify-center gap-5 sm:gap-7">
             {['Version A', 'Version B'].map((label, index) => (
@@ -285,7 +285,7 @@ export default function LandingPagesPage() {
         </Container>
       </section>
 
-      <section className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
+      <section className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
         <Container>
           <div data-reveal className="flex flex-col items-center text-center">
             <Eyebrow centered>Compare your options</Eyebrow>

@@ -9,7 +9,7 @@ import './towns.css'
  * pins popping in, slow photo zoom) are identical everywhere.
  * Each page passes its own copy and image through `t`.
  */
-export default function TownsSection({ t, sectionClassName = 'bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]' }) {
+export default function TownsSection({ t, sectionClassName = 'bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]' }) {
   const mapRef = useRef(null)
   const [links, setLinks] = useState({ hub: null, spokes: [] })
 

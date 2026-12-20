@@ -278,7 +278,7 @@ export default function NewServicePage({ page }) {
         </ul>
       </PageHero>
 
-      <section data-page-reveal className="bg-gradient-to-b from-[#f4f7ff] to-white py-[64px] md:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-gradient-to-b from-[#f4f7ff] to-white py-[48px] md:py-[56px] lg:py-[64px]">
         <Container>
           <div className="flex flex-col items-start">
             <Eyebrow>What is included</Eyebrow>
@@ -306,7 +306,7 @@ export default function NewServicePage({ page }) {
         good={data.good}
       />
 
-      <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-[30px]">
             <img src={data.secondImage} alt={data.secondAlt} width="1300" height="812" loading="lazy" decoding="async" className="block aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.03]" />
@@ -328,7 +328,7 @@ export default function NewServicePage({ page }) {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] py-[64px] md:py-[80px] lg:py-[96px]">
+      <section data-page-reveal className="bg-[#f4f7ff] py-[48px] md:py-[56px] lg:py-[64px]">
         <Container>
           <Eyebrow>More services</Eyebrow>
           <SectionTitle className="pt-4">Works well <span className="text-[#2457ff]">together.</span></SectionTitle>

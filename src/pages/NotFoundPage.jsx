@@ -31,7 +31,7 @@ export default function NotFoundPage() {
             </div>
           </Container>
         </section>
-        <section className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
+        <section className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">
           <Container>
             <h2 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.8px] text-[#0b1430] sm:text-[34px]">
               Popular pages

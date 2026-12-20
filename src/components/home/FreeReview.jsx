@@ -35,7 +35,7 @@ export default function FreeReview({ lead, updateLead }) {
   }
 
   return (
-    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[64px] md:py-[80px] lg:py-[96px]">
+    <section id="free-audit" className="relative overflow-hidden bg-[#06102e] py-[48px] md:py-[56px] lg:py-[64px]">
       <img loading="lazy" decoding="async" alt="" src={imgBackground} className="pointer-events-none absolute inset-0 size-full object-cover opacity-55" />
       <div
         aria-hidden

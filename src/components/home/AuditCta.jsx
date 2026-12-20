@@ -39,7 +39,7 @@ export default function AuditCta({ lead, updateLead, copy = defaultCopy }) {
   }
 
   return (
-    <section className="bg-white pt-0 pb-[64px] md:pb-[80px] lg:pb-[96px]">
+    <section className="bg-white pt-0 pb-[48px] md:pb-[56px] lg:pb-[64px]">
       <Container>
         <div
           className="relative overflow-clip rounded-[36px] px-6 py-10 sm:px-10 lg:px-16 lg:py-[60px]"
