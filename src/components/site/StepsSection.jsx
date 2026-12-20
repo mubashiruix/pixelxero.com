@@ -29,7 +29,7 @@ export default function StepsSection() {
   return (
       <section ref={stepsRef} className={`steps-section relative overflow-hidden bg-[#06102e] py-[64px] text-white md:py-[80px] lg:py-[96px] ${stepsInView ? 'is-inview' : ''}`}>
         <style>{`
-          .steps-section{background:radial-gradient(900px 540px at 8% -10%,rgba(36,87,255,.5),transparent 60%),radial-gradient(820px 520px at 100% 112%,rgba(37,196,255,.24),transparent 60%),linear-gradient(135deg,#12257a 0%,#0b1a4a 48%,#06102e 100%)}
+          section.steps-section{background-color:#06102e;background-image:radial-gradient(900px 540px at 8% -10%,rgba(36,87,255,.5),transparent 60%),radial-gradient(820px 520px at 100% 112%,rgba(37,196,255,.24),transparent 60%),linear-gradient(135deg,#12257a 0%,#0b1a4a 48%,#06102e 100%)}
           .steps-glow{position:absolute;border-radius:9999px;filter:blur(80px);pointer-events:none;animation:steps-drift 12s ease-in-out infinite alternate}
           @keyframes steps-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(56px,28px,0) scale(1.16)}}
           .steps-head{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}

@@ -303,10 +303,13 @@
   animation: text-shimmer 5s linear infinite;
 }
 
-/* Navy sections: two soft blue glows drift behind the content. */
-section[class*="bg-[#06102e]"]:not([class*="bg-gradient"]),
-section[class*="bg-[#0b1a4a]"]:not([class*="bg-gradient"]),
-section[class*="bg-[#0b1430]"]:not([class*="bg-gradient"]),
+/* Navy sections: two soft blue glows drift behind the content.
+   .steps-section is excluded: it paints its own navy gradient via a
+   background shorthand, and overriding background-image here would
+   strip that gradient and leave white text on a white section. */
+section[class*="bg-[#06102e]"]:not([class*="bg-gradient"]):not(.steps-section),
+section[class*="bg-[#0b1a4a]"]:not([class*="bg-gradient"]):not(.steps-section),
+section[class*="bg-[#0b1430]"]:not([class*="bg-gradient"]):not(.steps-section),
 footer[class*="bg-[#06102e]"]:not([class*="bg-gradient"]) {
   background-image:
     radial-gradient(560px 320px at 12% 0%, rgba(36, 87, 255, 0.34), transparent 65%),
