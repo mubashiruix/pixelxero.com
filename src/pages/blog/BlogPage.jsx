@@ -14,6 +14,158 @@ import imgConstruction from '../../assets/images/industries/construction/hero.we
 import imgRealEstate from '../../assets/images/industries/real-estate/pro-sale.webp'
 
 export const posts = [
+{
+    slug: 'roofing-website-cost',
+    title: 'How Much Should a Roofing Website Cost?',
+    text: 'What roofers should pay for a website, what must be included, and the questions to ask before you spend anything.',
+    category: 'Roofing',
+    image: imgRoofing,
+    sections: [
+      {
+        heading: 'What you are really paying for',
+        body: 'A roofing website is not just pages and photos. You are paying for clear words, fast loading, and a layout that makes calling easy. You also pay for pages for each service and town you cover. Good photos of real work help people trust you. When these parts are missing, the site may look fine but still not bring calls. Price alone tells you very little.',
+      },
+      {
+        heading: 'What a roofing website must include',
+        body: 'Your site should show roof repair, roof replacement, and other services you offer. Each service needs its own clear page. Add the towns you serve, real job photos, and a phone number people can tap on mobile. A short quote form helps too. People should see what you do, where you work, and how to reach you in a few seconds. If they must hunt, they leave.',
+      },
+      {
+        heading: 'Cheap sites that cost you jobs',
+        body: 'A very cheap site often cuts the parts that matter. It may load slowly, use stock photos, and say the same thing on every page. Your phone number may be hard to find on a phone. There may be no pages for your towns or services. That kind of site saves money at first. Then it sits there while other roofers get the calls you wanted.',
+      },
+      {
+        heading: 'What PixelXero charges and what you get',
+        body: 'At PixelXero, a website starts at $599 one time. Most sites go live in about 4 weeks. You own your website and your domain. There are no long contracts. If you want ongoing help with Google and updates, the Growth Plan is $199 a month. You can start with a free website and SEO audit. We reply in 1 business day, so you know the next step.',
+      },
+      {
+        heading: 'Questions to ask before you pay anyone',
+        body: 'Ask who owns the website and domain. Ask what pages are included and how long the work will take. Ask if the phone number will be easy to tap on mobile. Ask what happens after the site goes live. Also ask about extra costs before you agree to anything. Clear answers are a good sign. Vague answers usually mean trouble later, even if the price looks low.',
+      },
+      {
+        heading: 'A simple way to decide',
+        body: 'Do not buy the cheapest site or the most costly one. Buy a site built to get calls. Check the pages, the photos, the mobile view, and the call buttons. Make sure you own everything. If you are not sure what your current site needs, ask for a free audit first. Then decide with clear facts in front of you, not pressure from a sales call.',
+      },
+    ],
+    links: [
+      { href: '/industries/roofing', anchor: 'roofing websites built to get calls' },
+      { href: '/pricing', anchor: 'see our website pricing' },
+      { href: '/blog/how-much-should-a-local-business-website-cost', anchor: 'how much a local business website should cost' },
+    ],
+  },
+  {
+    slug: 'rank-higher-on-google-maps',
+    title: 'How to Rank Higher on Google Maps',
+    text: 'Simple, practical steps to help your local business show up higher on Google Maps and turn searches into calls.',
+    category: 'Local SEO',
+    image: imgPlumbing,
+    sections: [
+      {
+        heading: 'Start with your Google Business Profile',
+        body: 'Your Google Business Profile is the listing people see on Maps. Make sure your business name, phone number, hours, and service area are right. Pick the main category that fits your work best. Add clear photos of your team, your van, and real jobs. Write a short description in plain words. Wrong details can send customers to the wrong place or stop them calling you.',
+      },
+      {
+        heading: 'Ask for reviews the right way',
+        body: 'Reviews help people choose you, and they help Google trust your listing. Ask happy customers for a review after the job is done. Send them a direct link so it takes less than a minute. Reply to reviews in a short, polite way. Never buy reviews or offer gifts for good ones. A steady flow of real reviews beats a sudden burst that looks fake.',
+      },
+      {
+        heading: 'Add services and towns clearly',
+        body: 'List each service on your profile and on your website. Use the words customers use, like drain cleaning or roof repair. Add the towns you truly serve. Do not claim towns you never visit. Google wants to show nearby businesses that match the search. Clear service and town pages help Google match you to the right searches and help customers feel sure you cover them.',
+      },
+      {
+        heading: 'Keep photos and posts fresh',
+        body: 'Add new photos when you finish good jobs. Show before and after work if the customer agrees. Post short updates about services, seasonal tips, or work in a local town. You do not need to post every day. A few real updates each month show Google and customers that you are active. Old photos and no updates can make a good business look closed.',
+      },
+      {
+        heading: 'Make your website support your listing',
+        body: 'Your website should say the same name, phone number, and service area as your profile. Each main service needs its own page. Make calling easy on a phone and keep pages fast. Link your profile to the right page on your site. When your site and listing match, Google has more reason to trust you. Customers also feel safer when everything lines up.',
+      },
+      {
+        heading: 'Be patient and check each month',
+        body: 'Ranking higher on Maps takes steady work, not tricks. Check your profile each month for wrong hours or photos. Keep asking for reviews and adding real job photos. Watch which searches bring calls and which do not. If you want help, PixelXero offers a free website and SEO audit. We reply in 1 business day and tell you what to fix first.',
+      },
+    ],
+    links: [
+      { href: '/services/local-seo', anchor: 'local SEO help for service businesses' },
+      { href: '/blog/google-business-profile-basics', anchor: 'Google Business Profile basics' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
+  },
+  {
+    slug: 'website-not-getting-calls',
+    title: 'My Website Is Not Getting Calls: How to Fix It',
+    text: 'If your website is not getting calls, these common problems are usually to blame. Here is how to check and fix them.',
+    category: 'Websites',
+    image: imgConstruction,
+    sections: [
+      {
+        heading: 'Your phone number is hard to find',
+        body: 'Open your website on your phone. Can you see the phone number right away? Can you tap it and call? Many owners hide the number in small text at the bottom. Others use a form only. People with a leak, a broken heater, or a sore tooth will not hunt. Put a clear call button at the top and repeat it down the page.',
+      },
+      {
+        heading: 'Your pages do not match what people search',
+        body: 'A single page that lists every service is rarely enough. People search for one problem in one town. Your site needs clear pages for each main service and area you cover. Use plain words customers use. Say what the service includes, where you work, and how to book. When the page matches the search, people stay. When it does not, they go back to Google.',
+      },
+      {
+        heading: 'People do not trust what they see',
+        body: 'Trust matters before anyone calls. Use real photos of your team and your work, not only stock photos. Show your service area, hours, and clear next steps. Add real reviews if you have them, and never make reviews up. Keep prices or price guidance honest where you can. If your site looks old or vague, people may like your work but still call someone else.',
+      },
+      {
+        heading: 'Your site is slow or hard on mobile',
+        body: 'Most local searches happen on a phone. If your site loads slowly or text is tiny, people leave fast. Buttons should be big enough to tap. Forms should ask for only what you need. Test your site on a normal phone, not just your office computer. A fast, simple mobile page gives busy people a reason to call you instead of the next business.',
+      },
+      {
+        heading: 'Google cannot find or trust your listing',
+        body: 'A good website still needs a correct Google Business Profile. Check your name, phone number, hours, category, and service area. Add real photos and ask happy customers for reviews. Make sure your website and listing say the same thing. If Google is unsure about your business, fewer people will see you on Maps. Fewer views usually means fewer calls, even with a decent website.',
+      },
+      {
+        heading: 'Start with a free check, not a rebuild',
+        body: 'You may not need a new website. Sometimes a clearer call button, better service pages, and a fixed Google listing do a lot. Other times the site is too old to fix well. PixelXero offers a free website and SEO audit and replies in 1 business day. A new website starts at $599, goes live in about 4 weeks, and you own it.',
+      },
+    ],
+    links: [
+      { href: '/services/website-design', anchor: 'website design for local businesses' },
+      { href: '/contact', anchor: 'contact us for a free audit' },
+      { href: '/blog/google-business-profile-basics', anchor: 'fix your Google Business Profile' },
+    ],
+  },
+  {
+    slug: 'plumber-website-emergency-calls',
+    title: 'How a Plumbing Website Wins Emergency Calls',
+    text: 'Emergency customers call fast. Here is what your plumbing website needs so they choose you first on their phone.',
+    category: 'Plumbing',
+    image: imgPlumbing,
+    sections: [
+      {
+        heading: 'Emergency customers decide in seconds',
+        body: 'When a pipe bursts, people do not read long pages. They search on their phone, look at a few options, and call. Your website must say you handle emergencies, where you work, and how to call now. Put the phone number at the top in large, clear text. Make it tap to call. Every extra step gives that customer time to pick another plumber.',
+      },
+      {
+        heading: 'Give emergencies their own page',
+        body: 'Do not hide emergency work in a long list of services. Give it its own page with a clear heading. List the problems you handle, like burst pipes, blocked drains, and no hot water. Say which towns you cover and what happens when someone calls. Keep the words simple and calm. A worried customer needs clear facts, not clever lines or long stories.',
+      },
+      {
+        heading: 'Show proof without making claims up',
+        body: 'Real photos help in an emergency. Show your van, your team, and real jobs you have done. Add real reviews from happy customers and reply to them. Never invent reviews, awards, or numbers. If you are licensed or insured, say so only if it is true. Clear proof helps a stressed customer feel safe enough to call you instead of a stranger.',
+      },
+      {
+        heading: 'Make the mobile page fast and simple',
+        body: 'Emergency searches happen on phones, often with wet hands and low patience. Your page should load fast and show the call button right away. Use large text and buttons that are easy to tap. Keep forms short, or skip the form and push the call. Test the page on your own phone. If you struggle to call from it, customers will too.',
+      },
+      {
+        heading: 'Keep your Google listing ready too',
+        body: 'Many emergency customers find you on Google Maps first. Keep your Google Business Profile correct, with the right phone number, hours, services, and service area. Add fresh photos and ask for real reviews after good jobs. Make sure your website says the same thing as your listing. When both match, Google and customers have more reason to trust and choose your business.',
+      },
+      {
+        heading: 'What to do next',
+        body: 'Check your site on your phone today. Time how long it takes to find and tap your number. Read your emergency page as a worried customer would. Fix unclear words, old photos, and wrong hours first. If you want help, PixelXero offers a free website and SEO audit. Websites start at $599, with no long contracts, and you own your site.',
+      },
+    ],
+    links: [
+      { href: '/industries/plumbing', anchor: 'plumbing websites that win calls' },
+      { href: '/services/local-seo', anchor: 'local SEO for plumbers' },
+      { href: '/pricing', anchor: 'see website pricing from $599' },
+    ],
+  },
   {
     slug: 'why-local-businesses-lose-calls-on-google',
     title: 'Why local businesses lose calls on Google',
@@ -191,7 +343,7 @@ export default function BlogPage() {
                 >
                   <img data-clip-reveal
                     src={post.image}
-                    alt=""
+                    alt={post.title}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
@@ -232,7 +384,7 @@ export function BlogPostPage({ slug }) {
         text={post.text}
         primary={{ label: 'Free website & SEO audit' }}
         secondary={{ label: 'All posts', href: '/blog' }}
-        aside={<img data-clip-reveal src={post.image} alt="" className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
+        aside={<img data-clip-reveal src={post.image} alt={post.title} className="aspect-[4/3] w-full rounded-[28px] object-cover" />}
       />
 
       <section data-page-reveal className="bg-white py-[64px] md:py-[80px] lg:py-[96px]">
@@ -245,6 +397,21 @@ export function BlogPostPage({ slug }) {
               </div>
             ))}
           </div>
+
+          {post.links && (
+            <div className="mt-12 max-w-[860px] rounded-[20px] bg-[#eff2ff] p-6">
+              <p className="text-[18px] font-semibold">Useful next steps</p>
+              <ul className="mt-3 grid gap-2">
+                {post.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="text-[16px] font-medium text-[#2457ff] underline-offset-4 hover:underline">
+                      {link.anchor}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-14">
             <p className="text-[22px] font-semibold">Keep reading</p>

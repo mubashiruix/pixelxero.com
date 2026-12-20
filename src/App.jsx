@@ -174,6 +174,26 @@ const SEO = {
     title: 'HVAC Websites: Be Ready Before the Busy Season Hits',
     description: 'HVAC calls come in waves. Learn how to rank before the season, make emergency calling easy, and win work in every town you serve. Read the guide now.',
   },
+  '/blog/roofing-website-cost': {
+    focusKeyword: 'roofing website cost',
+    title: 'Roofing Website Cost: What Roofers Should Pay in 2026',
+    description: 'See what a roofing website should cost, what must be included, and what to avoid. PixelXero websites start at $599 with no long contract. Get a free audit.',
+  },
+  '/blog/rank-higher-on-google-maps': {
+    focusKeyword: 'rank higher on Google Maps',
+    title: 'How to Rank Higher on Google Maps and Get More Calls',
+    description: 'Practical steps to rank higher on Google Maps, get seen by nearby customers, and turn searches into calls. No tricks, just the basics done right.',
+  },
+  '/blog/website-not-getting-calls': {
+    focusKeyword: 'website not getting calls',
+    title: 'Website Not Getting Calls? Simple Ways to Fix It Fast',
+    description: 'If your website is not getting calls, check these common problems first. Simple fixes for your phone number, pages, trust, speed and Google listing.',
+  },
+  '/blog/plumber-website-emergency-calls': {
+    focusKeyword: 'plumbing website emergency calls',
+    title: 'Plumbing Website That Wins More Emergency Calls Fast',
+    description: 'Emergency plumbing customers call fast. See what your plumbing website needs so they pick you first, day or night, on their phone. Get a free website audit.',
+  },
 }
 
 function applySeo(path) {
