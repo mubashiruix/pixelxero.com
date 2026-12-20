@@ -224,6 +224,9 @@ export default function PricingPage() {
       <div ref={heroRef} className="pricing-hero-pro">
         <style>{`
           .pricing-hero-pro{--px:0;--py:0}
+          .pricing-hero-pro>section{animation:pricing-hero-bg-drop 1.2s cubic-bezier(.65,0,.35,1) .2s both;will-change:clip-path}
+          @keyframes pricing-hero-bg-drop{from{clip-path:inset(0% 0% 100% 0% round 0 0 36px 36px)}to{clip-path:inset(0% 0% 0% 0% round 0 0 36px 36px)}}
+          @media (min-width:640px){@keyframes pricing-hero-bg-drop{from{clip-path:inset(0% 0% 100% 0% round 0 0 56px 56px)}to{clip-path:inset(0% 0% 0% 0% round 0 0 56px 56px)}}}
           .pricing-hero-pro>section::before{content:"";position:absolute;left:-180px;bottom:-220px;width:560px;height:560px;border-radius:9999px;pointer-events:none;background:radial-gradient(closest-side,rgba(36,87,255,.28),rgba(36,87,255,0));filter:blur(10px);animation:pricing-hero-glow-b 14s ease-in-out infinite alternate}
           @keyframes pricing-hero-glow-b{from{transform:translate3d(0,0,0) scale(1);opacity:.7}to{transform:translate3d(64px,-38px,0) scale(1.14);opacity:1}}
           .pricing-hero-pro>section::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:9999px;pointer-events:none;background:radial-gradient(closest-side,rgba(92,211,255,.30),rgba(92,211,255,0));filter:blur(10px);animation:pricing-hero-glow 11s ease-in-out infinite alternate}
