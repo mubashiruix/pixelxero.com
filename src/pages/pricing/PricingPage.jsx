@@ -224,9 +224,8 @@ export default function PricingPage() {
       <div ref={heroRef} className="pricing-hero-pro">
         <style>{`
           .pricing-hero-pro{--px:0;--py:0}
-          .pricing-hero-pro>section{background:radial-gradient(1000px 560px at calc(12% + var(--px)*3%) -10%,rgba(36,87,255,.38),transparent 60%),radial-gradient(820px 520px at calc(96% - var(--px)*2%) 112%,rgba(37,196,255,.20),transparent 60%),linear-gradient(150deg,#12257a 0%,#0b1a4a 46%,#06102e 100%)}
-          .pricing-hero-pro>section::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:30px 30px;opacity:.16;mask-image:radial-gradient(720px 460px at 78% 32%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(720px 460px at 78% 32%,#000 0%,transparent 70%);animation:pricing-hero-dots 16s ease-in-out infinite alternate}
-          @keyframes pricing-hero-dots{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,10px,0)}}
+          .pricing-hero-pro>section::before{content:"";position:absolute;left:-180px;bottom:-220px;width:560px;height:560px;border-radius:9999px;pointer-events:none;background:radial-gradient(closest-side,rgba(36,87,255,.28),rgba(36,87,255,0));filter:blur(10px);animation:pricing-hero-glow-b 14s ease-in-out infinite alternate}
+          @keyframes pricing-hero-glow-b{from{transform:translate3d(0,0,0) scale(1);opacity:.7}to{transform:translate3d(64px,-38px,0) scale(1.14);opacity:1}}
           .pricing-hero-pro>section::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:9999px;pointer-events:none;background:radial-gradient(closest-side,rgba(92,211,255,.30),rgba(92,211,255,0));filter:blur(10px);animation:pricing-hero-glow 11s ease-in-out infinite alternate}
           @keyframes pricing-hero-glow{from{transform:translate3d(0,0,0) scale(1);opacity:.75}to{transform:translate3d(-56px,42px,0) scale(1.16);opacity:1}}
           .pricing-hero-pro [data-hero="title"] span{background:linear-gradient(92deg,#8fb0ff 0%,#5cd3ff 38%,#cfeaff 50%,#5cd3ff 62%,#8fb0ff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;animation:pricing-hero-shimmer 6s ease-in-out infinite}
