@@ -162,7 +162,36 @@ function Mark({ value, delay = 0 }) {
 
 export default function PricingPage() {
   const pageRef = useRef(null)
+  const heroRef = useRef(null)
   usePageAnimations(pageRef)
+  // Pricing hero only: smooth mouse parallax with lerped easing (desktop, fine pointer).
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
+    let raf = 0
+    let tx = 0; let ty = 0; let cx = 0; let cy = 0
+    const tick = () => {
+      cx += (tx - cx) * 0.06
+      cy += (ty - cy) * 0.06
+      el.style.setProperty('--px', cx.toFixed(4))
+      el.style.setProperty('--py', cy.toFixed(4))
+      if (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) raf = requestAnimationFrame(tick)
+      else raf = 0
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect()
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2
+      kick()
+    }
+    const onLeave = () => { tx = 0; ty = 0; kick() }
+    el.addEventListener('mousemove', onMove)
+    el.addEventListener('mouseleave', onLeave)
+    return () => { el.removeEventListener('mousemove', onMove); el.removeEventListener('mouseleave', onLeave); cancelAnimationFrame(raf) }
+  }, [])
   const includedRef = useRef(null)
   const [includedInView, setIncludedInView] = useState(false)
   useEffect(() => {
@@ -191,6 +220,30 @@ export default function PricingPage() {
     <div ref={pageRef} className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
       <Header />
 
+      {/* Pricing hero only — professional motion layer, scoped so no other page changes. */}
+      <div ref={heroRef} className="pricing-hero-pro">
+        <style>{`
+          .pricing-hero-pro{--px:0;--py:0}
+          .pricing-hero-pro>section{background:radial-gradient(1000px 560px at calc(12% + var(--px)*3%) -10%,rgba(36,87,255,.38),transparent 60%),radial-gradient(820px 520px at calc(96% - var(--px)*2%) 112%,rgba(37,196,255,.20),transparent 60%),linear-gradient(150deg,#12257a 0%,#0b1a4a 46%,#06102e 100%)}
+          .pricing-hero-pro>section::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:30px 30px;opacity:.16;mask-image:radial-gradient(720px 460px at 78% 32%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(720px 460px at 78% 32%,#000 0%,transparent 70%);animation:pricing-hero-dots 16s ease-in-out infinite alternate}
+          @keyframes pricing-hero-dots{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,10px,0)}}
+          .pricing-hero-pro>section::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:9999px;pointer-events:none;background:radial-gradient(closest-side,rgba(92,211,255,.30),rgba(92,211,255,0));filter:blur(10px);animation:pricing-hero-glow 11s ease-in-out infinite alternate}
+          @keyframes pricing-hero-glow{from{transform:translate3d(0,0,0) scale(1);opacity:.75}to{transform:translate3d(-56px,42px,0) scale(1.16);opacity:1}}
+          .pricing-hero-pro [data-hero="title"] span{background:linear-gradient(92deg,#8fb0ff 0%,#5cd3ff 38%,#cfeaff 50%,#5cd3ff 62%,#8fb0ff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;animation:pricing-hero-shimmer 6s ease-in-out infinite}
+          @keyframes pricing-hero-shimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+          .pricing-hero-photo{translate:calc(var(--px)*-7px) calc(var(--py)*-5px);animation:pricing-hero-zoom 16s ease-in-out infinite alternate;will-change:transform,translate}
+          @keyframes pricing-hero-zoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+          .pricing-hero-card-a{translate:calc(var(--px)*13px) calc(var(--py)*9px);animation:pricing-hero-float-a 7s ease-in-out 1.9s infinite alternate;will-change:transform,translate}
+          .pricing-hero-card-b{translate:calc(var(--px)*19px) calc(var(--py)*13px);animation:pricing-hero-float-b 8.5s ease-in-out 2.2s infinite alternate;will-change:transform,translate}
+          @keyframes pricing-hero-float-a{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+          @keyframes pricing-hero-float-b{from{transform:translateY(0)}to{transform:translateY(8px)}}
+          .pricing-hero-check{animation:pricing-hero-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+          @keyframes pricing-hero-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+          .pricing-hero-pro [data-hero="chip"]{transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .35s ease,box-shadow .4s ease}
+          .pricing-hero-pro [data-hero="chip"]:hover{transform:translateY(-4px);background:rgba(255,255,255,.12);box-shadow:0 18px 36px -20px rgba(37,196,255,.75)}
+          .pricing-hero-pro [data-hero="crumb"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+          @media (prefers-reduced-motion: reduce){.pricing-hero-pro *,.pricing-hero-pro>section::before,.pricing-hero-pro>section::after{animation:none!important;transition:none!important}.pricing-hero-photo,.pricing-hero-card-a,.pricing-hero-card-b{translate:none}}
+        `}</style>
       <PageHero
         eyebrow={<><span>Home</span><span aria-hidden className="text-[#5cd3ff]">→</span><span className="font-semibold text-white">Pricing</span></>}
         title="Simple Pricing."
@@ -200,22 +253,22 @@ export default function PricingPage() {
         secondary={{ label: 'What is included', href: '#included' }}
         aside={
           <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto">
-            <img src={heroDesk} alt="Designer working at a computer" fetchPriority="high" className="h-[540px] w-full rounded-[28px] object-cover object-[78%_50%] sm:h-[600px] lg:h-[640px]" />
-            <div data-hero="card" className="absolute left-3 top-10 w-[min(300px,80%)] rounded-[20px] bg-white p-5 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)] sm:-left-8 sm:top-16">
+            <img src={heroDesk} alt="Designer working at a computer" fetchPriority="high" className="pricing-hero-photo h-[540px] w-full rounded-[28px] object-cover object-[78%_50%] sm:h-[600px] lg:h-[640px]" />
+            <div data-hero="card" className="pricing-hero-card-a absolute left-3 top-10 w-[min(300px,80%)] rounded-[20px] bg-white p-5 text-[#0b1430] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)] sm:-left-8 sm:top-16">
               <p className="text-[11px] font-bold tracking-[1.6px] text-[#5a6378]">WEBSITE</p>
               <p className="pt-1 text-[40px] font-bold leading-none tracking-[-1px]">$599<span className="pl-1 text-[14px] font-medium tracking-normal text-[#5a6378]">one-time</span></p>
               <ul className="flex flex-col gap-2 pt-4 text-[13.5px] font-medium">
-                {['Custom, mobile-first design', 'Copywriting included', 'Domain and hosting free, year one', 'Live in about 4 weeks'].map((item) => (
-                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white">✓</span>{item}</li>
+                {['Custom, mobile-first design', 'Copywriting included', 'Domain and hosting free, year one', 'Live in about 4 weeks'].map((item, i) => (
+                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="pricing-hero-check flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white" style={{ animationDelay: `${1.15 + i * 0.12}s` }}>✓</span>{item}</li>
                 ))}
               </ul>
             </div>
-            <div data-hero="card" className="absolute bottom-8 right-3 w-[min(300px,80%)] rounded-[20px] bg-[#0b1a4a]/95 p-5 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/10 sm:right-0 lg:-right-2">
+            <div data-hero="card" className="pricing-hero-card-b absolute bottom-8 right-3 w-[min(300px,80%)] rounded-[20px] bg-[#0b1a4a]/95 p-5 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/10 sm:right-0 lg:-right-2">
               <p className="text-[11px] font-bold tracking-[1.6px] text-white/60">GROWTH PLAN</p>
               <p className="pt-1 text-[40px] font-bold leading-none tracking-[-1px]">$199<span className="pl-1 text-[14px] font-medium tracking-normal text-white/60">/ month</span></p>
               <ul className="flex flex-col gap-2 pt-4 text-[13.5px] font-medium">
-                {['Local SEO for every town', 'Landing pages when needed', 'Care and monthly report'].map((item) => (
-                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white">✓</span>{item}</li>
+                {['Local SEO for every town', 'Landing pages when needed', 'Care and monthly report'].map((item, i) => (
+                  <li key={item} className="flex items-center gap-2"><span aria-hidden className="pricing-hero-check flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[10px] font-bold text-white" style={{ animationDelay: `${1.5 + i * 0.12}s` }}>✓</span>{item}</li>
                 ))}
               </ul>
               <p className="pt-3 text-[12.5px] text-white/60">Monthly. Stop any month.</p>
@@ -241,6 +294,7 @@ export default function PricingPage() {
           ))}
         </div>
       </PageHero>
+      </div>
 
       <Pricing />
 
