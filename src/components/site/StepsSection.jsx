@@ -72,7 +72,7 @@ export default function StepsSection() {
             </h2>
           </div>
 
-          <div className="relative mt-14 lg:mt-[76px]">
+          <div className="relative mt-12 lg:mt-14">
             <div aria-hidden className="steps-rail absolute left-[12.04%] right-[12.04%] top-[23px] hidden h-[2px] lg:block" />
             <span aria-hidden className="steps-rail-dot z-[5] hidden lg:block" />
             <ul aria-hidden className="absolute inset-x-0 top-0 hidden grid-cols-4 gap-4 lg:grid">

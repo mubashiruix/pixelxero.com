@@ -88,7 +88,7 @@ function Hero({ industry }) {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-3 sm:grid-cols-3 lg:mt-[72px] lg:gap-4">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-3 lg:mt-14 lg:gap-4">
           {industry.trust.map((item) => (
             <li key={item.title} className="rounded-[16px] border border-solid border-white/25 bg-white/[0.08] px-5 py-4">
               <p className="text-[15px] font-semibold text-white">{item.title}</p>

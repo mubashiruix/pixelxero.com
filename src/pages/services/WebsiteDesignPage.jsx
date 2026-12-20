@@ -372,7 +372,7 @@ export default function WebsiteDesignPage() {
         </Container>
       </section>
 
-      <section data-page-reveal className="bg-[#f4f7ff] pt-[40px] md:pt-[48px] lg:pt-[56px]">
+      <section data-page-reveal className="bg-[#f4f7ff] pt-[48px] md:pt-[56px] lg:pt-[64px]">
         <LogoMarquee label={<>Websites we<br />have built</>} logos={logos} />
       </section>
 
@@ -518,7 +518,7 @@ export default function WebsiteDesignPage() {
             </h2>
           </div>
 
-          <div className="relative mt-16 lg:mt-[84px]">
+          <div className="relative mt-12 lg:mt-14">
             {/* Desktop timeline: numbered circles over the card centres, joined by a line */}
             <div aria-hidden data-fun="draw" className="absolute top-[24px] left-[12.04%] right-[12.04%] hidden h-[3px] rounded-[3px] bg-gradient-to-r from-[#2457ff] to-[#25c4ff] lg:block" />
             <ul aria-hidden className="absolute inset-x-0 top-0 hidden grid-cols-4 gap-4 lg:grid">

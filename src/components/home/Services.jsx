@@ -526,7 +526,7 @@ export default function ServicesSection() {
       id="services"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      className="relative bg-[#f6f8fc] py-[56px] lg:py-[64px]"
+      className="relative bg-[#f6f8fc] py-[48px] md:py-[56px] lg:py-[64px]"
     >
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

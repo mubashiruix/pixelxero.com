@@ -30,7 +30,7 @@ export default function CompareSection({ heading, badTitle, badBold, goodTitle, 
           </h2>
         </div>
 
-        <div className="mt-[72px] grid gap-8 min-w-0 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
+        <div className="mt-12 grid gap-8 min-w-0 md:grid-cols-2 md:gap-6 lg:gap-[24px]">
           <CompareCard tone="bad" title={badTitle} bold={badBold} items={bad} photo={badPhoto} />
           <CompareCard tone="good" title={goodTitle} bold={goodBold} items={good} photo={goodPhoto} />
         </div>
