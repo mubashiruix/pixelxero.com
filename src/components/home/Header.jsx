@@ -171,13 +171,6 @@ export default function Header() {
                           </li>
                         ))}
                       </ul>
-                      <div className="flex items-center justify-between gap-4 border-t border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.04)] px-6 py-3.5">
-                        <p className="text-[13.5px] text-[rgba(255,255,255,0.7)]">Not sure which one you need? Start with a free website &amp; SEO audit.</p>
-                        <a href="/services" className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[rgba(255,255,255,0.08)] px-4 py-2 text-[13.5px] font-semibold text-white ring-1 ring-[rgba(255,255,255,0.14)] transition duration-200 hover:bg-[#2457ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5cd3ff]">
-                          View all services
-                          <svg viewBox="0 0 24 24" aria-hidden className="size-[15px] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-                        </a>
-                      </div>
                     </div>
                   </div>
                 )}
