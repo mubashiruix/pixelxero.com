@@ -76,7 +76,7 @@ function Hero({ industry }) {
 
           <div data-page-reveal className="relative">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] lg:aspect-auto lg:h-[470px]">
-              <img src={industry.heroImage} alt={industry.heroImageAlt} className="absolute inset-0 size-full object-cover" />
+              <img src={industry.heroImage} alt={industry.heroImageAlt} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
               <span className="absolute top-4 left-4 flex h-[40px] items-center rounded-[20px] bg-[#2457ff] px-[18px] text-[14px] font-semibold text-white">
                 {industry.offerChip}
               </span>
@@ -150,7 +150,7 @@ function Problems({ industry }) {
           {problems.items.map((item) => (
             <article key={item.title} data-page-reveal className={`${card} flex flex-col`}>
               <div className="aspect-[16/10] w-full overflow-hidden">
-                <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                <img src={item.image} alt={item.alt ?? item.title} loading="lazy" decoding="async" className="size-full object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-[20px] leading-[28px] font-semibold text-[#0b1430]">{item.title}</h3>
@@ -174,7 +174,7 @@ function Build({ industry }) {
           {build.items.map((item) => (
             <article key={item.title} data-page-reveal className={`${card} flex flex-col rounded-[20px]`}>
               <div className="aspect-[5/3] w-full overflow-hidden">
-                <img src={item.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                <img src={item.image} alt={item.alt ?? item.title} loading="lazy" decoding="async" className="size-full object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-[18px] leading-[24px] font-semibold text-[#0b1430]">{item.title}</h3>
@@ -195,7 +195,7 @@ function Work({ industry }) {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div data-page-reveal className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] lg:aspect-auto lg:h-[440px]">
-            <img src={work.image} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+            <img src={work.image} alt={work.alt ?? work.title} loading="lazy" decoding="async" className="size-full object-cover" />
           </div>
           <div data-page-reveal className="flex min-w-0 flex-col items-start">
             <Eyebrow>{work.eyebrow}</Eyebrow>
@@ -210,7 +210,7 @@ function Work({ industry }) {
             <p className="pt-5 text-[17px] leading-[27px] text-[#5a6378]">{work.text}</p>
             <p className="pt-4 text-[16px] font-semibold text-[#2457ff]">{work.url}</p>
             <p className="pt-3 text-[15px] leading-[23px] text-[#5a6378]">{work.note}</p>
-            <Button href="/contact#free-audit" className="mt-7">
+            <Button href="/our-work" className="mt-7">
               {work.cta}
             </Button>
           </div>
@@ -307,6 +307,25 @@ function Faq({ industry }) {
             </details>
           ))}
         </div>
+        <p className="mx-auto max-w-[860px] pt-8 text-center text-[15.5px] leading-[25px] text-[#5a6378]">
+          Explore our{' '}
+          <a href="/services/website-design" className="font-semibold text-[#2457ff] underline-offset-4 hover:underline">
+            website design
+          </a>
+          ,{' '}
+          <a href="/services/local-seo" className="font-semibold text-[#2457ff] underline-offset-4 hover:underline">
+            local SEO services
+          </a>{' '}
+          and{' '}
+          <a href="/industries" className="font-semibold text-[#2457ff] underline-offset-4 hover:underline">
+            other industries we serve
+          </a>
+          , or read{' '}
+          <a href="/blog" className="font-semibold text-[#2457ff] underline-offset-4 hover:underline">
+            simple local SEO tips
+          </a>{' '}
+          on our blog.
+        </p>
       </Container>
     </section>
   )

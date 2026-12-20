@@ -10,15 +10,15 @@ import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import imgRoofing from '../../assets/images/industries/roofing/hero.webp'
 
 const also = [
-  'Electricians',
-  'Med spas',
-  'Landscapers',
-  'Senior and home care',
-  'Truck dispatch',
-  'Health care',
-  'Fitness',
-  'Food and restaurants',
-  'Ecommerce',
+  { name: 'Electricians', href: '/industries/electricians' },
+  { name: 'Med spas', href: '/industries/med-spas' },
+  { name: 'Landscapers', href: '/industries/landscapers' },
+  { name: 'Senior and home care', href: '/contact#free-audit' },
+  { name: 'Truck dispatch', href: '/contact#free-audit' },
+  { name: 'Health care', href: '/contact#free-audit' },
+  { name: 'Fitness', href: '/contact#free-audit' },
+  { name: 'Food and restaurants', href: '/contact#free-audit' },
+  { name: 'Ecommerce', href: '/contact#free-audit' },
 ]
 
 const points = [
@@ -89,13 +89,13 @@ export default function IndustriesHubPage() {
               We also work with these businesses. If customers search for you on Google, the same plan works for you.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {also.map((name) => (
-                <li key={name}>
+              {also.map((item) => (
+                <li key={item.name}>
                   <a
-                    href="/contact#free-audit"
+                    href={item.href}
                     className="inline-flex rounded-full bg-white/10 px-4 py-2 text-[14px] font-medium text-white transition hover:bg-white/15"
                   >
-                    {name}
+                    {item.name}
                   </a>
                 </li>
               ))}
