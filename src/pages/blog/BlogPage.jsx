@@ -172,6 +172,11 @@ export const posts = [
     text: 'Most lost calls come from three simple problems. Here is how to spot them on your own business.',
     category: 'Local SEO',
     image: imgRoofing,
+    links: [
+      { href: '/services/local-seo', anchor: 'local SEO that gets you found on Google' },
+      { href: '/blog/rank-higher-on-google-maps', anchor: 'how to rank higher on Google Maps' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
     sections: [
       {
         heading: 'You are not in the map results',
@@ -193,6 +198,11 @@ export const posts = [
     text: 'Six simple parts decide if a visitor calls you or leaves. You do not need anything fancy.',
     category: 'Websites',
     image: imgConstruction,
+    links: [
+      { href: '/services/website-design', anchor: 'website design for local businesses' },
+      { href: '/pricing', anchor: 'see website pricing from $599' },
+      { href: '/blog/website-not-getting-calls', anchor: 'why your website is not getting calls' },
+    ],
     sections: [
       {
         heading: 'A clear first screen',
@@ -214,6 +224,11 @@ export const posts = [
     text: 'Your Google listing is often the first thing a customer sees. These basics make it work for you.',
     category: 'Local SEO',
     image: imgPlumbing,
+    links: [
+      { href: '/services/local-seo', anchor: 'local SEO help for service businesses' },
+      { href: '/blog/rank-higher-on-google-maps', anchor: 'how to rank higher on Google Maps' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
     sections: [
       {
         heading: 'Get the basics exactly right',
@@ -235,6 +250,11 @@ export const posts = [
     text: 'Prices range from free to tens of thousands. Here is what you are actually paying for.',
     category: 'Pricing',
     image: imgRealEstate,
+    links: [
+      { href: '/pricing', anchor: 'see our website pricing' },
+      { href: '/blog/roofing-website-cost', anchor: 'how much a roofing website should cost' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
     sections: [
       {
         heading: 'What the price should include',
@@ -256,6 +276,11 @@ export const posts = [
     text: 'Patients search with a problem and a town. Your website should answer both, fast.',
     category: 'Dentists',
     image: imgDentists,
+    links: [
+      { href: '/industries/dentists', anchor: 'dental websites that fill your schedule' },
+      { href: '/services/local-seo', anchor: 'local SEO for dentists' },
+      { href: '/pricing', anchor: 'see website pricing from $599' },
+    ],
     sections: [
       {
         heading: 'A page for every treatment',
@@ -277,6 +302,11 @@ export const posts = [
     text: 'Heating and cooling calls come in waves. The businesses that rank before the wave get the work.',
     category: 'HVAC',
     image: imgHvac,
+    links: [
+      { href: '/industries/hvac-heating', anchor: 'HVAC websites that get booked jobs' },
+      { href: '/services/local-seo', anchor: 'local SEO for HVAC companies' },
+      { href: '/blog/website-not-getting-calls', anchor: 'why your website is not getting calls' },
+    ],
     sections: [
       {
         heading: 'Rank before the rush',
