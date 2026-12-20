@@ -66,7 +66,7 @@ export default function Reviews({ items = reviews }) {
         </div>
       </Container>
 
-      <div className="relative mt-6 h-[520px] sm:mt-10 sm:h-[640px] xl:h-[600px]">
+      <div className="relative mt-3 h-[500px] sm:mt-5 sm:h-[580px] xl:h-[560px]">
         {items.map((review, index) => (
           <ReviewCard
             key={review.name}
