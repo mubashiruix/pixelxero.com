@@ -16,6 +16,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SEO, SITE } from '../src/lib/seo-data.js'
+import { pricingFaqs } from '../src/components/site/pricingFaqs.js'
+import { servicesHubFaqs } from '../src/components/site/serviceFaqs.js'
+import { industriesHubFaqs } from '../src/components/site/industriesHubFaqs.js'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const dist = path.join(root, 'dist')
@@ -32,7 +35,13 @@ const urlFor = (route) => `${SITE}${route === '/' ? '/' : route}`
 
 // Real FAQ content shown on the generic industry pages (src/lib/industries.js).
 // Only routes whose visible page carries these exact questions get FAQ schema.
+const asPairs = (items) => items.map(({ question, answer }) => [question, answer])
+
 const FAQ = {
+  // Hub pages: schema is generated from the exact FAQ lists those pages render.
+  '/pricing': asPairs(pricingFaqs),
+  '/services': asPairs(servicesHubFaqs),
+  '/industries': asPairs(industriesHubFaqs),
   '/industries/roofing': [
     ['Can my site handle storm season traffic?', 'Yes. Pages are static and fast, and the inspection form works on any phone.'],
     ['Do you write the service pages?', 'Yes, all copy is included. You approve every page.'],
