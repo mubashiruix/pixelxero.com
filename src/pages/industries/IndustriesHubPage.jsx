@@ -64,7 +64,7 @@ export default function IndustriesHubPage() {
         }
       />
 
-      <div className="bg-[#06102e] pt-[72px] lg:pt-[88px]">
+      <div className="bg-[#06102e]">
         <IndustryGrid />
       </div>
 
