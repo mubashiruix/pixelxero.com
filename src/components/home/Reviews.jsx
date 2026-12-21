@@ -18,7 +18,7 @@ const placements = {
   hidden: { dir: 0, scale: 0.7, opacity: 0, zIndex: 0 },
 }
 
-export default function Reviews({ items = reviews, variant = 'carousel' }) {
+export default function Reviews({ items = reviews, variant = 'marquee' }) {
   const [active, setActive] = useState(0)
   const viewportWidth = useWindowWidth()
   // The centre card is narrower on tablets so the side cards have room beside it.
