@@ -9,7 +9,6 @@ import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import StepsSection from '../../components/site/StepsSection.jsx'
-import { pricingFaqs } from '../../components/site/pricingFaqs.js'
 import imgWhatsApp from '../../assets/images/figma/371ea.svg'
 import imgEmail from '../../assets/images/figma/562d5.svg'
 import heroDesk from '../../assets/images/pricing/hero-desk.svg'
@@ -36,6 +35,33 @@ const compare = [
   ['Care, backups and edits', '—', '✓'],
   ['Monthly report', '—', '✓'],
   ['Contract', 'None', 'Monthly, stop any time'],
+]
+
+const pricingFaqs = [
+  {
+    question: 'How much does a website cost?',
+    answer: 'Websites start at $599, one-time, with the domain and hosting free for the first year. You get one fixed price in writing before we start.',
+  },
+  {
+    question: 'What does the Growth Plan include?',
+    answer: 'The Growth Plan is $199 a month. It includes local SEO for every town you serve, landing pages when you need them, care, backups and edits, and a monthly report. The first month is free with a new website.',
+  },
+  {
+    question: 'Is the Growth Plan required?',
+    answer: 'No. The website is yours, and it works on its own. Add the Growth Plan only when you want us to help you grow.',
+  },
+  {
+    question: 'Is there a setup fee?',
+    answer: 'No. There is no setup fee on top. The fixed price we agree in writing is the price you pay for the website.',
+  },
+  {
+    question: 'Can I stop the Growth Plan?',
+    answer: 'Yes. The Growth Plan is monthly, with no long contract. You can stop it any month, and the work already done stays yours.',
+  },
+  {
+    question: 'What happens after the first year of hosting?',
+    answer: 'Your domain and hosting renew at the normal cost after the first free year. The site and domain are in your name, so they stay yours either way.',
+  },
 ]
 
 function PricingFaq() {

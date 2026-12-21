@@ -7,8 +7,6 @@ import Container from '../../components/ui/Container.jsx'
 import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import PageHero from '../../components/site/PageHero.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
-import Faq from '../../components/home/Faq.jsx'
-import { industriesHubFaqs } from '../../components/site/industriesHubFaqs.js'
 import imgRoofing from '../../assets/images/industries/roofing/hero.webp'
 
 const also = [
@@ -105,10 +103,6 @@ export default function IndustriesHubPage() {
           </div>
         </Container>
       </section>
-
-      <div id="faq">
-        <Faq items={industriesHubFaqs} />
-      </div>
 
       <AuditCta lead={lead} updateLead={updateLead} />
       <Footer />
