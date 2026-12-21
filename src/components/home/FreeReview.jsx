@@ -70,7 +70,7 @@ export default function FreeReview({ lead, updateLead }) {
 
           <div className="relative mt-[30px] flex w-full items-center gap-[14px] rounded-[20px] p-4">
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] bg-[rgba(255,255,255,0.07)]" />
-            <img loading="lazy" decoding="async" alt="" src={imgMubashir} className="relative size-[56px] shrink-0 rounded-[28px] object-cover" />
+            <img loading="lazy" decoding="async" alt="Mubashir Hussain, founder of PixelXero" src={imgMubashir} className="relative size-[56px] shrink-0 rounded-[28px] object-cover" />
             <div className="relative flex flex-col items-start">
               <p className="text-[16px] font-bold text-white">Mubashir reads every request</p>
               <p className="text-[14px] text-[rgba(255,255,255,0.7)]">Founder &amp; CEO, PixelXero</p>
