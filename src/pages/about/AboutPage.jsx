@@ -114,6 +114,9 @@ export default function AboutPage() {
       <Header />
 
       <style>{`
+        .about-hero-wrap>section{padding-top:108px;padding-bottom:48px}
+        @media (min-width:768px){.about-hero-wrap>section{padding-top:112px;padding-bottom:56px}}
+        @media (min-width:1024px){.about-hero-wrap>section{padding-top:140px;padding-bottom:64px}}
         .about-hero-wrap [data-hero="title"]{animation:about-line-in 1s cubic-bezier(.22,1,.36,1) both}
         .about-hero-wrap [data-hero="title"] span{background-size:220% 100%;animation:about-shimmer 4.5s ease-in-out infinite}
         .about-hero-wrap [data-hero="copy"]{animation:about-line-in 1s .15s cubic-bezier(.22,1,.36,1) both}
