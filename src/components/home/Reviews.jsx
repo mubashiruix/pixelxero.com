@@ -113,6 +113,10 @@ export default function Reviews({ items = reviews, variant = 'carousel' }) {
 function ReviewsMarquee({ items }) {
   const mid = Math.ceil(items.length / 2)
   const rows = [items.slice(0, mid), items.slice(mid)]
+  // Each row pauses on its own: clicking a row stops only that row, the other keeps moving.
+  const [pausedRows, setPausedRows] = useState([false, false])
+  const toggleRow = (rowIndex) =>
+    setPausedRows((prev) => prev.map((paused, index) => (index === rowIndex ? !paused : paused)))
 
   return (
     <div className="px-reviews-marquee mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-5">
@@ -122,7 +126,9 @@ function ReviewsMarquee({ items }) {
         .px-reviews-track { display: flex; width: max-content; }
         .px-reviews-track-left { animation: px-reviews-left 65s linear infinite; }
         .px-reviews-track-right { animation: px-reviews-right 65s linear infinite; }
-        .px-reviews-marquee:hover .px-reviews-track { animation-play-state: paused; }
+        .px-reviews-row { cursor: pointer; }
+        .px-reviews-row:focus-visible { outline: 2px solid #2457ff; outline-offset: 4px; }
+        .px-reviews-track-paused { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) {
           .px-reviews-track { animation: none; }
         }
@@ -131,12 +137,27 @@ function ReviewsMarquee({ items }) {
         // Repeat the row so one half is always wider than the screen, then duplicate it for the loop.
         const half = [...row, ...row, ...row]
         const track = [...half, ...half]
+        const paused = pausedRows[rowIndex]
         return (
           <div
             key={rowIndex}
-            className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+            role="button"
+            tabIndex={0}
+            aria-pressed={paused}
+            aria-label={`${paused ? 'Resume' : 'Pause'} ${rowIndex === 0 ? 'top' : 'bottom'} row of reviews`}
+            title={paused ? 'Click to resume this row' : 'Click to pause this row'}
+            onClick={() => toggleRow(rowIndex)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                toggleRow(rowIndex)
+              }
+            }}
+            className="px-reviews-row overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
           >
-            <div className={`px-reviews-track ${rowIndex === 0 ? 'px-reviews-track-left' : 'px-reviews-track-right'}`}>
+            <div
+              className={`px-reviews-track ${rowIndex === 0 ? 'px-reviews-track-left' : 'px-reviews-track-right'} ${paused ? 'px-reviews-track-paused' : ''}`}
+            >
               {track.map((review, index) => (
                 <MarqueeCard key={`${review.name}-${index}`} review={review} hidden={index >= half.length} />
               ))}
