@@ -352,7 +352,7 @@ export default function AboutPage() {
       <StepsSection />
 
       <IndustryGrid />
-      <Reviews />
+      <Reviews variant="marquee" />
       <Pricing />
       <div id="faq">
         <Faq items={aboutFaqs} />

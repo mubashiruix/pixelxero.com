@@ -18,7 +18,7 @@ const placements = {
   hidden: { dir: 0, scale: 0.7, opacity: 0, zIndex: 0 },
 }
 
-export default function Reviews({ items = reviews }) {
+export default function Reviews({ items = reviews, variant = 'carousel' }) {
   const [active, setActive] = useState(0)
   const viewportWidth = useWindowWidth()
   // The centre card is narrower on tablets so the side cards have room beside it.
@@ -66,41 +66,118 @@ export default function Reviews({ items = reviews }) {
         </div>
       </Container>
 
-      <div className="relative mt-3 h-[500px] sm:mt-5 sm:h-[580px] xl:h-[560px]">
-        {items.map((review, index) => (
-          <ReviewCard
-            key={review.name}
-            review={review}
-            position={getPosition(index, active, items.length)}
-            spread={spread}
-            centerWidth={centerWidth}
-            sideScale={sideScale}
-            onSelect={() => setActive(index)}
-          />
-        ))}
+      {variant === 'marquee' ? (
+        <ReviewsMarquee items={items} />
+      ) : (
+        <div className="relative mt-3 h-[500px] sm:mt-5 sm:h-[580px] xl:h-[560px]">
+          {items.map((review, index) => (
+            <ReviewCard
+              key={review.name}
+              review={review}
+              position={getPosition(index, active, items.length)}
+              spread={spread}
+              centerWidth={centerWidth}
+              sideScale={sideScale}
+              onSelect={() => setActive(index)}
+            />
+          ))}
 
-        <button
-          type="button"
-          onClick={() => setActive((active - 1 + items.length) % items.length)}
-          aria-label="Previous review"
-          className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_-_254px)]`}
-        >
-          <img loading="lazy" decoding="async" alt="" src={imgPrevArrow} className="size-[18px]" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setActive((active + 1) % items.length)}
-          aria-label="Next review"
-          className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_+_214px)]`}
-        >
-          <img loading="lazy" decoding="async" alt="" src={imgNextArrow} className="size-[18px]" />
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => setActive((active - 1 + items.length) % items.length)}
+            aria-label="Previous review"
+            className={`absolute bottom-0 left-[calc(50%_-_48px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#0b1a4a] ${liftClass} hover:bg-[#16296b] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_-_254px)]`}
+          >
+            <img loading="lazy" decoding="async" alt="" src={imgPrevArrow} className="size-[18px]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setActive((active + 1) % items.length)}
+            aria-label="Next review"
+            className={`absolute bottom-0 left-[calc(50%_+_8px)] z-10 flex size-[40px] items-center justify-center rounded-[12px] bg-[#2457ff] ${liftClass} hover:bg-[#1c46d6] xl:top-[calc(50%_-_20px)] xl:bottom-auto xl:left-[calc(50%_+_214px)]`}
+          >
+            <img loading="lazy" decoding="async" alt="" src={imgNextArrow} className="size-[18px]" />
+          </button>
+        </div>
+      )}
 
       <div className="mt-6 flex justify-center">
         <Button href="/contact#free-audit">Get a free audit</Button>
       </div>
     </section>
+  )
+}
+
+// Two-row infinite marquee: the top row drifts left, the bottom row drifts right, both slowly.
+// Each track holds two identical halves and slides by half its width, so the loop never jumps.
+function ReviewsMarquee({ items }) {
+  const mid = Math.ceil(items.length / 2)
+  const rows = [items.slice(0, mid), items.slice(mid)]
+
+  return (
+    <div className="px-reviews-marquee mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-5">
+      <style>{`
+        @keyframes px-reviews-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes px-reviews-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        .px-reviews-track { display: flex; width: max-content; }
+        .px-reviews-track-left { animation: px-reviews-left 65s linear infinite; }
+        .px-reviews-track-right { animation: px-reviews-right 65s linear infinite; }
+        .px-reviews-marquee:hover .px-reviews-track { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) {
+          .px-reviews-track { animation: none; }
+        }
+      `}</style>
+      {rows.map((row, rowIndex) => {
+        // Repeat the row so one half is always wider than the screen, then duplicate it for the loop.
+        const half = [...row, ...row, ...row]
+        const track = [...half, ...half]
+        return (
+          <div
+            key={rowIndex}
+            className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+          >
+            <div className={`px-reviews-track ${rowIndex === 0 ? 'px-reviews-track-left' : 'px-reviews-track-right'}`}>
+              {track.map((review, index) => (
+                <MarqueeCard key={`${review.name}-${index}`} review={review} hidden={index >= half.length} />
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function MarqueeCard({ review, hidden }) {
+  const initials = review.name
+    .split(' ')
+    .map((word) => word[0])
+    .join('')
+
+  return (
+    <article
+      aria-hidden={hidden || undefined}
+      className="mx-2 flex w-[300px] shrink-0 flex-col rounded-[20px] bg-white p-[22px] text-left shadow-[0px_16px_36px_-24px_rgba(11,26,74,0.35)] ring-1 ring-[rgba(11,20,48,0.06)] sm:mx-2.5 sm:w-[360px]"
+    >
+      <p className="text-[15px] tracking-[3px] text-[#f5a623]" aria-label="5 out of 5 stars">
+        ★★★★★
+      </p>
+      <p className="mt-3 flex-1 text-[15.5px] leading-[24px] text-[#39415c]">&ldquo;{review.quote}&rdquo;</p>
+      <div className="mt-5 flex items-center gap-3">
+        {review.photo ? (
+          <img loading="lazy" decoding="async" alt="" src={review.photo} className="size-[42px] shrink-0 rounded-full object-cover" />
+        ) : (
+          <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full text-[14px] font-semibold text-white" style={avatarStyle(review.name)}>
+            {initials}
+          </div>
+        )}
+        <div className="min-w-0">
+          <p className="truncate text-[15.5px] font-semibold text-[#0b1430]">{review.name}</p>
+          <p className="truncate text-[12.5px] text-[#5a6378]">{review.role}</p>
+        </div>
+        <p className="ml-auto shrink-0 text-[12px] text-[#8a93a8]">{review.date}</p>
+      </div>
+    </article>
   )
 }
 
