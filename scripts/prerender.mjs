@@ -16,6 +16,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SEO, SITE } from '../src/lib/seo-data.js'
+import { homepageFaqs } from '../src/components/site/homepageFaqs.js'
 import { pricingFaqs } from '../src/components/site/pricingFaqs.js'
 import { servicesHubFaqs } from '../src/components/site/serviceFaqs.js'
 import { industriesHubFaqs } from '../src/components/site/industriesHubFaqs.js'
@@ -39,6 +40,7 @@ const asPairs = (items) => items.map(({ question, answer }) => [question, answer
 
 const FAQ = {
   // Hub pages: schema is generated from the exact FAQ lists those pages render.
+  '/': asPairs(homepageFaqs),
   '/pricing': asPairs(pricingFaqs),
   '/services': asPairs(servicesHubFaqs),
   '/industries': asPairs(industriesHubFaqs),
