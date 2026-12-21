@@ -79,31 +79,6 @@ function schemaFor(route, meta) {
       name: 'PixelXero',
       url: `${SITE}/`,
       logo: OG_IMAGE,
-      description:
-        'PixelXero is a website design and local SEO agency for local service businesses in the US and UK. Affordable small business web design from $599 one-time, with a $199/month Growth Plan (first month free with a new website).',
-      email: 'mubashir6332@gmail.com',
-      foundingDate: '2022-09',
-      founder: { '@type': 'Person', name: 'Mubashir Hussain', jobTitle: 'Founder & CEO' },
-      areaServed: ['US', 'GB'],
-      knowsAbout: [
-        'Website design for local service businesses',
-        'Small business web design',
-        'Local SEO services',
-        'Google Business Profile optimization',
-        'Landing page design',
-        'E-commerce development',
-        'Website maintenance',
-        'Branding and graphic design',
-        'AI automation',
-        'UI/UX design',
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: 'mubashir6332@gmail.com',
-        url: `${SITE}/contact`,
-        availableLanguage: 'en',
-      },
       sameAs: [
         'https://www.linkedin.com/in/mubashiruix',
         'https://www.behance.net/mubashiruix',
@@ -114,8 +89,6 @@ function schemaFor(route, meta) {
       '@id': `${SITE}/#website`,
       name: 'PixelXero',
       url: `${SITE}/`,
-      inLanguage: 'en',
-      description: meta.description,
       publisher: { '@id': `${SITE}/#organization` },
     },
   ]
@@ -133,44 +106,6 @@ function schemaFor(route, meta) {
       crumbs.push({ '@type': 'ListItem', position: index + 2, name, item: urlFor(acc) })
     })
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs })
-  }
-
-  if (route === '/') {
-    graph.push({
-      '@type': 'Service',
-      '@id': `${SITE}/#service`,
-      name: 'Affordable Website Design and Local SEO for Local Businesses',
-      serviceType: 'Website design and local SEO for small businesses',
-      description: meta.description,
-      url,
-      provider: { '@id': `${SITE}/#organization` },
-      areaServed: ['US', 'GB'],
-      audience: { '@type': 'BusinessAudience', audienceType: 'Local service businesses' },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'PixelXero packages',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            name: 'Business website',
-            description:
-              'Custom website for a local service business, fixed price in writing, domain and hosting free in year one, live in about 4 weeks. You own the site and domain.',
-            price: '599',
-            priceCurrency: 'USD',
-            url: `${SITE}/pricing`,
-          },
-          {
-            '@type': 'Offer',
-            name: 'Growth Plan (local SEO)',
-            description:
-              'Monthly local SEO and Google Business Profile work so nearby customers find and call the business. First month free with a new website, month to month.',
-            price: '199',
-            priceCurrency: 'USD',
-            url: `${SITE}/pricing`,
-          },
-        ],
-      },
-    })
   }
 
   if (SERVICES[route]) {

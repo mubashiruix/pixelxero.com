@@ -9,13 +9,13 @@ import Container from '../ui/Container.jsx'
 
 // Each logo sits in a fixed-width slot, so the row loops by exactly half the track.
 const logos = [
-  <LogoImage key="up" name="UP Estimating" src={imgImageUpEstimating} width={132} height={30} />,
-  <LogoImage key="palmer" name="Palmer Estimating" src={imgImagePalmerEstimating} width={102} height={30} />,
-  <LogoImage key="custom" name="Custom Filters Direct" src={imgImageCustomFiltersDirect} width={127} height={30} />,
-  <LogoImage key="pack" name="Pack and Packaging" src={imgImagePackAndPackaging} width={77} height={36} />,
-  <LogoImage key="ella" name="Ella Mason" src={imgImageEllaMason} width={144} height={22} />,
+  <LogoImage key="up" src={imgImageUpEstimating} width={132} height={30} />,
+  <LogoImage key="palmer" src={imgImagePalmerEstimating} width={102} height={30} />,
+  <LogoImage key="custom" src={imgImageCustomFiltersDirect} width={127} height={30} />,
+  <LogoImage key="pack" src={imgImagePackAndPackaging} width={77} height={36} />,
+  <LogoImage key="ella" src={imgImageEllaMason} width={144} height={22} />,
   <ArviaLogo key="arvia" />,
-  <LogoImage key="opulent" name="Opulent Spaces" src={imgImageOpulentSpaces} width={153} height={16} />,
+  <LogoImage key="opulent" src={imgImageOpulentSpaces} width={153} height={16} />,
 ]
 
 export default function ClientLogos() {
@@ -52,8 +52,8 @@ function LogoSlot({ children }) {
   )
 }
 
-function LogoImage({ name, src, width, height }) {
-  return <img loading="lazy" decoding="async" alt={`${name} logo`} src={src} style={{ width, height }} className="max-w-none shrink-0 object-contain" />
+function LogoImage({ src, width, height }) {
+  return <img loading="lazy" decoding="async" alt="" src={src} style={{ width, height }} className="max-w-none shrink-0 object-contain" />
 }
 
 function ArviaLogo() {

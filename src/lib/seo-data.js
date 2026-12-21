@@ -5,9 +5,9 @@ export const SITE = 'https://pixelxero.com'
 // Focus keyword, SEO title (50-60 chars) and meta description (140-160 chars) for every page.
 export const SEO = {
   '/': {
-    focusKeyword: 'affordable website design for local businesses',
-    title: 'Affordable Website Design for Local Businesses | PixelXero',
-    description: 'Affordable website design for local businesses, with local SEO that brings more calls. Small business web design from $599 fixed. Get a free audit.',
+    focusKeyword: 'website design for local businesses',
+    title: 'Website Design & Local SEO for Local Businesses | PixelXero',
+    description: 'Get a fast website and local SEO that bring more calls. Websites from $599, fixed price in writing. Get your free website and SEO audit today.',
   },
   '/contact': {
     focusKeyword: 'free website audit',
