@@ -113,13 +113,17 @@ export default function Reviews({ items = reviews, variant = 'carousel' }) {
 function ReviewsMarquee({ items }) {
   const mid = Math.ceil(items.length / 2)
   const rows = [items.slice(0, mid), items.slice(mid)]
-  // Each row pauses on its own: clicking a row stops only that row, the other keeps moving.
-  const [pausedRows, setPausedRows] = useState([false, false])
+  // Each row pauses on its own. Hovering a row stops only that row and it resumes when the
+  // mouse leaves, unless it was click-paused. Clicking toggles the click-pause for that row only.
+  const [clickPausedRows, setClickPausedRows] = useState([false, false])
+  const [hoveredRows, setHoveredRows] = useState([false, false])
   const toggleRow = (rowIndex) =>
-    setPausedRows((prev) => prev.map((paused, index) => (index === rowIndex ? !paused : paused)))
+    setClickPausedRows((prev) => prev.map((paused, index) => (index === rowIndex ? !paused : paused)))
+  const setHovered = (rowIndex, hovered) =>
+    setHoveredRows((prev) => prev.map((value, index) => (index === rowIndex ? hovered : value)))
 
   return (
-    <div className="px-reviews-marquee mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-5">
+    <div className="px-reviews-marquee mt-4 flex flex-col sm:mt-6">
       <style>{`
         @keyframes px-reviews-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @keyframes px-reviews-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
@@ -137,15 +141,20 @@ function ReviewsMarquee({ items }) {
         // Repeat the row so one half is always wider than the screen, then duplicate it for the loop.
         const half = [...row, ...row, ...row]
         const track = [...half, ...half]
-        const paused = pausedRows[rowIndex]
+        const clickPaused = clickPausedRows[rowIndex]
+        const paused = clickPaused || hoveredRows[rowIndex]
         return (
           <div
             key={rowIndex}
             role="button"
             tabIndex={0}
-            aria-pressed={paused}
-            aria-label={`${paused ? 'Resume' : 'Pause'} ${rowIndex === 0 ? 'top' : 'bottom'} row of reviews`}
-            title={paused ? 'Click to resume this row' : 'Click to pause this row'}
+            aria-pressed={clickPaused}
+            aria-label={`${clickPaused ? 'Resume' : 'Pause'} ${rowIndex === 0 ? 'top' : 'bottom'} row of reviews`}
+            title={clickPaused ? 'Click to resume this row' : 'Hover or click to pause this row'}
+            onMouseEnter={() => setHovered(rowIndex, true)}
+            onMouseLeave={() => setHovered(rowIndex, false)}
+            onFocus={() => setHovered(rowIndex, true)}
+            onBlur={() => setHovered(rowIndex, false)}
             onClick={() => toggleRow(rowIndex)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
@@ -155,8 +164,10 @@ function ReviewsMarquee({ items }) {
             }}
             className="px-reviews-row overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
           >
+            {/* Vertical padding inside the clipped row so a hovered card's lift and shadow
+                are never cut at the top or bottom; horizontal clipping/fade stays on the row. */}
             <div
-              className={`px-reviews-track ${rowIndex === 0 ? 'px-reviews-track-left' : 'px-reviews-track-right'} ${paused ? 'px-reviews-track-paused' : ''}`}
+              className={`px-reviews-track py-5 ${rowIndex === 0 ? 'px-reviews-track-left' : 'px-reviews-track-right'} ${paused ? 'px-reviews-track-paused' : ''}`}
             >
               {track.map((review, index) => (
                 <MarqueeCard key={`${review.name}-${index}`} review={review} hidden={index >= half.length} />
@@ -178,7 +189,7 @@ function MarqueeCard({ review, hidden }) {
   return (
     <article
       aria-hidden={hidden || undefined}
-      className="mx-2 flex w-[300px] shrink-0 flex-col rounded-[20px] bg-white p-[22px] text-left shadow-[0px_16px_36px_-24px_rgba(11,26,74,0.35)] ring-1 ring-[rgba(11,20,48,0.06)] sm:mx-2.5 sm:w-[360px]"
+      className="mx-2 flex w-[300px] shrink-0 flex-col rounded-[20px] bg-white p-[22px] text-left shadow-[0px_10px_28px_-8px_rgba(11,26,74,0.28)] ring-1 ring-[rgba(11,20,48,0.06)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0px_22px_40px_-12px_rgba(11,26,74,0.42)] sm:mx-2.5 sm:w-[360px]"
     >
       <p className="text-[15px] tracking-[3px] text-[#f5a623]" aria-label="5 out of 5 stars">
         ★★★★★
