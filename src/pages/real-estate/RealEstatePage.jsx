@@ -357,14 +357,14 @@ function Services() {
                 index === active ? 'bg-[#0b1430] text-white' : 'bg-white text-[#5a6378] hover:text-[#0b1430]'
               }`}
             >
-              <img loading="lazy" decoding="async" src={service.image} alt="" className="size-[42px] rounded-full object-cover" />
+              <img loading="lazy" decoding="async" src={service.image} alt={`${service.label} page for real estate agents`} className="size-[42px] rounded-full object-cover" />
               {service.label}
             </button>
           ))}
         </div>
 
         <div ref={stageRef} data-page-reveal data-clip-reveal className="relative mt-8 overflow-hidden rounded-[32px] shadow-[0px_60px_90px_-50px_#06102ecc] lg:rounded-[40px]">
-          <img ref={imgRef} loading="lazy" decoding="async" src={current.image} alt="" className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
+          <img ref={imgRef} loading="lazy" decoding="async" src={current.image} alt={`${current.page} page on a real estate website`}  className="h-[460px] w-full object-cover sm:h-[520px] lg:h-[560px]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(6,16,46,0.7)] via-[rgba(6,16,46,0.1)] to-[rgba(6,16,46,0.35)]" />
           <div data-svc-card className="absolute top-5 left-5 w-[min(420px,calc(100%-40px))] rounded-[20px] bg-[rgba(255,255,255,0.93)] p-5 shadow-[0_24px_25px_#06102e8c] lg:top-12 lg:left-12 lg:p-6">
             <div className="flex items-center justify-between gap-3">
@@ -589,7 +589,7 @@ function PhoneScreen() {
         <span data-anchor="2" className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-[#0e6bd6] px-3 text-[12.5px] font-bold text-white"><Icon name="phone" className="size-[14px]" />Call now</span>
       </div>
       <div className="relative h-[190px] shrink-0">
-        <img loading="lazy" decoding="async" src={greyHouse} alt="" className="absolute inset-0 size-full object-cover" />
+        <img loading="lazy" decoding="async" src={greyHouse} alt="House for sale on a real estate website"  className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.05)] via-transparent to-[rgba(6,16,46,0.9)]" />
         <div className="absolute inset-x-4 bottom-4">
           <p className="text-[20px] leading-[24px] font-bold text-white">Thinking of selling? Get a value.</p>
@@ -665,7 +665,7 @@ function Towns() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,648px)_minmax(0,1fr)] lg:gap-4">
           <div ref={mapRef} data-page-reveal className="relative min-h-[560px] overflow-hidden rounded-[30px] shadow-[0px_0px_0px_1px_#0b1a4a14,0px_40px_60px_-44px_#0b1a4a99] lg:min-h-[616px]">
-            <img loading="lazy" decoding="async" src={keysPhoto} alt="" className="absolute inset-0 size-full object-cover" />
+            <img loading="lazy" decoding="async" src={keysPhoto} alt="New home keys for a real estate service area page"  className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-[rgba(6,16,46,0.88)]" />
             {links.hub && (
               <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
@@ -813,7 +813,7 @@ function Steps() {
               </span>
 
               <div data-step-card className="relative mt-8 h-[520px] overflow-hidden rounded-[28px] ring-1 ring-white/15 shadow-[0px_40px_60px_-40px_black]">
-                <img src={step.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                <img src={step.image} alt={`${step.label} step for a real estate website`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[rgba(6,16,46,0.15)] via-transparent to-[rgba(6,16,46,0.92)]" />
 
                 <span className="absolute top-4 left-4 inline-flex h-[34px] items-center rounded-full bg-[rgba(6,16,46,0.6)] px-[14px] text-[12.5px] font-bold tracking-[0.75px] text-white uppercase backdrop-blur-md">

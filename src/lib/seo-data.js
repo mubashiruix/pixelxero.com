@@ -204,6 +204,16 @@ export const SEO = {
     title: 'Websites for Landscapers That Get Calls | PixelXero',
     description: 'Websites and local SEO for landscapers from $599 one-time. Before and after galleries, service area pages and a free audit. Reply in 1 business day.',
   },
+  '/blog/how-much-does-local-seo-cost': {
+    focusKeyword: 'how much does local SEO cost',
+    title: 'How Much Does Local SEO Cost for a Small Business?',
+    description: 'See what local SEO should cost, what the monthly work should include, and which promises to avoid. PixelXero Growth Plan is $199 a month, no long contract.',
+  },
+  '/blog/how-to-get-more-google-reviews': {
+    focusKeyword: 'how to get more Google reviews',
+    title: 'How to Get More Google Reviews Without Breaking Rules',
+    description: 'Learn how to get more Google reviews the right way: ask at the right time, send a direct link, and reply to every review. Simple steps for local owners.',
+  },
   '/thank-you': {
     focusKeyword: 'thank you',
     title: 'Thank You | PixelXero',

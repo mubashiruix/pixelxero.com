@@ -15,6 +15,84 @@ import imgRealEstate from '../../assets/images/industries/real-estate/pro-sale.w
 
 export const posts = [
 {
+    slug: 'how-much-does-local-seo-cost',
+    title: 'How Much Does Local SEO Cost?',
+    text: 'What local SEO should cost each month, what the work should include, and which promises should make you walk away.',
+    category: 'Local SEO',
+    image: imgConstruction,
+    sections: [
+      {
+        heading: 'What you are paying for each month',
+        body: 'Local SEO is not one task you finish and forget. Each month the work should keep your Google Business Profile correct, add real photos, ask for and reply to reviews, and improve the service and town pages on your website. It should also check that your name, phone number and hours match everywhere. If a company cannot explain the monthly work in plain words, you do not know what you are buying.',
+      },
+      {
+        heading: 'Why prices vary so much',
+        body: 'Prices vary because the work varies. A single trade in a few towns needs less work than many services across a whole city. Some companies charge for reports and meetings. Others charge for real changes to your profile and website. Ask what will be done in the first month, what will be done after that, and how you will see the results. Clear answers matter more than a low first price.',
+      },
+      {
+        heading: 'Promises to avoid',
+        body: 'Walk away from anyone who guarantees the first spot on Google. Nobody controls Google, and honest companies say so. Also avoid anyone who wants to buy reviews, stuff town names into every page, or build links from fake websites. Those tricks can get your listing or website pushed down. Steady, real work is slower, but it is the work that lasts and keeps your business safe.',
+      },
+      {
+        heading: 'What PixelXero charges',
+        body: 'At PixelXero, the Growth Plan is $199 a month and the first month is free with a new website. There is no long contract. The plan covers local SEO work on your Google listing and website, plus small updates. A website starts at $599 paid once, most sites go live in about 4 weeks, and you own your website and domain. You can start with a free website and SEO audit, and we reply in 1 business day.',
+      },
+      {
+        heading: 'How to judge if it is working',
+        body: 'Judge local SEO by calls, quote requests and bookings, not only by rankings. Rankings move up and down, and one keyword does not pay your bills. Each month, check how many people called from Google, which services they asked for, and which towns they came from. If the work is right, those numbers should grow over time. If nobody can show you that, ask harder questions.',
+      },
+      {
+        heading: 'A simple way to decide',
+        body: 'Do not buy the cheapest plan or the most expensive one. Buy clear monthly work, a fixed price in writing, and no long contract. Ask what happens if you stop paying, and make sure you own your website, domain and Google listing. If you are not sure where you stand today, ask for a free audit first and decide with clear facts in front of you.',
+      },
+    ],
+    links: [
+      { href: '/services/local-seo', anchor: 'local SEO services for local businesses' },
+      { href: '/pricing', anchor: 'see our clear website and Growth Plan pricing' },
+      { href: '/blog/rank-higher-on-google-maps', anchor: 'how to rank higher on Google Maps' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
+  },
+  {
+    slug: 'how-to-get-more-google-reviews',
+    title: 'How to Get More Google Reviews the Right Way',
+    text: 'Reviews help customers choose you and help Google trust you. Here is how to ask for them without breaking any rules.',
+    category: 'Local SEO',
+    image: imgDentists,
+    sections: [
+      {
+        heading: 'Ask at the right moment',
+        body: 'The best time to ask is right after a good job, while the customer is still happy. A roofer can ask after the final walk around. A dentist can ask after a painless visit. Keep it simple and honest. Say that reviews help other local people find you. Most happy customers are glad to help when you ask in person and make it easy.',
+      },
+      {
+        heading: 'Send a direct link',
+        body: 'Do not tell customers to search for you and find the review button. Many will give up. Send them the direct review link from your Google Business Profile by text or email. The link should open the review box in one tap. The easier it is, the more reviews you get. A short message with the link takes less than a minute for the customer.',
+      },
+      {
+        heading: 'Reply to every review',
+        body: 'Reply to good reviews with a short thank you. Reply to bad reviews calmly, without arguing. Say you are sorry, explain briefly if needed, and offer to fix the problem offline. Future customers read your replies as much as the reviews. A calm, polite reply shows you care. It also shows Google that your business is active and paying attention.',
+      },
+      {
+        heading: 'Never buy reviews or offer gifts',
+        body: 'Google does not allow buying reviews or offering gifts, discounts or prizes for good ones. Fake reviews can be removed, and your listing can be punished. Do not ask only happy customers while hiding the link from unhappy ones either. Ask everyone the same honest way. A steady flow of real reviews, good and bad, looks natural and builds real trust over time.',
+      },
+      {
+        heading: 'Show reviews on your website too',
+        body: 'Reviews work harder when people see them in more than one place. Add your best real Google reviews to your website, near your call buttons and quote forms. Keep the customer name and words exactly as they wrote them. Never edit a review to sound better, and never make one up. Honest proof on your site helps a visitor choose you before they call.',
+      },
+      {
+        heading: 'Make it a weekly habit',
+        body: 'Reviews are not a one time push. Ask after every good job, send the link the same day, and reply within a few days. A few new reviews each month beat fifty in one week followed by silence. If you want help setting this up with your Google listing and website, PixelXero offers a free website and SEO audit and replies in 1 business day.',
+      },
+    ],
+    links: [
+      { href: '/services/local-seo', anchor: 'local SEO help for service businesses' },
+      { href: '/blog/google-business-profile-basics', anchor: 'Google Business Profile basics that bring calls' },
+      { href: '/industries/dentists', anchor: 'dental websites that fill your schedule' },
+      { href: '/contact', anchor: 'ask for a free website and SEO audit' },
+    ],
+  },
+{
     slug: 'roofing-website-cost',
     title: 'How Much Should a Roofing Website Cost?',
     text: 'What roofers should pay for a website, what must be included, and the questions to ask before you spend anything.',
@@ -87,6 +165,7 @@ export const posts = [
     links: [
       { href: '/services/local-seo', anchor: 'local SEO help for service businesses' },
       { href: '/blog/google-business-profile-basics', anchor: 'Google Business Profile basics' },
+      { href: '/blog/how-much-does-local-seo-cost', anchor: 'how much local SEO should cost' },
       { href: '/contact', anchor: 'ask for a free website and SEO audit' },
     ],
   },
@@ -226,7 +305,7 @@ export const posts = [
     image: imgPlumbing,
     links: [
       { href: '/services/local-seo', anchor: 'local SEO help for service businesses' },
-      { href: '/blog/rank-higher-on-google-maps', anchor: 'how to rank higher on Google Maps' },
+      { href: '/blog/how-to-get-more-google-reviews', anchor: 'how to get more Google reviews' },
       { href: '/contact', anchor: 'ask for a free website and SEO audit' },
     ],
     sections: [
@@ -400,7 +479,26 @@ export default function BlogPage() {
 export function BlogPostPage({ slug }) {
   const pageRef = useRef(null)
   usePageAnimations(pageRef)
-  const post = posts.find((item) => item.slug === slug) ?? posts[0]
+  const post = posts.find((item) => item.slug === slug)
+  if (!post) {
+    return (
+      <div className="min-h-screen overflow-x-clip bg-white text-[#0b1430]">
+        <Header />
+        <section className="py-[48px] md:py-[56px] lg:py-[64px]">
+          <Container>
+            <h1 className="text-[36px] font-semibold tracking-[-1px]">This post does not exist.</h1>
+            <p className="pt-3 max-w-[560px] text-[16.5px] leading-[27px] text-[#5a6378]">
+              It may have moved. Read the latest advice on the blog, or ask for a free website and SEO audit.
+            </p>
+            <p className="pt-6">
+              <a href="/blog" className="font-semibold text-[#2457ff] underline-offset-4 hover:underline">Go to the blog</a>
+            </p>
+          </Container>
+        </section>
+        <Footer />
+      </div>
+    )
+  }
   const { lead, updateLead } = useLead()
   const others = posts.filter((item) => item.slug !== post.slug).slice(0, 3)
 

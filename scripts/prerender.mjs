@@ -59,6 +59,11 @@ const FAQ = {
   ],
 }
 
+const BLOG_DATES = {
+  '/blog/how-much-does-local-seo-cost': '2026-12-30',
+  '/blog/how-to-get-more-google-reviews': '2026-12-30',
+}
+
 const SERVICES = {
   '/services/website-design': 'Website Design for Local Service Businesses',
   '/services/local-seo': 'Local SEO Services',
@@ -99,11 +104,15 @@ function schemaFor(route, meta) {
     let acc = ''
     parts.forEach((part, index) => {
       acc += `/${part}`
+      // /work has no index page; point that crumb at the real Our Work page.
+      const crumbUrl = acc === '/work' ? `${SITE}/our-work` : urlFor(acc)
       const name =
-        index === parts.length - 1
-          ? meta.title.replace(/\s*\|.*$/, '')
-          : part.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-      crumbs.push({ '@type': 'ListItem', position: index + 2, name, item: urlFor(acc) })
+        acc === '/work'
+          ? 'Our Work'
+          : index === parts.length - 1
+            ? meta.title.replace(/\s*\|.*$/, '')
+            : part.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      crumbs.push({ '@type': 'ListItem', position: index + 2, name, item: crumbUrl })
     })
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs })
   }
@@ -120,12 +129,14 @@ function schemaFor(route, meta) {
   }
 
   if (route.startsWith('/blog/')) {
+    const published = BLOG_DATES[route]
     graph.push({
       '@type': 'Article',
       headline: meta.title,
       description: meta.description,
       url,
       mainEntityOfPage: url,
+      ...(published ? { datePublished: published, dateModified: published } : {}),
       author: { '@id': `${SITE}/#organization` },
       publisher: { '@id': `${SITE}/#organization` },
     })

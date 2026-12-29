@@ -35,7 +35,11 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage.jsx'))
 
 function applySeo(path) {
-  const meta = SEO[path] ?? SEO['/']
+  const meta = SEO[path] ?? {
+    title: 'Page Not Found | PixelXero',
+    description: 'This page does not exist. See PixelXero website design and local SEO services for local businesses, or get a free website and SEO audit.',
+    noindex: true,
+  }
   const url = `${SITE}${path === '/' ? '/' : path}`
   document.title = meta.title
   const set = (selector, attr, value) => {
