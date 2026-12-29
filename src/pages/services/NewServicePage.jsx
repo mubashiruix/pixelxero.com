@@ -17,6 +17,16 @@ import imgStore from '../../assets/images/services/svc-landing.webp'
 import imgTeam from '../../assets/images/services/compare-one-team.webp'
 import imgMeeting from '../../assets/images/services/compare-separate.webp'
 import imgAnatomy from '../../assets/images/services/svc-anatomy.webp'
+const cmpEcomBad = 'https://images.pexels.com/photos/12323218/pexels-photo-12323218.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpEcomGood = 'https://images.pexels.com/photos/6169035/pexels-photo-6169035.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpMaintBad = 'https://images.pexels.com/photos/28380001/pexels-photo-28380001.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpMaintGood = 'https://images.pexels.com/photos/5935794/pexels-photo-5935794.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpBrandBad = 'https://images.pexels.com/photos/8485585/pexels-photo-8485585.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpBrandGood = 'https://images.pexels.com/photos/8545637/pexels-photo-8545637.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpAiBad = 'https://images.pexels.com/photos/6694958/pexels-photo-6694958.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpAiGood = 'https://images.pexels.com/photos/190362/pexels-photo-190362.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpUiuxBad = 'https://images.pexels.com/photos/7255703/pexels-photo-7255703.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpUiuxGood = 'https://images.pexels.com/photos/3471423/pexels-photo-3471423.jpeg?auto=compress&cs=tinysrgb&w=1600'
 
 const emptyLead = { name: '', phone: '', website: '', email: '' }
 
@@ -52,6 +62,7 @@ export const servicePages = {
       ['Orders in your inbox', 'Every order lands in your email at once, with the details you need to pack and ship.'],
     ],
     compareHeading: <>A store people abandon, or one they buy from? <span className="text-[#2457ff]">Checkout decides.</span></>,
+    compareBadPhoto: cmpEcomBad, compareGoodPhoto: cmpEcomGood,
     badBold: 'online store', goodBold: 'e-commerce store',
     bad: ['Confusing product pages', 'Checkout with ten steps', 'Delivery cost shown at the end', 'Slow on a phone', 'No trust marks near payment', 'Hard to update products', 'Orders lost in spam'],
     good: ['Clear product, price and options', 'Short, simple checkout', 'Delivery shown up front', 'Fast, mobile-first store', 'Secure payment, clearly shown', 'Easy product updates', 'Every order in your inbox'],
@@ -92,6 +103,7 @@ export const servicePages = {
       ['One simple report', 'A short monthly note: what was updated, what was fixed and what needs your eye.'],
     ],
     compareHeading: <>A website left alone, or one looked after? <span className="text-[#2457ff]">Problems grow quietly.</span></>,
+    compareBadPhoto: cmpMaintBad, compareGoodPhoto: cmpMaintGood,
     badBold: 'unmaintained site', goodBold: 'maintenance plan',
     bad: ['Updates skipped for months', 'No backup when it breaks', 'Slow pages nobody notices', 'Old hours and prices online', 'Security holes left open', 'You fix it at midnight', 'Nobody owns the problem'],
     good: ['Updates applied and checked', 'Backups ready to restore', 'Speed watched every month', 'Edits done when you ask', 'Security checked regularly', 'We fix it, you keep working', 'One team owns your site'],
@@ -132,6 +144,7 @@ export const servicePages = {
       ['Brand guide', 'One simple page showing your logo, colours and fonts, so anyone can keep the look right.'],
     ],
     compareHeading: <>A logo from a generator, or a real brand? <span className="text-[#2457ff]">Customers can tell.</span></>,
+    compareBadPhoto: cmpBrandBad, compareGoodPhoto: cmpBrandGood,
     badBold: 'DIY logo', goodBold: 'brand design',
     bad: ['Same logo as ten competitors', 'Blurry on a van or sign', 'Colours change every page', 'No files for the printer', 'Looks small and new', 'Hard to read on a phone', 'Redone again next year'],
     good: ['Designed for your business', 'Sharp at every size', 'One look everywhere', 'Print-ready files included', 'Looks established and trusted', 'Clear on any screen', 'Built to last for years'],
@@ -172,6 +185,7 @@ export const servicePages = {
       ['Lead summaries', 'Every inquiry arrives in your inbox with the key details pulled out, ready to act on.'],
     ],
     compareHeading: <>Answering everything by hand, or with help? <span className="text-[#2457ff]">Speed wins jobs.</span></>,
+    compareBadPhoto: cmpAiBad, compareGoodPhoto: cmpAiGood,
     badBold: 'manual follow-up', goodBold: 'AI automation',
     bad: ['Leads wait until morning', 'Reviews asked when you remember', 'Quotes forgotten after a week', 'Same questions answered daily', 'No-shows cost you money', 'Messages scattered everywhere', 'Competitor replies first'],
     good: ['Replies sent in seconds', 'Review requests on autopilot', 'Follow-ups never missed', 'Common answers handled instantly', 'Reminders cut no-shows', 'Every lead in one inbox', 'You reply first, every time'],
@@ -212,6 +226,7 @@ export const servicePages = {
       ['Conversion thinking', 'Headlines, buttons and forms placed where they earn calls, signups and sales.'],
     ],
     compareHeading: <>Design that looks fine, or design that works? <span className="text-[#2457ff]">Users feel the difference.</span></>,
+    compareBadPhoto: cmpUiuxBad, compareGoodPhoto: cmpUiuxGood,
     badBold: 'template design', goodBold: 'UI/UX design',
     bad: ['Pretty screens, unclear next step', 'Same layout as every competitor', 'Phone version squeezed and broken', 'Buttons people do not notice', 'Forms that feel like homework', 'Inconsistent colours and type', 'Developers guess the details'],
     good: ['One clear action per screen', 'Designed for your customers', 'Mobile-first, properly responsive', 'Buttons that stand out', 'Short forms people finish', 'One consistent design system', 'Clean handoff, no guessing'],
@@ -304,6 +319,8 @@ export default function NewServicePage({ page }) {
         goodBold={data.goodBold}
         bad={data.bad}
         good={data.good}
+        badPhoto={data.compareBadPhoto}
+        goodPhoto={data.compareGoodPhoto}
       />
 
       <section data-page-reveal className="bg-white py-[48px] md:py-[56px] lg:py-[64px]">

@@ -7,7 +7,7 @@
 @media (prefers-reduced-motion: reduce) { .cmp-card, .cmp-chip { transition: none; } .cmp-card:hover { transform: none; } }
 .cmp-bg { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; }
 .cmp-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; border-radius: 34px; }
-.cmp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 16px 32px; }
+.cmp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 24px 16px 48px; }
 .cmp-slot { display: flex; justify-content: center; max-width: 100%; min-width: 0; }
 .cmp-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 8px 18px 8px 12px; border-radius: 99px; font-size: 15px; line-height: 1.25; text-align: left; position: relative; }
 .cmp-chip-bad { background: rgba(229, 72, 77, 0.14); color: rgba(255, 255, 255, 0.82); backdrop-filter: blur(4px); }
@@ -18,7 +18,7 @@
 .cmp-rot-c { transform: rotate(-0.8deg); }
 
 @media (min-width: 1440px) {
-  .cmp-card { height: 500px; }
+  .cmp-card { height: 552px; }
   .cmp-chip { height: 44px; min-height: 0; padding: 0 18px 0 12px; white-space: nowrap; }
   .cmp-chips { display: block; position: absolute; left: 40px; top: 226.5px; width: 564px; height: 268px; padding: 0; }
   .cmp-card-good .cmp-chips { height: 212px; }

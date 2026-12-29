@@ -14,6 +14,8 @@ import PageHero from '../../components/site/PageHero.jsx'
 import StepsSection from '../../components/site/StepsSection.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
+const cmpBad = 'https://images.pexels.com/photos/8867262/pexels-photo-8867262.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpGood = 'https://images.pexels.com/photos/8117426/pexels-photo-8117426.jpeg?auto=compress&cs=tinysrgb&w=1600'
 import CurvedItemsSection from '../../components/site/CurvedItemsSection.jsx'
 import iconPencil from '../../assets/images/services/icon-pencil.svg'
 import iconCalendar from '../../assets/images/services/icon-calendar.svg'
@@ -347,6 +349,8 @@ export default function AboutPage() {
         goodBold="a small team"
         bad={typicalAgency}
         good={withUs}
+        badPhoto={cmpBad}
+        goodPhoto={cmpGood}
       />
 
       <StepsSection />

@@ -12,6 +12,8 @@ import { Eyebrow, SectionTitle } from '../../components/ui/Typography.jsx'
 import Button from '../../components/ui/Button.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import CompareSection from '../../components/site/CompareCards.jsx'
+const cmpBad = 'https://images.pexels.com/photos/4458420/pexels-photo-4458420.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpGood = 'https://images.pexels.com/photos/3585000/pexels-photo-3585000.jpeg?auto=compress&cs=tinysrgb&w=1600'
 import CurvedItemsSection from '../../components/site/CurvedItemsSection.jsx'
 import LogoMarquee from '../../components/site/LogoMarquee.jsx'
 import imgHeroTour from '../../assets/images/services/svc-hero-tour.webp'
@@ -503,6 +505,8 @@ export default function WebsiteDesignPage() {
         goodBold="custom website"
         bad={compareBad}
         good={compareGood}
+        badPhoto={cmpBad}
+        goodPhoto={cmpGood}
       />
 
 <section data-page-reveal className="relative overflow-hidden bg-[#06102e] py-[48px] text-white md:py-[56px] lg:py-[64px]">

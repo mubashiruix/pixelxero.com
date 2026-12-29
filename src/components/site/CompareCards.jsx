@@ -45,7 +45,7 @@ function CompareCard({ tone, title, bold, items, photo }) {
     ? 'radial-gradient(ellipse at 50% 100%, rgba(36,87,255,0.6), rgba(36,87,255,0) 60%), linear-gradient(180deg, rgb(7,18,58) 0%, rgb(11,31,102) 100%)'
     : 'radial-gradient(ellipse at 50% 100%, rgba(229,72,77,0.5), rgba(229,72,77,0) 60%), linear-gradient(180deg, rgb(20,9,15) 0%, rgb(42,15,24) 100%)'
   return (
-    <div data-page-reveal className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-2 text-white min-[1440px]:pt-0 min-[1440px]:pb-0`}>
+    <div data-page-reveal className={`cmp-card ${isGood ? 'cmp-card-good' : ''} relative h-auto pt-[72px] pb-6 text-white min-[1440px]:pt-0 min-[1440px]:pb-0`}>
       <div data-clip-reveal className="cmp-bg" aria-hidden style={{ background }}>
         <img src={photo} alt="" loading="lazy" decoding="async" className="cmp-photo" />
       </div>

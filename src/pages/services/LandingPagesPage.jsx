@@ -12,6 +12,8 @@ import HowItWorks from '../../components/site/HowItWorks.jsx'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import useScrollReveal from '../../lib/useScrollReveal.js'
 import imgAnatomy from '../../assets/images/services/svc-landing.webp'
+const cmpBad = 'https://images.pexels.com/photos/5076525/pexels-photo-5076525.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpGood = 'https://images.pexels.com/photos/7243193/pexels-photo-7243193.jpeg?auto=compress&cs=tinysrgb&w=1600'
 
 const clientNames = ['Custom Filters Direct', 'Ella Mason', 'Pack and Packaging', 'Palmer Estimating', 'Arvia Tours', 'Up Estimating']
 
@@ -294,8 +296,8 @@ export default function LandingPagesPage() {
             </SectionTitle>
           </div>
           <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-6">
-            <CompareCard tone="bad" title="With a typical" bold="landing page" items={typical} />
-            <CompareCard tone="good" title="With a PixelXero" bold="landing page" items={ours} />
+            <CompareCard tone="bad" title="With a typical" bold="landing page" items={typical} photo={cmpBad} />
+            <CompareCard tone="good" title="With a PixelXero" bold="landing page" items={ours} photo={cmpGood} />
           </div>
         </Container>
       </section>
@@ -315,15 +317,16 @@ export default function LandingPagesPage() {
   )
 }
 
-function CompareCard({ tone, title, bold, items }) {
+function CompareCard({ tone, title, bold, items, photo }) {
   const isGood = tone === 'good'
   return (
     <div
       data-page-reveal
-      className={`relative rounded-[28px] px-6 pt-16 pb-10 text-white shadow-[0_40px_60px_-40px_rgba(11,26,74,0.6)] sm:px-10 ${
+      className={`relative overflow-hidden rounded-[28px] px-6 pt-16 pb-14 text-white shadow-[0_40px_60px_-40px_rgba(11,26,74,0.6)] sm:px-10 ${
         isGood ? 'bg-gradient-to-br from-[#1f3fbf] to-[#0b1a4a]' : 'bg-gradient-to-br from-[#5b1d22] to-[#2a0d10]'
       }`}
     >
+      <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-[0.28]" />
       <span
         aria-hidden
         className={`absolute left-1/2 top-[-30px] flex size-[62px] -translate-x-1/2 items-center justify-center rounded-full border-4 border-[#f4f7ff] text-[24px] font-bold text-white ${
@@ -332,11 +335,11 @@ function CompareCard({ tone, title, bold, items }) {
       >
         {isGood ? '✓' : '✕'}
       </span>
-      <h3 className="text-center text-[28px] leading-[1.15] font-light">
+      <h3 className="relative text-center text-[28px] leading-[1.15] font-light">
         {title} <span className="font-bold">{bold}</span>
       </h3>
-      <p className="pt-5 text-center font-serif text-[18px] italic text-white/70">You’ll get this:</p>
-      <ul data-stagger className="mt-7 flex flex-wrap justify-center gap-2.5">
+      <p className="relative pt-5 text-center font-serif text-[18px] italic text-white/70">You’ll get this:</p>
+      <ul data-stagger className="relative mt-7 flex flex-wrap justify-center gap-2.5">
         {items.map((item) => (
           <li
             key={item}

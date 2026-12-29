@@ -19,6 +19,8 @@ import iconMail from '../../assets/images/services/icon-mail.svg'
 import iconCheck from '../../assets/images/services/icon-check.svg'
 import iconWrench from '../../assets/images/services/icon-wrench.svg'
 import CompareSection from '../../components/site/CompareCards.jsx'
+const cmpBad = 'https://images.pexels.com/photos/29082384/pexels-photo-29082384.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpGood = 'https://images.pexels.com/photos/4542998/pexels-photo-4542998.jpeg?auto=compress&cs=tinysrgb&w=1600'
 import IndustryGrid from '../../components/site/IndustryGrid.jsx'
 import { serviceFaqs } from '../../components/site/serviceFaqs.js'
 import imgLocalSeo from '../../assets/images/figma/418f8.webp'
@@ -404,6 +406,8 @@ export default function LocalSeoPage() {
           'Month to month, stop any time',
           'Focus on calls, not vanity',
         ]}
+        badPhoto={cmpBad}
+        goodPhoto={cmpGood}
       />
 
       <div id="how">

@@ -26,6 +26,8 @@ import imgBranding from '../../assets/images/services/svc-branding-sketch.svg'
 import imgAi from '../../assets/images/services/svc-ai-automation.svg'
 import imgUiUx from '../../assets/images/services/svc-ui-ux.svg'
 import CompareSection from '../../components/site/CompareCards.jsx'
+const cmpBad = 'https://images.pexels.com/photos/5483159/pexels-photo-5483159.jpeg?auto=compress&cs=tinysrgb&w=1600'
+const cmpGood = 'https://images.pexels.com/photos/7693705/pexels-photo-7693705.jpeg?auto=compress&cs=tinysrgb&w=1600'
 
 const heroStats = [
   { title: 'From $599', text: 'One-time, fixed price.' },
@@ -105,6 +107,8 @@ export default function ServicesPage() {
         goodBold="one team"
         bad={withoutUs}
         good={withUs}
+        badPhoto={cmpBad}
+        goodPhoto={cmpGood}
       />
       <Reviews items={serviceReviews} />
       <Pricing />
